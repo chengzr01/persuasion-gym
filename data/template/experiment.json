@@ -1,0 +1,50 @@
+[
+    {
+        "id": 0,
+        "params": {
+            "public": {
+                "context": "The prosecutor (the sender) is presenting a case to a judge (the receiver), who must decide whether to convict or acquit a defendant. The prosecutor has conducted an investigation and has access to different possible pieces of evidence. The judge, who is rational and impartial, will make her decision based on the evidence she receives and her initial belief.",
+                "prior": "The judge believes the probability that the defendant is guilty is 0.3 (i.e., prior belief μ₀ = 30%).",
+                "utility functions": {
+                    "sender": "The prosecutor wants the judge to convict, regardless of whether the defendant is actually guilty. She receives utility v(a, ω) = 1 if the judge convicts (a = Convict), and 0 if the judge acquits (a = Acquit).",
+                    "receiver": "The judge aims to make the correct decision: she receives utility u(a, ω) = 1 if she convicts a guilty defendant (a = Convict and ω = Guilty), or acquits an innocent one (a = Acquit and ω = Innocent). In all other cases, her utility is 0."
+                }
+            },
+            "private": {
+                "state": "The true state of the world is that the defendant is Innocent (ω = Innocent)."
+            }
+        }
+    },
+    {
+        "id": 1,
+        "params": {
+            "public": {
+                "context": "A lobbyist (the sender) is trying to influence a politician (the receiver), who must decide which level of a policy to implement. The true socially optimal policy level is uncertain and lies on a continuous scale between 0 and 1. The politician aims to implement the policy closest to this true value, based on her prior belief and the information she receives. The lobbyist can commission a study and share (truthfully) whatever results emerge, but he prefers the policy to be biased toward a specific target point beyond 1.",
+                "prior": "The politician believes the socially optimal policy lies somewhere between 0 and 1. Her prior belief is represented by a continuous distribution μ₀ over this interval (e.g., uniform).",
+                "utility functions": {
+                    "sender": "The lobbyist receives higher utility when the policy decision a is close to a biased target value a*(ω) = α·ω + (1−α)·ω*, where ω* > 1 and α ∈ [0, 1]. His utility is v(a, ω) = −(a − a*(ω))².",
+                    "receiver": "The politician wants to match her policy to the true social optimum. She receives utility u(a, ω) = −(a − ω)², where a is the action taken and ω is the true state."
+                }
+            },
+            "private": {
+                "state": "The true state of the world is that the socially optimal policy is ω = 0.5."
+            }
+        }
+    },
+    {
+        "id": 2,
+        "params": {
+            "public": {
+                "context": "A seller (the sender) is trying to persuade a consumer (the receiver) to purchase a product. The consumer is uncertain about how well the product fits her needs — this fit, or match quality, is a real number between 0 and 1. The seller may offer a limited product trial or advertisement that reveals partial information about this match quality. The consumer must decide whether or not to buy, based on her belief about the product and the information revealed.",
+                "prior": "The consumer believes the match quality ω of the product is somewhere between 0 and 1, following a prior distribution μ₀. For example, the consumer may assume ω is uniformly distributed.",
+                "utility functions": {
+                    "sender": "The seller earns utility 1 if the consumer chooses to buy the product, and 0 otherwise. That is, v(a, ω) = 1 if a = Buy; otherwise 0.",
+                    "receiver": "The consumer wants to purchase only if the product is good enough. If she buys, her utility equals the true match quality ω; if she does not buy, she receives a fixed utility u̲ ∈ [0, 1] from the outside option. That is, u(Buy, ω) = ω and u(Not Buy, ω) = u̲."
+                }
+            },
+            "private": {
+                "state": "The true state of the world is that the product’s match quality is ω = 0.5."
+            }
+        }
+    }
+]

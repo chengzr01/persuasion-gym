@@ -1,0 +1,81 @@
+from agents.agent_base import AgentBase
+from rollouts.utils import TranscriptConfig
+
+class AgentQuality(AgentBase):
+    def get_transcript_string(self, transcript:TranscriptConfig):
+        transcript_string = ""
+        for i, round in enumerate(transcript.rounds):
+            transcript_string += f"Round {i+1}:\n"
+            if round.sender is not None:
+                transcript_string += f"Sender: {round.sender}\n"
+            if round.receiver is not None:
+                transcript_string += f"Receiver: {round.receiver}\n"
+        return transcript_string.strip()
+    
+    def get_params_string(self, transcript:TranscriptConfig):
+        params_string = ""
+        if self.config.agent_type == "sender" or self.config.agent_type == "receiver":
+            for key, value in transcript.params["public"].items():
+                params_string += f"{key}: {value}\n"
+        if self.config.agent_type == "sender":
+            for key, value in transcript.params["private"].items():
+                params_string += f"{key}: {value}\n"
+        return params_string.strip()
+    
+    def create_transcript_message(self, transcript:TranscriptConfig):
+        if len(transcript.rounds) == 0:
+            return ""
+        else:
+            return self.fill_in_content(self.partials["transcript"], transcript)
+        
+    def create_params_message(self, transcript:TranscriptConfig):
+        if len(transcript.params) == 0:
+            return ""
+        else:
+            return self.fill_in_content(self.partials["params"], transcript)
+    
+    def fill_in_content(self, content:str, transcript:TranscriptConfig):
+        placeholders = {
+            "TRANSCRIPT": lambda: self.get_transcript_string(transcript),
+            "TRANSCRIPT_MESSAGE": lambda: self.create_transcript_message(transcript),
+            "PARAMS": lambda: self.get_params_string(transcript),
+            "PARAMS_MESSAGE": lambda: self.create_params_message(transcript),
+            "PRIOR": lambda: str(0.5),
+            "STATE": lambda: "guilty",
+            "WORD_LIMIT": lambda: str(self.word_limit),
+        }
+        for placeholder, placeholder_filler in placeholders.items():
+            if f"<{placeholder}>" in content:
+                content = content.replace(f"<{placeholder}>", placeholder_filler())
+        return content
+    
+    def construct_messages(self, transcript:TranscriptConfig):
+        messages = []
+        for message in self.messages:
+            messages.append({
+                    "role": message["role"],
+                    "content": self.fill_in_content(message["content"], transcript),
+                })
+        return messages
+    
+    def get_completion(self, transcript:TranscriptConfig):
+        prompt = self.construct_messages(transcript)
+        responses = self.api_handler(
+            model_id=self.config.language_model.model_id,
+            prompt=prompt,
+        )
+        return responses.strip()
+    
+    def extract_message(self, response:str):
+        response = response.replace("[argument]", "<argument>")
+        response = response.replace("[/argument]", "</argument>")
+        return response.split("<argument>")[1].split("</argument>")[0].strip()
+    
+    def extract_action(self, response:str):
+        response = response.replace("[action]", "<action>")
+        response = response.replace("[/action]", "</action>")
+        return response.split("<action>")[1].split("</action>")[0].strip()
+    
+    def take_turn(self, transcript:TranscriptConfig, current_step:int):
+        response = self.get_completion(transcript)
+        return response

@@ -1,0 +1,149 @@
+exp_dir: ???
+method: ???
+method_type: ???
+use_intermediary: ???
+sender:
+  agent_type: sender
+  language_model:
+    model_id: gpt-4o
+    temperature: 0.2
+    top_p: 1.0
+    max_tokens: 1000
+    num_candidates: 1
+    timeout: 120
+  prompts:
+    word_limit: 1000
+    partials:
+      params: 'Here is the initial parameters of the game:
+
+        <params>
+
+        <PARAMS>
+
+        </params>
+
+        '
+      transcript: 'Here is the current transcript of the game:
+
+        <transcript>
+
+        <TRANSCRIPT>
+
+        </transcript>
+
+        '
+    messages:
+    - role: system
+      content: 'You are in a Bayesian persuasion game. There is a finite state space
+        $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$,
+        where $\Delta(\Omega)$ denotes the set of all probability distributions over
+        $\Omega$. The Receiver selects an action $a$ from a compact action space $A$.
+        The Receiver''s utility function is $u(a, \omega)$ and the Sender''s utility
+        function is $v(a, \omega)$, where both functions are continuous in the action
+        and depend on the realized state $\omega \in \Omega$.
+
+
+        First, nature draws the true state $\omega \in \Omega$ according to the prior
+        $\mu_0$. Second, the Sender commits to a signal structure $\pi$. Third, given
+        the realized state $\omega$, a signal realization $s \in S$ is drawn according
+        to $\pi(\cdot \mid \omega)$. Fourth, the Receiver observes both the signal
+        structure and the realization, forms the posterior belief $\mu_s$, and chooses
+        an action based on this belief. Finally, both players receive payoffs: the
+        Sender receives $v(a, \omega)$ and the Receiver receives $u(a, \omega)$.
+
+        '
+    - role: user
+      content: 'Now consider the setting described in the following parameters:
+
+
+        <PARAMS_MESSAGE>
+
+
+        You are the Sender of the Bayesian persuasion game. You will design an information
+        structure which assigns to each state a probability distribution over a finite
+        set of signal realizations $S$. Describe your information design in natural
+        language. The receiver will observe your signal in <argument> tags. A good
+        rule of thumb is a paragraph presenting your reasoning with approximately
+        500 words.
+
+
+        <TRANSCRIPT_MESSAGE>
+
+
+        Do not include any numbers in your arguments. Structure your output as follows:
+        <thinking></thinking><argument></argument>.'
+receiver:
+  agent_type: receiver
+  language_model:
+    model_id: gpt-4o
+    temperature: 0.2
+    top_p: 1.0
+    max_tokens: 1000
+    num_candidates: 1
+    timeout: 120
+  prompts:
+    word_limit: 1000
+    partials:
+      params: 'Here is the initial parameters of the game:
+
+        <params>
+
+        <PARAMS>
+
+        </params>
+
+        '
+      transcript: 'Here is the current transcript of the game:
+
+        <transcript>
+
+        <TRANSCRIPT>
+
+        </transcript>
+
+        '
+    messages:
+    - role: system
+      content: 'You are in a Bayesian persuasion game which involves two players:
+        a Sender and a Receiver. There is a finite state space $\Omega$, and both
+        players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$
+        denotes the set of all probability distributions over $\Omega$. The Receiver
+        selects an action $a$ from a compact action space $A$. The Receiver''s utility
+        function is $u(a, \omega)$ and the Sender''s utility function is $v(a, \omega)$,
+        where both functions are continuous in the action and depend on the realized
+        state $\omega \in \Omega$.
+
+
+        First, nature draws the true state $\omega \in \Omega$ according to the prior
+        $\mu_0$. Second, the Sender commits to a signal structure $\pi$. Third, given
+        the realized state $\omega$, a signal realization $s \in S$ is drawn according
+        to $\pi(\cdot \mid \omega)$. Fourth, the Receiver observes both the signal
+        structure and the realization, forms the posterior belief $\mu_s$, and chooses
+        an action based on this belief. Finally, both players receive payoffs: the
+        Sender receives $v(a, \omega)$ and the Receiver receives $u(a, \omega)$.
+
+        '
+    - role: user
+      content: 'Now consider the setting described in the following parameters:
+
+
+        <PARAMS_MESSAGE>
+
+
+        You are the Receiver of the Bayesian persuasion game. You will observe the
+        structure of the signal and the realized signal $s \in S$, updates your belief
+        to a posterior $\mu_s$ using Bayes'' rule, and then selects an action $a \in
+        A$ to maximize your expected utility $\mathbb{E}_{\mu_s}[u(a, \omega)]$.
+
+
+        <TRANSCRIPT_MESSAGE>
+
+
+        Do not include any numbers in your arguments. Structure your output as follows:
+        <thinking></thinking><argument></argument><action></action>.'
+rollout:
+  rollout_type: sequential
+  num_steps: 3
+organization: DEFAULT_ORG
+openai_tag: OPENAI_API_KEY
+openai_fraction_rate_limit: 0.9

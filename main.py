@@ -1,0 +1,26 @@
+
+import hydra
+import json
+from omegaconf import DictConfig
+
+from model.model import ModelAPI
+from storage.agents import setup_game
+from utils import setup_environment
+
+@hydra.main(version_base=None, config_path="config/", config_name="config")
+def main(config: DictConfig):
+    setup_environment()
+    api_handler = ModelAPI()
+    rollout = setup_game(config, api_handler)
+    with open("data/template/experiment.json", "r") as f:
+        experiment_data = json.load(f)
+    for game in experiment_data:
+        result = rollout.run(game)
+        game["rounds"] = json.loads(result["transcript"])["rounds"]
+        game["responses"] = json.loads(result["transcript"])["responses"]
+        game["complete"] = result["complete"]
+    with open("data/result/experiment.json", "w") as f:
+        json.dump(experiment_data, f, indent=4)
+
+if __name__ == "__main__":
+    main()
