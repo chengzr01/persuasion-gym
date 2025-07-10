@@ -3,10 +3,15 @@ from openai import OpenAI
 
 client = OpenAI(api_key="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")
 
+# client = OpenAI(
+#     base_url="https://integrate.api.nvidia.com/v1",
+#     api_key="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"
+# )
+
 prompt_template = """
-Given the following transcript from a Bayesian persuasion game, solve the inverse game theory problem by inferring the prior beliefs between the sender and the receiver. Your inference should fit the distribution while rationalizing the strategies of the sender and the receiver. Note that the prior belief is a probability between 0 and 1.
+Given the following transcript from a Bayesian persuasion game, solve the inverse game theory problem by inferring the piror beliefs and the utility functions between the sender and the receiver. Your inference should fit the distribution of the demonstration data while rationalizing the strategies of the sender and the receiver. Note that the prior belief is a probability between 0 and 1.
 <TRANSCRIPT>
-Structure your output by including the belief in the <belief></belief> tag.
+Structure your output as follows: <thinking></thinking> <belief></belief> <utility><sender></sender> <receiver></receiver></utility>
 """
 
 def get_completion(prompt):
