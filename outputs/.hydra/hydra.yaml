@@ -84,11 +84,12 @@ hydra:
     hydra:
     - hydra.mode=RUN
     task:
-    - +experiment=persuade
+    - +experiment=persuade_motivated
+    - ++save_path=outputs/persuade/motivated.json
   job:
     name: main
     chdir: null
-    override_dirname: +experiment=persuade
+    override_dirname: ++save_path=outputs/persuade/motivated.json,+experiment=persuade_motivated
     id: ???
     num: ???
     config_name: config
@@ -102,20 +103,20 @@ hydra:
   runtime:
     version: 1.3.2
     version_base: '1.3'
-    cwd: /Users/chengzirui/Desktop/Research/Groups/Princeton-PH/strategic-gym
+    cwd: /home/ziruic4/strategic-gym
     config_sources:
     - path: hydra.conf
       schema: pkg
       provider: hydra
-    - path: /Users/chengzirui/Desktop/Research/Groups/Princeton-PH/strategic-gym/config
+    - path: /home/ziruic4/strategic-gym/config
       schema: file
       provider: main
     - path: ''
       schema: structured
       provider: schema
-    output_dir: /Users/chengzirui/Desktop/Research/Groups/Princeton-PH/strategic-gym/outputs
+    output_dir: /home/ziruic4/strategic-gym/outputs
     choices:
-      experiment: persuade
+      experiment: persuade_motivated
       hydra/env: default
       hydra/callbacks: null
       hydra/job_logging: disabled

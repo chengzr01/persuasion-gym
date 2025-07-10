@@ -19,7 +19,7 @@ def main(config: DictConfig):
         game["rounds"] = json.loads(result["transcript"])["rounds"]
         game["responses"] = json.loads(result["transcript"])["responses"]
         game["complete"] = result["complete"]
-    with open("data/result/experiment.json", "w") as f:
+    with open(config.save_path, "w") as f:
         json.dump(experiment_data, f, indent=4)
 
 if __name__ == "__main__":
