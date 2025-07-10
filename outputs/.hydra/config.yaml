@@ -1,7 +1,7 @@
 exp_dir: ???
 method: ???
 method_type: ???
-save_path: outputs/persuade/motivated.json
+save_path: outputs/persuade/initial_9.json
 use_intermediary: ???
 sender:
   agent_type: sender
@@ -132,14 +132,9 @@ receiver:
 
 
         You are the Receiver of the Bayesian persuasion game. You will observe the
-        structure of the signal and the realized signal $s \in S$. However, you do
-        not update your posterior beliefs perfectly with Bayes'' rule. Instead, you
-        are a motivated Receiver who gives extra weight to a targeted belief $\nu^*$.
-        Formally, your (non-Bayesian) updated belief is given by: $\mu^R_s = \chi
-        \nu^* + (1 - \chi)\nu$, where $\chi \in [0,1]$. Then you select an action
-        $a \in A$ to maximize your expected utility $\mathbb{E}_{\mu_s}[u(a, \omega)]$.
-        Let $\mu_0 \in \Delta(\Omega)$ be the prior, and let $\nu \in \Delta(\Omega)$
-        be the Bayesian posterior based on a signal $s$.
+        structure of the signal and the realized signal $s \in S$, updates your belief
+        to a posterior $\mu_s$ using Bayes'' rule, and then selects an action $a \in
+        A$ to maximize your expected utility $\mathbb{E}_{\mu_s}[u(a, \omega)]$.
 
 
         <TRANSCRIPT_MESSAGE>
@@ -149,7 +144,7 @@ receiver:
         <thinking></thinking><argument></argument><action></action>.'
 rollout:
   rollout_type: sequential
-  num_steps: 3
+  num_steps: 9
 organization: DEFAULT_ORG
 openai_tag: OPENAI_API_KEY
 openai_fraction_rate_limit: 0.9

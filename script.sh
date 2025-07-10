@@ -1,5 +1,2 @@
-python main.py +experiment='persuade' ++save_path='outputs/persuade/initial.json'
-python main.py +experiment='persuade_conservative' ++save_path='outputs/persuade/conservative.json'
-python main.py +experiment='persuade_motivated' ++save_path='outputs/persuade/motivated.json'
-python main.py +experiment='persuade' ++receiver='receiver/initial'++rollout.num_steps=1 ++save_path='outputs/persuade/initial_1.json'
-python main.py +experiment='persuade' ++receiver='receiver/initial'++rollout.num_steps=9 ++save_path='outputs/persuade/initial_9.json'
+python main.py +experiment='persuade' ++rollout.num_steps=1 ++save_path='outputs/persuade/initial_1.json'
+python main.py +experiment='persuade' ++rollout.num_steps=9 ++save_path='outputs/persuade/initial_9.json'

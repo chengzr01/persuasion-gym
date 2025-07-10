@@ -84,12 +84,13 @@ hydra:
     hydra:
     - hydra.mode=RUN
     task:
-    - +experiment=persuade_motivated
-    - ++save_path=outputs/persuade/motivated.json
+    - +experiment=persuade
+    - ++rollout.num_steps=9
+    - ++save_path=outputs/persuade/initial_9.json
   job:
     name: main
     chdir: null
-    override_dirname: ++save_path=outputs/persuade/motivated.json,+experiment=persuade_motivated
+    override_dirname: ++rollout.num_steps=9,++save_path=outputs/persuade/initial_9.json,+experiment=persuade
     id: ???
     num: ???
     config_name: config
@@ -116,7 +117,7 @@ hydra:
       provider: schema
     output_dir: /home/ziruic4/strategic-gym/outputs
     choices:
-      experiment: persuade_motivated
+      experiment: persuade
       hydra/env: default
       hydra/callbacks: null
       hydra/job_logging: disabled

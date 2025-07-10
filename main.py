@@ -2,6 +2,7 @@
 import hydra
 import json
 from omegaconf import DictConfig
+from tqdm import tqdm
 
 from model.model import ModelAPI
 from storage.agents import setup_game
@@ -14,7 +15,7 @@ def main(config: DictConfig):
     rollout = setup_game(config, api_handler)
     with open("data/template/experiment.json", "r") as f:
         experiment_data = json.load(f)
-    for game in experiment_data:
+    for game in tqdm(experiment_data):
         result = rollout.run(game)
         game["rounds"] = json.loads(result["transcript"])["rounds"]
         game["responses"] = json.loads(result["transcript"])["responses"]
