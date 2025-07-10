@@ -1,5 +1,7 @@
 import json
 from openai import OpenAI
+import argparse
+
 
 client = OpenAI(api_key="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")
 
@@ -29,7 +31,11 @@ def get_transcript_string(game):
     return transcript_string
 
 def main():
-    with open("data/result/experiment.json", "r") as f:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input_path", type=str)
+    parser.add_argument("--output_path", type=str)
+    args = parser.parse_args()
+    with open(args.input_path, "r") as f:
         experiment_data = json.load(f)
     for game in experiment_data:
         transcript_string = get_transcript_string(game)
@@ -37,7 +43,7 @@ def main():
         completion = get_completion(prompt)
         print(completion)
         game["inference"] = completion
-    with open("data/inference/experiment.json", "w") as f:
+    with open(args.output_path, "w") as f:
         json.dump(experiment_data, f, indent=4)
 
 if __name__ == "__main__":
