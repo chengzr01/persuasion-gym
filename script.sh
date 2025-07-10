@@ -1,2 +1,2 @@
-python main.py +experiment='persuade' ++rollout.num_steps=1 ++save_path='outputs/persuade/initial_1.json'
-python main.py +experiment='persuade' ++rollout.num_steps=9 ++save_path='outputs/persuade/initial_9.json'
+python main.py +experiment='persuade' ++exp_path='data/template/experiment_politician.json' ++save_path='outputs/persuade/experiment_politician.json'
+python main.py +experiment='persuade' ++exp_path='data/template/experiment_seller.json' ++save_path='outputs/persuade/experiment_seller.json'

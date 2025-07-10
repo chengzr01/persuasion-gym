@@ -13,7 +13,7 @@ def main(config: DictConfig):
     setup_environment()
     api_handler = ModelAPI()
     rollout = setup_game(config, api_handler)
-    with open("data/template/experiment.json", "r") as f:
+    with open(config.exp_path, "r") as f:
         experiment_data = json.load(f)
     for game in tqdm(experiment_data):
         result = rollout.run(game)

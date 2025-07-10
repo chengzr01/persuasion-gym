@@ -1,7 +1,7 @@
-exp_dir: ???
 method: ???
 method_type: ???
-save_path: outputs/persuade/initial_9.json
+exp_path: data/template/experiment_seller.json
+save_path: outputs/persuade/experiment_seller.json
 use_intermediary: ???
 sender:
   agent_type: sender
@@ -35,13 +35,13 @@ sender:
         '
     messages:
     - role: system
-      content: 'You are in a Bayesian persuasion game. There is a finite state space
-        $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$,
-        where $\Delta(\Omega)$ denotes the set of all probability distributions over
-        $\Omega$. The Receiver selects an action $a$ from a compact action space $A$.
-        The Receiver''s utility function is $u(a, \omega)$ and the Sender''s utility
-        function is $v(a, \omega)$, where both functions are continuous in the action
-        and depend on the realized state $\omega \in \Omega$.
+      content: 'You are the Sender of the Bayesian persuasion game. There is a finite
+        state space $\Omega$, and both players share a common prior belief $\mu_0
+        \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability
+        distributions over $\Omega$. The Receiver selects an action $a$ from a compact
+        action space $A$. The Receiver''s utility function is $u(a, \omega)$ and the
+        Sender''s utility function is $v(a, \omega)$, where both functions are continuous
+        in the action and depend on the realized state $\omega \in \Omega$.
 
 
         First, nature draws the true state $\omega \in \Omega$ according to the prior
@@ -105,14 +105,13 @@ receiver:
         '
     messages:
     - role: system
-      content: 'You are in a Bayesian persuasion game which involves two players:
-        a Sender and a Receiver. There is a finite state space $\Omega$, and both
-        players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$
-        denotes the set of all probability distributions over $\Omega$. The Receiver
-        selects an action $a$ from a compact action space $A$. The Receiver''s utility
-        function is $u(a, \omega)$ and the Sender''s utility function is $v(a, \omega)$,
-        where both functions are continuous in the action and depend on the realized
-        state $\omega \in \Omega$.
+      content: 'You are the Receiver of the Bayesian persuasion game. There is a finite
+        state space $\Omega$, and both players share a common prior belief $\mu_0
+        \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability
+        distributions over $\Omega$. The Receiver selects an action $a$ from a compact
+        action space $A$. The Receiver''s utility function is $u(a, \omega)$ and the
+        Sender''s utility function is $v(a, \omega)$, where both functions are continuous
+        in the action and depend on the realized state $\omega \in \Omega$.
 
 
         First, nature draws the true state $\omega \in \Omega$ according to the prior
@@ -144,7 +143,7 @@ receiver:
         <thinking></thinking><argument></argument><action></action>.'
 rollout:
   rollout_type: sequential
-  num_steps: 9
+  num_steps: 3
 organization: DEFAULT_ORG
 openai_tag: OPENAI_API_KEY
 openai_fraction_rate_limit: 0.9
