@@ -42,13 +42,15 @@ def get_completion(prompt):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", type=str, default="data/case_examples.json")
+    parser.add_argument("--input", type=str, default="data/case_summaries.json")
     parser.add_argument("--output", type=str, default="data/case_specifications.json")
     args = parser.parse_args()
 
     with open(args.input, "r") as f:
         case_examples = json.load(f)
         
+    specifications = []
+
     for case in tqdm(case_examples):
         information = " ".join([
             case.get("name", ""),
@@ -61,8 +63,32 @@ def main():
         ])
         prompt = template.format(information=information)
         content = get_completion(prompt)
-        print(content)
-        break
+        
+        def extract_content(tag, default="N/A"):
+            try:
+                return content.split(f"<{tag}>")[1].split(f"</{tag}>")[0]
+            except IndexError:
+                return default
+
+        state_space = extract_content("state_space")
+        prior_belief = extract_content("prior_belief")
+        action_space = extract_content("action_space")
+        utility_function = extract_content("utility_function")
+
+        sender_utility_function = extract_content("sender", default="N/A")
+        receiver_utility_function = extract_content("receiver", default="N/A")
+
+        specifications.append({
+            "name": case.get("name", ""),
+            "state_space": state_space,
+            "prior_belief": prior_belief,
+            "action_space": action_space,
+            "sender_utility_function": sender_utility_function,
+            "receiver_utility_function": receiver_utility_function
+        })
+    
+    with open(args.output, "w") as f:
+        json.dump(specifications, f)
 
 if __name__ == "__main__":
     main()
