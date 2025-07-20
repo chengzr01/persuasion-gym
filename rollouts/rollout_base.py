@@ -1,8 +1,8 @@
 from typing import Optional
 
-
 from agents.agent_base import AgentBase
 from rollouts.utils import RolloutConfig
+
 
 class RolloutBase:
     def __init__(self, sender: Optional[AgentBase], receiver: Optional[AgentBase], cfg: RolloutConfig):

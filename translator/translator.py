@@ -1,9 +1,10 @@
 
-import json
-from openai import OpenAI
 import argparse
-from tqdm import tqdm
+import json
 import time
+
+from openai import OpenAI
+from tqdm import tqdm
 
 client = OpenAI(
     base_url="https://integrate.api.nvidia.com/v1",

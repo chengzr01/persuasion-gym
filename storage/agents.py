@@ -1,9 +1,10 @@
-from model.model import ModelAPI
-from agents.agent_base import AgentBase
-from agents.agent_quality import AgentQuality
 from typing import Optional
+
+from agents.agent_base import AgentBase, AgentConfig
+from agents.agent_quality import AgentQuality
+from model.model import ModelAPI
 from rollouts.rollout_sequential import SequentialRollout
-from agents.agent_base import AgentConfig
+
 
 def create_sender(config: AgentConfig, api_handler: ModelAPI):
     return AgentQuality(config, api_handler)

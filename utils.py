@@ -1,5 +1,6 @@
 import openai
 
+
 def setup_environment(
     openai_tag: str = None
 ):

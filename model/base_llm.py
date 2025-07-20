@@ -1,5 +1,7 @@
 from typing import Dict, List, Protocol
+
 from pydantic import BaseModel
+
 
 class PromptConfig(BaseModel):
     partials: Dict[str, str]

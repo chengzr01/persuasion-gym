@@ -1,12 +1,14 @@
 
-import hydra
 import json
+
+import hydra
 from omegaconf import DictConfig
 from tqdm import tqdm
 
 from model.model import ModelAPI
 from storage.agents import setup_game
 from utils import setup_environment
+
 
 @hydra.main(version_base=None, config_path="config/", config_name="config")
 def main(config: DictConfig):

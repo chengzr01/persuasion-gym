@@ -1,5 +1,7 @@
 from typing import Union
+
 import attrs
+
 from model.openai_llm import OpenAIBaseModel, OpenAIChatModel
 
 BASE_MODELS = {}

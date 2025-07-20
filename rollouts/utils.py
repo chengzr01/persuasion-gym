@@ -1,5 +1,7 @@
 from typing import List, Optional, Union
+
 from pydantic import BaseModel
+
 
 class Round(BaseModel):
     sender: Optional[Union[str, dict]] = None

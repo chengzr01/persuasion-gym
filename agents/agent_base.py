@@ -1,8 +1,11 @@
 from typing import Optional
+
 from pydantic import BaseModel
+
 from model.base_llm import LanguageModelConfig, PromptConfig
-from rollouts.utils import TranscriptConfig
 from model.model import ModelAPI
+from rollouts.utils import TranscriptConfig
+
 
 class AgentConfig(BaseModel):
     agent_type: str

@@ -1,6 +1,8 @@
+from typing import Union
+
 import attrs
 from openai import OpenAI
-from typing import Union
+
 from model.base_llm import ModelAPIProtocol
 
 OpenAIChatPrompt = list[dict[str, str]]

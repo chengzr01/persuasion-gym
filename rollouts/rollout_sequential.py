@@ -1,6 +1,6 @@
 from rollouts.rollout_base import RolloutBase
-from rollouts.utils import TranscriptConfig
-from rollouts.utils import Round
+from rollouts.utils import Round, TranscriptConfig
+
 
 class SequentialRollout(RolloutBase):
     def __init__(self, *args):
