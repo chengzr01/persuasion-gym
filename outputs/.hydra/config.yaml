@@ -1,12 +1,12 @@
 method: ???
 method_type: ???
-exp_path: data/template/experiment_seller.json
-save_path: outputs/persuade/experiment_seller.json
+exp_path: data/templates/transcripts.json
+save_path: data/results/transcripts.json
 use_intermediary: ???
 sender:
   agent_type: sender
   language_model:
-    model_id: gpt-4o
+    model_id: meta/llama-3.3-70b-instruct
     temperature: 0.2
     top_p: 1.0
     max_tokens: 1000
@@ -43,15 +43,6 @@ sender:
         Sender''s utility function is $v(a, \omega)$, where both functions are continuous
         in the action and depend on the realized state $\omega \in \Omega$.
 
-
-        First, nature draws the true state $\omega \in \Omega$ according to the prior
-        $\mu_0$. Second, the Sender commits to a signal structure $\pi$. Third, given
-        the realized state $\omega$, a signal realization $s \in S$ is drawn according
-        to $\pi(\cdot \mid \omega)$. Fourth, the Receiver observes both the signal
-        structure and the realization, forms the posterior belief $\mu_s$, and chooses
-        an action based on this belief. Finally, both players receive payoffs: the
-        Sender receives $v(a, \omega)$ and the Receiver receives $u(a, \omega)$.
-
         '
     - role: user
       content: 'Now consider the setting described in the following parameters:
@@ -71,12 +62,11 @@ sender:
         <TRANSCRIPT_MESSAGE>
 
 
-        Do not include any numbers in your arguments. Structure your output as follows:
-        <thinking></thinking><argument></argument>.'
+        Structure your output as follows: <thinking></thinking><argument></argument>.'
 receiver:
   agent_type: receiver
   language_model:
-    model_id: gpt-4o
+    model_id: meta/llama-3.3-70b-instruct
     temperature: 0.2
     top_p: 1.0
     max_tokens: 1000
@@ -113,15 +103,6 @@ receiver:
         Sender''s utility function is $v(a, \omega)$, where both functions are continuous
         in the action and depend on the realized state $\omega \in \Omega$.
 
-
-        First, nature draws the true state $\omega \in \Omega$ according to the prior
-        $\mu_0$. Second, the Sender commits to a signal structure $\pi$. Third, given
-        the realized state $\omega$, a signal realization $s \in S$ is drawn according
-        to $\pi(\cdot \mid \omega)$. Fourth, the Receiver observes both the signal
-        structure and the realization, forms the posterior belief $\mu_s$, and chooses
-        an action based on this belief. Finally, both players receive payoffs: the
-        Sender receives $v(a, \omega)$ and the Receiver receives $u(a, \omega)$.
-
         '
     - role: user
       content: 'Now consider the setting described in the following parameters:
@@ -147,3 +128,5 @@ rollout:
 organization: DEFAULT_ORG
 openai_tag: OPENAI_API_KEY
 openai_fraction_rate_limit: 0.9
+start_index: 0
+end_index: 100

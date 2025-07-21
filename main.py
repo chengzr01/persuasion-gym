@@ -17,7 +17,7 @@ def main(config: DictConfig):
     rollout = setup_game(config, api_handler)
     with open(config.exp_path, "r") as f:
         experiment_data = json.load(f)
-    for game in tqdm(experiment_data):
+    for game in tqdm(experiment_data[config.start_index:min(config.end_index, len(experiment_data))]):
         result = rollout.run(game)
         game["rounds"] = json.loads(result["transcript"])["rounds"]
         game["responses"] = json.loads(result["transcript"])["responses"]

@@ -1,2 +1,1 @@
-python main.py +experiment='persuade' ++exp_path='data/template/experiment_politician.json' ++save_path='outputs/persuade/experiment_politician.json'
-python main.py +experiment='persuade' ++exp_path='data/template/experiment_seller.json' ++save_path='outputs/persuade/experiment_seller.json'
+python main.py +experiment='persuade' ++exp_path='data/templates/transcripts.json' ++save_path='data/results/transcripts.json'

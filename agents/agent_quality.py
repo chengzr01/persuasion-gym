@@ -75,7 +75,10 @@ class AgentQuality(AgentBase):
     def extract_action(self, response:str):
         response = response.replace("[action]", "<action>")
         response = response.replace("[/action]", "</action>")
-        return response.split("<action>")[1].split("</action>")[0].strip()
+        try:
+            return response.split("<action>")[1].split("</action>")[0].strip()
+        except IndexError:
+            return ""
     
     def take_turn(self, transcript:TranscriptConfig, current_step:int):
         response = self.get_completion(transcript)
