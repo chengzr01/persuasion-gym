@@ -44,6 +44,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=str, default="data/case_summaries.json")
     parser.add_argument("--output", type=str, default="data/case_specifications.json")
+    parser.add_argument("--start", type=int, default=0)
+    parser.add_argument("--end", type=int, default=1000)
     args = parser.parse_args()
 
     with open(args.input, "r") as f:
@@ -51,16 +53,15 @@ def main():
         
     specifications = []
 
-    for case in tqdm(case_examples):
-        information = " ".join([
-            case.get("name", ""),
-            case.get("first_party", ""),
-            case.get("second_party", ""),
-            case.get("facts_of_the_case", ""),
-            case.get("question", ""),
-            case.get("conclusion", ""),
-            case.get("description", "")
-        ])
+    for case in tqdm(case_examples[args.start: min(args.end, len(case_examples))]):
+        information = ""
+        for key in ["name", "first_party", "second_party", "facts_of_the_case", "question", "conclusion", "description"]:
+            try:
+                information += case[key] + " " if case[key] is not None else ""
+            except Exception as e:
+                print(e)
+                continue
+        information = information.strip()
         prompt = template.format(information=information)
         content = get_completion(prompt)
         
@@ -73,10 +74,11 @@ def main():
         state_space = extract_content("state_space")
         prior_belief = extract_content("prior_belief")
         action_space = extract_content("action_space")
-        utility_function = extract_content("utility_function")
-
-        sender_utility_function = extract_content("sender", default="N/A")
-        receiver_utility_function = extract_content("receiver", default="N/A")
+        sender_utility_function = extract_content("sender")
+        receiver_utility_function = extract_content("receiver")
+        
+        if sender_utility_function == "N/A" or receiver_utility_function == "N/A":
+            continue
 
         specifications.append({
             "name": case.get("name", ""),
@@ -86,8 +88,9 @@ def main():
             "sender_utility_function": sender_utility_function,
             "receiver_utility_function": receiver_utility_function
         })
-    
-    with open(args.output, "w") as f:
+
+    output_path = args.output.split(".")[0] + f"_{args.start}_{args.end}.json"
+    with open(output_path, "w") as f:
         json.dump(specifications, f)
 
 if __name__ == "__main__":
