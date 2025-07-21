@@ -1,10 +1,5 @@
-python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 0 --end 100
-python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 100 --end 200
 python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 200 --end 300
-python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 300 --end 400
 python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 400 --end 500
-python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 500 --end 600
-python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 600 --end 700
 python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 700 --end 800
 python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 800 --end 900
 python process.py --input data/case_summaries.json --output data/case_summaries_specifications.json --start 900 --end 1000

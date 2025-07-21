@@ -79,9 +79,16 @@ def main():
         
         if sender_utility_function == "N/A" or receiver_utility_function == "N/A":
             continue
+        
+        try:
+            name = case.get("name", "")
+        except Exception as e:
+            name = "N/A"
+            print(e)
+            continue
 
         specifications.append({
-            "name": case.get("name", ""),
+            "name": name,
             "state_space": state_space,
             "prior_belief": prior_belief,
             "action_space": action_space,
