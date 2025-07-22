@@ -21,15 +21,16 @@ class OpenAIModel(ModelAPIProtocol):
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
         raise NotImplementedError
     
-    def __call__(self, model_id: str, prompt: str, max_attempts: int = 3):
+    def __call__(self, model_id: str, prompt: str, max_attempts: int = 10):
         for attempt in range(max_attempts):
+            print(f"Attempt {attempt + 1} of {max_attempts}")
             try:
-                return self._make_api_call(model_id, prompt)
+                response = self._make_api_call(model_id, prompt)
+                return response
             except Exception as e:
                 if attempt == max_attempts - 1:
                     raise e
-                time.sleep(2 ** attempt)
-        raise Exception("Failed to make API call")
+                time.sleep(2 ** (attempt + 1))
 
 class OpenAIBaseModel(OpenAIModel):
     def _process_prompt(self, model_id: str, prompt: OpenAIBasePrompt):
