@@ -1,5 +1,5 @@
 from typing import Union
-
+import time
 import attrs
 from openai import OpenAI
 
@@ -13,8 +13,6 @@ client = OpenAI(
     api_key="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"
 )
 
-# client = OpenAI(api_key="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")
-
 @attrs.define
 class OpenAIModel(ModelAPIProtocol):
     def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
@@ -23,8 +21,15 @@ class OpenAIModel(ModelAPIProtocol):
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
         raise NotImplementedError
     
-    def __call__(self, model_id: str, prompt: str):
-        return self._make_api_call(model_id, prompt)
+    def __call__(self, model_id: str, prompt: str, max_attempts: int = 3):
+        for attempt in range(max_attempts):
+            try:
+                return self._make_api_call(model_id, prompt)
+            except Exception as e:
+                if attempt == max_attempts - 1:
+                    raise e
+                time.sleep(2 ** attempt)
+        raise Exception("Failed to make API call")
 
 class OpenAIBaseModel(OpenAIModel):
     def _process_prompt(self, model_id: str, prompt: OpenAIBasePrompt):

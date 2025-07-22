@@ -1,14 +1,35 @@
-import openai
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
 
-client = openai.Client(base_url=f"http://127.0.0.1:8000/v1", api_key="None")
+from vllm import LLM, SamplingParams
 
-response = client.chat.completions.create(
-    model="qwen/qwen3-4b",
-    messages=[
-        {"role": "user", "content": "Was ist die Hauptstadt von Deutschland?"},
-    ],
-    temperature=0,
-    max_tokens=64,
-)
+# Sample prompts.
+prompts = [
+    "Hello, my name is",
+    "The president of the United States is",
+    "The capital of France is",
+    "The future of AI is",
+]
+# Create a sampling params object.
+sampling_params = SamplingParams(temperature=0.8, top_p=0.95)
 
-print(f"Response: {response}")
+
+def main():
+    # Create an LLM with local model loading.
+    llm = LLM(model="/scratch/gpfs/zc0999/models/Qwen3-4B/")
+    # Generate texts from the prompts.
+    # The output is a list of RequestOutput objects
+    # that contain the prompt, generated text, and other information.
+    outputs = llm.generate(prompts, sampling_params)
+    # Print the outputs.
+    print("\nGenerated Outputs:\n" + "-" * 60)
+    for output in outputs:
+        prompt = output.prompt
+        generated_text = output.outputs[0].text
+        print(f"Prompt:    {prompt!r}")
+        print(f"Output:    {generated_text!r}")
+        print("-" * 60)
+
+
+if __name__ == "__main__":
+    main()
