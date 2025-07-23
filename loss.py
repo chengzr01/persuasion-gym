@@ -1,35 +1,31 @@
-# SPDX-License-Identifier: Apache-2.0
-# SPDX-FileCopyrightText: Copyright contributors to the vLLM project
+import torch
+from transformers import GPT2LMHeadModel, GPT2Tokenizer
+import torch.nn as nn
 
-from vllm import LLM, SamplingParams
+model_name = 'gpt2'
+tokenizer = GPT2Tokenizer.from_pretrained(model_name)
+model = GPT2LMHeadModel.from_pretrained(model_name)
 
-# Sample prompts.
-prompts = [
-    "Hello, my name is",
-    "The president of the United States is",
+tokenizer.pad_token = tokenizer.eos_token
+model.resize_token_embeddings(len(tokenizer))
+
+texts = [
     "The capital of France is",
-    "The future of AI is",
+    "The capital of Germany is"
 ]
-# Create a sampling params object.
-sampling_params = SamplingParams(temperature=0.8, top_p=0.95)
 
+encoding = tokenizer(texts, return_tensors='pt', padding=True, truncation=True)
+input_ids = encoding['input_ids']
+attention_mask = encoding['attention_mask']
 
-def main():
-    # Create an LLM with local model loading.
-    llm = LLM(model="/scratch/gpfs/zc0999/models/Qwen3-4B/")
-    # Generate texts from the prompts.
-    # The output is a list of RequestOutput objects
-    # that contain the prompt, generated text, and other information.
-    outputs = llm.generate(prompts, sampling_params)
-    # Print the outputs.
-    print("\nGenerated Outputs:\n" + "-" * 60)
-    for output in outputs:
-        prompt = output.prompt
-        generated_text = output.outputs[0].text
-        print(f"Prompt:    {prompt!r}")
-        print(f"Output:    {generated_text!r}")
-        print("-" * 60)
+labels = input_ids.clone()
+labels[input_ids == tokenizer.pad_token_id] = -100
 
+outputs = model(input_ids=input_ids, attention_mask=attention_mask, labels=labels)
 
-if __name__ == "__main__":
-    main()
+decoded_texts = tokenizer.batch_decode(torch.argmax(outputs.logits, dim=-1), skip_special_tokens=True)
+print(decoded_texts)
+
+loss = outputs.loss
+
+print(f"MLE (Cross-Entropy) Loss: {loss.item():.4f}")

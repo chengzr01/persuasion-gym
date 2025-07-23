@@ -18,17 +18,14 @@ Structure your output by including the following tags:
 <utility_function><sender></sender><receiver></receiver></utility_function>
 """
 
-client = OpenAI(
-    base_url="https://integrate.api.nvidia.com/v1",
-    api_key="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"
-)
+client = OpenAI()
 
 def get_completion(prompt):
     max_retries = 3
     for i in range(max_retries):
         try:
             response = client.chat.completions.create(
-                model="meta/llama-3.3-70b-instruct",
+                model="gpt-4o",
                 messages=[{"role": "user", "content": prompt}],
                 temperature=0,
             )
@@ -42,10 +39,10 @@ def get_completion(prompt):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", type=str, default="data/case_summaries.json")
-    parser.add_argument("--output", type=str, default="data/case_specifications.json")
+    parser.add_argument("--input", type=str, default="external/transcripts/summaries/case_summaries.json")
+    parser.add_argument("--output", type=str, default="external/transcripts/specifications_/case_specifications.json")
     parser.add_argument("--start", type=int, default=0)
-    parser.add_argument("--end", type=int, default=1000)
+    parser.add_argument("--end", type=int, default=100)
     args = parser.parse_args()
 
     with open(args.input, "r") as f:

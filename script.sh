@@ -1,1 +1,2 @@
-python main.py +experiment='persuade' ++exp_path='data/templates/transcripts.json' ++save_path='data/results/transcripts.json'
+python main.py +experiment='persuade' ++exp_path='data/templates/transcripts.json' ++save_path='data/results/transcripts.json' ++start_index=0 ++end_index=50
+python main.py +experiment='persuade' ++exp_path='data/templates/transcripts.json' ++save_path='data/results/transcripts_.json' ++start_index=50 ++end_index=100
