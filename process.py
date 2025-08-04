@@ -1,8 +1,9 @@
-import json
 import argparse
-from tqdm import tqdm
+import json
 import time
+
 from openai import OpenAI
+from tqdm import tqdm
 
 template = """
 Using the information provided by the Supreme Court, model the case as a Bayesian persuasion game. Define the state space, the prior belief, the action space, and the utility functions for both the sender and the receiver. Present the specifications in natural language as precise as possible, ensuring they are appropriately tailored to the context of the case.

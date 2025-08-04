@@ -1,6 +1,5 @@
-import requests
 
-from typing import List, Dict
+import requests
 
 endpoint = "http://localhost:30000/generate"
 

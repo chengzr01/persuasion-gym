@@ -1,7 +1,7 @@
-from vllm import LLM, SamplingParams
-from typing import List, Dict
-from flask import Flask, request, jsonify
 import argparse
+
+from flask import Flask, jsonify, request
+from vllm import LLM, SamplingParams
 
 app = Flask(__name__)
 

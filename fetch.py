@@ -1,10 +1,6 @@
 import argparse
 import json
-import time
 
-import pandas as pd
-import requests
-from tqdm import tqdm
 
 
 def main():

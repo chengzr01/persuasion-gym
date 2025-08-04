@@ -1,7 +1,9 @@
-import json
 import argparse
+import json
 import os
+
 from tqdm import tqdm
+
 
 def main():
     parser = argparse.ArgumentParser()

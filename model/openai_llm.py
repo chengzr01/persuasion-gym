@@ -1,5 +1,7 @@
-from typing import Union
+import os
 import time
+from typing import Union
+
 import attrs
 from openai import OpenAI
 
@@ -10,7 +12,7 @@ OpenAIBasePrompt = Union[str, list[str]]
 
 client = OpenAI(
     base_url="https://integrate.api.nvidia.com/v1",
-    api_key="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"
+    api_key=os.getenv("NVIDIA_API_KEY"),
 )
 
 @attrs.define

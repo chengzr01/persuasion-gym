@@ -2,12 +2,18 @@
 import json
 
 import hydra
+import openai
 from omegaconf import DictConfig
 from tqdm import tqdm
 
 from model.model import ModelAPI
 from storage.agents import setup_game
-from utils import setup_environment
+
+
+def setup_environment(
+    openai_tag: str = None
+):
+    openai.api_key = openai_tag
 
 
 @hydra.main(version_base=None, config_path="config/", config_name="config")
