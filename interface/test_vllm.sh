@@ -1,5 +1,7 @@
 #!/bin/bash
 
+python interface_vllm.py --model /scratch/gpfs/zc0999/models/Qwen3-4B/ --host localhost --port 30000
+
 curl http://localhost:30000/generate \
     -H "Content-Type: application/json" \
     -d '{
