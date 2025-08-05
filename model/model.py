@@ -17,7 +17,7 @@ class ModelAPI:
         self._openai_base = OpenAIBaseModel()
         self._openai_chat = OpenAIChatModel()
 
-    def __call__(self, model_id: Union[str, list[str]], prompt: str) -> str:
+    def __call__(self, model_id: Union[str, list[str]], prompt: str) -> Union[str, list[str]]:
         def model_id_to_class(mid: str):
             if mid in BASE_MODELS:
                 return self._openai_base
@@ -26,5 +26,7 @@ class ModelAPI:
             else:
                 raise ValueError(f"Unsupported model id for OpenAI: {mid}")
 
-        model_class = model_id_to_class(model_id)
-        return model_class(model_id=model_id, prompt=prompt)
+        if isinstance(model_id, list):
+            return [model_id_to_class(mid)(model_id=mid, prompt=prompt) for mid in model_id]
+        else:
+            return model_id_to_class(model_id)(model_id=model_id, prompt=prompt)

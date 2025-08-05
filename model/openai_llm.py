@@ -23,7 +23,7 @@ class OpenAIModel(ModelAPIProtocol):
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
         raise NotImplementedError
     
-    def __call__(self, model_id: str, prompt: str, max_attempts: int = 10):
+    def __call__(self, model_id: str, prompt: OpenAIChatPrompt, max_attempts: int = 10):
         for attempt in range(max_attempts):
             print(f"Attempt {attempt + 1} of {max_attempts}")
             try:
