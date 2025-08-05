@@ -1,2 +1,0 @@
-python interpreter/interpreter_base.py --input_path outputs/persuade/experiment_politician.json --output_path data/inference/experiment_politician.json
-python interpreter/interpreter_base.py --input_path outputs/persuade/experiment_seller.json --output_path data/inference/experiment_seller.json

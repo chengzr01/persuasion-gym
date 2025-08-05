@@ -2,7 +2,6 @@ import argparse
 import json
 
 
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", type=str, default="external/transcripts/oyez/case_summaries.json")

@@ -1,6 +1,7 @@
 
 import argparse
 import json
+import os
 import time
 
 from openai import OpenAI
@@ -8,7 +9,7 @@ from tqdm import tqdm
 
 client = OpenAI(
     base_url="https://integrate.api.nvidia.com/v1",
-    api_key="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"
+    api_key=os.getenv("NVIDIA_API_KEY")
 )
 
 template = """

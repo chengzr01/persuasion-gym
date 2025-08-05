@@ -11,7 +11,7 @@ from storage.agents import setup_game
 
 
 def setup_environment(
-    openai_tag: str = None
+    openai_tag: str=None
 ):
     openai.api_key = openai_tag
 
