@@ -1,0 +1,1 @@
+python main.py +experiment="persuade" +load_path="experiment/templates/transcripts_gpt.json" +save_path="experiment/results/transcripts_gpt.json" ++start_index=0 ++end_index=2
