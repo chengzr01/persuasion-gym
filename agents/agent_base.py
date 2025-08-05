@@ -8,7 +8,6 @@ from rollouts.utils import TranscriptConfig
 
 
 class AgentConfig(BaseModel):
-    agent_type: str
     language_model: LanguageModelConfig
     prompts: PromptConfig
     agent_type: Optional[str] = "standard"
