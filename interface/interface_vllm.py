@@ -5,8 +5,6 @@ from vllm import LLM, SamplingParams
 
 app = Flask(__name__)
 
-# Initialize LLM once at startup
-
 
 @app.route('/generate', methods=['POST'])
 def generate():
