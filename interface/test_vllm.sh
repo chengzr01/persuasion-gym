@@ -9,11 +9,11 @@ curl http://localhost:30000/generate \
         "response": "Paris"
     }'
 
-# curl http://localhost:30000/v1/chat/completions \
-#     -H "Content-Type: application/json" \
-#     -d '{
-#         "model": "/scratch/gpfs/zc0999/models/Qwen3-4B/",
-#         "messages": [
-#             {"role": "user", "content": "What is the capital of France?"}
-#         ]
-#     }'
+curl http://localhost:8000/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "/scratch/gpfs/zc0999/models/gpt-oss-20b/",
+        "messages": [
+            {"role": "user", "content": "What is the capital of China?"}
+        ]
+    }'
