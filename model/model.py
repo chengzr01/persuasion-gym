@@ -6,7 +6,7 @@ from model.openai_llm import OpenAIBaseModel, OpenAIChatModel
 
 BASE_MODELS = {}
 
-CHAT_MODELS = {"meta/llama-3.1-8b-instruct", "meta/llama-3.3-70b-instruct", "meta/llama-3.1-405b-instruct", "gpt-4o"}
+CHAT_MODELS = {"meta-llama/llama-3.1-8b-instruct"}
 
 @attrs.define()
 class ModelAPI:

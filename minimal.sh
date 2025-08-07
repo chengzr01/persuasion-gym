@@ -1,1 +1,1 @@
-python main.py +experiment="persuade" +load_path="experiment/templates/transcripts_llama.json" +save_path="experiment/results/transcripts_llama.json" ++start_index=0 ++end_index=100
+python main.py +experiment="persuade" +load_path="experiment/templates/transcripts_llama.json" +save_path="experiment/results/transcripts_llama_.json" ++start_index=0 ++end_index=1
