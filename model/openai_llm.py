@@ -26,15 +26,21 @@ class OpenAIModel(ModelAPIProtocol):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
-        raise NotImplementedError
+        api_response = client.chat.completions.create(
+            model=model_id,
+            messages=prompt,
+            temperature=0.0,
+        )
+        return api_response.choices[0].message.content
     
-    def __call__(self, model_id: str, prompt: OpenAIChatPrompt, max_attempts: int = 10):
+    def __call__(self, model_id: str, prompt: OpenAIChatPrompt, max_attempts: int = 2):
         for attempt in range(max_attempts):
             print(f"Attempt {attempt + 1} of {max_attempts}")
             try:
                 response = self._make_api_call(model_id, prompt)
                 return response
             except Exception as e:
+                print(e)
                 if attempt == max_attempts - 1:
                     raise e
                 time.sleep(2 ** (attempt + 1))
