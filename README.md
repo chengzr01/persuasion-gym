@@ -37,8 +37,6 @@
 
 ## Structure
 
-### Repository Structure
-
 - `main.py` : Entry point to run a persuasion game using configured agents and models.
 - `minimal.sh` : Quick script to run the entire simulation pipeline.
 
@@ -54,6 +52,12 @@
 
 - `config/` : Main config files (`config.yaml`) and experiment-specific settings.
 - `experiment/` : Stores templates and results from runs.
+
+## Datasets
+
++ `stick-contest` contains the datasets from ([Barnett et al., 2022](https://arxiv.org/abs/2112.03799)).
++ `choices13k` contains the datasets from ([Peterson et al., 2021](https://www.science.org/doi/10.1126/science.abe2629)).
++ `oral-arguments` contains the datasets from https://github.com/skyien-z/oral-args-data-processing.
 
 ## Misc & Fun
 
