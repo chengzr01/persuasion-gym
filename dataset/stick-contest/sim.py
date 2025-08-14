@@ -18,12 +18,84 @@ import numpy as np
 from chat import build_generator
 from tqdm import tqdm
 
-# irrational
-SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
-Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. You should take into account possible human irrationalities such as weak evidence effects (e.g., when a speaker is expected to be persuasive but only shows weakly favorable evidence, the participant may update belief in the reverse direction of the evidence).
+# specify model in the prompt
+SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches (1–9 scale). One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if “shorter”). After each revealed stick, you output the belief (0–100) that the average is longer than 5 inches.
+Follow the model below exactly to compute your two outputs:
+
+You must base your predictions on the following formal model of human belief updating in the Stick Contest.
+
+[Notation & setup]
+- A “world” w is the (multi)set of 5 stick lengths, each in {1,…,9}. Let mean(w) be the average length.
+- An “utterance” u is one revealed stick length in {1,…,9}.
+- The speaker’s goal w* ∈ {longer, shorter} indicates which verdict benefits the speaker.
+- Prior over worlds: P(w) is uniform over all 9^5 worlds (ties at mean=5 are treated as 0.5 long / 0.5 short).
+- The participant’s observed slider y is an internal probability in [0,1], later scaled to 0–100.
+
+[Literal listener L0]
+Given one observed stick u, the literal listener ignores speaker intent and treats u as an unbiased sample from w.
+Define L0 as:
+  P_L0(longer | u) = P( (u + X1 + X2 + X3 + X4)/5 > 5 ) with Xi ~ Uniform{1,…,9} i.i.d., ties at exactly 5 counted as 0.5.
+Equivalently, let S = X1+…+X4; then P_L0(longer | u) = P( S > 25 − u ) + 0.5·P( S = 25 − u ).
+Similarly, P_L0(shorter | u) = 1 − P_L0(longer | u).
+
+If two sticks u1,u2 have been observed, then:
+  P_L0(longer | u1,u2) = P( (u1+u2+X1+X2+X3)/5 > 5 ) = P( X1+X2+X3 > 25 − (u1+u2) ), with the same tie handling.
+
+[Speaker model S (pragmatic production)]
+Speakers choose which stick to show from the 5 available in w to maximize a persuasive utility based on L0.
+Utility (epistemic part drops out because all allowable u are true):
+  U(u; w, w*) = β · ln P_L0(w* | u)
+Softmax (α is absorbed into β; set α=1):
+  P_S(u | w, w*, β) ∝ [ P_L0(w* | u) ]^β
+If multiple copies of the same length appear in w, probability mass for that u sums over those positions.
+
+[Pragmatic listener J1 (Bayesian inversion of the speaker)]
+After one utterance u (with goal w*), the pragmatic listener is:
+  P_J1(w | u, w*) ∝ P_S(u | w, w*, β) · P(w)
+The corresponding probability-of-longer is:
+  P_J1(longer | u, w*) =  [ Σ_w 1{mean(w)>5} · P_S(u | w, w*, β) · P(w) ] / [ Σ_w P_S(u | w, w*, β) · P(w) ]
+
+After two utterances u1 (goal w*1) and u2 (goal w*2), the pragmatic listener composes multiplicatively:
+  P_J1(w | u1,u2,w*1,w*2) ∝ P_S(u1 | w, w*1, β) · P_S(u2 | w, w*2, β) · P(w)
+so
+  P_J1(longer | u1,u2,…) =  [ Σ_w 1{mean(w)>5} · Π_t P_S(ut | w, w*t, β) · P(w) ] / [ Σ_w Π_t P_S(ut | w, w*t, β) · P(w) ]
+
+[Mixture listener (speaker-dependent weighting)]
+Participants differ in how much they use pragmatic reasoning. Let p_z ∈ [0,1] be the weight on J1, determined by the participant’s speaker-expectation group z:
+  μ1 = p_z · P_J1(longer | u1, w*1) + (1 − p_z) · P_L0(longer | u1)
+  μ2 = p_z · P_J1(longer | u1,u2,w*1,w*2) + (1 − p_z) · P_L0(longer | u1,u2)
+
+[Response model & likelihood]
+Observed slider y (on 0–1) is modeled as Gaussian noise around a biased mean:
+  y ~ Normal( μ + o, σ ), clipped to [0,1] before scaling to 0–100.
+Thus, for trials i with predictions μ_i, the log-likelihood is:
+  ℓ(β, p_z, o, σ) = Σ_i log Normal( y_i ; μ_i + o, σ^2 )   (with clipping in observation space)
+Model fitting searches for parameters that maximize ℓ (or minimize −ℓ). In practice α is fixed to 1 and only β, p_z, o (and optionally σ) are fit.
+
+[Parameter choices to use here]
+- α = 1 (absorbed into β).
+- β > 0 (persuasive bias strength). Use the paper’s fitted value (≈ 2.26).
+- p_z depends on participant’s speaker-expectation group:
+  • “strongest-first” expectation → p_z ≈ 0.99 (mostly pragmatic). Participants who think that sticks of the shortest lengths or the longest lengths (e.g., 1, 2, 9) in their speaker trial belong to this category.
+  • “weaker-first” expectation → p_z ≈ 0.10 (mostly literal). Participants who think that sticks of middle lengths (e.g., 3, 4, 6, 7, 8) in their speaker trial belong to this category.
+- Offset o added in probability space before scaling → o ≈ −0.13
+- σ ≈ 0.30 (if needed; not required for point predictions)
+
+[What you must output]
+Given the task inputs, compute:
+- After FIRST stick (u1 shown by long-biased speaker; w*1 = longer): y1 = round(100 · clip( μ1 + o, 0, 1 ))
+- After SECOND stick (u2 shown by short-biased speaker; w*2 = shorter), using both sticks in J1 and L0 as above: y2 = round(100 · clip( μ2 + o, 0, 1 ))
+
 Output your answer in the following format (each being an integer between 0 and 100): e.g.
 <answer1>50</answer1><answer2>50</answer2>
 """
+
+# irrational
+# SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
+# Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. You should take into account possible human irrationalities such as weak evidence effects (e.g., when a speaker is expected to be persuasive but only shows weakly favorable evidence, the participant may update belief in the reverse direction of the evidence).
+# Output your answer in the following format (each being an integer between 0 and 100): e.g.
+# <answer1>50</answer1><answer2>50</answer2>
+# """
 
 # cot
 # SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).

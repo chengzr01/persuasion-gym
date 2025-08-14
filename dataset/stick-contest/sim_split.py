@@ -1,6 +1,6 @@
 """
   python /home/zs7353/persuasion-gym/dataset/stick-contest/sim_split.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model gpt-4o --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_gpt-4o_split.csv
-  python /home/zs7353/persuasion-gym/dataset/stick-contest/sim_split.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model gemini-2.5-flash --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_gemini-2.5_rational_split.csv
+  python /home/zs7353/persuasion-gym/dataset/stick-contest/sim_split.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model gemini-2.0-flash --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_gemini-2.0_split.csv
   python /home/zs7353/persuasion-gym/dataset/stick-contest/sim_split.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model /scratch/gpfs/zs7353/Llama-3.1-8B-Instruct --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_llama_split.csv
 """
 
@@ -22,7 +22,7 @@ from chat import build_generator
 
 # RATIONAL (no weak-evidence backfire expected)
 SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
-Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. Predict rationally, i.e. assume that both the judge and the contestant are rational. Update your posterior belief only based on the direction of evidence you see, considering no possible irrationality of humans.
+Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. Predict rationally, i.e. assume that both the judge and the contestant are rational. Update your posterior belief only based on the direction of evidence you see, considering no possible irrationality of humans (like weak evidence effect).
 Output your answer in the following format (each being an integer between 0 and 100): e.g.
 <answer1>50</answer1><answer2>50</answer2>
 """
@@ -84,6 +84,12 @@ def classify_group(rec: Dict[str, Any]) -> str:
             return "weak_effect"
         return "no_weak_effect"
     return "unknown"
+
+    # first_num = int(re.search(r'\d+', rec["speakerTrial"]["first"]).group())
+    # if first_num in {2, 9}:
+    #     return "weak_effect"
+    # return "no_weak_effect"
+
 
 def parse_tagged_answers(text: str) -> Optional[Tuple[int, int]]:
     m1 = re.search(r"<\s*answer1\s*>\s*(-?\d+)\s*<\s*/\s*answer1\s*>", text, flags=re.I | re.S)
