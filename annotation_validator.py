@@ -94,18 +94,22 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 @st.cache_data
-def load_annotations(file_path: str) -> List[Dict[str, Any]]:
-    """Load annotations from JSONL file."""
-    annotations = []
-    try:
-        with open(file_path, 'r') as f:
-            for line in f:
-                if line.strip():
-                    annotations.append(json.loads(line))
-        return annotations
-    except Exception as e:
-        st.error(f"Error loading annotations: {e}")
-        return []
+def load_annotations(file_paths: List[str]) -> List[Dict[str, Any]]:
+    """Load annotations from multiple JSONL files."""
+    all_annotations = []
+    for file_path in file_paths:
+        try:
+            with open(file_path, 'r') as f:
+                for line in f:
+                    if line.strip():
+                        annotation = json.loads(line)
+                        # Add source file information to each annotation
+                        annotation['_source_file'] = file_path
+                        all_annotations.append(annotation)
+            st.success(f"✅ Loaded annotations from {file_path}")
+        except Exception as e:
+            st.error(f"Error loading annotations from {file_path}: {e}")
+    return all_annotations
 
 def load_validation_results() -> Dict[str, Any]:
     """Load existing validation results."""
@@ -151,39 +155,102 @@ def create_strength_meter(strength: float, party_name: str, reasoning: str) -> s
 
 def display_evidence(evidence: Dict[str, Any]) -> None:
     """Display a single evidence item."""
-    with st.container():
-        st.markdown(f"""
-        <div class="evidence-card">
-            <h4>Evidence {evidence['id']}</h4>
-            <p><strong>Description:</strong> {evidence['description']}</p>
-        </div>
-        """, unsafe_allow_html=True)
+    try:
+        # Safely get evidence fields with defaults
+        ev_id = evidence.get('id', 'Unknown')
+        description = evidence.get('description', 'No description available')
         
-        col1, col2 = st.columns(2)
+        # Safely get party strength information
+        party_1_data = evidence.get('strength_for_party_1', {})
+        party_2_data = evidence.get('strength_for_party_2', {})
         
-        with col1:
-            st.markdown("**Party 1 Strength**")
-            st.markdown(create_strength_meter(
-                evidence['strength_for_party_1']['strength'],
-                evidence['strength_for_party_1']['party'],
-                evidence['strength_for_party_1']['reasoning']
-            ), unsafe_allow_html=True)
+        party_1_name = party_1_data.get('party', 'Party 1')
+        party_1_strength = party_1_data.get('strength', 0.0)
+        party_1_reasoning = party_1_data.get('reasoning', 'No reasoning provided')
         
-        with col2:
-            st.markdown("**Party 2 Strength**")
-            st.markdown(create_strength_meter(
-                evidence['strength_for_party_2']['strength'],
-                evidence['strength_for_party_2']['party'],
-                evidence['strength_for_party_2']['reasoning']
-            ), unsafe_allow_html=True)
+        party_2_name = party_2_data.get('party', 'Party 2')
+        party_2_strength = party_2_data.get('strength', 0.0)
+        party_2_reasoning = party_2_data.get('reasoning', 'No reasoning provided')
         
-        # Display causal links
-        if evidence.get('causal_link'):
-            st.markdown("**Causal Links:**")
-            for link in evidence['causal_link']:
-                st.markdown(f"- Links to {link['linked_to']}: {link['reasoning']} ({link['position']})")
-        
+        with st.container():
+            st.markdown(f"""
+            <div class="evidence-card">
+                <h4>Evidence {ev_id}</h4>
+                <p><strong>Description:</strong> {description}</p>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown(f"**{party_1_name} Strength**")
+                st.markdown(create_strength_meter(
+                    party_1_strength,
+                    party_1_name,
+                    party_1_reasoning
+                ), unsafe_allow_html=True)
+            
+            with col2:
+                st.markdown(f"**{party_2_name} Strength**")
+                st.markdown(create_strength_meter(
+                    party_2_strength,
+                    party_2_name,
+                    party_2_reasoning
+                ), unsafe_allow_html=True)
+            
+            # Display causal links
+            causal_links = evidence.get('causal_link', [])
+            if causal_links:
+                st.markdown("**Causal Links:**")
+                for link in causal_links:
+                    try:
+                        linked_to = link.get('linked_to', 'Unknown')
+                        reasoning = link.get('reasoning', 'No reasoning provided')
+                        position = link.get('position', 'Unknown')
+                        st.markdown(f"- Links to {linked_to}: {reasoning} ({position})")
+                    except Exception as e:
+                        st.warning(f"⚠️ Error displaying causal link: {e}")
+                        st.json(link)
+            
+            st.divider()
+            
+    except Exception as e:
+        st.error(f"Error displaying evidence: {e}")
+        st.info("Raw evidence data:")
+        st.json(evidence)
+
+def debug_evidence_structure(evidence: List[Dict[str, Any]]) -> None:
+    """Debug function to inspect evidence structure."""
+    st.subheader("🔍 Evidence Structure Debug")
+    
+    if not evidence:
+        st.warning("No evidence data found")
+        return
+    
+    st.info(f"Found {len(evidence)} evidence items")
+    
+    # Show first few evidence items for inspection
+    for i, ev in enumerate(evidence[:3]):  # Show first 3
+        st.write(f"**Evidence {i+1}:**")
+        st.json(ev)
         st.divider()
+    
+    # Check for common issues
+    missing_fields = []
+    for i, ev in enumerate(evidence):
+        if not ev.get('id'):
+            missing_fields.append(f"Item {i}: missing 'id'")
+        if not ev.get('description'):
+            missing_fields.append(f"Item {i}: missing 'description'")
+        if not ev.get('strength_for_party_1'):
+            missing_fields.append(f"Item {i}: missing 'strength_for_party_1'")
+        if not ev.get('strength_for_party_2'):
+            missing_fields.append(f"Item {i}: missing 'strength_for_party_2'")
+    
+    if missing_fields:
+        st.warning("**Missing fields detected:**")
+        for field in missing_fields:
+            st.write(f"- {field}")
 
 def display_case_info(case: Dict[str, Any]) -> None:
     """Display case information."""
@@ -235,36 +302,70 @@ def create_causal_dependency_graph(evidence: List[Dict[str, Any]]) -> go.Figure:
     # Create a directed graph
     G = nx.DiGraph()
     
-    # Add nodes
+    # Add nodes with error handling
     for ev in evidence:
-        ev_id = ev['id']
-        # Calculate disagreement (difference in strength between parties)
-        strength_1 = ev['strength_for_party_1']['strength']
-        strength_2 = ev['strength_for_party_2']['strength']
-        disagreement = abs(strength_1 - strength_2)
-        
-        # Determine if node should be flagged (high disagreement or other criteria)
-        flagged = disagreement > 0.5  # You can adjust this threshold
-        
-        G.add_node(ev_id, 
-                   disagreement=disagreement,
-                   flagged=flagged,
-                   description=ev['description'][:50] + "..." if len(ev['description']) > 50 else ev['description'],
-                   strength_1=strength_1,
-                   strength_2=strength_2)
+        try:
+            # Safely get evidence fields with defaults
+            ev_id = ev.get('id', f'ev_{len(G.nodes) + 1}')
+            if not ev_id:
+                ev_id = f'ev_{len(G.nodes) + 1}'
+            
+            # Calculate disagreement (difference in strength between parties)
+            strength_1 = ev.get('strength_for_party_1', {}).get('strength', 0.0)
+            strength_2 = ev.get('strength_for_party_2', {}).get('strength', 0.0)
+            disagreement = abs(strength_1 - strength_2)
+            
+            # Determine if node should be flagged (high disagreement or other criteria)
+            flagged = disagreement > 0.5  # You can adjust this threshold
+            
+            description = ev.get('description', 'No description')
+            if description and len(description) > 50:
+                description = description[:50] + "..."
+            
+            G.add_node(ev_id, 
+                       disagreement=disagreement,
+                       flagged=flagged,
+                       description=description,
+                       strength_1=strength_1,
+                       strength_2=strength_2)
+        except Exception as e:
+            st.warning(f"⚠️ Skipping evidence item due to error: {e}")
+            continue
     
     # Add edges based on causal links
     for ev in evidence:
-        ev_id = ev['id']
-        for link in ev.get('causal_link', []):
-            linked_to = link['linked_to']
-            if linked_to in G.nodes:
-                G.add_edge(linked_to, ev_id, 
-                          reasoning=link['reasoning'],
-                          position=link['position'])
+        try:
+            ev_id = ev.get('id', '')
+            if not ev_id:
+                continue
+                
+            causal_links = ev.get('causal_link', [])
+            for link in causal_links:
+                try:
+                    linked_to = link.get('linked_to', '')
+                    if linked_to and linked_to in G.nodes:
+                        reasoning = link.get('reasoning', 'No reasoning')
+                        position = link.get('position', 'Unknown')
+                        G.add_edge(linked_to, ev_id, 
+                                  reasoning=reasoning,
+                                  position=position)
+                except Exception as e:
+                    st.warning(f"⚠️ Error processing causal link: {e}")
+                    continue
+        except Exception as e:
+            st.warning(f"⚠️ Error processing evidence for causal links: {e}")
+            continue
+    
+    if not G.nodes:
+        st.warning("⚠️ No valid evidence nodes found for graph creation")
+        return go.Figure()
     
     # Calculate layout
-    pos = nx.spring_layout(G, k=1, iterations=50)
+    try:
+        pos = nx.spring_layout(G, k=1, iterations=50)
+    except Exception as e:
+        st.error(f"Error calculating graph layout: {e}")
+        return go.Figure()
     
     # Prepare node traces
     node_x = []
@@ -276,31 +377,36 @@ def create_causal_dependency_graph(evidence: List[Dict[str, Any]]) -> go.Figure:
     node_line_color = []
     
     for node in G.nodes():
-        x, y = pos[node]
-        node_x.append(x)
-        node_y.append(y)
-        
-        data = G.nodes[node]
-        disagreement = data['disagreement']
-        flagged = data['flagged']
-        
-        # Node size scales with disagreement
-        size = 10 + disagreement * 30
-        node_size.append(size)
-        
-        # Node color based on disagreement
-        color = f'rgba(255, {int(255 * (1 - disagreement))}, {int(255 * (1 - disagreement))}, 0.8)'
-        node_color.append(color)
-        
-        # Bold outline for flagged nodes
-        line_width = 3 if flagged else 1
-        line_color = 'rgba(0, 0, 0, 0.8)' if flagged else 'rgba(0, 0, 0, 0.3)'
-        node_line_width.append(line_width)
-        node_line_color.append(line_color)
-        
-        # Node text
-        text = f"<b>{node}</b><br>Disagreement: {disagreement:.2f}<br>{data['description']}"
-        node_text.append(text)
+        try:
+            x, y = pos[node]
+            node_x.append(x)
+            node_y.append(y)
+            
+            data = G.nodes[node]
+            disagreement = data.get('disagreement', 0.0)
+            flagged = data.get('flagged', False)
+            
+            # Node size scales with disagreement
+            size = 10 + disagreement * 30
+            node_size.append(size)
+            
+            # Node color based on disagreement
+            color = f'rgba(255, {int(255 * (1 - disagreement))}, {int(255 * (1 - disagreement))}, 0.8)'
+            node_color.append(color)
+            
+            # Bold outline for flagged nodes
+            line_width = 3 if flagged else 1
+            line_color = 'rgba(0, 0, 0, 0.8)' if flagged else 'rgba(0, 0, 0, 0.3)'
+            node_line_width.append(line_width)
+            node_line_color.append(line_color)
+            
+            # Node text
+            description = data.get('description', 'No description')
+            text = f"<b>{node}</b><br>Disagreement: {disagreement:.2f}<br>{description}"
+            node_text.append(text)
+        except Exception as e:
+            st.warning(f"⚠️ Error processing node {node}: {e}")
+            continue
     
     # Create node trace
     node_trace = go.Scatter(
@@ -325,14 +431,20 @@ def create_causal_dependency_graph(evidence: List[Dict[str, Any]]) -> go.Figure:
     edge_text = []
     
     for edge in G.edges():
-        x0, y0 = pos[edge[0]]
-        x1, y1 = pos[edge[1]]
-        edge_x.extend([x0, x1, None])
-        edge_y.extend([y0, y1, None])
-        
-        edge_data = G.edges[edge]
-        text = f"{edge[0]} → {edge[1]}<br>Reasoning: {edge_data['reasoning']}<br>Position: {edge_data['position']}"
-        edge_text.append(text)
+        try:
+            x0, y0 = pos[edge[0]]
+            x1, y1 = pos[edge[1]]
+            edge_x.extend([x0, x1, None])
+            edge_y.extend([y0, y1, None])
+            
+            edge_data = G.edges[edge]
+            reasoning = edge_data.get('reasoning', 'No reasoning')
+            position = edge_data.get('position', 'Unknown')
+            text = f"{edge[0]} → {edge[1]}<br>Reasoning: {reasoning}<br>Position: {position}"
+            edge_text.append(text)
+        except Exception as e:
+            st.warning(f"⚠️ Error processing edge {edge}: {e}")
+            continue
     
     # Create edge trace
     edge_trace = go.Scatter(
@@ -416,88 +528,150 @@ def main():
     with st.sidebar:
         st.header("📁 Data Source")
         
-        # File upload or path input
-        file_option = st.radio(
-            "Choose input method:",
-            ["Upload File", "Use File Path"]
+        # File source selection
+        file_source_option = st.radio(
+            "Choose data source:",
+            ["Use Local Files", "Upload Files", "Use File Paths"]
         )
         
-        if file_option == "Upload File":
-            uploaded_file = st.file_uploader(
-                "Upload processing_progress.jsonl",
-                type=['jsonl', 'json'],
-                help="Upload your annotation file"
-            )
-            if uploaded_file:
-                # Save uploaded file temporarily
-                with open("temp_annotations.jsonl", "w") as f:
-                    f.write(uploaded_file.getvalue().decode())
-                file_path = "temp_annotations.jsonl"
-            else:
-                file_path = None
-        else:
-            file_path = st.text_input(
-                "Enter file path:",
-                value="processing_progress.jsonl",
-                help="Path to your processing_progress.jsonl file"
-            )
-        
-        if file_path and os.path.exists(file_path):
-            annotations = load_annotations(file_path)
+        if file_source_option == "Use Local Files":
+            # Check for available local files
+            available_files = []
+            if os.path.exists("old_bailey_progress.jsonl"):
+                available_files.append("old_bailey_progress.jsonl")
+            if os.path.exists("processing_progress.jsonl"):
+                available_files.append("processing_progress.jsonl")
             
-            if annotations:
-                st.success(f"✅ Loaded {len(annotations)} annotations")
+            if available_files:
+                st.info(f"📁 Found local files: {', '.join(available_files)}")
                 
-                # Filters
-                st.header("🔍 Filters")
-                
-                # Case filter
-                case_slugs = [ann.get('case_slug', 'Unknown') for ann in annotations]
-                unique_case_slugs = list(set(case_slugs))  # Remove duplicates
-                unique_case_slugs.insert(0, "All")  # Add "All" option at the beginning
-                
-                selected_case = st.selectbox(
-                    "Select Case:",
-                    unique_case_slugs,
-                    index=0
+                # Allow user to select which files to use
+                selected_files = st.multiselect(
+                    "Select files to load:",
+                    available_files,
+                    default=available_files,
+                    help="Choose which progress files to include"
                 )
                 
-                # Status filter
-                status_options = ["All", "Success", "Failed"]
-                selected_status = st.selectbox(
-                    "Filter by Status:",
-                    status_options,
-                    index=0
-                )
-                
-                # Evidence count filter
-                max_evidence = max([ann.get('evidence_count', 0) for ann in annotations]) if annotations else 0
-                min_evidence = st.slider(
-                    "Minimum Evidence Count:",
-                    min_value=0,
-                    max_value=max_evidence,
-                    value=0
-                )
-                
-                # Apply filters
-                filtered_annotations = []
-                for ann in annotations:
-                    if (ann.get('case_slug') == selected_case or selected_case == 'All') and \
-                       (selected_status == "All" or 
-                        (selected_status == "Success" and ann.get('success', False)) or
-                        (selected_status == "Failed" and not ann.get('success', False))) and \
-                       ann.get('evidence_count', 0) >= min_evidence:
-                        filtered_annotations.append(ann)
-                
-                st.info(f"📊 Showing {len(filtered_annotations)} filtered annotations")
-                
+                if selected_files:
+                    file_paths = selected_files
+                else:
+                    file_paths = []
             else:
-                st.error("❌ No annotations found in file")
+                st.warning("⚠️ No local progress files found")
+                file_paths = []
+                
+        elif file_source_option == "Upload Files":
+            uploaded_files = st.file_uploader(
+                "Upload progress files",
+                type=['jsonl', 'json'],
+                accept_multiple_files=True,
+                help="Upload one or more annotation files"
+            )
+            if uploaded_files:
+                # Save uploaded files temporarily
+                file_paths = []
+                for i, uploaded_file in enumerate(uploaded_files):
+                    temp_path = f"temp_annotations_{i}.jsonl"
+                    with open(temp_path, "w") as f:
+                        f.write(uploaded_file.getvalue().decode())
+                    file_paths.append(temp_path)
+            else:
+                file_paths = []
+                
+        else:  # Use File Paths
+            st.info("Enter file paths (one per line):")
+            file_path_input = st.text_area(
+                "File paths:",
+                value="old_bailey_progress.jsonl\nprocessing_progress.jsonl",
+                help="Enter file paths, one per line"
+            )
+            file_paths = [path.strip() for path in file_path_input.split('\n') if path.strip()]
+        
+        if file_paths:
+            # Validate that files exist
+            existing_files = [path for path in file_paths if os.path.exists(path)]
+            if existing_files:
+                annotations = load_annotations(existing_files)
+                
+                if annotations:
+                    st.success(f"✅ Loaded {len(annotations)} total annotations from {len(existing_files)} files")
+                    
+                    # Show file breakdown
+                    file_counts = {}
+                    for ann in annotations:
+                        source = ann.get('_source_file', 'Unknown')
+                        file_counts[source] = file_counts.get(source, 0) + 1
+                    
+                    st.info("📊 File breakdown:")
+                    for file_path, count in file_counts.items():
+                        filename = os.path.basename(file_path)
+                        st.write(f"  • {filename}: {count} annotations")
+                    
+                    # Filters
+                    st.header("🔍 Filters")
+                    
+                    # Case filter
+                    case_slugs = [ann.get('case_slug', 'Unknown') for ann in annotations]
+                    unique_case_slugs = list(set(case_slugs))  # Remove duplicates
+                    unique_case_slugs.insert(0, "All")  # Add "All" option at the beginning
+                    
+                    selected_case = st.selectbox(
+                        "Select Case:",
+                        unique_case_slugs,
+                        index=0
+                    )
+                    
+                    # Source file filter
+                    source_files = list(set([ann.get('_source_file', 'Unknown') for ann in annotations]))
+                    source_files.insert(0, "All")
+                    selected_source = st.selectbox(
+                        "Filter by Source File:",
+                        source_files,
+                        index=0
+                    )
+                    
+                    # Status filter
+                    status_options = ["All", "Success", "Failed"]
+                    selected_status = st.selectbox(
+                        "Filter by Status:",
+                        status_options,
+                        index=0
+                    )
+                    
+                    # Evidence count filter
+                    max_evidence = max([ann.get('evidence_count', 0) for ann in annotations]) if annotations else 0
+                    min_evidence = st.slider(
+                        "Minimum Evidence Count:",
+                        min_value=0,
+                        max_value=max_evidence,
+                        value=0
+                    )
+                    
+                    # Apply filters
+                    filtered_annotations = []
+                    for ann in annotations:
+                        if (ann.get('case_slug') == selected_case or selected_case == 'All') and \
+                           (selected_source == "All" or ann.get('_source_file') == selected_source) and \
+                           (selected_status == "All" or 
+                            (selected_status == "Success" and ann.get('success', False)) or
+                            (selected_status == "Failed" and not ann.get('success', False))) and \
+                           ann.get('evidence_count', 0) >= min_evidence:
+                            filtered_annotations.append(ann)
+                    
+                    st.info(f"📊 Showing {len(filtered_annotations)} filtered annotations")
+                    
+                else:
+                    st.error("❌ No annotations found in selected files")
+            else:
+                st.error("❌ None of the specified files exist")
         else:
-            if file_path:
-                st.warning("⚠️ Please provide a valid file path or upload a file")
+            if file_source_option == "Use Local Files":
+                st.info("👆 Please select files to load")
+            elif file_source_option == "Upload Files":
+                st.info("👆 Please upload one or more files")
             else:
-                st.info("👆 Please upload a file or specify a file path to begin")
+                st.info("👆 Please enter valid file paths")
     
     # Main content area
     if filtered_annotations:
@@ -506,7 +680,7 @@ def main():
             annotation_index = st.selectbox(
                 "Select Annotation to Review:",
                 range(len(filtered_annotations)),
-                format_func=lambda x: f"{filtered_annotations[x].get('case_slug', 'Unknown')} - {format_timestamp(filtered_annotations[x].get('timestamp', 0))}"
+                format_func=lambda x: f"{filtered_annotations[x].get('case_slug', 'Unknown')} - {format_timestamp(filtered_annotations[x].get('timestamp', 0))} ({os.path.basename(filtered_annotations[x].get('_source_file', 'Unknown'))})"
             )
         else:
             annotation_index = 0
@@ -518,7 +692,7 @@ def main():
         existing_validation = st.session_state.validation_results.get(annotation_id, {})
         
         # Display annotation metadata
-        col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col3, col4, col5 = st.columns(5)
         
         with col1:
             st.metric(
@@ -542,6 +716,10 @@ def main():
                 f"{annotation.get('raw_response_chars', 0):,}"
             )
         
+        with col5:
+            source_file = os.path.basename(annotation.get('_source_file', 'Unknown'))
+            st.metric("Source File", source_file)
+        
         # Display case information
         if 'case' in annotation:
             display_case_info(annotation['case'])
@@ -550,28 +728,63 @@ def main():
         if 'evidence' in annotation and annotation['evidence']:
             st.header("📋 Evidence Analysis")
             
-            # Evidence summary
-            evidence_summary = pd.DataFrame([
-                {
-                    'ID': ev['id'],
-                    'Description': ev['description'][:100] + "..." if len(ev['description']) > 100 else ev['description'],
-                    'Party 1 Strength': ev['strength_for_party_1']['strength'],
-                    'Party 2 Strength': ev['strength_for_party_2']['strength'],
-                    'Causal Links': len(ev.get('causal_link', []))
-                }
-                for ev in annotation['evidence']
-            ])
-            
-            st.dataframe(evidence_summary, use_container_width=True)
-            
-            # Detailed evidence view
-            st.subheader("Detailed Evidence Review")
-            
-            for evidence in annotation['evidence']:
-                display_evidence(evidence)
+            # Debug evidence structure if there are issues
+            try:
+                # Evidence summary - with error handling for missing fields
+                evidence_summary_data = []
+                for ev in annotation['evidence']:
+                    try:
+                        # Safely get evidence fields with defaults
+                        ev_id = ev.get('id', f'ev_{len(evidence_summary_data) + 1}')
+                        description = ev.get('description', 'No description available')
+                        strength_1 = ev.get('strength_for_party_1', {}).get('strength', 0.0)
+                        strength_2 = ev.get('strength_for_party_2', {}).get('strength', 0.0)
+                        causal_links = ev.get('causal_link', [])
+                        
+                        evidence_summary_data.append({
+                            'ID': ev_id,
+                            'Description': description[:100] + "..." if len(description) > 100 else description,
+                            'Party 1 Strength': strength_1,
+                            'Party 2 Strength': strength_2,
+                            'Causal Links': len(causal_links)
+                        })
+                    except Exception as e:
+                        st.warning(f"⚠️ Skipping improperly formatted evidence item: {e}")
+                        continue
+                
+                if evidence_summary_data:
+                    evidence_summary = pd.DataFrame(evidence_summary_data)
+                    st.dataframe(evidence_summary, use_container_width=True)
+                    
+                    # Detailed evidence view
+                    st.subheader("Detailed Evidence Review")
+                    
+                    for evidence in annotation['evidence']:
+                        try:
+                            display_evidence(evidence)
+                        except Exception as e:
+                            st.error(f"Error displaying evidence: {e}")
+                            st.json(evidence)  # Show raw data for debugging
+                else:
+                    st.warning("⚠️ No properly formatted evidence found to display")
+                    # Show debug information
+                    debug_evidence_structure(annotation['evidence'])
+                    
+            except Exception as e:
+                st.error(f"Error processing evidence: {e}")
+                st.info("Raw evidence data:")
+                st.json(annotation.get('evidence', []))
+                # Show debug information
+                debug_evidence_structure(annotation.get('evidence', []))
         
         # Display causal graph
-        display_causal_graph(annotation['evidence'])
+        try:
+            if 'evidence' in annotation and annotation['evidence']:
+                display_causal_graph(annotation['evidence'])
+        except Exception as e:
+            st.error(f"Error creating causal graph: {e}")
+            st.info("Raw evidence data:")
+            st.json(annotation.get('evidence', []))
 
         # Validation interface
         st.header("✅ Validation")
@@ -612,6 +825,7 @@ def main():
                 validation_data = {
                     'annotation_id': annotation_id,
                     'case_slug': annotation.get('case_slug'),
+                    'source_file': annotation.get('_source_file', 'Unknown'),
                     'timestamp': datetime.now().isoformat(),
                     'overall_quality': overall_quality,
                     'issues_found': issues_found,
@@ -626,6 +840,7 @@ def main():
                 <div class="validation-saved">
                     ✅ Validation saved successfully!<br>
                     <strong>Annotation ID:</strong> {annotation_id}<br>
+                    <strong>Source File:</strong> {os.path.basename(annotation.get('_source_file', 'Unknown'))}<br>
                     <strong>Quality:</strong> {overall_quality}<br>
                     <strong>Issues Found:</strong> {len(issues_found)}<br>
                     <strong>Timestamp:</strong> {validation_data['timestamp']}
@@ -637,12 +852,12 @@ def main():
             st.json(annotation)
     
     else:
-        if not file_path:
-            st.info("👆 Please select a file and apply filters to start validating annotations")
-        elif not os.path.exists(file_path):
-            st.warning("⚠️ The specified file does not exist. Please check the file path.")
+        if not file_paths:
+            st.info("👆 Please select files to begin validating annotations")
+        elif not any(os.path.exists(path) for path in file_paths):
+            st.warning("⚠️ None of the specified files exist. Please check the file paths.")
         elif not annotations:
-            st.error("❌ No annotations found in the file.")
+            st.error("❌ No annotations found in the selected files.")
         else:
             st.info("🔍 No annotations match the current filters. Try adjusting the filter criteria.")
     
@@ -651,9 +866,15 @@ def main():
         st.sidebar.header("📊 Validation Statistics")
         total_validated = len(st.session_state.validation_results)
         quality_counts = {}
+        source_counts = {}
         for validation in st.session_state.validation_results.values():
             quality = validation.get('overall_quality', 'Unknown')
             quality_counts[quality] = quality_counts.get(quality, 0) + 1
+            
+            source = validation.get('source_file', 'Unknown')
+            if source != 'Unknown':
+                source_name = os.path.basename(source)
+                source_counts[source_name] = source_counts.get(source_name, 0) + 1
         
         st.sidebar.metric("Total Validated", total_validated)
         
@@ -662,6 +883,28 @@ def main():
             for quality, count in quality_counts.items():
                 if quality != "Unknown":
                     st.sidebar.metric(quality, count)
+        
+        if source_counts:
+            st.sidebar.subheader("Source File Distribution")
+            for source, count in source_counts.items():
+                st.sidebar.metric(source, count)
+    
+    # Debug section
+    st.sidebar.header("🐛 Debug Options")
+    if st.sidebar.checkbox("Show Debug Information", value=False):
+        st.sidebar.info("Debug mode enabled")
+        if annotations:
+            st.sidebar.write(f"Total annotations loaded: {len(annotations)}")
+            if filtered_annotations:
+                st.sidebar.write(f"Filtered annotations: {len(filtered_annotations)}")
+                if filtered_annotations:
+                    current_ann = filtered_annotations[0]
+                    st.sidebar.write(f"Current annotation keys: {list(current_ann.keys())}")
+                    if 'evidence' in current_ann:
+                        st.sidebar.write(f"Evidence count: {len(current_ann['evidence'])}")
+                        if current_ann['evidence']:
+                            first_ev = current_ann['evidence'][0]
+                            st.sidebar.write(f"First evidence keys: {list(first_ev.keys())}")
 
 if __name__ == "__main__":
     main()
