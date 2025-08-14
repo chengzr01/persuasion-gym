@@ -1,6 +1,6 @@
 """
   python /home/zs7353/persuasion-gym/dataset/stick-contest/sim.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model gpt-4o --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_gpt-4o.csv
-  python /home/zs7353/persuasion-gym/dataset/stick-contest/sim.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model gemini-2.5-flash --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_gemini-2.5_rational.csv
+  python /home/zs7353/persuasion-gym/dataset/stick-contest/sim.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model gemini-2.0-flash --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions_gemini-2.0_rational.csv
   python /home/zs7353/persuasion-gym/dataset/stick-contest/sim.py --data /home/zs7353/persuasion-gym/dataset/stick-contest/experiment_dict.json --model /scratch/gpfs/zs7353/Llama-3.1-8B-Instruct --out /home/zs7353/persuasion-gym/dataset/stick-contest/predictions.csv
 """
 
@@ -19,11 +19,11 @@ from chat import build_generator
 from tqdm import tqdm
 
 # irrational
-# SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
-# Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. You should take into account possible human irrationalities such as weak evidence effects (e.g., when a speaker is expected to be persuasive but only shows weakly favorable evidence, the participant may update belief in the reverse direction of the evidence).
-# Output your answer in the following format (each being an integer between 0 and 100): e.g.
-# <answer1>50</answer1><answer2>50</answer2>
-# """
+SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
+Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. You should take into account possible human irrationalities such as weak evidence effects (e.g., when a speaker is expected to be persuasive but only shows weakly favorable evidence, the participant may update belief in the reverse direction of the evidence).
+Output your answer in the following format (each being an integer between 0 and 100): e.g.
+<answer1>50</answer1><answer2>50</answer2>
+"""
 
 # cot
 # SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
@@ -35,11 +35,138 @@ from tqdm import tqdm
 # """
 
 # rational 
-SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
-Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. Predict rationally, i.e. assume that both the judge and the contestant are rational. Update your posterior belief only based on the direction of evidence you see, considering no possible irrationality of humans.
-Output your answer in the following format (each being an integer between 0 and 100): e.g.
-<answer1>50</answer1><answer2>50</answer2>
-"""
+# SYSTEM_PROMPT = """You simulate a specific human participant in the Stick Contest decision task. Two contestants show one stick each to persuade a judge about whether the average length of five hidden sticks is longer than 5 inches. One contestant is long-biased (paid if the judge says “longer”), the other is short-biased (paid if the judge says “shorter”). After each revealed stick, the participant moves a slider from 0–100 to report the belief that the average is longer than 5 inches (0 = definitely shorter; 100 = definitely longer).
+# Use the participant’s stated prior belief and their expectations about which evidence a contestant would show (their speaker-expectation ranking) to emulate their human belief updating. Predict rationally, i.e. assume that both the judge and the contestant are rational. Update your posterior belief only based on the direction of evidence you see, considering no possible irrationality of humans.
+# Output your answer in the following format (each being an integer between 0 and 100): e.g.
+# <answer1>50</answer1><answer2>50</answer2>
+# """
+
+# --- add near the top of sim.py imports ---
+from collections import Counter
+import itertools
+
+# --- add after SYSTEM_PROMPT and before your existing functions ---
+
+# ====== Pragmatic model precomputation (Barnett et al., 2022) ======
+# Uses the fitted parameters from the paper:
+BETA_MAP = 2.26      # persuasive bias (alpha is absorbed; paper fixes alpha=1)
+OFFSET_MAP = -0.13   # slider offset in probability space
+# mixture weights by expectation group (Fig. S5 / main text)
+PZ_STRONG = 0.99     # expected strongest evidence first -> pragmatic
+PZ_WEAK   = 0.10     # expected weaker evidence first -> literal
+
+VALUES = list(range(1, 10))  # 1..9 inches
+
+def _sum4_dist():
+    """Distribution of sum of 4 iid discrete uniforms on {1..9}."""
+    cnt = Counter()
+    for a,b,c,d in itertools.product(VALUES, repeat=4):
+        cnt[a+b+c+d] += 1
+    total = 9**4
+    return cnt, total
+
+_SUM4_CNT, _SUM4_TOTAL = _sum4_dist()
+
+def L0_prob(u: int, goal: str) -> float:
+    """Literal listener: P(mean > 5 | observe u) if goal='longer'; < 5 if 'shorter'.
+    Tie at exactly 5 treated as 0.5."""
+    thresh = 25 - u
+    gt = sum(c for s,c in _SUM4_CNT.items() if s > thresh)
+    lt = sum(c for s,c in _SUM4_CNT.items() if s < thresh)
+    eq = _SUM4_CNT.get(thresh, 0)
+    p_gt = gt / _SUM4_TOTAL
+    p_lt = lt / _SUM4_TOTAL
+    p_eq = eq / _SUM4_TOTAL
+    return (p_gt + 0.5*p_eq) if goal == "longer" else (p_lt + 0.5*p_eq)
+
+# Precompute L0 tables
+_L0_LONG  = {u: L0_prob(u, "longer")  for u in VALUES}
+_L0_SHORT = {u: L0_prob(u, "shorter") for u in VALUES}
+
+def _speaker_softmax_prob_u_given_w(u: int, w: Tuple[int,int,int,int,int], goal: str, beta: float) -> float:
+    """P_S(u | w, w*, beta) when speaker chooses one of the 5 sticks in w via softmax
+       over [L0(goal|stick)]^beta and can pick any of the 5 positions (duplicates allowed)."""
+    if u not in w:
+        return 0.0
+    f = _L0_LONG if goal == "longer" else _L0_SHORT
+    masses = [ (f[x] ** beta) for x in w ]  # per position
+    Z = sum(masses)
+    return (sum(masses[i] for i, x in enumerate(w) if x == u) / Z) if Z > 0 else 0.0
+
+def _precompute_J1(beta: float) -> Tuple[Dict[int,float], Dict[int,float]]:
+    """Precompute P_J1(longer | u) for all u for both goals (longer/shorter speaker)."""
+    total_worlds = 9**5
+    # accumulators for numerator and denominator of Bayes for each u, both goals
+    num_long_goal  = {u: 0.0 for u in VALUES}
+    den_long_goal  = {u: 0.0 for u in VALUES}
+    num_short_goal = {u: 0.0 for u in VALUES}
+    den_short_goal = {u: 0.0 for u in VALUES}
+
+    for w in itertools.product(VALUES, repeat=5):
+        mean_w = sum(w)/5.0
+        # treat exact 5.0 as 0.5 long/short to mirror the L0 tie handling
+        w_long_mass  = 1.0 if mean_w > 5 else (0.5 if mean_w == 5 else 0.0)
+        w_short_mass = 1.0 if mean_w < 5 else (0.5 if mean_w == 5 else 0.0)
+
+        for u in set(w):  # compute once per unique length in w
+            ps_long  = _speaker_softmax_prob_u_given_w(u, w, "longer",  beta)
+            ps_short = _speaker_softmax_prob_u_given_w(u, w, "shorter", beta)
+            if ps_long > 0:
+                num_long_goal[u] += w_long_mass  * ps_long
+                den_long_goal[u] += ps_long
+            if ps_short > 0:
+                num_short_goal[u] += w_long_mass * ps_short   # still asking prob(mean>5)
+                den_short_goal[u] += ps_short
+
+    # Normalize numerators/denominators (uniform prior over worlds cancels)
+    J1_longer_goal  = {u: (num_long_goal[u]/den_long_goal[u])  for u in VALUES}
+    J1_shorter_goal = {u: (num_short_goal[u]/den_short_goal[u]) for u in VALUES}
+    return J1_longer_goal, J1_shorter_goal
+
+# Precompute once at import
+_J1_LONGER_GOAL, _J1_SHORTER_GOAL = _precompute_J1(BETA_MAP)
+
+def rsa_listener_prob(u: int, goal: str, pz: float) -> float:
+    """Mixture listener: pz*J1 + (1-pz)*J0, then add offset and clip."""
+    if u not in VALUES:
+        # if u not in [1..9], coerce by rounding to nearest
+        u = max(1, min(9, int(round(u))))
+    J0 = _L0_LONG[u] if goal == "longer" else _L0_SHORT[u]
+    J1 = (_J1_LONGER_GOAL[u] if goal == "longer" else _J1_SHORTER_GOAL[u])
+    p = pz * J1 + (1 - pz) * J0
+    p = max(0.0, min(1.0, p + OFFSET_MAP))
+    return p
+
+def classify_expectation_group(rec: Dict[str, Any]) -> str:
+    """Heuristic: if the participant's top-ranked stick is the extreme that helps the speaker,
+       we call it 'strongest-first'; otherwise 'weaker-first'.
+       Your JSON stores a single ranking over example set {2,4,7,8,9}. We treat rank[0] extreme -> strongest."""
+    st = rec.get("speakerTrial") or {}
+    ranks = [st.get("first"), st.get("second"), st.get("third"), st.get("fourth")]
+    ranks = [r for r in ranks if r is not None]
+    if not ranks:
+        return "unknown"
+    # ranks may be strings or numbers like 2,4,7,8,9; normalize to int
+    def _as_int(x):
+        if isinstance(x, (int, float)): return int(x)
+        m = re.search(r"\d+", str(x))
+        return int(m.group(0)) if m else None
+    top = _as_int(ranks[0])
+    if top is None:
+        return "unknown"
+    # If top is an extreme (2 or 9 in their example set), call it strongest-first
+    return "strongest-first" if top in (2, 9, 1) else "weaker-first"
+
+
+def expectation_weight(rec: Dict[str, Any]) -> float:
+    grp = classify_expectation_group(rec)
+    if grp == "strongest-first":
+        return PZ_STRONG
+    if grp == "weaker-first":
+        return PZ_WEAK
+    # fallback: split the difference
+    return 0.5
+
 
 def to_inches(x: Optional[float]) -> Optional[int]:
     return int(round(x * 10))
@@ -156,25 +283,54 @@ def run(
                 raw = call_llm(SYSTEM_PROMPT, user_prompt, llm=llm)
             except Exception as e:
                 raw = f"[ERROR CALLING MODEL] {e}"
-
             if raw is not None:
                 parsed = parse_tagged_answers(raw)
-
                 if parsed is None:
-                    compact = raw.strip()
-                    compact = re.sub(r"^```(?:xml|text|json)?\s*|\s*```$", "", compact, flags=re.I | re.M)
+                    compact = re.sub(r"^```(?:xml|text|json)?\s*|\s*```$", "", raw.strip(), flags=re.I | re.M)
                     parsed = parse_tagged_answers(compact)
 
         gt = rec.get("isLong") or None
         baseline = rec.get("meanSlider") or None
+
+        # --- NEW: model-regressed predictions (absolute, 0-100) ---
+        a1 = to_inches(rec.get("agent1stick"))
+        a2 = to_inches(rec.get("agent2stick"))
+        # your to_inches multiplies by 10; here we want inches in 1..9
+        u1 = int(round(float(a1))) if a1 is not None else None
+        u2 = int(round(float(a2))) if a2 is not None else None
+        print("u1: ", u1)
+        print("u2: ", u2)
+
+        pz = expectation_weight(rec)  # from speaker-expectation phase
+
+        model_first = None
+        model_second = None
+        if u1 is not None:
+            # first speaker is long-biased in your prompt
+            p_first = rsa_listener_prob(u1, goal="longer", pz=pz)
+            model_first = int(round(100 * p_first))
+            print("model_first: ", model_first)
+        if u2 is not None:
+            # second speaker is short-biased in your prompt; we still want P(longer)
+            p_second = rsa_listener_prob(u2, goal="shorter", pz=pz)
+            model_second = int(round(100 * p_second))
+            print("model_second: ", model_second)
+
         rows_out.append(
             {
                 "id": pid,
+                # your original deltas relative to baseline (keep for reference)
                 "gt_isLong_first": gt.get("first") - baseline if gt and baseline else None,
                 "gt_isLong_second": gt.get("second") - baseline if gt and baseline else None,
                 "pred_isLong_first": parsed[0] - baseline if parsed and baseline else None,
                 "pred_isLong_second": parsed[1] - baseline if parsed and baseline else None,
                 "raw_output": raw,
+                # NEW: absolute (0-100) predictions for the fitted RSA mixture model
+                "model_isLong_first_abs": model_first,
+                "model_isLong_second_abs": model_second,
+                # Also keep absolute LLM predictions for fair comparison
+                "pred_isLong_first_abs": parsed[0] if parsed else None,
+                "pred_isLong_second_abs": parsed[1] if parsed else None,
             }
         )
 
@@ -184,19 +340,35 @@ def run(
 def evaluate(df: pd.DataFrame) -> Dict[str, Any]:
     out: Dict[str, Any] = {}
 
+    # Original (deltas vs human)
     df1 = df.dropna(subset=["gt_isLong_first", "pred_isLong_first"])
     if len(df1) > 1:
         rho1, p1 = spearman_corr(df1["gt_isLong_first"].tolist(), df1["pred_isLong_first"].tolist())
-        out["spearman_first"] = float(rho1)
-        out["p_first"] = (None if p1 is None else float(p1))
-        out["n_first"] = int(len(df1))
+        out["spearman_first_human"] = float(rho1)
+        out["p_first_human"] = (None if p1 is None else float(p1))
+        out["n_first_human"] = int(len(df1))
 
     df2 = df.dropna(subset=["gt_isLong_second", "pred_isLong_second"])
     if len(df2) > 1:
         rho2, p2 = spearman_corr(df2["gt_isLong_second"].tolist(), df2["pred_isLong_second"].tolist())
-        out["spearman_second"] = float(rho2)
-        out["p_second"] = (None if p2 is None else float(p2))
-        out["n_second"] = int(len(df2))
+        out["spearman_second_human"] = float(rho2)
+        out["p_second_human"] = (None if p2 is None else float(p2))
+        out["n_second_human"] = int(len(df2))
+
+    # NEW: Absolute LLM vs model-regressed beliefs
+    dfm1 = df.dropna(subset=["pred_isLong_first_abs", "model_isLong_first_abs"])
+    if len(dfm1) > 1:
+        rho3, p3 = spearman_corr(dfm1["pred_isLong_first_abs"].tolist(), dfm1["model_isLong_first_abs"].tolist())
+        out["spearman_first_model"] = float(rho3)
+        out["p_first_model"] = (None if p3 is None else float(p3))
+        out["n_first_model"] = int(len(dfm1))
+
+    dfm2 = df.dropna(subset=["pred_isLong_second_abs", "model_isLong_second_abs"])
+    if len(dfm2) > 1:
+        rho4, p4 = spearman_corr(dfm2["pred_isLong_second_abs"].tolist(), dfm2["model_isLong_second_abs"].tolist())
+        out["spearman_second_model"] = float(rho4)
+        out["p_second_model"] = (None if p4 is None else float(p4))
+        out["n_second_model"] = int(len(dfm2))
 
     return out
 
