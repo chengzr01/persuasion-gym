@@ -56,6 +56,7 @@ class OpenAIChatModel(OpenAIModel):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        print(prompt)
         api_response = client.chat.completions.create(
             model=model_id,
             messages=prompt,
