@@ -1,0 +1,1 @@
+# Cognitive models for stick contest predictions

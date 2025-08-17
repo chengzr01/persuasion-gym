@@ -1,0 +1,1 @@
+# Common utilities for stick contest analysis
