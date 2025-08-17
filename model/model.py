@@ -6,7 +6,7 @@ from model.openai_llm import OpenAIBaseModel, OpenAIChatModel
 
 BASE_MODELS = {}
 
-CHAT_MODELS = {"meta-llama/llama-3.1-8b-instruct"}
+CHAT_MODELS = {"meta-llama/llama-3.1-8b-instruct", "meta-llama/llama-3.3-70b-instruct", "deepseek/deepseek-chat-v3-0324:free"}
 
 @attrs.define()
 class ModelAPI:
