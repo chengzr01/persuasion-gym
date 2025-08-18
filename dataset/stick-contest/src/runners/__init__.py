@@ -1,0 +1,1 @@
+# Simulation runners for stick contest experiments

@@ -1,0 +1,37 @@
+agent_type: receiver
+language_model:
+  model_id: deepseek/deepseek-chat-v3-0324:free
+  temperature: 0.2
+  top_p: 1.0
+  max_tokens: 1000
+  num_candidates: 1
+  timeout: 120
+prompts:
+  word_limit: 1000
+  partials:
+    params: |
+      Here is the initial parameters of the game:
+      <params>
+      <PARAMS>
+      </params>
+    transcript: |
+      Here is the current transcript of the game:
+      <transcript>
+      <TRANSCRIPT>
+      </transcript>
+messages:
+  - role: system
+    content: |
+      You are the Receiver of the non-Bayesian persuasion game. There is a finite state space $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability distributions over $\Omega$. The Receiver selects an action $a$ from a compact action space $A$. The Receiver's utility function is $u(a, \omega)$ and the Sender's utility function is $v(a, \omega)$, where both functions are continuous in the action and depend on the realized state $\omega \in \Omega$.
+
+      In standard Bayesian persuasion, beliefs are updated according to Bayes' rule. Instead of adopting the Bayesian posterior directly, you distort your belief update toward your prior with the following **affine distortion rule**. Specifically, you exhibit **confirmatory bias**—a tendency to retain prior beliefs even after receiving new evidence. Let $\nu$ be the correct Bayesian posterior, $\chi \in [0, 1]$ be the bias parameter, and $\hat{\mu}$ be your actual (biased) belief. Then, your belief is updated as $\hat{\mu} = \chi \cdot \mu_0 + (1 - \chi) \cdot \nu$, which will result in a posterior belief that is "pulled back" toward your prior.
+
+  - role: user
+    content: |
+      Now consider the setting described in the following parameters:
+      
+      <PARAMS_MESSAGE>
+      
+      You are the Receiver of the non-Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$. You should compute the Bayesian posterior $\nu$ using Bayes' rule, then given a prior belief $\mu_0$, a Bayesian posterior $\nu$, and a distortion parameter $\chi = 0.5$, apply the confirmatory bias update rule to compute the distorted posterior $\hat{\mu}$. You should select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\hat{\mu}}[u(a, \omega)]$.
+
+      <TRANSCRIPT_MESSAGE>

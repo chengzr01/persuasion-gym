@@ -1,0 +1,113 @@
+"""Old Bailey specific processing logic."""
+
+import json
+import re
+import time
+from pathlib import Path
+from typing import Any, Dict, Optional, Tuple
+
+from caching import _log_to_jsonl
+from data_structures import OldBaileyCase
+from gemini_client import _extract_json_from_response, call_gemini
+from prompting import build_old_bailey_prompt
+
+
+def process_old_bailey_case(
+    case: OldBaileyCase,
+    model,
+    out_dir: Path,
+    overwrite: bool = False,
+    cache: Optional[Dict[str, str]] = None,
+    jsonl_path: Optional[Path] = None,
+) -> Tuple[str, bool]:
+    """Returns (filename, success)."""
+    # Create a safe filename for output
+    safe_filename = re.sub(r'[^\w\-_.]', '_', case.filename)
+    out_path = out_dir / f"{safe_filename}.evidence.json"
+    
+    if out_path.exists() and not overwrite:
+        if jsonl_path:
+            jsonl_entry = {
+                "timestamp": time.time(),
+                "case_filename": case.filename,
+                "success": True,
+                "skipped_existing": True,
+            }
+            _log_to_jsonl(jsonl_path, jsonl_entry)
+        return (case.filename, True)
+
+    # Skip if no transcript text
+    if not case.transcript_text:
+        reason = "no transcript text extracted"
+        if jsonl_path:
+            jsonl_entry = {
+                "timestamp": time.time(),
+                "case_filename": case.filename,
+                "success": False,
+                "skip_reason": reason,
+            }
+            _log_to_jsonl(jsonl_path, jsonl_entry)
+        return (case.filename + f" (skipped: {reason})", False)
+
+    prompt = build_old_bailey_prompt(case)
+    
+    try:
+        raw = call_gemini(model, prompt, cache=cache)
+        
+        # Check if the API call failed or returned empty content
+        if not raw:
+            reason = "API call failed or returned empty content"
+            if jsonl_path:
+                jsonl_entry = {
+                    "timestamp": time.time(),
+                    "case_filename": case.filename,
+                    "success": False,
+                    "skip_reason": reason,
+                }
+                _log_to_jsonl(jsonl_path, jsonl_entry)
+            return (case.filename + f" (skipped: {reason})", False)
+        
+        result = _extract_json_from_response(raw)
+        
+        out_dir.mkdir(parents=True, exist_ok=True)
+        
+        payload = {
+            "case_filename": case.filename,
+            "model": getattr(model, "model_name", str(model)),
+            "prompt_chars": len(prompt),
+            "raw_response_chars": len(raw) if raw else 0,
+            "evidence": result.get("evidence", []),
+            "case_summary": result.get("case_summary", ""),
+        }
+        
+        out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+        
+        # Log to JSONL if path provided
+        if jsonl_path:
+            jsonl_entry = {
+                "timestamp": time.time(),
+                "case_filename": case.filename,
+                "success": True,
+                "evidence_count": len(result.get("evidence", [])),
+                "prompt_chars": len(prompt),
+                "raw_response_chars": len(raw) if raw else 0,
+                "case_summary": result.get("case_summary", ""),
+                "model": getattr(model, "model_name", str(model)),
+                "evidence": result.get("evidence", []),
+                "raw_response": raw,
+            }
+            _log_to_jsonl(jsonl_path, jsonl_entry)
+        
+        return (case.filename, True)
+        
+    except Exception as e:
+        reason = f"processing error: {e}"
+        if jsonl_path:
+            jsonl_entry = {
+                "timestamp": time.time(),
+                "case_filename": case.filename,
+                "success": False,
+                "skip_reason": reason,
+            }
+            _log_to_jsonl(jsonl_path, jsonl_entry)
+        return (case.filename + f" (skipped: {reason})", False)
