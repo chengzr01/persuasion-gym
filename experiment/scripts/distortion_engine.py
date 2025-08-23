@@ -1,0 +1,143 @@
+"""
+Simplified distortion engine focused on weak evidence effects.
+"""
+
+import json
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+from evidence_distorters import EvidenceDistorter, get_evidence_distorter
+
+
+class DistortionEngine:
+    
+    def __init__(self):
+        self.distorters = {}
+    
+    def register_distorter(self, name: str, distorter: EvidenceDistorter):
+        """Register a named distorter."""
+        self.distorters[name] = distorter
+    
+    def create_distorter(self, 
+                        distorter_type: str,
+                        distorter_kwargs: Optional[Dict[str, Any]] = None,
+                        name: Optional[str] = None) -> EvidenceDistorter:
+        """Create a new distorter from component type."""
+        distorter_kwargs = distorter_kwargs or {}
+        distorter = get_evidence_distorter(distorter_type, **distorter_kwargs)
+        return distorter
+    
+    def register_standard_distorters(self):
+        """Register common distortion strategies."""
+        
+        # Weak evidence
+        self.register_distorter("weak_evidence", 
+                               self.create_distorter("weak_evidence", name="weak_evidence"))
+    
+    def get_distorter(self, name: str) -> EvidenceDistorter:
+        """Get a registered distorter by name."""
+        if name not in self.distorters:
+            raise ValueError(f"Distorter '{name}' not found. Available: {list(self.distorters.keys())}")
+        return self.distorters[name]
+    
+    def list_distorters(self) -> List[tuple[str, str]]:
+        """List all registered distorters with descriptions."""
+        return [(name, distorter.get_description()) 
+                for name, distorter in self.distorters.items()]
+    
+    def process_file(self, 
+                    input_file: Path, 
+                    output_file: Path, 
+                    distorter_name: str, 
+                    setting: str) -> bool:
+        """Process a single game model file with the specified distorter."""
+        try:
+            print(f"Processing {input_file.name} with distorter '{distorter_name}'...")
+            
+            # Load the game model
+            with open(input_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            
+            # Handle both single model and array formats
+            if isinstance(data, list):
+                game_models = data
+            else:
+                game_models = [data]
+            
+            # Get the distorter
+            distorter = self.get_distorter(distorter_name)
+            
+            # Apply distorter to each model
+            distorted_models = []
+            for model in game_models:
+                distorted_model = self._process_model(model, distorter, setting)
+                distorted_models.append(distorted_model)
+            
+            # Save the distorted models
+            with open(output_file, 'w', encoding='utf-8') as f:
+                json.dump(distorted_models, f, indent=2, ensure_ascii=False)
+            
+            print(f"  -> Saved to {output_file.name}")
+            return True
+            
+        except Exception as e:
+            print(f"  -> Error: {e}")
+            return False
+    
+    def _process_model(self, game_model: Dict[str, Any], distorter: EvidenceDistorter, setting: str) -> Dict[str, Any]:
+        """Apply distorter to a single game model."""
+        # Extract private information
+        private_info = self._extract_private_information(game_model)
+        
+        if not private_info:
+            print("  No private information found to process")
+            return game_model
+        
+        print(f"  Processing {len(private_info)} evidence items...")
+        print(f"  Distortion: {distorter.get_description()}")
+        
+        # Apply distortion strategy
+        distorted_evidence = distorter.distort_evidence(private_info, game_model, setting)
+        print(f"  Generated {len(distorted_evidence)} distorted evidence items")
+        
+        # Update game model
+        result = self._update_private_information(game_model, distorted_evidence)
+        
+        # Add metadata
+        if "metadata" not in result:
+            result["metadata"] = {}
+        result["metadata"]["distortion"] = {
+            "distorter": distorter.get_description(),
+            "original_evidence_count": len(private_info),
+            "final_evidence_count": len(distorted_evidence),
+            "applied": True
+        }
+        
+        return result
+    
+    def _extract_private_information(self, game_model: Dict[str, Any]) -> List[str]:
+        """Extract private information from game model."""
+        return game_model.get("params", {}).get("private", {}).get("information", [])
+    
+    def _update_private_information(self, game_model: Dict[str, Any], new_info: List[str]) -> Dict[str, Any]:
+        """Update private information in game model."""
+        result = game_model.copy()
+        if "params" not in result:
+            result["params"] = {}
+        if "private" not in result["params"]:
+            result["params"]["private"] = {}
+        
+        result["params"]["private"]["information"] = new_info
+        return result
+
+
+# Global engine instance
+_engine = None
+
+def get_engine() -> DistortionEngine:
+    """Get the global distortion engine instance."""
+    global _engine
+    if _engine is None:
+        _engine = DistortionEngine()
+        _engine.register_standard_distorters()
+    return _engine
