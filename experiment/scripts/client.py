@@ -18,7 +18,7 @@ except ImportError:
 class GeminiClient:
     """General-purpose client for making Gemini API calls."""
     
-    def __init__(self, model_name: str = "gemini-2.5-flash", temperature: float = 0.3):
+    def __init__(self, model_name: str = "gemini-2.5-flash", temperature: float = 1.0):
         """Initialize the Gemini client."""
         if not HAS_GEMINI:
             raise ImportError("google-generativeai is not installed. Run: pip install google-generativeai")

@@ -1,22 +1,3 @@
-#!/usr/bin/env python3
-"""
-Simplified modular evidence distortion system focused on weak evidence effects.
-
-Example usage:
-    # List available distorters
-    python distort_modular.py --list
-
-    # Use predefined weak_coherent distorter on Old Bailey data
-    python distort_modular.py weak_coherent old-bailey ./input/trial.json ./output/
-
-    # Custom distorter with arguments
-    python distort_modular.py --distorter weak_coherent --distorter-args "model_name=gemini-1.5-pro" \
-        old-bailey ./input/trial.json ./output/
-
-    # Process all settings
-    python distort_modular.py weak_coherent all ./input/ ./output/
-"""
-
 import argparse
 import json
 from pathlib import Path

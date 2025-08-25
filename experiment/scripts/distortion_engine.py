@@ -51,39 +51,34 @@ class DistortionEngine:
                     distorter_name: str, 
                     setting: str) -> bool:
         """Process a single game model file with the specified distorter."""
-        try:
-            print(f"Processing {input_file.name} with distorter '{distorter_name}'...")
+        print(f"Processing {input_file.name} with distorter '{distorter_name}'...")
+        
+        # Load the game model
+        with open(input_file, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+        
+        # Handle both single model and array formats
+        if isinstance(data, list):
+            game_models = data
+        else:
+            game_models = [data]
+        
+        # Get the distorter
+        distorter = self.get_distorter(distorter_name)
+        
+        # Apply distorter to each model
+        distorted_models = []
+        for model in game_models:
+            distorted_model = self._process_model(model, distorter, setting)
+            distorted_models.append(distorted_model)
+        
+        # Save the distorted models
+        with open(output_file, 'w', encoding='utf-8') as f:
+            json.dump(distorted_models, f, indent=2, ensure_ascii=False)
+        
+        print(f"  -> Saved to {output_file.name}")
+        return True
             
-            # Load the game model
-            with open(input_file, 'r', encoding='utf-8') as f:
-                data = json.load(f)
-            
-            # Handle both single model and array formats
-            if isinstance(data, list):
-                game_models = data
-            else:
-                game_models = [data]
-            
-            # Get the distorter
-            distorter = self.get_distorter(distorter_name)
-            
-            # Apply distorter to each model
-            distorted_models = []
-            for model in game_models:
-                distorted_model = self._process_model(model, distorter, setting)
-                distorted_models.append(distorted_model)
-            
-            # Save the distorted models
-            with open(output_file, 'w', encoding='utf-8') as f:
-                json.dump(distorted_models, f, indent=2, ensure_ascii=False)
-            
-            print(f"  -> Saved to {output_file.name}")
-            return True
-            
-        except Exception as e:
-            print(f"  -> Error: {e}")
-            return False
-    
     def _process_model(self, game_model: Dict[str, Any], distorter: EvidenceDistorter, setting: str) -> Dict[str, Any]:
         """Apply distorter to a single game model."""
         # Extract private information

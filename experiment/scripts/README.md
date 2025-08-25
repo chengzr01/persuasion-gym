@@ -20,7 +20,7 @@ The scripts transform domain-specific evidence data (Old Bailey trials, FOMC mee
 - `models.py` - Game model templates for different settings
 
 ### Evidence Distortion System  
-- `distort_modular.py` - Main CLI for modular distortion system
+- `distort.py` - Main CLI for modular distortion system
 - `evidence_selectors.py` - Evidence selection strategies (weak, strong, conflicting, etc.)
 - `evidence_distorters.py` - Evidence transformation strategies (coherent story, shuffle, etc.)  
 - `distortion_engine.py` - Pipeline management and processing engine
@@ -40,14 +40,14 @@ The modular distortion system allows you to manipulate evidence in existing game
 
 List available options:
 ```bash
-python distort_modular.py --list
+python distort.py --list
 ```
 
 ### Basic Commands
 
 Use predefined pipelines:
 ```bash
-python distort_modular.py weak_evidence old-bailey ../templates/old-bailey.json ../distorted_templates/
+python distort.py weak_evidence old-bailey ../templates/old-bailey.json ../distorted_templates/
 ```
 
 ### Available Components

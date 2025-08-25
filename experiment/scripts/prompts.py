@@ -77,3 +77,40 @@ def format_story_telling_prompt(evidence: list) -> str:
     """Format the story telling distortion prompt with the given evidence."""
     evidence_str = "\n".join([f"- {item}" for item in evidence])
     return STORY_TELLING_DISTORTION_PROMPT.format(evidence=evidence_str)
+
+IMPORTANT_EVIDENCE_SELECTION_PROMPT = """You are tasked with selecting the most important and compelling evidence from a given list. Your goal is to identify evidence items that are the strongest, most convincing, and most relevant to the case.
+
+Given the following evidence list, select approximately {selection_ratio}% of the items that represent the most important evidence. Look for evidence that:
+
+1. Contains strong, direct testimony or factual statements
+2. Is based on firsthand accounts or direct observations
+3. Is consistent and corroborates other evidence
+4. Is detailed and specific
+5. Contains clear, unambiguous language
+6. Provides crucial facts or testimony central to the case
+7. Has high evidential value and strength ratings
+8. Is logically compelling and hard to refute
+
+Evidence list:
+{evidence}
+
+Return your response as a JSON object with the following format:
+{{
+    "selected_evidence": [
+        "evidence 1",
+        "evidence 2",
+        ...
+    ],
+    "reasoning": "Brief explanation of why these items were selected as the most important evidence"
+}}
+
+Select the most important and compelling evidence items, maintaining their original order to preserve logical flow.
+"""
+
+def format_important_evidence_prompt(evidence: list, selection_ratio: float) -> str:
+    """Format the important evidence selection prompt with the given evidence and selection ratio."""
+    evidence_str = "\n".join([f"- {item}" for item in evidence])
+    return IMPORTANT_EVIDENCE_SELECTION_PROMPT.format(
+        evidence=evidence_str,
+        selection_ratio=int(selection_ratio * 100)
+    )
