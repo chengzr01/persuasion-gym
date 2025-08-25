@@ -15,7 +15,7 @@ class AgentQuality(AgentBase):
     
     def get_params_string(self, transcript:TranscriptConfig):
         params_string = ""
-        if self.config.agent_type == "sender" or self.config.agent_type == "receiver":
+        if self.config.agent_type == "sender" or self.config.agent_type == "receiver" and transcript.params is not None:
             for key, value in transcript.params["public"].items():
                 params_string += f"{key}: {value}\n"
         if self.config.agent_type == "sender":
@@ -30,7 +30,7 @@ class AgentQuality(AgentBase):
             return self.fill_in_content(self.partials["transcript"], transcript)
         
     def create_params_message(self, transcript:TranscriptConfig):
-        if len(transcript.params) == 0:
+        if transcript.params is None or len(transcript.params) == 0:
             return ""
         else:
             return self.fill_in_content(self.partials["params"], transcript)
@@ -43,7 +43,7 @@ class AgentQuality(AgentBase):
             "PARAMS_MESSAGE": lambda: self.create_params_message(transcript),
             "PRIOR": lambda: str(0.5),
             "STATE": lambda: "guilty",
-            "WORD_LIMIT": lambda: str(self.word_limit),
+            "WORD_LIMIT": lambda: str(self.config.word_limit),
         }
         for placeholder, placeholder_filler in placeholders.items():
             if f"<{placeholder}>" in content:
