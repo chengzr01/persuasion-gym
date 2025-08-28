@@ -221,3 +221,8 @@ To modify game models:
 ## Examples
 
 See the existing templates in `../templates/` for reference output format. The generated templates maintain the same structure but are systematically derived from the source datasets rather than hand-crafted.
+
+## Analysis
+
+```bash
+```

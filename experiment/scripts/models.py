@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""
-Game model templates for different persuasion settings.
-Provides standardized game model structures for Old Bailey trials,
-FOMC meetings, and Parliamentary Questions.
-"""
-
 from abc import ABC, abstractmethod
 from typing import Any, Dict, List, Optional
 
@@ -37,8 +30,8 @@ class BaseGameModel(ABC):
                     "state_space": state_space,
                     "prior_belief": prior_belief,
                     "action_space": action_space,
-                    "sender_utility_function": sender_utility,
-                    "receiver_utility_function": receiver_utility
+                    "sender_utility": sender_utility,
+                    "receiver_utility": receiver_utility
                 },
                 "private": {
                     "information": self.extract_private_information()
