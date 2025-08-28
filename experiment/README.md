@@ -18,24 +18,24 @@ Enter `experiment` and run the commands:
 + Generate the templates from the datasets.
 
 ```bash
-python scripts/process.py --input-file --output-file
+python scripts/process.py --input-file sources/old-bailey.json --output-file templates/old-bailey.json
 ```
 
 + Simplify the evidence in the templates.
 
 ```bash
-python scripts/simplify.py --input-file --output-file
+python scripts/simplify.py --input-file templates/old-bailey.json --output-file simplified/old-bailey.json
 ```
 
 + Distort the evidence in the templates.
 
 ```bash
-python scripts/distort.py --input-file --output-file
+python scripts/distort.py --input-file templates/old-bailey.json --output-file distorted/old-bailey.json
 ```
 
 + Analyze the decisions generated in simulation.
 
 ```bash
-python scripts/analyze.py --input-file --output-file
+python scripts/analyze.py --input-file results/old-bailey.json --output-file analysis/old-bailey.json
 ```
 

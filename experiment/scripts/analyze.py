@@ -13,17 +13,13 @@ def extract_decision(message: str) -> str:
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-dir", type=Path,required=True)
-    parser.add_argument("--input-file", type=Path)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
     
     if not args.output_dir.exists():
         args.output_dir.mkdir(parents=True)
         
-    if args.input_file is None:
-        input_files = list(args.input_dir.glob("*.json"))
-    else:
-        input_files = [args.input_file]
+    input_files = list(args.input_dir.glob("*.json"))
     
     simulation_data = []
     for input_file in input_files:
