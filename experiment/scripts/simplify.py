@@ -219,20 +219,20 @@ def main():
     )
     
     parser.add_argument(
-        "--input-dir",
+        "--input-file",
         type=Path,
-        default=Path("experiment/templates"),
-        help="Input directory containing original templates (default: experiment/templates)"
+        required=True,
+        help="Input file containing templates to simplify"
     )
     
     parser.add_argument(
-        "--output-dir", 
+        "--output-file", 
         type=Path,
-        default=Path("experiment/simplified"),
-        help="Output directory for simplified templates (default: experiment/simplified)"
+        required=True,
+        help="Output file for simplified templates"
     )
     
-    selection_group = parser.add_mutually_exclusive_group(required=True)
+    selection_group = parser.add_mutually_exclusive_group()
     selection_group.add_argument(
         "--ratio",
         type=float,
@@ -259,16 +259,67 @@ def main():
     
     args = parser.parse_args()
     
+    # Set default ratio if neither ratio nor k is specified
+    if args.ratio is None and args.k is None:
+        args.ratio = 0.5  # Default to keeping 50% of evidence
+    
     if args.ratio is not None and not 0.0 <= args.ratio <= 1.0:
         parser.error("Ratio must be between 0.0 and 1.0")
     
     if args.k is not None and args.k <= 0:
         parser.error("k must be greater than 0")
     
-    if not args.input_dir.exists():
-        parser.error(f"Input directory {args.input_dir} does not exist")
+    if not args.input_file.exists():
+        parser.error(f"Input file {args.input_file} does not exist")
     
-    process_templates(args.input_dir, args.output_dir, args.ratio, args.k, args.method, args.seed)
+    # Create output directory if it doesn't exist
+    output_dir = args.output_file.parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Set random seed if specified
+    if args.seed is not None:
+        random.seed(args.seed)
+    
+    # Initialize client if using LLM method
+    client = None
+    method = args.method
+    if method == "llm":
+        try:
+            client = get_client()
+            print("Initialized LLM client for evidence selection")
+        except Exception as e:
+            print(f"Warning: Failed to initialize LLM client: {e}")
+            print("Falling back to random selection")
+            method = "random"
+    
+    # Process the single file
+    try:
+        print(f"Processing {args.input_file.name}...")
+        
+        # Load the original template
+        with open(args.input_file, 'r', encoding='utf-8') as f:
+            templates = json.load(f)
+        
+        # Handle both single template and list of templates
+        if isinstance(templates, list):
+            simplified_templates = [
+                simplify_template(template, args.ratio, args.k, method, client) 
+                for template in templates
+            ]
+        else:
+            simplified_templates = simplify_template(templates, args.ratio, args.k, method, client)
+        
+        # Save the simplified template
+        with open(args.output_file, 'w', encoding='utf-8') as f:
+            json.dump(simplified_templates, f, indent=2, ensure_ascii=False)
+        
+        print(f"Saved simplified template to {args.output_file}")
+        
+    except Exception as e:
+        print(f"Error processing {args.input_file.name}: {e}")
+        return 1
+    
+    return 0
 
 
 if __name__ == "__main__":

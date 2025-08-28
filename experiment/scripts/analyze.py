@@ -12,19 +12,22 @@ def extract_decision(message: str) -> str:
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input-dir", type=Path,required=True)
-    parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--input-file", type=Path, required=True)
+    parser.add_argument("--output-file", type=Path, required=True)
     args = parser.parse_args()
     
-    if not args.output_dir.exists():
-        args.output_dir.mkdir(parents=True)
-        
-    input_files = list(args.input_dir.glob("*.json"))
+    # Create output directory if it doesn't exist
+    output_dir = args.output_file.parent
+    if not output_dir.exists():
+        output_dir.mkdir(parents=True)
     
-    simulation_data = []
-    for input_file in input_files:
-        with open(input_file, "r") as f:
-            simulation_data.extend(json.load(f))
+    # Load simulation data from input file
+    with open(args.input_file, "r") as f:
+        simulation_data = json.load(f)
+    
+    # Ensure simulation_data is a list
+    if not isinstance(simulation_data, list):
+        simulation_data = [simulation_data]
     
     decision_counts = {}
     for simulation in simulation_data:
@@ -34,7 +37,7 @@ def main():
                 decision_counts[decision] = 0
             decision_counts[decision] += 1
             
-    with open(args.output_dir / "decision_counts.json", "w") as f:
+    with open(args.output_file, "w") as f:
         json.dump(decision_counts, f)
     
 if __name__ == "__main__":

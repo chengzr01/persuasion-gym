@@ -84,48 +84,72 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""
 Examples:
-  python process.py old-bailey ../sources/old-bailey.json ./output
-  python process.py fomc ../sources/federal-open-market-committee.json ./output  
-  python process.py parliament ../sources/parliament-question.json ./output
+  python process.py --input-file sources/old-bailey.json --output-file templates/old-bailey.json
+  python process.py --input-file sources/federal-open-market-committee.json --output-file templates/federal-open-market-committee.json
+  python process.py --input-file sources/parliament-question.json --output-file templates/parliament-question.json
         """
     )
     
     parser.add_argument(
-        "setting",
-        choices=["old-bailey", "fomc", "parliament"],
-        help="The setting/domain to process"
+        "--input-file", 
+        type=Path,
+        required=True,
+        help="Path to input file containing data"
     )
     
     parser.add_argument(
-        "input_path", 
-        help="Path to input file or directory containing data files"
-    )
-    
-    parser.add_argument(
-        "output_dir",
-        help="Output directory for processed game model files"
+        "--output-file",
+        type=Path,
+        required=True,
+        help="Path to output file for processed game model"
     )
     
     args = parser.parse_args()
     
-    # Validate input path exists
-    if not os.path.exists(args.input_path):
-        print(f"Error: Input path '{args.input_path}' does not exist")
+    # Validate input file exists
+    if not args.input_file.exists():
+        print(f"Error: Input file '{args.input_file}' does not exist")
         return 1
     
-    # Process based on whether input is file or directory
-    input_path = Path(args.input_path)
-    if input_path.is_file():
-        # Single file processing
-        output_path = Path(args.output_dir)
-        output_path.mkdir(parents=True, exist_ok=True)
-        process_file(args.setting, input_path, output_path)
+    # Determine setting from filename
+    filename = args.input_file.stem.lower()
+    if "old-bailey" in filename:
+        setting = "old-bailey"
+    elif "fomc" in filename or "federal-open-market" in filename:
+        setting = "fomc"
+    elif "parliament" in filename:
+        setting = "parliament"
     else:
-        # Directory processing
-        process_setting(args.setting, args.input_path, args.output_dir)
+        print(f"Error: Could not determine setting from filename '{args.input_file.name}'")
+        print("Expected filename to contain 'old-bailey', 'federal-open-market', or 'parliament'")
+        return 1
     
-    print("Processing complete!")
-    return 0
+    # Create output directory if it doesn't exist
+    output_dir = args.output_file.parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Process the single file
+    try:
+        # Load data
+        data = load_data_file(str(args.input_file))
+        
+        # Create case ID based on filename
+        case_id = f"{setting}_{args.input_file.stem}"
+        
+        # Create game model using the appropriate template
+        game_model = create_game_model(setting, case_id, data)
+        game_model["id"] = 0  # Set ID for single file processing
+        
+        # Save transformed data
+        with open(args.output_file, 'w', encoding='utf-8') as f:
+            json.dump([game_model], f, indent=2, ensure_ascii=False)
+        
+        print(f"Processing complete! Saved to {args.output_file}")
+        return 0
+        
+    except Exception as e:
+        print(f"Error processing {args.input_file.name}: {e}")
+        return 1
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ python scripts/simplify.py --input-file templates/old-bailey.json --output-file 
 + Distort the evidence in the templates.
 
 ```bash
-python scripts/distort.py --input-file templates/old-bailey.json --output-file distorted/old-bailey.json
+python scripts/distort.py --input-file templates/old-bailey.json --output-file distorted/old-bailey.json --distorter weak_evidence
 ```
 
 + Analyze the decisions generated in simulation.
