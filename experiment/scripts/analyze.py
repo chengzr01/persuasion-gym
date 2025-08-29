@@ -1,6 +1,6 @@
 import argparse
-from pathlib import Path
 import json
+from pathlib import Path
 
 
 def extract_decision(message: str) -> str:

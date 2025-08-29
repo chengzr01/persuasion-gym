@@ -1,7 +1,6 @@
 import argparse
-import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 from distortion_engine import get_engine
 
@@ -54,8 +53,29 @@ def main():
     
     parser.add_argument(
         "--model",
-        default="gemini-1.5-pro",
+        default="gemini-2.5-flash",
         help="Model to use for LLM-based distorters"
+    )
+    
+    parser.add_argument(
+        "--setting",
+        type=str,
+        default="old-bailey",
+        help="Setting to use for processing"
+    )
+    
+    parser.add_argument(
+        "--start",
+        type=int,
+        default=0,
+        help="Start index for processing"
+    )
+    
+    parser.add_argument(
+        "--end",
+        type=int,
+        default=100,
+        help="End index for processing"
     )
     
     args = parser.parse_args()
@@ -103,18 +123,7 @@ def main():
     if args.model and ("coherent" in args.distorter):
         distorter_kwargs["model_name"] = args.model
     
-    # Determine setting from filename
-    filename = args.input_file.stem.lower()
-    if "old-bailey" in filename:
-        setting = "old-bailey"
-    elif "fomc" in filename or "federal-open-market" in filename:
-        setting = "fomc"
-    elif "parliament" in filename:
-        setting = "parliament"
-    else:
-        print(f"Error: Could not determine setting from filename '{args.input_file.name}'")
-        print("Expected filename to contain 'old-bailey', 'federal-open-market', or 'parliament'")
-        return 1
+    setting = args.setting
     
     # Get the engine and create distorter
     engine = get_engine()
@@ -134,12 +143,10 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
     
     # Process the single file
-    success = engine.process_file(args.input_file, args.output_file, distorter_name, setting)
+    success = engine.process_file(args.input_file, args.output_file, distorter_name, setting, args.start, args.end)
     
     if success:
         print(f"Distortion complete! Saved to {args.output_file}")
-        if hasattr(distorter, 'get_description'):
-            print(f"Distorter used: {distorter.get_description()}")
         return 0
     else:
         print(f"Error: Failed to process {args.input_file}")
@@ -147,4 +154,4 @@ def main():
 
 
 if __name__ == "__main__":
-    exit(main())
+    main()
