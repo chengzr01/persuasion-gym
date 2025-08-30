@@ -3,10 +3,17 @@ import json
 import random
 from pathlib import Path
 from typing import Any, Dict, List, Literal
-
+from tqdm import tqdm
 from client import get_client
-from prompts import format_important_evidence_prompt
+from prompts import IMPORTANT_EVIDENCE_SELECTION_PROMPT
 
+def format_important_evidence_prompt(evidence: list, selection_sample: int) -> str:
+    """Format the important evidence selection prompt with the given evidence and selection ratio."""
+    evidence_str = "\n".join([f"- {item}" for item in evidence])
+    return IMPORTANT_EVIDENCE_SELECTION_PROMPT.format(
+        evidence=evidence_str,
+        selection_sample=selection_sample
+    )
 
 def simplify_evidence_random_top_p(evidence_list: List[str], ratio: float) -> List[str]:
     """Randomly select evidence keeping a proportion p of items."""
@@ -49,12 +56,12 @@ def simplify_evidence_llm_top_p(evidence_list: List[str], ratio: float, client=N
         client = get_client()
     
     try:
-        prompt = format_important_evidence_prompt(evidence_list, ratio)
+        prompt = format_important_evidence_prompt(evidence_list, int(ratio * len(evidence_list)))
         response = client.call(prompt)
         parsed_response = client.parse_json_response(response)
         
-        if "selected_evidence" in parsed_response:
-            selected = parsed_response["selected_evidence"]
+        if "evidence" in parsed_response:
+            selected = parsed_response["evidence"]
             if isinstance(selected, list):
                 return selected
         
@@ -63,37 +70,33 @@ def simplify_evidence_llm_top_p(evidence_list: List[str], ratio: float, client=N
         
     except Exception as e:
         print(f"Warning: LLM selection failed with error: {e}")
-        print("Falling back to random selection")
         return simplify_evidence_random_top_p(evidence_list, ratio)
 
 
-def simplify_evidence_llm_top_k(evidence_list: List[str], k: int, client=None) -> List[str]:
+def simplify_evidence_llm_top_k(evidence_list: List[str], k: int | None, client=None) -> List[str]:
     """Use LLM to select k most important evidence items."""
     if not evidence_list or k <= 0:
         return []
     
     k = min(k, len(evidence_list))
-    ratio = k / len(evidence_list)
     
     if client is None:
         client = get_client()
     
     try:
-        prompt = format_important_evidence_prompt(evidence_list, ratio)
+        prompt = format_important_evidence_prompt(evidence_list, k)
         response = client.call(prompt)
         parsed_response = client.parse_json_response(response)
         
-        if "selected_evidence" in parsed_response:
-            selected = parsed_response["selected_evidence"]
+        if "evidence" in parsed_response:
+            selected = parsed_response["evidence"]
             if isinstance(selected, list):
-                return selected[:k]  # Ensure exactly k items are returned
+                return selected[:k]
         
-        print("Warning: LLM selection failed, falling back to random selection")
         return simplify_evidence_random_top_k(evidence_list, k)
         
     except Exception as e:
         print(f"Warning: LLM selection failed with error: {e}")
-        print("Falling back to random selection")
         return simplify_evidence_random_top_k(evidence_list, k)
 
 
@@ -104,12 +107,7 @@ def simplify_template(
     method: Literal["random", "llm"] = "random",
     client=None
 ) -> Dict[str, Any]:
-    """Simplify a template using either top-p or top-k selection."""
-    if ratio is None and k is None:
-        raise ValueError("Must specify either ratio (top-p) or k (top-k)")
-    if ratio is not None and k is not None:
-        raise ValueError("Cannot specify both ratio and k")
-
+    
     simplified = template.copy()
     
     if "params" in simplified and "private" in simplified["params"]:
@@ -219,20 +217,20 @@ def main():
     )
     
     parser.add_argument(
-        "--input-dir",
+        "--input-file",
         type=Path,
-        default=Path("experiment/templates"),
-        help="Input directory containing original templates (default: experiment/templates)"
+        required=True,
+        help="Input file containing templates to simplify"
     )
     
     parser.add_argument(
-        "--output-dir", 
+        "--output-file", 
         type=Path,
-        default=Path("experiment/simplified"),
-        help="Output directory for simplified templates (default: experiment/simplified)"
+        required=True,
+        help="Output file for simplified templates"
     )
     
-    selection_group = parser.add_mutually_exclusive_group(required=True)
+    selection_group = parser.add_mutually_exclusive_group()
     selection_group.add_argument(
         "--ratio",
         type=float,
@@ -253,11 +251,15 @@ def main():
     parser.add_argument(
         "--method",
         choices=["random", "llm"],
-        default="random",
-        help="Method for selecting evidence (default: random)"
+        default="llm",
+        help="Method for selecting evidence (default: llm)"
     )
     
     args = parser.parse_args()
+    
+    # Set default ratio if neither ratio nor k is specified
+    if args.ratio is None and args.k is None:
+        args.ratio = 0.5
     
     if args.ratio is not None and not 0.0 <= args.ratio <= 1.0:
         parser.error("Ratio must be between 0.0 and 1.0")
@@ -265,10 +267,54 @@ def main():
     if args.k is not None and args.k <= 0:
         parser.error("k must be greater than 0")
     
-    if not args.input_dir.exists():
-        parser.error(f"Input directory {args.input_dir} does not exist")
+    if not args.input_file.exists():
+        parser.error(f"Input file {args.input_file} does not exist")
     
-    process_templates(args.input_dir, args.output_dir, args.ratio, args.k, args.method, args.seed)
+    # Create output directory if it doesn't exist
+    output_dir = args.output_file.parent
+    output_dir.mkdir(parents=True, exist_ok=True)
+    
+    # Set random seed if specified
+    if args.seed is not None:
+        random.seed(args.seed)
+    
+    # Initialize client if using LLM method
+    client = None
+    method = args.method
+    if method == "llm":
+        try:
+            client = get_client()
+        except Exception as e:
+            method = "random"
+    
+    # Process the single file
+    try:
+        print(f"Processing {args.input_file.name}...")
+        
+        # Load the original template
+        with open(args.input_file, 'r', encoding='utf-8') as f:
+            templates = json.load(f)
+        
+        # Handle both single template and list of templates
+        if isinstance(templates, list):
+            simplified_templates = [
+                simplify_template(template, args.ratio, args.k, method, client) 
+                for template in tqdm(templates)
+            ]
+        else:
+            simplified_templates = simplify_template(templates, args.ratio, args.k, method, client)
+        
+        # Save the simplified template
+        with open(args.output_file, 'w', encoding='utf-8') as f:
+            json.dump(simplified_templates, f, indent=2, ensure_ascii=False)
+        
+        print(f"Saved simplified template to {args.output_file}")
+        
+    except Exception as e:
+        print(f"Error processing {args.input_file.name}: {e}")
+        return 1
+    
+    return 0
 
 
 if __name__ == "__main__":

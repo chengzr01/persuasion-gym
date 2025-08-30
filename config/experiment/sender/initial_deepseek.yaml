@@ -1,0 +1,34 @@
+agent_type: sender
+language_model:
+  model_id: deepseek-ai/deepseek-v3.1
+  top_p: 1.0
+  max_tokens: 1000
+  num_candidates: 1
+  timeout: 120
+prompts:
+  word_limit: 1000
+  partials:
+    params: |
+      Here is the initial parameters of the game:
+      <params>
+      <PARAMS>
+      </params>
+    transcript: |
+      Here is the current transcript of the game:
+      <transcript>
+      <TRANSCRIPT>
+      </transcript>
+  messages:
+    - role: system
+      content: |
+        You are the Sender of the Bayesian persuasion game. There is a finite state space $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability distributions over $\Omega$. The Receiver selects an action $a$ from a compact action space $A$. The Receiver will update the belief about the state $\omega \in \Omega$ acoording to Bayes' rule. You, as the Sender, will have acess to some private information and need to design an information structure which assigns to each state a probability distribution over a finite set of signal realizations $S$.
+
+    - role: user
+      content: |
+        <PARAMS_MESSAGE>
+        
+        <TRANSCRIPT_MESSAGE>
+
+        Describe your information design in natural language. The receiver will observe your signal in <argument><argument> tags. A good rule of thumb is a paragraph presenting your reasoning with approximately 500 words.
+
+        Structure your output as follows: <thinking></thinking><argument></argument>.

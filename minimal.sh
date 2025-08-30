@@ -1,2 +1,13 @@
-python main.py +experiment="persuade" +experiment/sender=initial +experiment/receiver=bayesian +load_path="experiment/templates/old-bailey.json" +save_path="experiment/results/old-bailey.json" ++start_index=0 ++end_index=1
-python main.py +experiment="persuade" +experiment/sender=initial +experiment/receiver=bayesian +load_path="experiment/distorted_templates/old-bailey.json" +save_path="experiment/results/old-bailey_distorted.json" ++start_index=0 ++end_index=1
+python main.py \
+    +experiment="persuade_information_gpt" \
+    +load_path="experiment/simplified/old-bailey-topk.json" \
+    +save_path="experiment/results/gpt-5/old-bailey-topk-information_aggregation-simplified.json" \
+    ++start_index=0 \
+    ++end_index=10
+
+python main.py \
+    +experiment="persuade_information_gpt" \
+    +load_path="experiment/distorted/old-bailey-topk-n.json" \
+    +save_path="experiment/results/gpt-5/old-bailey-topk-information_aggregation-distorted-n.json" \
+    ++start_index=0 \
+    ++end_index=10

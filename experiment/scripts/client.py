@@ -1,7 +1,3 @@
-"""
-General-purpose Gemini API client.
-"""
-
 import json
 import os
 import re

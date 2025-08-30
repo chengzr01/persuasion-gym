@@ -2,29 +2,39 @@ from typing import Union
 
 import attrs
 
-from model.openai_llm import OpenAIBaseModel, OpenAIChatModel
+from model.openai_llm import OpenAIBaseModel, OpenAIChatModel, AnthropicChatModel, NVIDIAChatModel, OpenRouterChatModel
+from model.model_list import OPENAI_BASE_MODELS, OPENAI_CHAT_MODELS, ANTHROPIC_MODELS, NVIDIA_MODELS, OPENROUTER_MODELS
 
-BASE_MODELS = {}
-
-CHAT_MODELS = {"meta-llama/llama-3.1-8b-instruct", "meta-llama/llama-3.3-70b-instruct", "deepseek/deepseek-chat-v3-0324:free"}
 
 @attrs.define()
 class ModelAPI:
     _openai_base: OpenAIBaseModel = attrs.field(init=False)
     _openai_chat: OpenAIChatModel = attrs.field(init=False)
-
+    _anthropic_chat: AnthropicChatModel = attrs.field(init=False)
+    _nvidia_chat: NVIDIAChatModel = attrs.field(init=False)
+    _openrouter_chat: OpenRouterChatModel = attrs.field(init=False)
+    
     def __attrs_post_init__(self):
         self._openai_base = OpenAIBaseModel()
         self._openai_chat = OpenAIChatModel()
-
-    def __call__(self, model_id: Union[str, list[str]], prompt: str) -> Union[str, list[str]]:
+        self._anthropic_chat = AnthropicChatModel()
+        self._nvidia_chat = NVIDIAChatModel()
+        self._openrouter_chat = OpenRouterChatModel()
+        
+    def __call__(self, model_id: Union[str, list[str]], prompt: str | list[dict[str, str]]) -> Union[str, list[str]]:
         def model_id_to_class(mid: str):
-            if mid in BASE_MODELS:
+            if mid in NVIDIA_MODELS:
+                return self._nvidia_chat
+            elif mid in OPENAI_BASE_MODELS:
                 return self._openai_base
-            elif mid in CHAT_MODELS:
+            elif mid in OPENAI_CHAT_MODELS:
                 return self._openai_chat
+            elif mid in ANTHROPIC_MODELS:
+                return self._anthropic_chat
+            elif mid in OPENROUTER_MODELS:
+                return self._openrouter_chat
             else:
-                raise ValueError(f"Unsupported model id for OpenAI: {mid}")
+                raise ValueError(f"Unsupported: {mid}")
 
         if isinstance(model_id, list):
             return [model_id_to_class(mid)(model_id=mid, prompt=prompt) for mid in model_id]

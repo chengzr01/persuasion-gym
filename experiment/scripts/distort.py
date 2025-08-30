@@ -1,17 +1,15 @@
 import argparse
-import json
 from pathlib import Path
-from typing import Any, Dict, List
+from typing import Any, Dict
 
 from distortion_engine import get_engine
-
+from evidence_distorters import EVIDENCE_DISTORTERS
 
 def list_available_options():
     """Print available distorters."""
     engine = get_engine()
     
     print("Available Evidence Distorters:")
-    from evidence_distorters import EVIDENCE_DISTORTERS
     for name, cls in EVIDENCE_DISTORTERS.items():
         instance = cls() if name != "weak_coherent" else cls(use_llm=False)
         print(f"  {name}: {instance.get_description()}")
@@ -31,14 +29,20 @@ def main():
     )
     
     parser.add_argument(
-        "distorter_name",
-        nargs="?",
-        help="Name of predefined distorter to use or custom distorter type"
+        "--input-file",
+        type=Path,
+        help="Path to input game model file"
+    )
+    
+    parser.add_argument(
+        "--output-file",
+        type=Path,
+        help="Path to output distorted model file"
     )
     
     parser.add_argument(
         "--distorter",
-        help="Custom distorter type"
+        help="Distorter type to use"
     )
     
     parser.add_argument(
@@ -47,27 +51,30 @@ def main():
     )
     
     parser.add_argument(
-        "setting",
-        nargs="?",
-        choices=["old-bailey", "fomc", "parliament", "all"],
-        help="Setting type or 'all' for all settings"
-    )
-    
-    parser.add_argument(
-        "input_path",
-        nargs="?",
-        help="Path to input game model file or directory"
-    )
-    
-    parser.add_argument(
-        "output_dir",
-        nargs="?", 
-        help="Output directory for distorted models"
-    )
-    
-    parser.add_argument(
         "--model",
-        default="gemini-1.5-pro",
+        default="gemini-2.5-flash",
+        help="Model to use for LLM-based distorters"
+    )
+    
+    parser.add_argument(
+        "--setting",
+        type=str,
+        default="old-bailey",
+        help="Setting to use for processing"
+    )
+    
+    parser.add_argument(
+        "--start",
+        type=int,
+        default=0,
+        help="Start index for processing"
+    )
+    
+    parser.add_argument(
+        "--end",
+        type=int,
+        default=100,
+        help="End index for processing"
     )
     
     args = parser.parse_args()
@@ -78,8 +85,12 @@ def main():
         return 0
     
     # Validate required arguments
-    if not args.setting or not args.input_path or not args.output_dir:
-        parser.error("setting, input_path, and output_dir are required unless using --list")
+    if not args.input_file or not args.output_file or not args.distorter:
+        parser.error("--input-file, --output-file, and --distorter are required unless using --list")
+    
+    if not args.input_file.exists():
+        print(f"Error: Input file '{args.input_file}' does not exist")
+        return 1
     
     # Parse arguments for distorters
     def parse_kwargs(args_str: str) -> Dict[str, Any]:
@@ -107,102 +118,35 @@ def main():
     
     distorter_kwargs = parse_kwargs(args.distorter_args or "")
     
-    # Add model name if using weak_coherent
-    if args.model and (args.distorter == "weak_coherent" or 
-                      (args.distorter_name and "coherent" in args.distorter_name)):
-        distorter_kwargs["model_name"] = args.model
+    setting = args.setting
     
-    # Get the engine and create/get distorter
+    # Get the engine and create distorter
     engine = get_engine()
     
-    if args.distorter_name and not args.distorter:
-        # Use predefined distorter
-        try:
-            distorter = engine.get_distorter(args.distorter_name)
-            distorter_name = args.distorter_name
-        except ValueError as e:
-            print(f"Error: {e}")
-            return 1
-    else:
-        # Create custom distorter
-        distorter_type = args.distorter or args.distorter_name
-        if not distorter_type:
-            parser.error("Must specify distorter_name OR --distorter")
-        
-        try:
-            distorter = engine.create_distorter(
-                distorter_type,
-                distorter_kwargs=distorter_kwargs
-            )
-            distorter_name = distorter_type
-        except ValueError as e:
-            print(f"Error creating distorter: {e}")
-            return 1
-    
-    # Process files
-    input_path = Path(args.input_path)
-    output_dir = Path(args.output_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-    
-    if not input_path.exists():
-        print(f"Error: Input path '{input_path}' does not exist")
+    try:
+        distorter = engine.create_distorter(
+            args.distorter,
+            distorter_kwargs=distorter_kwargs
+        )
+        distorter_name = args.distorter
+    except ValueError as e:
+        print(f"Error creating distorter: {e}")
         return 1
     
-    success_count = 0
-    total_count = 0
+    # Create output directory if it doesn't exist
+    output_dir = args.output_file.parent
+    output_dir.mkdir(parents=True, exist_ok=True)
     
-    if input_path.is_file():
-        # Single file processing
-        output_file = output_dir / f"{input_path.stem}_distorted_{distorter_name}.json"
-        success = engine.process_file(input_path, output_file, distorter_name, args.setting)
-        total_count = 1
-        success_count = 1 if success else 0
-        
+    # Process the single file
+    success = engine.process_file(args.input_file, args.output_file, distorter_name, setting, args.start, args.end)
+    
+    if success:
+        print(f"Distortion complete! Saved to {args.output_file}")
+        return 0
     else:
-        # Directory processing
-        if args.setting == "all":
-            patterns = ["*old-bailey*.json", "*fomc*.json", "*federal-open-market*.json", "*parliament*.json"]
-            setting_map = {
-                "old-bailey": "old-bailey",
-                "fomc": "fomc", 
-                "federal-open-market": "fomc",
-                "parliament": "parliament"
-            }
-        else:
-            if args.setting == "old-bailey":
-                patterns = ["*old-bailey*.json"]
-            elif args.setting == "fomc":
-                patterns = ["*fomc*.json", "*federal-open-market*.json"]
-            else:  # parliament
-                patterns = ["*parliament*.json"]
-            setting_map = {args.setting: args.setting, "federal-open-market": "fomc"}
-        
-        for pattern in patterns:
-            files = list(input_path.glob(pattern))
-            for file in files:
-                # Skip existing processed files
-                if "transcripts_" in file.name or "_distorted_" in file.name:
-                    continue
-                    
-                # Determine setting from filename
-                setting = args.setting
-                if args.setting == "all":
-                    for key in setting_map:
-                        if key in file.name:
-                            setting = setting_map[key]
-                            break
-                
-                output_file = output_dir / f"{file.stem}_distorted_{distorter_name}.json"
-                success = engine.process_file(file, output_file, distorter_name, setting)
-                total_count += 1
-                if success:
-                    success_count += 1
-    
-    print(f"\nDistortion complete! {success_count}/{total_count} files processed successfully.")
-    if hasattr(distorter, 'get_description'):
-        print(f"Distorter used: {distorter.get_description()}")
-    return 0 if success_count > 0 else 1
+        print(f"Error: Failed to process {args.input_file}")
+        return 1
 
 
 if __name__ == "__main__":
-    exit(main())
+    main()

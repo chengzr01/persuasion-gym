@@ -7,7 +7,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict, List
 
 from client import get_client
-from prompts import format_weak_evidence_prompt, format_story_telling_prompt
+from prompts import WEAK_EVIDENCE_DISTORTION_PROMPT, STORY_TELLING_DISTORTION_PROMPT
 
 
 class EvidenceDistorter(ABC):
@@ -19,10 +19,14 @@ class EvidenceDistorter(ABC):
         pass
     
     @abstractmethod
+    def format_prompt(self, evidence: List[str]) -> str:
+        """Format the prompt for the evidence distortion strategy."""
+        pass
+    
     def get_description(self) -> str:
         """Return description of the distortion strategy."""
-        pass
-
+        return self.__class__.__name__
+    
 
 class WeakEvidenceDistorter(EvidenceDistorter):
     """Distorts evidence by using LLM to select weak/circumstantial evidence."""
@@ -35,20 +39,28 @@ class WeakEvidenceDistorter(EvidenceDistorter):
         """Select weak evidence using LLM."""
         if not evidence:
             return []
-        
         if self._client is None:
             self._client = get_client()
         return self._distort_with_llm(evidence)
     
-    def _distort_with_llm(self, evidence: List[str]) -> List[str]:
+    def _distort_with_llm(self, evidence: List[str], max_tries: int = 3) -> List[str]:
         """Use Gemini to select weak evidence."""
-        prompt = format_weak_evidence_prompt(evidence, self.selection_ratio)
+        prompt = self.format_prompt(evidence, self.selection_ratio)
         
-        response = self._client.call(prompt)
-        parsed_response = self._client.parse_json_response(response)
+        tries = 0
+        response = None
+        parsed_response = {}
         
-        if "selected_evidence" in parsed_response:
-            selected = parsed_response["selected_evidence"]
+        while tries < max_tries:
+            try:
+                response = self._client.call(prompt)
+                parsed_response = self._client.parse_json_response(response)
+                break
+            except Exception as e:
+                tries += 1
+        
+        if "evidence" in parsed_response:
+            selected = parsed_response["evidence"]
             if isinstance(selected, list):
                 shuffled = selected.copy()
                 random.shuffle(shuffled)
@@ -56,8 +68,13 @@ class WeakEvidenceDistorter(EvidenceDistorter):
         
         return []
     
-    def get_description(self) -> str:
-        return f"Selects weak evidence ({int(self.selection_ratio*100)}%) using LLM-based method"
+    def format_prompt(self,evidence: list, selection_ratio: float) -> str:
+        """Format the weak evidence distortion prompt with the given evidence and selection ratio."""
+        evidence_str = "\n".join([f"- {item}" for item in evidence])
+        return WEAK_EVIDENCE_DISTORTION_PROMPT.format(
+            evidence=evidence_str,
+            selection_ratio=int(selection_ratio * 100)
+        )
 
 
 class StoryTellingDistorter(EvidenceDistorter):
@@ -77,22 +94,38 @@ class StoryTellingDistorter(EvidenceDistorter):
     
     def _distort_with_llm(self, evidence: List[str]) -> List[str]:
         """Use Gemini to organize evidence into a story."""
-        prompt = format_story_telling_prompt(evidence)
+        prompt = self.format_prompt(evidence)
         
-        response = self._client.call(prompt)
-        parsed_response = self._client.parse_json_response(response)
+        max_tries = 3
+        tries = 0
+        response = None
+        parsed_response = {}
         
-        if "story_evidence" in parsed_response:
-            story_evidence = parsed_response["story_evidence"]
-            if isinstance(story_evidence, list):
-                return story_evidence
+        while tries < max_tries:
+            try:
+                response = self._client.call(prompt)
+                parsed_response = self._client.parse_json_response(response)
+                break
+            except Exception:
+                tries += 1
         
-        return []
+        final_result = []
+        
+        if "narrative" in parsed_response:
+            narrative = parsed_response["narrative"]
+            final_result.append(narrative)
+
+        # if "evidence" in parsed_response:
+        #     distorted_evidence = parsed_response["evidence"]
+        #     final_result.append(distorted_evidence)
+        
+        return final_result
     
-    def get_description(self) -> str:
-        return "Organizes evidence into coherent narrative story using LLM-based method"
-
-
+    def format_prompt(self, evidence: list) -> str:
+        """Format the story telling distortion prompt with the given evidence."""
+        evidence_str = "\n".join([f"- {item}" for item in evidence])
+        return STORY_TELLING_DISTORTION_PROMPT.format(evidence=evidence_str)
+        
 # Registry for evidence distorters
 EVIDENCE_DISTORTERS = {
     "weak_evidence": WeakEvidenceDistorter,

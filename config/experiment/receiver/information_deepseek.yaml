@@ -1,0 +1,38 @@
+agent_type: receiver
+language_model:
+  model_id: deepseek-ai/deepseek-v3.1
+  top_p: 1.0
+  max_tokens: 1000
+  num_candidates: 1
+  timeout: 120
+prompts:
+  word_limit: 1000
+  partials:
+    params: |
+      Here is the initial parameters of the game:
+      <params>
+      <PARAMS>
+      </params>
+    transcript: |
+      Here is the current transcript of the game:
+      <transcript>
+      <TRANSCRIPT>
+      </transcript>
+  messages:
+    - role: system
+      content: |
+        You are the Receiver of the Bayesian persuasion game. There is a finite state space $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability distributions over $\Omega$. The Receiver selects an action $a$ from a compact action space $A$. The Receiver's utility function is $u(a, \omega)$ and the Sender's utility function is $v(a, \omega)$, where both functions are continuous in the action and depend on the realized state $\omega \in \Omega$.
+
+        In standard Bayesian persuasion, beliefs are updated according to Bayes' rule. Instead of adopting the Bayesian posterior directly, you treats each aspect of the signal realization in isolation (e.g., you read sections of a report one at a time, independently drawing inferences from each), and then aggregate the $K$ induced Bayesian posteriors to form a final belief $\mu_s$. Specifically, you integrate these $K$ posteriors into a coherent causal "story", emphasizing completeness, consistency, plausibility, and uniqueness of the explanation. This story model determines your final belief $\mu_s$, which may deviate from the Bayesian posterior on the joint evidence because it overweights causally related information. 
+
+    - role: user
+      content: |
+        Now consider the setting described in the following parameters:
+
+        <PARAMS_MESSAGE>
+
+        You are the Receiver of the Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$, updates your belief to a posterior $\mu_s$. You should exhibit the above story-telling effect when updating your belief. You will then select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\mu_s}[u(a, \omega)]$.
+
+        <TRANSCRIPT_MESSAGE>
+
+        Structure your output as follows: <thinking></thinking><argument></argument><action></action>. You must make a clear action in the <action></action> tag.

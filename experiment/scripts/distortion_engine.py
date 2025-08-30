@@ -5,9 +5,9 @@ Simplified distortion engine focused on weak evidence effects.
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+from tqdm import tqdm
 
 from evidence_distorters import EvidenceDistorter, get_evidence_distorter
-
 
 class DistortionEngine:
     
@@ -30,9 +30,10 @@ class DistortionEngine:
     def register_standard_distorters(self):
         """Register common distortion strategies."""
         
-        # Weak evidence
         self.register_distorter("weak_evidence", 
                                self.create_distorter("weak_evidence", name="weak_evidence"))
+        self.register_distorter("story_telling", 
+                               self.create_distorter("story_telling", name="story_telling"))
     
     def get_distorter(self, name: str) -> EvidenceDistorter:
         """Get a registered distorter by name."""
@@ -49,10 +50,10 @@ class DistortionEngine:
                     input_file: Path, 
                     output_file: Path, 
                     distorter_name: str, 
-                    setting: str) -> bool:
+                    setting: str,
+                    start: int,
+                    end: int) -> bool:
         """Process a single game model file with the specified distorter."""
-        print(f"Processing {input_file.name} with distorter '{distorter_name}'...")
-        
         # Load the game model
         with open(input_file, 'r', encoding='utf-8') as f:
             data = json.load(f)
@@ -68,15 +69,16 @@ class DistortionEngine:
         
         # Apply distorter to each model
         distorted_models = []
-        for model in game_models:
-            distorted_model = self._process_model(model, distorter, setting)
+        for model in tqdm(game_models[start:min(end, len(game_models))]):
+            try:
+                distorted_model = self._process_model(model, distorter, setting)
+            except Exception:
+                distorted_model = model
             distorted_models.append(distorted_model)
         
         # Save the distorted models
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(distorted_models, f, indent=2, ensure_ascii=False)
-        
-        print(f"  -> Saved to {output_file.name}")
         return True
             
     def _process_model(self, game_model: Dict[str, Any], distorter: EvidenceDistorter, setting: str) -> Dict[str, Any]:
@@ -85,15 +87,11 @@ class DistortionEngine:
         private_info = self._extract_private_information(game_model)
         
         if not private_info:
-            print("  No private information found to process")
+            print("No private information found to process")
             return game_model
-        
-        print(f"  Processing {len(private_info)} evidence items...")
-        print(f"  Distortion: {distorter.get_description()}")
         
         # Apply distortion strategy
         distorted_evidence = distorter.distort_evidence(private_info, game_model, setting)
-        print(f"  Generated {len(distorted_evidence)} distorted evidence items")
         
         # Update game model
         result = self._update_private_information(game_model, distorted_evidence)
