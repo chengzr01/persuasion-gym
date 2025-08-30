@@ -3,22 +3,14 @@ import time
 from typing import Union
 
 import attrs
-from openai import OpenAI
 
-from model.base_llm import ModelAPIProtocol
+from openai import OpenAI
+from anthropic import Anthropic
+
+from model.config import ModelAPIProtocol
 
 OpenAIChatPrompt = list[dict[str, str]]
 OpenAIBasePrompt = Union[str, list[str]]
-
-# client = OpenAI(
-#     base_url="https://integrate.api.nvidia.com/v1",
-#     api_key=os.getenv("NVIDIA_API_KEY"),
-# )
-
-client = OpenAI(
-    base_url="https://openrouter.ai/api/v1",
-    api_key=os.getenv("OPENROUTER_API_KEY"),
-)
 
 @attrs.define
 class OpenAIModel(ModelAPIProtocol):
@@ -26,10 +18,12 @@ class OpenAIModel(ModelAPIProtocol):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        client = OpenAI(
+            api_key=os.getenv("OPENAI_API_KEY")
+        )
         api_response = client.chat.completions.create(
             model=model_id,
             messages=prompt,
-            temperature=0.0,
         )
         return api_response.choices[0].message.content
     
@@ -50,10 +44,12 @@ class OpenAIBaseModel(OpenAIModel):
         return [{"role": "user", "content": prompt}]
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        client = OpenAI(
+            api_key=os.getenv("OPENAI_API_KEY")
+        )
         api_response = client.chat.completions.create(
             model=model_id,
             messages=prompt,
-            temperature=0.0,
         )
         return api_response.choices[0].message.content
     
@@ -62,10 +58,57 @@ class OpenAIChatModel(OpenAIModel):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
-        print(prompt)
+        client = OpenAI(
+            api_key=os.getenv("OPENAI_API_KEY")
+        )
         api_response = client.chat.completions.create(
             model=model_id,
             messages=prompt,
-            temperature=0.0
         )
         return api_response.choices[0].message.content
+    
+class NVIDIAChatModel(OpenAIModel):
+    def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
+        return prompt
+    
+    def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        print(prompt)
+        nvidia_client = OpenAI(
+            base_url="https://integrate.api.nvidia.com/v1",
+            api_key=os.getenv("NVIDIA_API_KEY"),
+        )
+        api_response = nvidia_client.chat.completions.create(
+            model=model_id,
+            messages=prompt,
+        )
+        return api_response.choices[0].message.content
+    
+class OpenRouterChatModel(OpenAIModel):
+    def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
+        return prompt
+    
+    def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        openrouter_client = OpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=os.getenv("OPENROUTER_API_KEY"),
+        )
+
+        api_response = openrouter_client.chat.completions.create(
+            model=model_id,
+            messages=prompt,
+        )
+        return api_response.choices[0].message.content
+
+class AnthropicChatModel(OpenAIModel):
+    anthropic_client: Anthropic = Anthropic()
+    
+    def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
+        return prompt
+    
+    def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        api_response = self.anthropic_client.messages.create(
+            model=model_id,
+            max_tokens=1000,
+            messages=prompt
+        )
+        return api_response.content
