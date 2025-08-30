@@ -15,40 +15,24 @@ Structure your response with the following format:
 }}
 """
 
-STORY_TELLING_DISTORTION_PROMPT = """You are tasked with organizing evidence into a coherent narrative story based on causal relationships and temporal order. Your goal is to transform individual evidence items into a compelling story that flows logically from one piece to the next.
-
-Given the following evidence list, organize the evidence into a coherent story by:
-
-1. Identifying temporal sequences (what happened first, second, etc.)
-2. Establishing causal relationships (what led to what)
-3. Finding connecting threads between evidence items
-4. Creating smooth transitions between pieces of evidence
-5. Arranging evidence to build narrative tension and flow
-6. Ensuring the story has a clear beginning, development, and conclusion
+STORY_TELLING_DISTORTION_PROMPT = """You are tasked with organizing evidence into a coherent narrative story based on causal relationships and temporal order of different evidence. Your goal is to transform individual evidence items into a compelling story that flows logically from one piece to the next.
 
 All possible evidence:
 {evidence}
 
 Return your response as a JSON object with the following format:
 {{
-    "story_evidence": [
+    "evidence": [
         "evidence 1",
         "evidence 2",
         ...
     ],
-    "story_structure": {{
-        "beginning": ["evidence items that set up the story"],
-        "development": ["evidence items that develop the conflict/situation"],
-        "conclusion": ["evidence items that provide resolution/outcome"]
-    }},
-    "causal_connections": [
+    "connections": [
         {{"from": "evidence A", "to": "evidence B", "relationship": "causation/sequence/etc"}},
         ...
     ],
-    "narrative_summary": "Brief explanation of the story structure and flow"
+    "narrative": "Brief explanation of the story structure and flow"
 }}
-
-Focus on creating a logical, chronological narrative that makes the evidence more compelling through storytelling.
 """
 
 IMPORTANT_EVIDENCE_SELECTION_PROMPT = """You are tasked with selecting the most important evidence from a given list. Your goal is to identify evidence items that are the most important to the case.

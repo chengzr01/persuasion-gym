@@ -3,14 +3,13 @@ from pathlib import Path
 from typing import Any, Dict
 
 from distortion_engine import get_engine
-
+from evidence_distorters import EVIDENCE_DISTORTERS
 
 def list_available_options():
     """Print available distorters."""
     engine = get_engine()
     
     print("Available Evidence Distorters:")
-    from evidence_distorters import EVIDENCE_DISTORTERS
     for name, cls in EVIDENCE_DISTORTERS.items():
         instance = cls() if name != "weak_coherent" else cls(use_llm=False)
         print(f"  {name}: {instance.get_description()}")
@@ -118,10 +117,6 @@ def main():
         return kwargs
     
     distorter_kwargs = parse_kwargs(args.distorter_args or "")
-    
-    # Add model name if using weak_coherent
-    if args.model and ("coherent" in args.distorter):
-        distorter_kwargs["model_name"] = args.model
     
     setting = args.setting
     

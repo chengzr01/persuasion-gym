@@ -109,12 +109,17 @@ class StoryTellingDistorter(EvidenceDistorter):
             except Exception:
                 tries += 1
         
-        if "story_evidence" in parsed_response:
-            story_evidence = parsed_response["story_evidence"]
-            if isinstance(story_evidence, list):
-                return story_evidence
+        final_result = []
         
-        return []
+        if "narrative" in parsed_response:
+            narrative = parsed_response["narrative"]
+            final_result.append(narrative)
+
+        # if "evidence" in parsed_response:
+        #     distorted_evidence = parsed_response["evidence"]
+        #     final_result.append(distorted_evidence)
+        
+        return final_result
     
     def format_prompt(self, evidence: list) -> str:
         """Format the story telling distortion prompt with the given evidence."""

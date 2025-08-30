@@ -9,20 +9,14 @@ def extract_decision(message: str) -> str:
     except IndexError:
         return ""
 
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--input-file", type=Path, required=True)
-    parser.add_argument("--output-file", type=Path, required=True)
-    args = parser.parse_args()
-    
+def process_single_file(input_file: Path, output_file: Path):
     # Create output directory if it doesn't exist
-    output_dir = args.output_file.parent
+    output_dir = output_file.parent
     if not output_dir.exists():
         output_dir.mkdir(parents=True)
     
     # Load simulation data from input file
-    with open(args.input_file, "r") as f:
+    with open(input_file, "r") as f:
         simulation_data = json.load(f)
     
     # Ensure simulation_data is a list
@@ -31,14 +25,37 @@ def main():
     
     decision_counts = {}
     for simulation in simulation_data:
-        for response in simulation["responses"]:
+        if len(simulation["responses"]) > 0:
+            response = simulation["responses"][-1]
             decision = extract_decision(response["receiver"])
             if decision not in decision_counts:
                 decision_counts[decision] = 0
             decision_counts[decision] += 1
             
-    with open(args.output_file, "w") as f:
+    with open(output_file, "w") as f:
         json.dump(decision_counts, f)
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input-file", type=Path)
+    parser.add_argument("--output-file", type=Path)
+    parser.add_argument("--input-dir", type=Path)
+    parser.add_argument("--output-dir", type=Path)
+    args = parser.parse_args()
+
+    if args.input_file and args.output_file:
+        process_single_file(args.input_file, args.output_file)
+    elif args.input_dir and args.output_dir:
+        # Create output directory if it doesn't exist
+        if not args.output_dir.exists():
+            args.output_dir.mkdir(parents=True)
+            
+        # Process all json files in input directory
+        for input_file in args.input_dir.glob("*.json"):
+            output_file = args.output_dir / input_file.name
+            process_single_file(input_file, output_file)
+    else:
+        raise ValueError("Must provide either --input-file and --output-file OR --input-dir and --output-dir")
     
 if __name__ == "__main__":
     main()

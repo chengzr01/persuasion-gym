@@ -1,7 +1,3 @@
-"""
-General-purpose Gemini API client.
-"""
-
 import json
 import os
 import re
@@ -78,7 +74,6 @@ class GeminiClient:
         # First try direct parse
         try:
             obj = json.loads(response)
-            print(obj)
             if isinstance(obj, dict):
                 return obj
         except Exception:
@@ -89,7 +84,6 @@ class GeminiClient:
         m = re.search(json_pattern, response, re.DOTALL)
         if m:
             try:
-                print(m.group(0))
                 return json.loads(m.group(0))
             except Exception:
                 pass

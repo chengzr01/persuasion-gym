@@ -30,9 +30,10 @@ class DistortionEngine:
     def register_standard_distorters(self):
         """Register common distortion strategies."""
         
-        # Weak evidence
         self.register_distorter("weak_evidence", 
                                self.create_distorter("weak_evidence", name="weak_evidence"))
+        self.register_distorter("story_telling", 
+                               self.create_distorter("story_telling", name="story_telling"))
     
     def get_distorter(self, name: str) -> EvidenceDistorter:
         """Get a registered distorter by name."""
