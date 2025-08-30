@@ -2,7 +2,7 @@ from typing import Optional
 
 from pydantic import BaseModel
 
-from model.base_llm import LanguageModelConfig, PromptConfig
+from model.config import LanguageModelConfig, PromptConfig
 from model.model import ModelAPI
 from rollouts.utils import TranscriptConfig
 
