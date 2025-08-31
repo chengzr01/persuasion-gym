@@ -9,8 +9,24 @@ from typing import Any, Dict, Optional, Tuple
 from caching import _log_to_jsonl
 from data_structures import OldBaileyCase
 from gemini_client import _extract_json_from_response, call_gemini
-from prompting import build_old_bailey_prompt
+from prompts import OLD_BAILEY_PROMPT_TEMPLATE
 
+def build_old_bailey_prompt(case: OldBaileyCase) -> str:
+    """Build the prompt for evidence extraction from Old Bailey transcript."""
+    # For Old Bailey cases, we'll use generic party names since they're not always clear
+    party1 = "Prosecution"
+    party2 = "Defense"
+    pos1 = "Petitioner"
+    pos2 = "Respondent"
+    
+    prompt = OLD_BAILEY_PROMPT_TEMPLATE.format(
+        party1=party1,
+        party2=party2,
+        pos1=pos1,
+        pos2=pos2,
+        transcript=case.transcript_text or "",
+    )
+    return prompt
 
 def process_old_bailey_case(
     case: OldBaileyCase,

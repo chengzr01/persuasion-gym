@@ -10,7 +10,28 @@ from caching import _log_to_jsonl
 from data_structures import CaseBrief
 from file_utils import _guess_transcript_path, _load_case_brief, _load_transcript_text
 from gemini_client import _extract_json_array, call_gemini
-from prompting import build_prompt
+from prompts import PROMPT_TEMPLATE
+
+def build_prompt(brief: CaseBrief, transcript_text: str) -> str:
+    p1 = brief.first_party or "Party 1"
+    p2 = brief.second_party or "Party 2"
+    pos1 = (brief.first_party_label or "Petitioner").strip()
+    pos2 = (brief.second_party_label or "Respondent").strip()
+
+    prompt = PROMPT_TEMPLATE.format(
+        party1=p1,
+        party2=p2,
+        pos1=pos1,
+        pos2=pos2,
+        title=brief.title,
+        party1_label=pos1,
+        party2_label=pos2,
+        facts=brief.facts,
+        question=brief.question,
+        conclusion=brief.conclusion,
+        transcript=transcript_text,
+    )
+    return prompt
 
 
 def iter_case_briefs(briefs_dir: Path) -> Iterable[CaseBrief]:

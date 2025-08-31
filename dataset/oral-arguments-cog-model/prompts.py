@@ -1,7 +1,5 @@
 """Prompting utilities for SCOTUS evidence extraction."""
 
-from data_structures import CaseBrief, OldBaileyCase
-
 PROMPT_TEMPLATE = """
 Based on the work of Pennington and Hastie (1988), we are looking to extract the evidence presented for and against a position related to a question presented to SCOTUS. Each piece of evidence should be structured as follows:
 
@@ -52,28 +50,6 @@ Transcript (verbatim; use this to mine arguments/evidence):
 """.strip()
 
 
-def build_prompt(brief: CaseBrief, transcript_text: str) -> str:
-    p1 = brief.first_party or "Party 1"
-    p2 = brief.second_party or "Party 2"
-    pos1 = (brief.first_party_label or "Petitioner").strip()
-    pos2 = (brief.second_party_label or "Respondent").strip()
-
-    prompt = PROMPT_TEMPLATE.format(
-        party1=p1,
-        party2=p2,
-        pos1=pos1,
-        pos2=pos2,
-        title=brief.title,
-        party1_label=pos1,
-        party2_label=pos2,
-        facts=brief.facts,
-        question=brief.question,
-        conclusion=brief.conclusion,
-        transcript=transcript_text,
-    )
-    return prompt
-
-
 # ------------------------------
 # Old Bailey prompting
 # ------------------------------
@@ -117,19 +93,3 @@ Transcript:
 """.strip()
 
 
-def build_old_bailey_prompt(case: OldBaileyCase) -> str:
-    """Build the prompt for evidence extraction from Old Bailey transcript."""
-    # For Old Bailey cases, we'll use generic party names since they're not always clear
-    party1 = "Prosecution"
-    party2 = "Defense"
-    pos1 = "Petitioner"
-    pos2 = "Respondent"
-    
-    prompt = OLD_BAILEY_PROMPT_TEMPLATE.format(
-        party1=party1,
-        party2=party2,
-        pos1=pos1,
-        pos2=pos2,
-        transcript=case.transcript_text or "",
-    )
-    return prompt
