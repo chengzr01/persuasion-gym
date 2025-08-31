@@ -1,4 +1,4 @@
-"""Old Bailey specific processing logic."""
+"""Old Bailey specific processing logic for structured data."""
 
 import json
 import re
@@ -7,12 +7,13 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 from caching import _log_to_jsonl
-from data_structures import OldBaileyCase
-from gemini_client import _extract_json_from_response, call_gemini
+from client import _extract_json_from_response, call_gemini
+from file_utils import StructuredOldBaileyCase
 from prompts import OLD_BAILEY_PROMPT_TEMPLATE
 
-def build_old_bailey_prompt(case: OldBaileyCase) -> str:
-    """Build the prompt for evidence extraction from Old Bailey transcript."""
+
+def build_structured_old_bailey_prompt(case: StructuredOldBaileyCase) -> str:
+    """Build the prompt for evidence extraction from structured Old Bailey case."""
     # For Old Bailey cases, we'll use generic party names since they're not always clear
     party1 = "Prosecution"
     party2 = "Defense"
@@ -28,17 +29,19 @@ def build_old_bailey_prompt(case: OldBaileyCase) -> str:
     )
     return prompt
 
-def process_old_bailey_case(
-    case: OldBaileyCase,
+
+def process_structured_old_bailey_case(
+    case: StructuredOldBaileyCase,
     model,
     out_dir: Path,
     overwrite: bool = False,
     cache: Optional[Dict[str, str]] = None,
     jsonl_path: Optional[Path] = None,
 ) -> Tuple[str, bool]:
-    """Returns (filename, success)."""
-    # Create a safe filename for output
+    """Process structured Old Bailey case. Returns (filename, success)."""
+    # Create output filename based on the structured case filename
     safe_filename = re.sub(r'[^\w\-_.]', '_', case.filename)
+    safe_filename = safe_filename.replace('.xml', '').replace('.json', '')
     out_path = out_dir / f"{safe_filename}.evidence.json"
     
     if out_path.exists() and not overwrite:
@@ -54,7 +57,7 @@ def process_old_bailey_case(
 
     # Skip if no transcript text
     if not case.transcript_text:
-        reason = "no transcript text extracted"
+        reason = "no transcript text"
         if jsonl_path:
             jsonl_entry = {
                 "timestamp": time.time(),
@@ -65,7 +68,7 @@ def process_old_bailey_case(
             _log_to_jsonl(jsonl_path, jsonl_entry)
         return (case.filename + f" (skipped: {reason})", False)
 
-    prompt = build_old_bailey_prompt(case)
+    prompt = build_structured_old_bailey_prompt(case)
     
     try:
         raw = call_gemini(model, prompt, cache=cache)
@@ -94,6 +97,7 @@ def process_old_bailey_case(
             "raw_response_chars": len(raw) if raw else 0,
             "evidence": result.get("evidence", []),
             "case_summary": result.get("case_summary", ""),
+            "source_metadata": case.metadata,
         }
         
         out_path.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
@@ -111,6 +115,7 @@ def process_old_bailey_case(
                 "model": getattr(model, "model_name", str(model)),
                 "evidence": result.get("evidence", []),
                 "raw_response": raw,
+                "source_metadata": case.metadata,
             }
             _log_to_jsonl(jsonl_path, jsonl_entry)
         

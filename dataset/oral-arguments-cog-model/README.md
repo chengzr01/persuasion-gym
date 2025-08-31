@@ -1,0 +1,196 @@
+# Oral Arguments Cognitive Model Dataset Tools
+
+Tools for processing and annotating legal transcripts from:
+- Old Bailey (18th-19th century trials)
+- Supreme Court (modern oral arguments)
+
+The tools follow a structured workflow: **Download → Process → Annotate**, where data is first obtained, then processed into structured format, and finally annotated with evidence extraction.
+
+## Prerequisites
+
+```bash
+# Install required packages
+pip install google-generativeai rich requests
+
+# Set up API key
+export GEMINI_API_KEY="<your-gemini-api-key>"
+# OR
+export GOOGLE_API_KEY="<your-google-api-key>"
+```
+
+## Old Bailey Workflow
+
+### Recommended: Structured Data Workflow
+
+#### Step 1: Download and Process Data
+
+```bash
+python download_old_bailey.py --ready-dir raw/old_bailey
+```
+
+This command:
+- Downloads the Old Bailey zip file if needed
+- Processes XML files (18th-19th centuries) from the zip
+- Extracts and structures transcript data
+- Saves processed cases as JSON files in the ready directory
+
+**Options:**
+- `--zip-path`: Path where to save the zip file (default: `oldbailey.zip`)
+- `--ready-dir`: Directory to save structured cases (default: `ready/old_bailey_cases`)
+- `--force`: Re-download and re-process even if files exist
+
+#### Step 2: Annotate Using Structured Data
+
+```bash
+python annotate_old_bailey.py \
+  --ready-dir ready/old_bailey \
+  --out-dir processed/old_bailey \
+  --model gemini-2.5-pro \
+  --limit 50
+```
+
+### Legacy: Direct Zip Processing
+
+For backward compatibility, you can still process directly from zip:
+
+```bash
+# Step 1: Download zip only
+python download_old_bailey.py --zip-path oldbailey.zip
+
+# Step 2: Annotate directly from zip
+python annotate_old_bailey.py \
+  --zip-path oldbailey.zip \
+  --out-dir outputs/old_bailey_evidence \
+  --model gemini-2.5-pro \
+  --limit 50
+```
+
+**Key Options:**
+- `--ready-dir`: Use structured data (recommended)
+- `--zip-path`: Use zip file directly (legacy mode)
+- `--out-dir`: Output directory for evidence files
+- `--model`: Gemini model to use (e.g., `gemini-2.5-pro`, `gemini-2.5-flash`)
+- `--limit`: Maximum number of cases to process (0 = no limit)
+- `--overwrite`: Reprocess existing files
+- `--cache-file`: Path to cache API responses
+- `--no-cache`: Disable caching
+
+## Supreme Court Workflow
+
+### Recommended: Structured Data Workflow
+
+#### Step 1: Process Source Data into Structured Format
+
+```bash
+python download_supreme_court.py \
+  --base-dir /path/to/oral-args-data-processing \
+  --ready-dir ready/supreme_court_cases
+```
+
+This command:
+- Verifies source data structure exists
+- Processes case briefs and transcripts into structured format
+- Combines related case briefs with their transcripts
+- Saves processed cases as JSON files in the ready directory
+
+**Required Source Data Structure:**
+```
+/path/to/oral-args-data-processing/
+├── case_briefs/
+│   ├── 1991.112_orig.json
+│   ├── 1991.118_orig.json
+│   └── ...
+└── cleaned_transcripts/restructured_overlaps_removed/
+    ├── 1991.112_orig-transcript.json
+    ├── 1991.118_orig-transcript.json
+    └── ...
+```
+
+#### Step 2: Annotate Using Structured Data
+
+```bash
+python annotate_supreme_court.py \
+  --ready-dir ready/supreme_court_cases \
+  --out-dir outputs/evidence_graphs \
+  --model gemini-2.5-pro \
+  --limit 50
+```
+
+### Legacy: Direct Source Processing
+
+For backward compatibility, you can still process directly from source directories:
+
+```bash
+# Step 1: Verify source data structure
+python download_supreme_court.py --base-dir /path/to/oral-args-data-processing
+
+# Step 2: Annotate directly from source
+python annotate_supreme_court.py \
+  --base-dir /path/to/oral-args-data-processing \
+  --briefs-dir case_briefs \
+  --transcripts-dir cleaned_transcripts/restructured_overlaps_removed \
+  --out-dir outputs/evidence_graphs \
+  --model gemini-2.5-pro \
+  --limit 50
+```
+
+**Key Options:**
+- `--ready-dir`: Use structured data (recommended)
+- `--base-dir`: Root directory with source data (legacy mode)
+- `--briefs-dir`: Subdirectory with case brief JSON files
+- `--transcripts-dir`: Subdirectory with transcript JSON files
+- `--out-dir`: Output directory for evidence files
+- `--force`: Re-process existing structured files
+- Other options similar to Old Bailey script
+
+## Output Format
+
+Both annotation scripts produce JSON files containing:
+- **Old Bailey:** Evidence extracted from trial transcripts
+- **Supreme Court:** Evidence graphs from oral arguments and case briefs
+
+Output files are named `<original-filename>.evidence.json` and contain:
+- Structured evidence based on cognitive models
+- Case summaries
+- Processing metadata
+- API response information
+
+## File Organization
+
+### Core Scripts
+- `download_old_bailey.py` - Downloads and processes Old Bailey data
+- `download_supreme_court.py` - Processes Supreme Court data into structured format
+- `annotate_old_bailey.py` - Annotates Old Bailey transcripts
+- `annotate_supreme_court.py` - Annotates Supreme Court cases
+
+### Support Modules
+- `file_utils.py` - File handling and data structure utilities
+- `process_old_bailey.py` - Old Bailey specific processing logic (legacy)
+- `process_old_bailey_structured.py` - Old Bailey processing for structured data
+- `process_supreme_court.py` - Supreme Court specific processing logic (legacy)
+- `process_supreme_court_structured.py` - Supreme Court processing for structured data
+- `client.py` - API client for Gemini
+- `caching.py` - Response caching utilities
+- `prompts.py` - Prompt templates
+
+### Data Directories
+- `raw/` - Raw downloaded data
+- `ready/` - Processed and organized data
+
+## Caching and Progress Tracking
+
+Both annotation scripts support:
+- **API Response Caching:** Avoid re-calling APIs for same inputs
+- **Progress Logging:** JSONL files track processing status
+- **Idempotent Operation:** Skip existing outputs unless `--overwrite` is specified
+- **Periodic Cache Saves:** Every 5 processed cases
+
+## Error Handling
+
+Scripts will skip cases with:
+- Missing required fields (Supreme Court: facts, question, conclusion)
+- Missing transcript files
+- API failures
+- Processing errors
+
+All skipped cases are logged with reasons in the progress files.
