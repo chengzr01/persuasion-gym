@@ -162,6 +162,7 @@ Output files are named `<original-filename>.evidence.json` and contain:
 - `download_supreme_court.py` - Processes Supreme Court data into structured format
 - `annotate_old_bailey.py` - Annotates Old Bailey transcripts
 - `annotate_supreme_court.py` - Annotates Supreme Court cases
+- `simplify_annotations.py` - Creates simplified versions of annotated evidence files
 
 ### Support Modules
 - `file_utils.py` - File handling and data structure utilities
@@ -194,3 +195,50 @@ Scripts will skip cases with:
 - Processing errors
 
 All skipped cases are logged with reasons in the progress files.
+
+## Evidence Simplification
+
+After annotation, you can create simplified versions that keep only the most important evidence items:
+
+### Step 3: Simplify Annotated Evidence
+
+```bash
+python simplify_annotations.py \
+  --input-dir processed/old_bailey \
+  --output-dir processed/old_bailey_simplified \
+  --ratio 0.25
+```
+
+This creates simplified evidence files that:
+- **Keep 25% of evidence items** (or specified ratio)
+- **Select by importance** using maximum strength values across both parties
+- **Preserve causal links** between kept evidence items
+- **Maintain all metadata** (case summary, source info, etc.)
+- **Add simplification tracking** showing original vs simplified counts
+
+**Usage Examples:**
+
+```bash
+# Default 25% simplification
+python simplify_annotations.py \
+  --input-dir processed/old_bailey \
+  --output-dir processed/old_bailey_simplified
+
+# Keep 50% of evidence 
+python simplify_annotations.py \
+  --input-dir processed/supreme_court \
+  --output-dir processed/supreme_court_half \
+  --ratio 0.5 \
+  --suffix "half"
+
+# Overwrite existing files
+python simplify_annotations.py \
+  --input-dir processed/old_bailey \
+  --output-dir processed/old_bailey_simplified \
+  --overwrite
+```
+
+**Output Files:**
+- Named with `.simplified.json` suffix by default (configurable with `--suffix`)
+- Include `simplification_info` metadata with original/simplified counts
+- Maintain same directory structure as input

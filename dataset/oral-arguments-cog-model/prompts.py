@@ -93,3 +93,37 @@ Transcript:
 """.strip()
 
 
+# ------------------------------
+# Evidence Simplification prompting
+# ------------------------------
+
+EVIDENCE_SIMPLIFICATION_PROMPT_TEMPLATE = """
+You are tasked with simplifying a set of legal evidence by selecting only the most important items that capture the key arguments while maintaining the logical structure and causal relationships.
+
+Given a full set of evidence items from a legal case, select approximately {target_count} of the most important items (around {target_ratio:.1%} of the total) that:
+
+1. **Preserve the core narrative** - Keep evidence that forms the backbone of each party's argument
+2. **Maintain strength diversity** - Include both strong pro and strong contra evidence 
+3. **Preserve causal chains** - Prioritize evidence with important causal relationships
+4. **Cover key themes** - Ensure major topics/arguments are represented
+
+Selection Criteria (in order of priority):
+- **High strength values** (>0.7) for either party are most important
+- **Central evidence** that other items link to causally  
+- **Diverse perspectives** - don't eliminate all evidence favoring one side
+- **Unique information** that isn't redundant with other selected items
+
+Original Evidence ({original_count} items):
+{evidence_list}
+
+CRITICAL: Return ONLY a JSON array containing the selected evidence items. You MUST preserve the EXACT structure and field names from the original evidence. Do NOT change any field names or structure. Only copy the selected items exactly as they appear above.
+
+For causal_link arrays, update them to only reference evidence IDs that are included in your selection. If a causal link references evidence not in your selection, remove that link.
+
+Return exactly this format (copy the exact structure from above):
+[
+  // Copy selected evidence items exactly as they appear above, preserving all field names and structure
+]
+""".strip()
+
+
