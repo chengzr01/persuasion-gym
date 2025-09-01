@@ -78,9 +78,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--model", default="gemini-2.5-pro", help="Gemini model name (e.g., gemini-2.5-pro, gemini-2.5-flash)")
     ap.add_argument("--limit", type=int, default=0, help="Max number of cases to process (0 = no limit)")
     ap.add_argument("--overwrite", action="store_true", help="Recompute even if output exists")
-    ap.add_argument("--cache-file", type=Path, default=Path("gemini_cache.json"), help="Path to cache file for API responses")
+    ap.add_argument("--cache-file", type=Path, default=Path("cache/gemini_cache.json"), help="Path to cache file for API responses")
     ap.add_argument("--no-cache", action="store_true", help="Disable caching")
-    ap.add_argument("--progress-log", type=Path, default=Path("processing_progress.jsonl"), help="Path to JSONL file for logging progress")
+    ap.add_argument("--progress-log", type=Path, default=Path("cache/processing_progress.jsonl"), help="Path to JSONL file for logging progress")
 
     args = ap.parse_args(argv)
 

@@ -80,11 +80,11 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="Max number of cases to process (0 = no limit)")
     ap.add_argument("--overwrite", action="store_true", 
                    help="Recompute even if output exists")
-    ap.add_argument("--cache-file", type=Path, default=Path("log/old_bailey_cache.json"), 
+    ap.add_argument("--cache-file", type=Path, default=Path("cache/old_bailey_cache.json"), 
                    help="Path to cache file for API responses")
     ap.add_argument("--no-cache", action="store_true", 
                    help="Disable caching")
-    ap.add_argument("--progress-log", type=Path, default=Path("log/old_bailey_progress.jsonl"), 
+    ap.add_argument("--progress-log", type=Path, default=Path("cache/old_bailey_progress.jsonl"), 
                    help="Path to JSONL file for logging progress")
 
     args = ap.parse_args(argv)

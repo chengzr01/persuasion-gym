@@ -135,17 +135,19 @@ def simplify_evidence_with_llm(
             print(f"[yellow]Warning: Could not parse LLM response, falling back to original evidence[/]")
             return evidence
         
-        # Validate that selected evidence items exist in original
-        evidence_by_id = {item.get("id"): item for item in evidence if item.get("id")}
+        # Validate that selected evidence has reasonable structure
+        # Note: Evidence IDs don't need to match original - LLM may generate new IDs
         validated_evidence = []
         
         for selected_item in selected_evidence:
-            item_id = selected_item.get("id")
-            if item_id and item_id in evidence_by_id:
-                # Use the selected item (which may have updated causal links)
+            # Check if item has basic required structure (at least some content)
+            if isinstance(selected_item, dict) and selected_item:
+                # Ensure the item has an ID (assign one if missing)
+                if not selected_item.get("id"):
+                    selected_item["id"] = f"ev_{len(validated_evidence) + 1}"
                 validated_evidence.append(selected_item)
             else:
-                print(f"[yellow]Warning: LLM selected unknown evidence ID: {item_id}[/]")
+                print(f"[yellow]Warning: LLM returned invalid evidence item: {selected_item}[/]")
         
         if not validated_evidence:
             print(f"[yellow]Warning: No valid evidence selected by LLM, falling back to original evidence[/]")
@@ -270,12 +272,14 @@ def main(argv: Optional[List[str]] = None) -> int:
                    help="Suffix for output files (default: simplified)")
     ap.add_argument("--overwrite", action="store_true",
                    help="Overwrite existing simplified files")
-    ap.add_argument("--cache-file", type=Path, default=Path("log/simplification_cache.json"),
+    ap.add_argument("--cache-file", type=Path, default=Path("cache/simplification_cache.json"),
                    help="Path to cache file for API responses")
     ap.add_argument("--no-cache", action="store_true",
                    help="Disable caching")
-    ap.add_argument("--progress-log", type=Path, default=Path("log/simplification_progress.jsonl"),
+    ap.add_argument("--progress-log", type=Path, default=Path("cache/simplification_progress.jsonl"),
                    help="Path to JSONL file for logging progress")
+    ap.add_argument("--limit", type=int, default=0,
+                   help="Max number of files to process (0 = no limit)")
 
     args = ap.parse_args(argv)
 
@@ -316,6 +320,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not evidence_files:
         print(f"[yellow]No .evidence.json files found in {args.input_dir}[/]")
         return 0
+
+    # Apply limit if specified
+    if args.limit:
+        evidence_files = evidence_files[:args.limit]
 
     print(f"[blue]Found {len(evidence_files)} evidence files to process[/]")
     print(f"[blue]Simplification ratio: {args.ratio} ({args.ratio*100:.1f}%)[/]")

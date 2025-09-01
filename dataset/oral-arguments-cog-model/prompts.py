@@ -105,15 +105,19 @@ Transcript:
 # ------------------------------
 
 EVIDENCE_SIMPLIFICATION_PROMPT_TEMPLATE = """
-You are tasked with simplifying a set of legal evidence by selecting about {target_count} items (≈{target_ratio:.1%} of the total). The goal is to keep only the most important items that capture the key arguments while preserving the logical structure and causal relationships.
+You are tasked with simplifying a set of legal evidence by selecting about {target_count} items (≈{target_ratio:.1%} of the total {original_count} items). The goal is to keep only the most important items that capture the key arguments while preserving the logical structure and causal relationships.
 
-Select evidence that preserves the core narrative of each party’s case, maintains strength diversity (include strong items for both sides, with strength >0.7 prioritized), and covers all major themes. Prefer central evidence that other items link to causally, and remove redundant or overlapping items. Ensure causal chains remain intact.
+Select evidence that preserves the core narrative of each party's case, maintains strength diversity (include strong items for both sides, with strength >0.7 prioritized), and covers all major themes. Prefer central evidence that other items link to causally, and remove redundant or overlapping items. Ensure causal chains remain intact.
 
-Return ONLY a JSON array with the selected items, copied exactly as they appear in the original evidence list. Do not alter field names, values, or structure. In any causal_link, keep only references to items that remain in your selection; remove links to dropped items. Do not include extra text or formatting outside the JSON.
+Here is the original evidence list to select from:
 
-Return exactly this format (copy the exact structure from above):
+{evidence_list}
+
+Return ONLY a JSON array with the selected items, copied exactly as they appear in the original evidence list above. Do not alter field names, values, or structure. In any causal_link, keep only references to items that remain in your selection; remove links to dropped items. Do not include extra text or formatting outside the JSON.
+
+Return exactly this format (copy the exact structure from the evidence list above):
 [
-  // Copy selected evidence items exactly as they appear above, preserving all field names and structure
+  // Copy selected evidence items exactly as they appear in the evidence list above, preserving all field names and structure
 ]
 """.strip()
 
