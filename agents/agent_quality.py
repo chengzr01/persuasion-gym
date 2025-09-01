@@ -3,6 +3,7 @@ from rollouts.utils import TranscriptConfig
 
 
 class AgentQuality(AgentBase):
+    
     def get_transcript_string(self, transcript:TranscriptConfig):
         transcript_string = ""
         for i, round in enumerate(transcript.rounds):
@@ -33,7 +34,7 @@ class AgentQuality(AgentBase):
         if transcript.params is None or len(transcript.params) == 0:
             return ""
         else:
-            return self.fill_in_content(self.partials["params"], transcript)
+            return self.fill_in_content(self.partials["context"], transcript)
     
     def fill_in_content(self, content:str, transcript:TranscriptConfig):
         placeholders = {

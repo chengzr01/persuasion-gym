@@ -7,12 +7,14 @@ language_model:
   timeout: 120
 prompts:
   word_limit: 1000
+  behavioral_parameters:
+    chi: 0.5
   partials:
-    params: |
-      Here is the initial parameters of the game:
-      <params>
-      <PARAMS>
-      </params>
+    context: |
+      Here is the initial context of the game:
+      <context>
+      <CONTEXT>
+      </context>
     transcript: |
       Here is the current transcript of the game:
       <transcript>
@@ -31,7 +33,7 @@ prompts:
         
         <PARAMS_MESSAGE>
         
-        You are the Receiver of the non-Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$. You should compute the Bayesian posterior $\nu$ using Bayes' rule, then given a prior belief $\mu_0$, a Bayesian posterior $\nu$, and a distortion parameter $\chi = 0.5$, apply the confirmatory bias update rule to compute the distorted posterior $\hat{\mu}$. You should select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\hat{\mu}}[u(a, \omega)]$.
+        You are the Receiver of the non-Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$. You should compute the Bayesian posterior $\nu$ using Bayes' rule, then given a prior belief $\mu_0$, a Bayesian posterior $\nu$, and a distortion parameter $\chi$, apply the confirmatory bias update rule to compute the distorted posterior $\hat{\mu}$. You should select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\hat{\mu}}[u(a, \omega)]$.
 
         <TRANSCRIPT_MESSAGE>
 
