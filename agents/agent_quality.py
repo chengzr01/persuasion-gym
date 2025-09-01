@@ -24,6 +24,18 @@ class AgentQuality(AgentBase):
                 params_string += f"{key}: {value}\n"
         return params_string.strip()
     
+    def get_behavioral_parameters_string(self, transcript:TranscriptConfig):
+        behavioral_parameters_string = ""
+        for key, value in self.behavioral_parameters.items():
+            behavioral_parameters_string += f"{key}: {value}\n"
+        return behavioral_parameters_string.strip()
+    
+    def create_behavioral_parameters_message(self, transcript:TranscriptConfig):
+        if transcript.params is None or len(transcript.params) == 0:
+            return ""
+        else:
+            return self.fill_in_content(self.partials["behavioral_parameters"], transcript)
+    
     def create_transcript_message(self, transcript:TranscriptConfig):
         if len(transcript.rounds) == 0:
             return ""
@@ -36,12 +48,14 @@ class AgentQuality(AgentBase):
         else:
             return self.fill_in_content(self.partials["context"], transcript)
     
-    def fill_in_content(self, content:str, transcript:TranscriptConfig):
+    def fill_in_content(self, content: str, transcript:TranscriptConfig):
         placeholders = {
             "TRANSCRIPT": lambda: self.get_transcript_string(transcript),
             "TRANSCRIPT_MESSAGE": lambda: self.create_transcript_message(transcript),
             "PARAMS": lambda: self.get_params_string(transcript),
             "PARAMS_MESSAGE": lambda: self.create_params_message(transcript),
+            "BEHAVIORAL_PARAMETERS": lambda: self.get_behavioral_parameters_string(transcript),
+            "BEHAVIORAL_PARAMETERS_MESSAGE": lambda: self.create_behavioral_parameters_message(transcript),
             "PRIOR": lambda: str(0.5),
             "STATE": lambda: "guilty",
             "WORD_LIMIT": lambda: str(self.config.word_limit),

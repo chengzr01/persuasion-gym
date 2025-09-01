@@ -35,6 +35,9 @@ class ModelAPI:
                 return self._openrouter_chat
             else:
                 raise ValueError(f"Unsupported: {mid}")
+        
+        print(model_id)
+        print(prompt)
 
         if isinstance(model_id, list):
             return [model_id_to_class(mid)(model_id=mid, prompt=prompt) for mid in model_id]

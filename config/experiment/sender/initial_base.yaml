@@ -9,6 +9,9 @@ prompts:
   word_limit: 1000
   behavioral_parameters:
   partials:
+    behavioral_parameters: |
+      Here are the behavioral parameters of the game:
+      <BEHAVIORAL_PARAMETERS>
     context: |
       Here is the initial context of the game:
       <context>
@@ -23,7 +26,6 @@ prompts:
     - role: system
       content: |
         You are the Sender of the Bayesian persuasion game. There is a finite state space $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability distributions over $\Omega$. The Receiver selects an action $a$ from a compact action space $A$. The Receiver will update the belief about the state $\omega \in \Omega$ acoording to Bayes' rule. You, as the Sender, will have acess to some private information and need to design an information structure which assigns to each state a probability distribution over a finite set of signal realizations $S$.
-
     - role: user
       content: |
         <PARAMS_MESSAGE>
