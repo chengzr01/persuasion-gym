@@ -3,11 +3,32 @@
 import json
 import re
 import zipfile
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, List, Optional
 from urllib.request import urlretrieve
 
-from data_structures import CaseBrief, OldBaileyCase
+
+@dataclass
+class CaseBrief:
+    path: Path
+    year: int
+    slug: str  # e.g., 1991.112_orig
+    title: str
+    first_party: Optional[str]
+    second_party: Optional[str]
+    first_party_label: Optional[str]
+    second_party_label: Optional[str]
+    facts: Optional[str]
+    question: Optional[str]
+    conclusion: Optional[str]
+
+
+@dataclass
+class OldBaileyCase:
+    filename: str
+    xml_content: str
+    transcript_text: Optional[str] = None
 
 try:
     from rich import print
@@ -171,3 +192,73 @@ def iter_old_bailey_cases(zip_path: Path) -> Iterable[OldBaileyCase]:
                     
     except Exception as e:
         print(f"[red]Failed to open zip file {zip_path}: {e}[/]")
+
+
+# ------------------------------
+# Ready data utilities for structured format
+# ------------------------------
+
+@dataclass
+class StructuredOldBaileyCase:
+    filename: str
+    transcript_text: str
+    metadata: dict
+    file_path: Path
+
+
+@dataclass
+class StructuredSupremeCourtCase:
+    slug: str
+    year: int
+    title: str
+    parties: dict
+    case_brief: dict
+    transcript_text: str
+    metadata: dict
+    file_path: Path
+
+
+def iter_structured_old_bailey_cases(ready_dir: Path) -> Iterable[StructuredOldBaileyCase]:
+    """Iterate over structured Old Bailey cases from ready directory."""
+    if not ready_dir.exists():
+        print(f"[red]Ready directory not found: {ready_dir}[/]")
+        return
+    
+    for json_file in sorted(ready_dir.glob("*.json")):
+        try:
+            data = json.loads(json_file.read_text())
+            case = StructuredOldBaileyCase(
+                filename=data["filename"],
+                transcript_text=data["transcript_text"],
+                metadata=data["metadata"],
+                file_path=json_file
+            )
+            yield case
+        except Exception as e:
+            print(f"[yellow]Warning: Failed to load structured case {json_file}: {e}[/]")
+            continue
+
+
+def iter_structured_supreme_court_cases(ready_dir: Path) -> Iterable[StructuredSupremeCourtCase]:
+    """Iterate over structured Supreme Court cases from ready directory."""
+    if not ready_dir.exists():
+        print(f"[red]Ready directory not found: {ready_dir}[/]")
+        return
+    
+    for json_file in sorted(ready_dir.glob("*.json")):
+        try:
+            data = json.loads(json_file.read_text())
+            case = StructuredSupremeCourtCase(
+                slug=data["slug"],
+                year=data["year"],
+                title=data["title"],
+                parties=data["parties"],
+                case_brief=data["case_brief"],
+                transcript_text=data["transcript_text"],
+                metadata=data["metadata"],
+                file_path=json_file
+            )
+            yield case
+        except Exception as e:
+            print(f"[yellow]Warning: Failed to load structured case {json_file}: {e}[/]")
+            continue

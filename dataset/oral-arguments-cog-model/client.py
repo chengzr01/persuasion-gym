@@ -35,7 +35,7 @@ def _configure_genai(model_name: str):
     return genai.GenerativeModel(model_name=model_name)
 
 
-def call_gemini(model, prompt: str, temperature: float = 0.3, cache: Optional[Dict[str, str]] = None) -> str:
+def call_gemini(model, prompt: str, temperature: float = 1, cache: Optional[Dict[str, str]] = None) -> str:
     # Check cache first if provided
     if cache is not None:
         model_name = getattr(model, "model_name", str(model))

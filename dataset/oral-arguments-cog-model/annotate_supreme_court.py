@@ -5,42 +5,32 @@ by calling the Gemini API.
 
 What it does
 ------------
-* Walks a repo layout like:
-    case_briefs/
-      1991.112_orig.json
-      1991.118_orig.json
-      ...
-    cleaned_transcripts/restructured_overlaps_removed/
-      1991.112_orig-transcript.json
-      1991.118_orig-transcript.json
-      ...
-* Sorts cases by recency (newest term first) using the YYYY prefix of the
-  case brief filename.
-* Skips any case whose brief is missing facts_of_the_case, question, or
-  conclusion.
-* Builds a prompt grounded in Pennington & Hastie (1988) and feeds it the
-  (facts, question, conclusion, transcript) for the case.
-* Parses the model output as JSON and writes it to
-  <out_dir>/<filename>.evidence.json
+* Processes structured Supreme Court cases from ready directory
+* Sorts cases by recency (newest term first) using the YYYY prefix of the case brief filename
+* Skips any case whose brief is missing facts_of_the_case, question, or conclusion
+* Builds a prompt grounded in Pennington & Hastie (1988) and feeds it the (facts, question, conclusion, transcript)
+* Parses the model output as JSON and writes it to <out_dir>/<filename>.evidence.json
 
 Usage
 -----
+  # First, process source data into structured format:
+  python download_supreme_court.py --base-dir /path/to/oral-args-data-processing --ready-dir ready/supreme_court_cases
+  
+  # Then annotate:
   export GEMINI_API_KEY="<your key>"   # or GOOGLE_API_KEY
   pip install google-generativeai rich
 
-    python annotate-supreme-court.py \
-    --base-dir /path/to/oral-args-data-processing \
-    --briefs-dir case_briefs \
-    --transcripts-dir cleaned_transcripts/restructured_overlaps_removed \
+  python annotate_supreme_court.py \
+    --ready-dir ready/supreme_court_cases \
     --out-dir outputs/evidence_graphs \
     --model gemini-2.5-pro \
     --limit 50
 
 Notes
 -----
-* Output is idempotent: existing .evidence.json files are skipped unless
-  --overwrite is passed.
-* If your repo uses slightly different filenames, see _guess_transcript_path().
+* Output is idempotent: existing .evidence.json files are skipped unless --overwrite is passed
+* Use download_supreme_court.py to prepare structured data before annotation
+* Structured data provides better performance and consistency
 """
 
 from __future__ import annotations
@@ -49,9 +39,11 @@ import argparse
 from pathlib import Path
 from typing import List, Optional
 
+from client import _configure_genai
+from process_supreme_court_structured import process_structured_supreme_court_case
+
 from caching import _load_cache, _save_cache
-from gemini_client import _configure_genai
-from processing import iter_case_briefs, process_case
+from file_utils import iter_structured_supreme_court_cases
 
 try:
     from rich import print
@@ -80,28 +72,23 @@ except Exception:  # pragma: no cover
 def main(argv: Optional[List[str]] = None) -> int:
     ap = argparse.ArgumentParser(
         description="Traverse SCOTUS case briefs and transcripts, query Gemini, and save structured evidence.")
-    ap.add_argument("--base-dir", type=Path, default=Path("../oral-args-data-processing/"), help="Repo root containing case_briefs/ and cleaned_transcripts/")
-    ap.add_argument("--briefs-dir", type=Path, default=Path("case_briefs"))
-    ap.add_argument("--transcripts-dir", type=Path, default=Path("cleaned_transcripts/restructured_overlaps_removed"))
+    ap.add_argument("--ready-dir", type=Path, default=Path("ready/supreme_court_cases"),
+                   help="Directory containing structured cases ready for annotation")
     ap.add_argument("--out-dir", type=Path, default=Path("outputs/evidence_graphs"))
     ap.add_argument("--model", default="gemini-2.5-pro", help="Gemini model name (e.g., gemini-2.5-pro, gemini-2.5-flash)")
     ap.add_argument("--limit", type=int, default=0, help="Max number of cases to process (0 = no limit)")
     ap.add_argument("--overwrite", action="store_true", help="Recompute even if output exists")
-    ap.add_argument("--cache-file", type=Path, default=Path("gemini_cache.json"), help="Path to cache file for API responses")
+    ap.add_argument("--cache-file", type=Path, default=Path("cache/gemini_cache.json"), help="Path to cache file for API responses")
     ap.add_argument("--no-cache", action="store_true", help="Disable caching")
-    ap.add_argument("--progress-log", type=Path, default=Path("processing_progress.jsonl"), help="Path to JSONL file for logging progress")
+    ap.add_argument("--progress-log", type=Path, default=Path("cache/processing_progress.jsonl"), help="Path to JSONL file for logging progress")
 
     args = ap.parse_args(argv)
 
-    briefs_dir = args.base_dir / args.briefs_dir
-    transcripts_dir = args.base_dir / args.transcripts_dir
+    # Verify ready directory exists
     out_dir = args.out_dir
-
-    if not briefs_dir.exists():
-        print(f"[red]Briefs directory not found:[/] {briefs_dir}")
-        return 2
-    if not transcripts_dir.exists():
-        print(f"[red]Transcripts directory not found:[/] {transcripts_dir}")
+    if not args.ready_dir.exists():
+        print(f"[red]Ready directory not found:[/] {args.ready_dir}")
+        print(f"[blue]Please run: python download_supreme_court.py --ready-dir {args.ready_dir}[/]")
         return 2
 
     model = _configure_genai(args.model)
@@ -118,22 +105,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     jsonl_path = args.progress_log
     print(f"[blue]Progress will be logged to {jsonl_path}[/]")
     
-    briefs = list(iter_case_briefs(briefs_dir))
+    cases = list(iter_structured_supreme_court_cases(args.ready_dir))
     if args.limit:
-        briefs = briefs[: args.limit]
+        cases = cases[: args.limit]
 
     processed = 0
     ok = 0
     try:
         with Progress(SpinnerColumn(), TextColumn("[bold]{task.description}")) as progress:
             task = progress.add_task("Starting...", total=None)
-            for brief in briefs:
+            for case in cases:
                 processed += 1
-                label = f"{brief.slug} ({brief.year})"
+                label = f"{case.slug} ({case.year})"
                 progress.update(task, description=f"Processing {label}…")
-                slug, success = process_case(
-                    brief=brief,
-                    transcripts_dir=transcripts_dir,
+                slug, success = process_structured_supreme_court_case(
+                    case=case,
                     model=model,
                     out_dir=out_dir,
                     overwrite=args.overwrite,
