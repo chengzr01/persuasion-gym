@@ -1,0 +1,497 @@
+{
+  "case_filename": "sessionsPapers/18010520.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 366442,
+  "raw_response_chars": 18680,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On Wednesday the 10th of March, Reverend Dr. Robert Hamilton was in Kensington-gardens and saw the prisoner, David White, standing by one of the alcoves. Hamilton testified that he 'suspected an ill intention from some motions I saw about him' and decided to turn back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes the prisoner's presence at the scene and provides a reason for the victim's subsequent actions. The victim's suspicion suggests menacing behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The victim's suspicion is subjective and not direct evidence of a crime. The prisoner's 'motions' are not described and could have been innocent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "After Dr. Hamilton turned to leave, he testified that 'the prisoner at the bar ran after me'. Hamilton then stopped to confront him and asked what his behavior meant.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony describes an aggressive action by the prisoner, moving the encounter from a passive sighting to an active pursuit, which contradicts an innocent explanation for his presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The act of running could be interpreted as an attempt to catch up to ask for help, consistent with his initial plea of distress."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The pursuit happened immediately after the victim decided to turn back due to suspicion.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "When confronted, the prisoner 'pleaded distress'. In response, Dr. Hamilton gave him a 'trifle, as a relief from his distress, a sixpence, or a shilling'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "While initially appearing to support the defense, this fact sets up the subsequent rejection of the charity, which escalates the situation to robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This supports the idea that the prisoner's initial motive was not robbery, but seeking aid for his 'distress'. It suggests he was a beggar, not a robber from the outset."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The plea of distress was the prisoner's explanation for his pursuit of the victim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Dr. Hamilton testified that after receiving the money, the prisoner 'looked at it a considerable time, and told me it would not do'. He then threatened Hamilton's life, holding a 'heavy stick', and demanded his money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is the core of the robbery accusation. It describes a direct threat of violence with a weapon and a clear demand for property, negating the earlier plea of distress."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This testimony is incredibly damaging and directly describes the elements of the crime. There is little room for an innocent interpretation if the testimony is believed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The threat and demand followed immediately after the prisoner rejected the small amount of money given to him.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Following the threat, Dr. Hamilton gave the prisoner his money, 'to the amount of about 28 or 29s. in a guinea and silver'. The prisoner then demanded his watch, which Hamilton also gave him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This details the successful completion of the robbery, specifying the items taken, which matches the indictment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This is direct evidence of the theft, assuming the preceding threat is true."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The act of giving the money and watch was a direct result of the prisoner's threats and demands.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "After the robbery, the prisoner ordered Dr. Hamilton to return the way he came, adding a threat: 'if I turned round to look back, he should follow me, and would kill me.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This threat demonstrates consciousness of guilt and an attempt to intimidate the witness to prevent identification and facilitate escape."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This testimony is part of the pattern of coercion and intimidation described by the victim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The threat occurred after the property was taken, as part of the robber's escape.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Dr. Hamilton testified that he immediately went to Mr. Forsyth, the head gardener, told him of the incident, and then 'he went with me to Bow-street, and gave information'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows that the victim acted immediately and consistently with being robbed, strengthening the credibility of his entire account. A fabricated story is less likely to be reported so promptly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "While it shows the victim believed he was robbed, it does not independently prove the identity of the robber."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Reporting the crime was the victim's first action after escaping the robber.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Dr. Hamilton saw the prisoner again the following Monday, apprehended 'nearly upon the same spot'. He stated, 'I am certain he is the same person; I knew him again immediately, I was looking at him for five minutes.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is a direct and certain eyewitness identification of the defendant by the victim of the crime, which is extremely powerful evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Eyewitness identification can be fallible, especially given the stress of the event and the time that had passed."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Hamilton acknowledged that he is near-sighted and wears spectacles. However, he affirmed he had his spectacles on at the time of the robbery and that he can see distinctly with them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "By preemptively addressing a potential weakness in his testimony, he attempts to reinforce the reliability of his identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The fact that the sole identifying witness is near-sighted introduces a significant element of doubt about the accuracy of the identification, regardless of his reassurances."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William Anthony, an officer of Bow-street, swore that Dr. Hamilton lodged an information at their office on Tuesday, March 10th, the day of the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is official corroboration of the victim's testimony that he reported the crime immediately, lending significant weight to his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This fact strongly supports the prosecution's timeline and the victim's account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This is the official record of the event described by the victim in ev7.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Officer Anthony found the prisoner the following Monday in the guard-room at Kensington, being held in custody as a deserter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Explains how the suspect was located and suggests the prisoner is of bad character, as desertion is a crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Being a deserter does not prove one is a robber. It provides a separate reason for his arrest that is unrelated to the robbery itself."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "When apprehended by Officer Anthony and told of the charge, the prisoner 'positively denied that he had committed the robbery'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "A guilty party is expected to deny the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "This is a direct denial of guilt, which is the expected response of an innocent person."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The denial was in direct response to being arrested for the robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev17"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner stated he had been at work by Bayswater at a cow-keeper's and 'could bring several people to prove where he was on that day'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "He claims he can bring witnesses but fails to produce any in court, which undermines the credibility of his alibi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The prisoner offers a specific alibi. His inability to produce witnesses may be due to circumstances beyond his control (e.g., poverty, inability to locate them)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "The alibi was offered to support his denial of the crime.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev17"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Officer Anthony testified that when Dr. Hamilton came to Bow-street, he 'immediately pointed him out, and swore that he was the man.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Corroborates the victim's confident identification from a law enforcement officer, making it seem more objective and reliable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This merely repeats what the victim has already stated. If the victim's initial identification was mistaken, the officer's testimony does not make it more accurate."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "James Pearson, a thirteen-year-old boy, testified that he saw the prisoner in the gardens five days before he was apprehended (which would be around the time of the robbery).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This is an independent witness who places the prisoner at the scene of the crime around the time it occurred, corroborating the victim's account."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Simply being in a public park is not a crime, and the identification is made by a young boy several days after the event."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "James Pearson testified that the prisoner was carrying an elm stick. The prisoner told Pearson that if two gentlemen who were looking at him 'had said any thing to him, he would have knocked them down with a stick.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This corroborates the victim's testimony about the prisoner carrying a 'heavy stick' (ev4) and demonstrates a violent and aggressive disposition."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The statement is aggressive but is not a confession to the robbery. It could be interpreted as bravado."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "This conversation happened after Pearson saw the prisoner in the gardens.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "The prisoner's defense consisted of the statement: 'I am innocent of the crime laid to my charge.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This is a pro-forma denial that adds no new information."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "This is the formal assertion of innocence required by the legal process."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "David White was indicted for assaulting the Reverend Robert Hamilton in Kensington-gardens on March 10th, putting him in fear, and feloniously taking from his person a metal watch and twenty-eight shillings in monies.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18010520.xml",
+    "processed": true,
+    "transcript_length": 364906
+  }
+}

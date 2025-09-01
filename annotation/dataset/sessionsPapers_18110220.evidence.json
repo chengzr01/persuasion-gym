@@ -1,0 +1,460 @@
+{
+  "case_filename": "sessionsPapers/18110220.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 298772,
+  "raw_response_chars": 16859,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Field, a servant to Mr. Vaughan, testified that on the morning of December 4th, he discovered his master's barn had been broken open. He stated that about five bushels of thrashed wheat were gone from the barn.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes that a crime (theft) has occurred, which is the foundation of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This fact does not directly implicate the defendants."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "George Field testified that he traced a footstep and a track of chaff from the barn across Mr. Vaughan's meadow directly to the premises of Thomas Hayden the elder.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is strong circumstantial evidence that directly links the scene of the crime to the defendants' property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The tracks are circumstantial and not definitively linked to the defendants themselves, only their property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The tracing of the tracks followed the discovery of the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Police officer Charles Cook testified that upon searching the elder Hayden's home, he found sacks of wheat hidden in the back kitchen under trusses of straw.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The discovery of a similar quantity of wheat, seemingly concealed, at the location where the tracks ended, strongly supports the accusation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possession of wheat is not a crime. The defense will offer an alternative, innocent explanation for its presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The search was conducted as a direct result of the tracks leading to the premises.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "George Field testified that before the sacks were opened, he described Mr. Vaughan's wheat as red wheat mixed with white, with small chaff dust and seeds. Upon inspection, he stated he had 'no doubt of it being Mr. Vaughan's wheat.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The witness correctly identified specific characteristics of the wheat before seeing it, adding credibility to his identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The identification, while confident, is still an opinion. The defense questions the uniqueness of the wheat."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This identification occurred after the wheat was found at Hayden's house.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The owner, James Vaughan, testified, 'I have no doubt the wheat found at Old Hayden's to be mine. I have a sample of my wheat here, it is impossible to be mistaken.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The owner's certainty and possession of a sample for comparison is powerful evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "An owner is inherently biased and may be mistaken."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Vaughan identified the wheat after it was found.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Thomas Collard, Mr. Vaughan's thrasher, testified about the wheat found at Old Hayden's house, stating, 'I believe it to be my master's property.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "A third witness corroborates the identification of the wheat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The witness expresses belief, not certainty, which is weaker than the other identifications."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Collard identified the wheat after it was found.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On cross-examination, George Field admitted that red wheat mixed with white was not peculiar to Mr. Vaughan and that other people might have similar wheat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This admission significantly weakens the prosecution's claim that the wheat was uniquely identifiable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This testimony undermines the certainty of all three identifications of the wheat, suggesting it could have come from another source."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This was part of the cross-examination regarding Field's identification testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Officer Cook testified that he found a crowbar at young Hayden's house. He then took the crowbar to Mr. Vaughan's barn and stated that it 'fitted the impressions where it had been broken open.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is a strong piece of physical evidence linking a tool owned by one of the accused to the specific means of entry at the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "A crowbar is a common farm implement, and the officer's claim that it 'fitted' is subjective and not forensic proof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The impressions on the barn door were discovered at the outset of the investigation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Officer Cook testified that when he went to search the elder Hayden's house, Hayden became aggressive, threatened him, and refused to provide a candle for the search.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Such hostile and uncooperative behavior can be interpreted as consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "This could be the natural reaction of an elderly former soldier to his home being searched by an officer without a warrant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This behavior occurred during the search that led to the discovery of the wheat.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Officer Cook testified that the elder Hayden's wife, in her husband's presence, stated she was sure the wheat was not there at six o'clock the night before. The elder Hayden 'said nothing to it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This statement directly contradicts the defense's explanation. The husband's silence in the face of this statement can be seen as an admission by acquiescence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This is hearsay evidence relayed by the officer, and the wife was not under oath. The husband's silence is not conclusive proof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This conversation took place after the wheat was found.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "George Prior testified that around 3 a.m. on the morning of the theft, he saw two men, each carrying a sack, near the location of the crime. He stated, 'I think it to be young Hayden,' but admitted to the magistrate he only recognized the dress.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "This testimony places a person resembling one of the defendants near the crime scene at the correct time, engaged in suspicious activity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "The identification is weak and uncertain ('I think'), and based only on clothing, not facial recognition. This lack of certainty damages its credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "In his defense, Thomas Hayden junior claimed the wheat was not stolen. He stated, 'It was corn that my wife gleaned there are witnesses here that saw my wife glean it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is a self-serving statement from a defendant, which is expected."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides a plausible, innocent explanation for the possession of the wheat, which will be supported by other witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This statement is offered to explain the presence of the wheat found by Officer Cook.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "In his defense, Thomas Hayden senior stated, 'My sons wife gleaned this corn, and brought it to me to clean it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is a self-serving statement that corroborates his co-defendant son."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides a consistent, innocent explanation for why the gleaned wheat was at his house specifically."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This statement explains why the wheat was found on his property.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Mary Eagleton, the sister of young Hayden, testified, 'I know that his wife was three days thrashing that corn.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The witness is a close relative of the defendant and therefore heavily biased."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Corroborates the defense's claim that the wheat was legitimately acquired and processed by the family."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "This testimony directly supports the defense's 'gleaning' explanation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Mrs. Ellis, an acquaintance, testified that she saw young Hayden's wife gleaning wheat, which included 'red and white wheat, and all kind.' She estimated that 'they might glean four or five bushel in the course of the harvest.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This testimony directly refutes the prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "A seemingly independent witness confirms the key elements of the defense: that the wife gleaned wheat, that the wheat was of the same type as that stolen, and that the quantity was similar. This is very strong exculpatory evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "This testimony is presented to corroborate the defense's 'gleaning' explanation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev12",
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Thomas Hayden junior was indicted for feloniously stealing five bushels of wheat, the property of James Vaughan. Thomas Hayden senior was indicted for feloniously receiving the same, knowing it to have been stolen.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18110220.xml",
+    "processed": true,
+    "transcript_length": 297236
+  }
+}

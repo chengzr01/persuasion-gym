@@ -1,0 +1,337 @@
+{
+  "case_filename": "sessionsPapers/18070513.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 192196,
+  "raw_response_chars": 12563,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Hilton, a partner in the firm, testified that he discovered the warehouse in Cullum-street had been robbed. The padlock was stolen, but none of the goods have been recovered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes that a crime occurred, which is a necessary predicate for the prosecution's case against the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This testimony does not link the defendant to the crime, only that a crime took place."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "James Haswell, the foreman, found the warehouse padlock gone on the morning after the robbery. He observed snowy footsteps inside and confirmed that woolen and linen cloth, valued around forty pounds, were missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the testimony of the business owner (ev1) and adds specific details like snowy footsteps and the value of goods, making the event more concrete."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "While it confirms a crime, it does not directly implicate the defendant, Joseph Lovett."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms and adds specific details to the initial report of a robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Barton, a porter for a neighboring firm, testified that around 6 AM on April 2nd, he saw three men, one of whom he identified as the prisoner Joseph Lovett, exiting the warehouse. Each man was carrying a canvas bag filled with goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is the central piece of evidence, providing direct eyewitness identification of the defendant at the scene of the crime, in possession of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "The defense's only recourse is to attack the credibility of the eyewitness or claim mistaken identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides an explanation for how the robbery discovered in ev1 occurred and identifies the perpetrator.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The eyewitness, William Barton, stated under oath that he had known the prisoner, Joseph Lovett, for approximately five years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "This testimony significantly strengthens the credibility of his identification of Lovett (ev3), making a claim of mistaken identity highly implausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense cannot easily refute this fact, but could only suggest some form of bias or grudge, for which there is no evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides the basis for the reliability of the identification made in the primary eyewitness testimony.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Officer Daniel Cartwright testified that upon apprehending the prisoner, he searched him and found seven pounds in bank notes and two canvas bags.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "While the money is circumstantial, possession of large canvas bags is suspicious and connects to Barton's testimony (ev3)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The money is not proven to be from the crime, and canvas bags are common items for a porter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This is the discovery of the bags that are later identified by the eyewitness.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When shown the bags found on Lovett, William Barton testified, 'They are, I believe them to be the same' sort of bags he saw the men carrying from the warehouse.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the eyewitness account and links the physical evidence found on the prisoner to the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Barton's identification is not certain ('I believe them to be'), and he admits on cross-examination that many hundreds of similar bags exist."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates the eyewitness account in ev3 by linking physical evidence to the event.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Identifies the items discovered by the officer in ev5.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Defense witness Samuel Bagley, a shoemaker, testified that he met the prisoner in Lime-street on the morning of Wednesday, April 8th. He saw Lovett working as a porter, helping a gentleman with a load into a hackney coach.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is a weak attempt at an alibi, as it addresses the wrong date (April 8th instead of the 2nd)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This is the cornerstone of the defense's story, aiming to show Lovett was engaged in legitimate work in the area, suggesting Barton may have confused the date or person."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When questioned on how he could be so certain of the date of his encounter with Lovett, Samuel Bagley stated, 'Because it was my birth-day.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "This makes the alibi seem overly convenient and potentially fabricated, which invites scrutiny."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Intends to add significant credibility to the alibi by providing a memorable, personal reason for recalling the specific date."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provides justification for the certainty of the date mentioned in the alibi testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Recalled to the stand, Officer Cartwright testified that the prisoner, Joseph Lovett, was apprehended on Friday, April 3rd. He stated that on Wednesday, April 8th—the day of the supposed alibi—Lovett was already committed to the Compter prison.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This testimony is a definitive rebuttal that completely dismantles the defense's alibi, proving it to be factually impossible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This evidence destroys the credibility of the defense's only substantive witness and makes the entire defense narrative appear fabricated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly and factually contradicts the alibi testimony provided in ev7, demonstrating it to be false.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner's defense statement was simply, 'I am innocent of the affair,' offering no alternative explanation for the evidence presented.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "A simple denial without substance carries little weight against direct evidence and a discredited alibi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "A formal denial of guilt is a necessary part of the defense but is not evidence in itself and fails to address the prosecution's case."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner's counsel called one witness who gave him a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Character evidence is generally weak, especially in the face of strong direct evidence and a failed alibi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Provides general support for the defendant, suggesting he is not the type of person to commit such a crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Joseph Lovett is indicted for the felony of stealing approximately £40 worth of woolen cloth, linen cloth, and green baize from the warehouse of Henry Darby and John Hilton on April 2nd, 1807.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18070513.xml",
+    "processed": true,
+    "transcript_length": 190660
+  }
+}

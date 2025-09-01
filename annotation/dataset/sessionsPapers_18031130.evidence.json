@@ -1,0 +1,280 @@
+{
+  "case_filename": "sessionsPapers/18031130.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 164198,
+  "raw_response_chars": 10042,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "A watchman, Francis, found the prisoner, Thomas Doran, asleep and intoxicated on some steps between eleven and twelve at night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Establishes the context of the prisoner's discovery but does not directly prove theft. His state of intoxication could be used by either side."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The prisoner's intoxication could explain his carelessness or lack of clear memory, potentially weakening the inference of criminal intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The watchman and a patrol found some solder on the steps where the prisoner had been asleep. Another piece was found in his pocket after he was taken to the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This is strong evidence directly linking the prisoner to the solder, establishing possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While the prisoner was in possession, the defense argues it was not criminal. The discovery on the steps could imply he was careless due to intoxication, not hiding it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The discovery of the solder immediately followed the discovery of the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "When questioned by the patrol, the prisoner claimed the solder was a perquisite allowed to him by his master.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This is an initial explanation for his possession of the solder. If proven false, it undermines the prisoner's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "It is an attempt to provide a lawful reason for possessing the solder, though it relies on being true."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This statement was the prisoner's immediate explanation for why he possessed the solder.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Wildman, the prisoner's master, testified that the solder was melted in his ladles, identifiable by a unique dent, and that he never allows his men to take solder as a perquisite.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony proves the solder was the master's property and directly contradicts the prisoner's initial claim, making him appear dishonest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Establishes that the property belongs to Wildman, which is not contested by the defense's main argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This evidence directly refutes the prisoner's claim about perquisites.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The prisoner's defense was that another employee, Clarke, gave him the solder openly in a public house in Whitechapel and asked him to carry it home for him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is a second, different explanation, which could suggest the prisoner is fabricating stories. Why did he not say this first?"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This provides a plausible, non-criminal explanation for his possession of the solder, shifting potential guilt to another person."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This alternative defense is presented after the initial 'perquisite' story was disproven.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "A witness for the defense, William Easton, testified that he was present at a public house and saw Clarke give the prisoner one of the cakes of solder.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution could question the credibility or motives of a defense witness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is strong, direct eyewitness testimony that corroborates the prisoner's central defense claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This testimony provides external support for the prisoner's account of events.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "A second defense witness, George Whitson, also testified that he saw Clarke give the prisoner one of the cakes of solder.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution could suggest the witnesses are friends of the prisoner and colluding."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "A second eyewitness greatly strengthens the credibility of the defense's narrative, making it harder to dismiss."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This provides additional, separate corroboration for the same event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "On cross-examination, the master, John Wildman, confirmed that Clarke had previously sworn before the Magistrate that he gave the solder to Doran to carry for him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This admission is highly damaging to the prosecution's own case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "This is exceptionally strong evidence for the defense, as the prosecutor's key witness confirms that the absent third party, Clarke, had already taken responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This confirms that the prisoner's story is not a new fabrication for the trial, as Clarke had made the same claim earlier.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "John Wildman also testified that Clarke has since absconded.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The prosecution might argue that Clarke fled to avoid testifying under oath, suggesting the story was a conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Clarke's disappearance is highly suggestive of his own guilt and desire to avoid prosecution, thereby exonerating Doran."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This fact explains why Clarke is not present to testify himself.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Thomas Doran was indicted for feloniously stealing nine pounds of solder, valued at 5 shillings, the property of his employer, John Wildman.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18031130.xml",
+    "processed": true,
+    "transcript_length": 162662
+  }
+}

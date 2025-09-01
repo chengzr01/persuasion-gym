@@ -1,0 +1,467 @@
+{
+  "case_filename": "sessionsPapers/18091101.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 319314,
+  "raw_response_chars": 17846,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Robert Wilks testified that on the morning of September 7th, he discovered his warehouse had been broken into by removing a pane of glass in a window. He found that nineteen reams of a special, patented printing paper were stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes that a crime (corpus delicti) was committed and details the specific items stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense does not contest that a robbery occurred, only that the defendants were not involved."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Wilks testified that upon being taken to the St. James's watchhouse, he identified the paper found in a coach as the unique, patented paper stolen from his warehouse.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly links the stolen property to the evidence found by the watchmen, connecting the recovery scene to the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While the paper is identified, this does not directly implicate the defendants, who claim no connection to the coach at the time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The identification of the paper is only relevant because the paper was established as stolen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mr. Wilks stated that the defendant Daniel Bracken was his warehouseman, had the key to the warehouse on the day of the robbery, and did not show up for work the following day until the evening.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This establishes Bracken had means (access) and opportunity, and his absence is suspicious."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Bracken's role as warehouseman is a fact, but the defense argues his absence has an innocent explanation."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mr. Wilks testified that when Bracken returned to work, he claimed he was absent because he became ill after drinking at Bartholomew Fair. Bracken also provided a false lodging address, which Wilks confirmed by sending an apprentice to inquire.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Lying about one's whereabouts and lodging creates a strong inference of guilt and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense contests this, claiming it was a misunderstanding and that he did provide his correct address later."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This evidence explains Bracken's suspicious absence mentioned previously.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Watchman Andrew Fisher testified that a hackney coach, No. 177, was found stuck on a post near the crime scene. Upon discovering stolen paper inside, the coachman, who had called for help, made his escape.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This links the stolen goods to a specific vehicle and shows the driver's guilty conduct by fleeing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense argues Williams was not the driver at this time, as his coach had been stolen."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This event is the discovery of the property identified by Wilks.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Lamplighter Thomas Appleford identified the defendant John Williams as the coachman of coach No. 177 who fled the scene. He also noted that when Williams later came to the watchhouse to inquire about his coach, he appeared to be very drunk, whereas he did not appear so at the scene of the crime.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness identification of Williams as the fleeing culprit. The feigned drunkenness appears as an attempt to create an alibi or appear non-compos mentis."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The defense relies on Williams's alibi to counter this identification, suggesting the witness is mistaken."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This testimony identifies the person involved in the event described in ev5.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Watchman William Chapman provided detailed testimony of seeing coach No. 177 and its driver, whom he identified as Williams, lurking suspiciously near the scene for a prolonged period before the robbery was discovered. Chapman stated he was 'quite sure' Williams was the man he saw on three separate occasions that night, including when he fled.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is the strongest evidence against Williams, placing him at the scene with the coach before and during the crime and identifying him with high certainty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense must argue mistaken identity against a confident witness, which is difficult but possible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Provides a timeline and detailed identification leading up to the event in ev5.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Watchman John Calahan corroborated Chapman's testimony, stating that he saw Chapman collar the coachman of coach No. 177 and that the coachman ran away when loosened.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This corroborates a key part of the prosecution's narrative, strengthening the claim that the driver fled."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This testimony doesn't independently identify Williams, it only confirms the events."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This testimony confirms the event described by Chapman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Denham, a printer, testified that on the day after the robbery, a stranger sold him twelve reams of the same type of paper for six guineas, a price far below its market value of twenty-six or twenty-seven guineas.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows that the stolen goods were being sold off quickly and cheaply, consistent with stolen property. However, it does not identify the seller as either defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The evidence does not link the defendants to the sale, potentially suggesting another party was involved in fencing the goods."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The defendant Williams stated in his defense that his coach and horses were stolen from him at Temple Bar around 11 o'clock at night. He claimed he spent the subsequent hours searching for his coach and reported its loss to his employer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution would view this as a fabricated story to explain away the evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This provides an alternative, innocent explanation for why his coach was found with stolen goods. Its strength depends heavily on corroborating witnesses."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Defense witness John Brinkman testified that he saw Williams around 2 a.m. and that Williams told him he had lost his coach and horses. Brinkman then saw Williams go to his employer, Mrs. Storey, to report the loss.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The prosecution may argue the witness is a friend attempting to help create a false alibi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is strong corroboration for Williams's defense, as it shows he was proclaiming the coach stolen *before* he knew it was involved in a crime."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Corroborates Williams's claim that he was searching for his lost coach.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Elizabeth Storey, Williams's employer, testified that Williams came to her a little after 2 a.m. to report that he had lost his coach. She was angry with him and sent him out with two other men to look for it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The timing could still be questioned, but it is difficult for the prosecution to refute."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This testimony from his employer is very powerful. It confirms he reported the loss, creating substantial reasonable doubt about his involvement in the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly confirms Williams's account of reporting the lost coach to his employer.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Bracken stated in his defense that he had returned his keys to a servant as usual. He claimed he was at Bartholomew Fair with a friend, John Rivers, until nearly 4 a.m., after which he went with a girl.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The prosecution's case rests on his suspicious behavior and false statements to his employer, making this alibi seem convenient."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides a direct alibi for the time of the crime. Its credibility hinges on his witness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Defense witness John Rivers testified that the defendant Bracken was with him at Bartholomew Fair on the night of the robbery until about four o'clock in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The prosecution could argue the witness is a friend covering for the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Directly corroborates Bracken's alibi for the entire period during which the crime was committed, strongly suggesting his innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Confirms the alibi provided by Bracken in his defense.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Two witnesses provided a good character reference for the defendant John Williams.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does not negate the factual evidence presented."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Good character can weigh on a jury's decision, especially in a case with conflicting testimony, suggesting the defendant is unlikely to commit such a crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Three witnesses provided a good character reference for the defendant Daniel Bracken.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does not negate the factual evidence presented."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Good character can weigh on a jury's decision, particularly given his corroborated alibi, suggesting he is not the type of person to lie to his employer or commit theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "John Williams and Daniel Bracken were indicted for the burglary of the dwelling house of Robert Wilks on September 6th, and the theft of nineteen reams of paper, valued at 50 pounds.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18091101.xml",
+    "processed": true,
+    "transcript_length": 317778
+  }
+}

@@ -1,0 +1,364 @@
+{
+  "case_filename": "sessionsPapers/18060115.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 220345,
+  "raw_response_chars": 13155,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Margaret Croydon testified that at about 11 o'clock at night, a man came behind her, gave her a violent blow on the head, and snatched a bundle from under her arm. The man then ran away as fast as he could.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is the primary testimony from the victim establishing that a robbery occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The testimony establishes a crime but does not identify the perpetrator."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Margaret Croydon stated that due to being very frightened, she was not in a condition to make any observation of the man's person or dress.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This explains the lack of a direct identification from the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is crucial evidence for the defense, as the victim, the only witness to the actual crime, cannot identify the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This explains the lack of detail following the event described in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "After being robbed, Margaret Croydon ran after the man and called out 'Stop thief' as loud as she could.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This action initiates the pursuit by others and is the common cause for subsequent witness testimonies."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While it explains the ensuing chase, it doesn't link the defendant to the crime itself, only to the general commotion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This is the victim's reaction to the robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Samuel Fisher testified that upon hearing the cry of 'Stop thief,' he saw a man running who then dropped a bundle. Fisher pursued the man but was obstructed by the corner of a wall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony links a running man to the cry for help and the dropped bundle of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This witness did not maintain a continuous line of sight on the person he was chasing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The cry for help is what caused this witness to act.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Samuel Fisher stated that the interruption where he lost sight of the running man lasted 'about five or six minutes.' When he turned the corner, the prisoner was already in custody at the other end of the street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This testimony is very weak for the prosecution as it introduces a significant gap in the chain of pursuit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This evidence strongly supports the defense's claim of mistaken identity, as the man being chased could have been swapped with the defendant during the lengthy break in observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This is a continuation of the previous testimony, detailing a critical flaw in the pursuit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mathew Murphy, a watchman, testified that he heard the cry, saw the prisoner run past him, and followed him to the top of Carolina Place, shouting 'Stop him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This witness provides a direct identification of the prisoner running from the scene and claims a continuous pursuit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The defense could argue he saw a man running, but given the chaos, misidentified who it was, especially in contrast to Fisher's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This testimony is a direct result of hearing the victim's cry.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mathew Murphy testified that another man behind a coach laid hold of the prisoner at the top of Carolina Place, at which point Murphy took him into custody.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This describes the capture of the defendant at the end of what this witness claims was an unbroken pursuit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The capture itself is not in dispute, only whether the person captured was the actual robber."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This is the conclusion of the chase described by Murphy.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "This action directly caused James West to get involved.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "James West, a gentleman's servant, testified that upon hearing an alarm of 'Stop thief,' he saw a man lay hold of the prisoner. West confirmed Murphy took the prisoner from him, and he believes the prisoner to be the person he took.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This corroborates the watchman's account of the capture, strengthening the claim of a continuous chase by at least two witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "His testimony confirms the capture but adds no information about the events prior, and is still contradicted by Fisher's testimony of a long break in pursuit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This witness is the man who first laid hold of the prisoner, as described by Murphy.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prosecutrix testified that when the bundle was recovered, the one-pound bank note was gone. It was also noted that a tablecloth, which was not hers, was found inside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The missing money is consistent with theft, but the added tablecloth is an anomaly that weakens the certainty of the evidence chain."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "The presence of a foreign object could imply that this was not the same bundle, or that it was tampered with, creating doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his defense, Robert Fletcher stated he was a plaisterer coming home from his pay-table and was running to shut up his landlady's shop. Hearing the cry of 'Stop thief,' he was mistaken for another person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution would argue this is a convenient excuse with no proof."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This provides a plausible, alternative explanation for why he was running in the vicinity at that time, which aligns with the testimony of his employer."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Ecton, foreman to Fletcher's employer, confirmed that he paid Fletcher at a pub in Tottenham-court road that night and that the location of the incident is on a route towards Fletcher's lodging.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This testimony places the defendant in the general area, which is consistent with him being the culprit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "This strongly corroborates the defendant's story that he had a legitimate reason to be in the area and potentially running home."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "This testimony supports the defendant's explanation for his presence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner called five witnesses who gave him a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Character evidence does not negate the facts of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "In a case relying on circumstantial evidence and witness credibility, a strong character reference can create reasonable doubt about the defendant's propensity to commit such a crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Robert Fletcher was indicted for feloniously making an assault in the King's highway upon Margaret Croydon, putting her in fear, and taking from her person and against her will a bundle containing sheets, stockings, handkerchiefs, a counterpane, and a one-pound bank note.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18060115.xml",
+    "processed": true,
+    "transcript_length": 218809
+  }
+}

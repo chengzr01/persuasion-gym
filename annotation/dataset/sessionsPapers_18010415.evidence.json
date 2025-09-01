@@ -1,0 +1,358 @@
+{
+  "case_filename": "sessionsPapers/18010415.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 430940,
+  "raw_response_chars": 12881,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Richard Coley, commander of the ship Minerva, testified that the ship arrived laden with coffee, the property of owners Anthony Calvert and Thomas King.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes legal ownership of the cargo, which is a necessary element for the charge of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This fact is not in dispute and does not speak to the defendant's actions."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Powell, a customs tide-waiter, testified that his entry book showed 126 bags of coffee were delivered from the Minerva into the lighter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes a baseline count of the bags, which is crucial for proving that one went missing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The credibility of this count is severely weakened by the witness's later conflicting testimony."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Tilston, a land-waiter, testified that he saw only 125 bags of coffee loaded out of the Timothy lighter at Brewer's-quay and was certain there were not 126.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly supports the prosecution's core claim that one bag was missing between loading and unloading."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The discrepancy could be explained by an initial miscount or a loss during the time the lighter was at the quay."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This count of unloaded bags is compared against the initial count of loaded bags to establish a loss.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Samuel Croston testified that he assisted in counting the bags after the incident and found there were only 125.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the testimony of Tilston, strengthening the argument that a bag was missing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Contributes to the conflicting accounts of the bag count, which creates reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This count is another piece of evidence that contradicts the initial count provided by Powell.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "John Powell, the same customs officer who reported 126 bags, also testified that when he assisted in counting them after the alleged theft, 'The account was right; I counted 126.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This testimony severely undermines the prosecution's entire premise that a bag was stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is the strongest piece of evidence for the defense, as it comes from a customs officer and suggests no property was actually missing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This directly contradicts his own earlier testimony and the testimony of Croston and Tilston, creating significant confusion.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Peter Dewte, an eyewitness on board the Minerva, testified that he saw the prisoner take a full bag from the lighter, sling it with ropes, and with the help of a waterman, place it into a wherry.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is direct eyewitness testimony identifying the defendant in the act of taking the bag."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The witness was a foreigner requiring an interpreter, which introduces a small possibility of miscommunication."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Erick Luckman, another eyewitness who was with Dewte, gave an almost identical account, stating he saw the prisoner sling a bag and a waterman help put it into the wherry, which then rowed away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongly corroborates the first eyewitness account, making the story more credible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Like the first eyewitness, he was a foreigner requiring an interpreter. The identical nature of the stories could be questioned, although it is presented as simple corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This testimony is a direct repetition and confirmation of the previous eyewitness account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Samuel Croston stated that upon hearing an alarm, he looked over the ship and 'saw a bag of coffee in a wherry, alongside the Timothy; the man rowed away with it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the method of theft described by the eyewitnesses (a bag leaving in a wherry), adding credibility to the event."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This witness did not identify the prisoner as being involved, only that a man in a wherry took a bag."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Confirms the general event described by the main eyewitnesses but does not identify the defendant.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Samuel Croston also testified that he found 'two empty bags lying in the Timothy, and a bag cut.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This provides physical evidence that a theft may have occurred, possibly by cutting a bag and transferring the contents."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The cut and empty bags could have resulted from damage during loading and do not directly implicate the defendant."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Tilston testified that the lighter was at Brewer's-quay for 'several days' before it was unloaded.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This fact does not support the prosecution's narrative of a specific, observed theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This introduces a significant window of opportunity for the bag to have been stolen by someone else, providing an alternative explanation for a missing bag."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides an alternative scenario to explain why the bag count might be short, unrelated to the defendant's actions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Chamberlayne, who had management of the Timothy lighter, testified that the prisoner was in his employ at that time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that the defendant had legitimate access and opportunity to be on the lighter where the theft occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This merely confirms a fact and does not imply guilt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Chamberlayne, the prisoner's employer, testified that he had known the prisoner for eight years and stated, 'I was a fellow-servant with him two years; he always bore a good character.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Good character testimony is generally weak against direct eyewitness accounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Positive character evidence from an employer can raise reasonable doubt, especially when other key facts of the case (like the bag count) are in dispute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The same witness provides both the fact of employment and a character assessment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Charles Pocock was indicted for stealing a hempen bag and one hundred and twelve pounds of coffee, valued at £6, from a lighter called the 'Timothy' on the navigable river Thames. The property belonged to Anthony Calvert and Thomas King.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18010415.xml",
+    "processed": true,
+    "transcript_length": 429404
+  }
+}

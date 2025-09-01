@@ -1,0 +1,257 @@
+{
+  "case_filename": "sessionsPapers/18060219.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 348014,
+  "raw_response_chars": 10300,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Sarah Russel testified that she employed the prisoner, Sarah Lappage, as a weekly servant. On January 20th, she went out to have her child christened, leaving Lappage alone with her two young children in their room. Upon her return, she discovered that Lappage was gone and numerous items of clothing and bedding were missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony establishes that a crime occurred, that the prisoner had the exclusive opportunity to commit it, and that the missing items correspond to those later recovered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could weakly argue that someone else entered the room after Lappage left, but this is unlikely given the circumstances. The testimony provides the foundational facts for the prosecution's case."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Simmonds, a pawnbroker, testified that he produced a silk cloak that the prisoner, Sarah Lappage, had pledged at his shop on January 20th for ten shillings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is a direct eyewitness account linking the prisoner to one of the stolen items on the day of the theft. The positive identification is very strong evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could argue she found the cloak or was asked to pawn it by someone else, but without any supporting evidence, this claim is not credible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The pawning of the cloak is a direct consequence of it being stolen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Tindall, who lives in Field-lane, Holborn, testified that he produced a gown and a quilt that were pawned by the prisoner on January 20th for fourteen shillings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is a second eyewitness account positively identifying the prisoner pawning more of the stolen items, which corroborates the previous testimony and strengthens the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Similar to the previous testimony, the defense has no substantial way to counter this direct identification without presenting an alternative explanation, which was not done."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The pawning of the gown and quilt is a direct consequence of them being stolen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Hophar, a pawnbroker's servant, produced two children's petticoats and a bed gown. He testified they were pledged by a woman for three shillings, but stated, 'I cannot say as to the prisoner.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This testimony confirms that more of the stolen items were pawned on the same day, which fits the pattern of the crime. However, the inability to identify the prisoner weakens its direct impact."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The lack of identification is a point for the defense. It suggests that someone else could have been involved in pawning some of the items."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The pawning of these items is a consequence of the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The prosecutrix, Sarah Russel, identified all the property produced by the three pawnbrokers as belonging to her and her husband, confirming they were the items stolen from her room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This testimony definitively links the pawned items to the items stolen from the victim, completing the chain of evidence from theft to recovery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "There is no basis for the defense to contest the victim's identification of her own property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Identification can only happen after the items are produced in court.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Identification can only happen after the items are produced in court.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Identification can only happen after the items are produced in court.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Daniel Bishop, an officer, testified that when the prisoner was brought to the office on January 23rd, he searched her and found four duplicates (pawn tickets) in her pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Finding pawn tickets on the prisoner is strong physical evidence linking her to the acts of pawning the stolen goods. This directly contradicts any claim of innocence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "A weak argument could be made that she was holding the tickets for someone else, but this is not a convincing defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The duplicates are physical evidence of the pawning acts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer Bishop testified that after he found the duplicates on her, the prisoner stated that 'she had taken them through distress.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is a direct confession. Admitting to taking the items, even with a motive of distress, is an admission of guilt to the act of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "A confession is extremely difficult for the defense to overcome. The motive of 'distress' might appeal for mercy in sentencing but does not negate the crime."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The discovery of the duplicates prompted her confession.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The court record states, 'The prisoner said nothing in her defence, nor called any witness to character.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The prisoner's silence and failure to call character witnesses can be interpreted by a jury as an inability to refute the charges or present any mitigating evidence, thereby reinforcing the perception of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While a defendant has the right to remain silent, it often leaves the prosecution's narrative unchallenged. The lack of a defense or character testimony is a significant weakness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Sarah Lappage was indicted for stealing two petticoats, a bed-gown, a quilt, a gown, a shift, and a cloak, with a total value exceeding thirty-nine shillings, from the property of William Russel. The theft allegedly occurred in the dwelling house of William Shearman, where the Russel family rented a room. Lappage was employed as a weekly servant by the family.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18060219.xml",
+    "processed": true,
+    "transcript_length": 346478
+  }
+}

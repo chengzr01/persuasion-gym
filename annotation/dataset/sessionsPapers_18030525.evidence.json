@@ -1,0 +1,408 @@
+{
+  "case_filename": "sessionsPapers/18030525.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 278152,
+  "raw_response_chars": 17049,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Ovey, the prosecutor's son, found a remnant of print in an unusual location behind a shutter panel on a Saturday evening. He left it there, intending to check on it on Monday morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This establishes that property was out of place, initiating the suspicion of wrongdoing before any specific person was accused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "In a busy shop with multiple employees, a single misplaced item is not strong evidence of theft; it could be accidental."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Beams_Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "By Sunday, the print was missing from the shutter cavity. On Monday morning, after Ovey questioned the staff, the same piece of print was found hidden behind some white calico.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The movement and hiding of the item suggests a deliberate act of concealment rather than an accident, pointing towards culpability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The act is not yet tied to a specific individual, as any of the five or six shopmen could have moved the item."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This event is a direct consequence of Ovey's initial discovery and decision to leave the print as a test.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Beams_Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Under pressure from Ovey, who stated they 'had better confess,' Beams acknowledged he had taken the remnant of print from behind the shutter and hidden it where it was later found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is a direct confession from Beams to a dishonest act, linking him directly to the suspicious circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The confession was obtained under duress after Ovey implied it 'would be better for them,' potentially affecting its reliability. It also only pertains to one minor item."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Beams' confession was prompted by Ovey's questioning after the print was found hidden.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Beams_Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Following his confession about the print, Beams' personal box was searched, revealing several articles of clothing, such as shirts and handkerchiefs, identified as belonging to his employer, Mr. Ovey.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Finding the employer's property in an employee's locked personal box is strong evidence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Ovey testified that employees could take items for their own use and account for them later, suggesting this could be a failure in accounting rather than theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The search of Beams' box was a direct result of his confession regarding the print.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Beams_Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "A hat-box belonging to Beams was found in a corner of the shared bedroom. It contained more of Ovey's property, including velvets, tablecloths, and printed calico.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The discovery of a larger quantity of goods strengthens the argument that the theft was systematic and not a simple mistake."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The witness, Isaac Bliss, confirmed that other people slept in the same room where the hat-box was found, slightly weakening the claim that Beams had sole control over it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This discovery occurred during the same course of searching Beams' belongings.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Beams_Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "A search of Beams' till in the shop revealed a pocket-book containing entries of various articles with prices, which provided the lead to investigate Mrs. Ross.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This piece of evidence directly links Beams' activities to Catherine Ross and suggests a system of unrecorded transactions, forming the basis for the charge of receiving against her."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "As a shopman, Beams would naturally keep records of sales. The book did not explicitly contain Ross's name, making the link circumstantial at this point."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The search of the till was part of the broader search of Beams' possessions after his initial confession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Beams_Guilty;Ross_Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Following the discovery of the pocket-book, authorities obtained a search warrant for Catherine Ross's lodgings, where they found a large bundle of goods that Mr. Ovey identified as his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The presence of a large quantity of stolen goods in Ross's home is very strong evidence that she received them."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Ross immediately claimed she had bought the goods, a defense that is plausible given that the seller, Beams, worked in the shop from which they originated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The search warrant for Ross's home was obtained as a direct result of the information found in Beams' pocket-book.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Ross_Guilty;Beams_Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "During the search, Catherine Ross told the constable that she had bought the items from Beams. She also pointed to a drawer containing some of the items and called it 'Tho. Beams's drawer'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Referring to it as Beams's drawer could be an attempt to distance herself from the goods and shift blame entirely onto him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Her statement is consistent with her defense that she was a customer of Beams, who might have even stored goods at her residence. It provides an innocent explanation for her possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This statement was made during and in response to the search of her lodgings.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Ross_NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "During the search, Ross was evasive. She claimed she couldn't find a key to a locked drawer, and later was observed secretly trying to pass a bunch of keys to another woman before resisting the attorney's attempt to take them. This led to a second search that revealed more stolen property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This behavior—obfuscation, resistance, and attempting to conceal evidence—is highly indicative of guilty knowledge. It strongly undermines her claim of being an innocent buyer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Her actions could be attributed to panic and fear in a stressful situation, particularly with officers searching her home while her husband was absent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This behavior occurred during the search and directly led to the discovery of more evidence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Ross_Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The man sent for as Mr. Ross turned out to be James Slorow, who stated he had been married to Catherine Ross for two years. He was not present during the search and only acknowledged receiving a pair of pantaloons from Beams.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The evidence against Slorow is extremely weak, linking him only by marriage and possession of one item obtained from Beams, which lacks proof of guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "His absence during the crime and search, combined with a plausible explanation for the single item in his possession, strongly supports his innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Slorow was brought into the investigation only when the constable was sent to find Ross's husband during the search.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Slorow_NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mr. Ovey testified that it was 'impossible' to know for certain if the goods found had not been legitimately sold from his shop, as multiple servants sold goods and they did not have a system for marking sold items.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "While a procedural weakness, the sheer volume of unaccounted-for goods found in the defendants' possession remains suspicious."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is a critical failure in the prosecution's case, as it makes the defense's claim—that the items were purchased from Beams—plausible and difficult to disprove. It undermines the very foundation of the theft charge."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Beams_NotGuilty;Ross_NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Mr. Ovey, the victim, stated that Thomas Beams had worked for him for four years and that he 'always had a good opinion of him to this time,' adding that he believed this was his first offense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution can frame this as a formerly good employee who succumbed to temptation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "A strong character reference from the prosecutor himself lends significant weight to the defense, suggesting Beams is not a habitual thief and that the situation may be misunderstood."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Beams_NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Three witnesses testified on behalf of Catherine Ross, stating they had known her for up to 20 years and that she was an honest, hard-working, and industrious woman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does not negate the physical evidence and her suspicious behavior during the search."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Multiple long-term character references create a portrait of an honest person, making it less likely she would knowingly receive stolen goods. This counters the negative impression from her evasiveness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Ross_NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Witnesses for Ross were confused about her marital status, with several knowing her only as Mrs. Ross, a widow for many years, and being unaware of her two-year marriage to James Slorow.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This suggests Ross maintains a deceptive or secretive life, which undermines her credibility and makes her claims of innocence less believable. If she is not truthful about her identity, she may not be truthful about the goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "A person's marital status is a private matter, and using a former name is common. This may not be indicative of criminal dishonesty but simply personal choice or social habit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "This evidence arises from questioning witnesses about Ross in light of Slorow's identification as her husband.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Ross_Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Thomas Beams, a shopman, is indicted for feloniously stealing a large quantity of linen-drapery goods from the dwelling-house of his employer, Richard Ovey. Catherine Ross and James Slorow are indicted for receiving parts of the said goods, knowing them to have been stolen.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18030525.xml",
+    "processed": true,
+    "transcript_length": 276616
+  }
+}

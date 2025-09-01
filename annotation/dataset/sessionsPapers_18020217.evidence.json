@@ -1,0 +1,396 @@
+{
+  "case_filename": "sessionsPapers/18020217.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 369732,
+  "raw_response_chars": 14341,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John-Christian Weppler testified that on April 29th, a trunk containing the articles mentioned in the indictment was stolen out of a cart in Fleet-street. He confirmed that the articles recovered by the Bow-street officers were his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes that a theft occurred and identifies the stolen property, which is a necessary predicate for the charge of receiving stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This fact is not in dispute and does not directly implicate the defendant, Jonathan Denight, in the act of receiving."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mrs. Hayes, the prisoner's sister, was previously convicted for receiving this same property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows a family connection to the crime, which could be seen as suspicious."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Establishes a strong, alternative motive for the defendant's actions: to help his convicted sister rather than for personal criminal gain."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mr. Weppler testified that after his sister's conviction, the prisoner came to him offering to help find the property if Weppler would intercede on his sister's behalf.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows the prisoner had knowledge of and access to the stolen property, which is incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's claim that the prisoner's motive was to negotiate a pardon for his sister, not to profit from the stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The sister's conviction prompted the defendant to contact Mr. Weppler.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Peter Perry, an officer, testified that on July 31st he went with a search-warrant to the prisoner's house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Initiates the chain of events leading to the discovery of the stolen goods in the prisoner's possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The search itself is neutral; the key issue is what was found and the context."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Officer Perry stated that when confronted with the search warrant, the prisoner first said the items were not in his house but that he could get them. He later claimed Mr. Weppler knew he had them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This initial denial and contradictory statement suggest deception and guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could be interpreted as the prisoner being unwilling to surrender the goods without the negotiated pardon, and his claim about Weppler's knowledge supports the defense narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This was the prisoner's reaction to the officer's search.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Officer Perry testified that the prisoner led him upstairs, went to the cellar for a tool to 'open the place where the diamonds were', then returned and pulled the items out from behind books in a bookcase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The items were concealed, and the prisoner's actions suggest he was hiding them, which implies he knew they were stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "While the items were hidden, the defense argues this was for safekeeping, not criminal concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This action occurred during the officer's search.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "During cross-examination, Officer Perry confirmed that the prisoner stated the items were delivered to him by his sister, Mrs. Hayes, merely for safekeeping.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is a self-serving statement from the defendant, but it is part of the officer's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Shows that the defendant provided a consistent, innocent explanation for his possession of the items at the moment of his arrest."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This was the explanation given at the time the items were recovered.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Officer Perry testified under oath, 'I think he only kept them on condition of getting his sister a pardon. I don't think he meant to sell the things; he only held them as a deposit... not to make any property of them for his own use.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This testimony from the arresting officer severely undermines the prosecution's case regarding the defendant's criminal intent ('knowing them to be so stolen')."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "The arresting officer, a witness for the prosecution, states his belief that the defendant's story is true and that he lacked felonious intent. This is exceptionally strong evidence for the defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner surrendered to take his trial after having been admitted to bail.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This has no bearing on guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The defendant's voluntary surrender for trial suggests he does not believe himself to be guilty and is not a flight risk."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his written defense, the prisoner claimed Mrs. Weppler promised his sister a pardon, stating 'she gave the word of honour of a lady that she would perform her promise'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is an uncorroborated, self-serving statement from the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "It provides a detailed narrative that explains his possession of the goods and his interactions with the Wepplers, which is consistent with other evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner's defense states his sister asked him to take the items into his care 'as she feared necessity might make her part with them, and she knew she could trust to me to bring them when wanted'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving statement from the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "This provides a clear explanation for his possession of the goods and is consistent with his statement to Officer Perry upon arrest."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The sister's conviction and desire for a pardon led her to entrust the items to the defendant.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner claimed that Mr. Weppler later broke his promise and demanded 'a handsome sum of money' in addition to the return of the property before he would sign a petition for the pardon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Uncorroborated, self-serving statement from the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "This explains why the goods had not yet been returned and why the defendant was still in possession of them at the time of the search."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "This event allegedly occurred after the initial promise of a pardon.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The record of the conviction of Thomas Colley, the original thief, was read in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Formally establishes that the goods were stolen, which is a required element of the charge against Denight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This fact is not disputed and does not prove that Denight received the goods knowing they were stolen."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The conviction is the legal consequence of the theft described.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The prisoner called three witnesses who gave him a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Character evidence does not rebut the specific facts of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "General evidence of good character can raise reasonable doubt about the defendant's alleged criminal intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Jonathan Denight was indicted for feloniously receiving a collection of stolen jewelry, the property of John-Christian Weppler, knowing the items to have been stolen. The original thief, Thomas Colley, had already been convicted for the theft.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18020217.xml",
+    "processed": true,
+    "transcript_length": 368196
+  }
+}

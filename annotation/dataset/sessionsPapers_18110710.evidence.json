@@ -1,0 +1,282 @@
+{
+  "case_filename": "sessionsPapers/18110710.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 300798,
+  "raw_response_chars": 10791,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Taylor, foreman to the prosecutor William Hobson, testified that the prisoner, Joseph Hill, was a carter for Mr. Smith. On May 4th, Hill was part of a team tasked to deliver ten thousand bricks to Mr. Hart, five thousand in the morning and five thousand in the afternoon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes the prisoner's duty and the plan for the delivery of the full quantity of bricks, setting the context for the subsequent shortfall."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This testimony only states facts about the job and does not directly prove theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Waterman, a servant to the prosecutor, testified that in the afternoon of May 4th, he delivered one thousand bricks to the prisoner to be taken to Mr. Hart. He stated he saw the cart being loaded between four and five o'clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony placing the specific load of bricks, which later went missing, into the prisoner's possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The prisoner directly contradicts this testimony, creating a conflict in evidence that the defense can exploit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This afternoon delivery was part of the overall plan mentioned by the foreman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Thomas Owen, a servant to the builder Mr. Hart, testified that on May 4th he received one thousand bricks from the prisoner in the morning. However, the prisoner brought none in the afternoon, and the total delivery was only nine thousand bricks instead of the expected ten thousand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is the core evidence establishing that a load of bricks is missing and that the prisoner failed to make the scheduled afternoon delivery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense does not contest the shortfall but implies the prisoner was never given the afternoon load to deliver, placing the blame elsewhere."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The significance of receiving only 9,000 bricks is established by the plan to deliver 10,000.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "This confirms that the load Waterman claims to have given Hill never arrived at its destination.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Charles Bellinger testified that on the afternoon of May 4th, he saw a cart belonging to Mr. Smith leaving bricks in St. John's Street Road, at the back of the Coach and Horses. He could not, however, identify the driver as the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides a potential explanation for where the missing bricks went, corroborating the theory of theft, even without a positive ID."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The witness's inability to identify the prisoner significantly weakens the direct link to Hill. It could have been another of Mr. Smith's carters."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This testimony provides a possible destination for the bricks that Owen reported missing.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The prisoner, Joseph Hill, stated in court that William Waterman did not load the cart in the afternoon. He claimed, 'The man that worked at the kiln did not load the cart, I loaded it in the afternoon.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is a self-serving statement that attempts to discredit a key witness but lacks external corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Directly challenges the prosecution's claim that Hill was ever in possession of the bricks. If believed, it creates reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This is a direct contradiction of Waterman's testimony about loading the cart.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When challenged, William Waterman clarified his earlier statement. He testified, 'I did not load them all, I finished it. I saw them loaded in the afternoon between four and five.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Reaffirms his testimony and adds detail, strengthening his credibility against the prisoner's denial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The slight modification in his testimony ('finished it' versus implying he did it all) could be portrayed as a minor inconsistency by the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This is a direct response to the prisoner's claim that Waterman did not load the cart.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his formal defense, the prisoner reiterated his claim against Waterman. He stated, 'That man did not put a brick in the cart my fellow servant and I loaded it all.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is a repetition of his earlier uncorroborated claim and introduces a 'fellow servant' who was not called to testify, which weakens the claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Reinforces his primary defense narrative, maintaining his innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This is a restatement of his core defense, which is a denial of Waterman's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner called two witnesses who testified to his good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does not disprove the specific facts of the case and is often given little weight against direct testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests that the alleged crime is out of character for the prisoner, which can influence the jury's perception and create doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "William Brown, another servant to the prosecutor, confirmed seeing the prisoner load a cart with one thousand bricks in the morning to be taken to Mr. Hart.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates part of the overall delivery plan and shows the prisoner was working as expected in the morning, which contrasts with the events of the afternoon."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This testimony confirms the prisoner was doing his job correctly in the morning, which does not directly support the claim of afternoon theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This testimony confirms the morning part of the delivery plan outlined by the foreman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Joseph Hill was indicted for stealing one thousand bricks, valued at 50 shillings, the property of William Hobson.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18110710.xml",
+    "processed": true,
+    "transcript_length": 299262
+  }
+}

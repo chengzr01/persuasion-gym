@@ -1,0 +1,374 @@
+{
+  "case_filename": "sessionsPapers/18080406.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 389421,
+  "raw_response_chars": 14469,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Pope, Esq., testified that on the morning of February 18th, he discovered that his dove cote had been broken into during the night. The window of the pigeon house was broken open.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Establishes that a crime occurred (corpus delicti). It is the foundational event of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This evidence does not link the defendants to the crime, only that a crime took place."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Laban, Mr. Pope's servant, testified that he discovered the break-in around 6:45 AM. He noted that a ladder from the rick yard could have reached the window and that hay was stuffed into the top of the pigeon house, which he believed was done by the thieves to trap the pigeons.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates the break-in and provides details about the method used, suggesting a planned theft rather than a random act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The details of the method do not directly identify the perpetrators."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Laban's discovery is a direct result of the crime established in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Suspecting the pigeons might be sold for shooting, Mr. Pope went to the Old Hat inn, seven miles away. The innkeeper, Joseph Fox, acknowledged that he had purchased five dozen and four pigeons around six o'clock that morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This action quickly traces the stolen property from the crime scene to a point of sale, providing a crucial link in the chain of evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While linking the pigeons to a sale, this testimony by itself doesn't name the sellers."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Mr. Pope's investigation was prompted by the discovery of the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Joseph Fox, the innkeeper, testified that he bought the 64 pigeons from the prisoner, Jonathan Neale, who was accompanied by another man. Fox stated that when he expressed concern about potential theft, Neale laughed and claimed the pigeons came from 30 miles away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Directly identifies defendant Neale as the seller of the stolen pigeons shortly after the theft. Neale's suspicious reaction and false claim about the pigeons' origin further indicate guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense can only attack Fox's credibility, but his testimony is direct and specific."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Fox's testimony confirms and expands upon what he told Mr. Pope.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Laban testified that he went to the Old Hat and identified two of the pigeons in a basket as his master's. He specifically recognized them by their unique features: a lead color and feathers extending nearly down to their toes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This testimony provides positive identification of the stolen property, confirming that the pigeons sold by Neale were the same ones stolen from Mr. Pope."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could argue misidentification, but the specific details make this difficult."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Laban was sent to the Old Hat based on his master's initial inquiry.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Thomas Barnaby, the ostler at the Old Hat, corroborated Joseph Fox's testimony. He confirmed seeing Neale, whom he knew by the nickname 'the carpenter,' bring the pigeons with another man between six and seven in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Provides independent corroboration of Neale's presence and actions at the Old Hat, strengthening the prosecution's timeline and Neale's involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Adds weight to Fox's testimony, making it harder for the defense to challenge the identification of Neale."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Crutchley, who lives next to the prosecutor, testified that he saw both prisoners, Neale and Norris, together in a group of four men at his inn on the afternoon of the 17th, the day before the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places both defendants together in close proximity to the crime scene just hours before the theft, suggesting they were in the area with intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Being near the location is not proof of committing the crime, but it requires an explanation."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Anthony Griffin, an accomplice, gave a detailed confession. He stated that he, Neale, Norris, and a man named Jakeman planned the theft, scouted the dove cote from the Vine inn, and that he and Norris specifically went to 'see whether there was a dove house or not'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "As an accomplice, Griffin provides a complete narrative of the crime from planning to execution, directly implicating both Neale and Norris in their respective roles. It implicates Norris in the planning stage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense can attack the credibility of an accomplice, but his detailed account is corroborated by many other pieces of evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Explains why the defendants were at the Vine Inn as testified by Crutchley.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Griffin testified that they used a ladder from the rick yard, and that Neale climbed the ladder, got in through the window, and handed out five dozen and five pigeons. He stated one was smothered, leaving the five dozen and four that were sold.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Provides a specific, first-hand account of the burglary itself, naming Neale as the one who physically entered the dove cote. The number of pigeons matches exactly what was sold to Fox."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense is reliant on discrediting Griffin's testimony. The details he provides align perfectly with physical evidence (ladder, number of pigeons)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This is a continuation of Griffin's confession, describing the execution of the plan.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Constable John Cook testified that upon his arrest, Jonathan Neale made a desperate resistance. Neale stated that 'Griffin had told a lie, he did not fetch the ladder out of the rick yard, the ladder was put up against the dove house for him to get up.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is a spontaneous utterance that functions as a partial confession. By correcting a minor detail about the ladder, Neale admits to being at the scene and using the ladder to get into the dove house."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This statement is extremely damaging and corroborates the core of Griffin's testimony against Neale."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Neale's statement is a direct reaction to what he assumes Griffin has told the authorities.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Constable William Read testified that when he arrested Samuel Norris at his home, Norris said that 'Griffin was a fool'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This statement implies Norris had knowledge of the crime and Griffin's involvement. Calling Griffin a fool suggests frustration that Griffin had been caught or had confessed, thereby implicating himself."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The statement is ambiguous and not a direct confession, but it strongly suggests guilty knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Norris's statement is a reaction to being arrested, likely based on information from Griffin.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "In their defense, both Neale and Norris stated that Anthony Griffin's claim about Mr. Fox not caring how the pigeons were obtained was false.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This defense is extremely narrow and weak. By focusing on a minor, hearsay detail of Griffin's testimony, they implicitly fail to contest the main accusations of planning and executing the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "It is their only defense offered in court. However, it fails to address the overwhelming evidence against them and only disputes a secondary point."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The defense is a direct response to a specific part of Griffin's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Jonathan Neale and Samuel Norris were indicted for the felony of stealing sixty-four pigeons, valued at £3 4s, from a dove cote belonging to William Pope, Esq. on the night of February 17th, 1808. The charges allege they broke into the pigeon house and stole the live birds.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18080406.xml",
+    "processed": true,
+    "transcript_length": 387885
+  }
+}

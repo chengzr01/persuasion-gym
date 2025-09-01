@@ -1,0 +1,372 @@
+{
+  "case_filename": "sessionsPapers/18020602.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 167469,
+  "raw_response_chars": 12665,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alexander Williams testified that on April 22nd, around 12:45 AM, he and his brother encountered three men dressed as soldiers. One of the men, identified as John Henton, made a snatch at his arm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This testimony establishes the initial hostile encounter between the victim and the accused, setting the context for the subsequent assault and robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The action described is not yet a robbery, only an initial interaction with unidentified men."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Alexander Williams stated that Henton then knocked his brother down into a hedge with a bludgeon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is a direct accusation of a violent assault by one of the defendants, establishing the use of a weapon and aggressive intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense relies on challenging the victim's identification of the attacker."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The assault immediately followed the initial encounter described in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Alexander Williams testified that after he retaliated against Henton, William Merritt knocked him down, held a hand over his mouth threatening to murder him, and stole fifteen shillings, his hat, and a pair of gloves from his pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This testimony is the core of the robbery charge, detailing the theft, the threat of violence, and the identity of the second attacker."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The entire defense rests on the claim that this is a case of mistaken identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This event occurred immediately after the assault on the victim's brother.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Alexander Williams testified that the incident occurred on a 'beautiful moonlight morning,' which allowed him to see the assailants' faces.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This evidence preemptively counters potential defense arguments about poor visibility and strengthens the credibility of the victim's identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Even with moonlight, identification during a violent, fast-moving event can be unreliable."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When asked to identify the prisoners in court, Alexander Williams stated, 'I am confident they are [the same men]' and 'I am positive they are the men that robbed me and my brother.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "A positive and confident identification by the victim is powerful evidence for the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense argues this is mistaken identity, and the victim's confidence does not guarantee accuracy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The victim's confidence is supported by his claim of good visibility.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Henry Williams, the victim's brother, corroborated that he was knocked down by a bludgeon but testified, 'I was so suddenly surprized, I cannot say whether the prisoners are two of the men or not.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "His testimony confirms that an unprovoked attack by multiple assailants did occur."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "His inability to identify the prisoners directly contradicts his brother's certainty and introduces reasonable doubt about the identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This is the testimony of the second victim of the initial assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Joseph Cridland, a Bow-street patrole officer, testified that he apprehended the prisoners on May 4th, nearly two weeks after the robbery, in the King's private road where the crime occurred.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Placing the prisoners in the vicinity of the crime, even at a later date, provides a weak link to the event."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The time elapsed since the crime is significant, and their presence is not direct evidence of their involvement in the earlier robbery."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Officer Cridland stated that at the time of the arrest, he observed a bludgeon under Henton's arm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Henton's possession of a bludgeon is consistent with the weapon used in the assault described by both victims."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "A bludgeon is not a unique weapon, and possessing one does not prove it was used in this specific crime."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The bludgeon was discovered during the apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Officer Cridland also testified that during the arrest, he took a hat from the prisoner Merritt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Merritt's possession of a hat is a crucial piece of physical evidence that can be linked to the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Without identification, possession of a hat is not incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The hat was discovered during the apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The court record states that the hat taken from Merritt by Officer Cridland was identified by the prosecutor, Alexander Williams, as his stolen property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is the strongest piece of evidence, as it physically links one of the defendants to a specific item stolen during the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense can only argue that Williams is mistaken about the hat's identity or that Merritt acquired it through other means."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The hat identified was the one taken from Merritt.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The hat was an item listed as stolen in the initial testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, Henton stated, 'I never saw Mr. Williams in my life, till I saw him at Bow-street.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The statement is a simple denial, which is expected from a defendant, and it directly contradicts the victim's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "This is a direct claim of innocence and mistaken identity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "In his defense, Merritt stated, 'I never saw this gentleman in my life, till I saw him at Bow-street.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Merritt's denial is significantly weakened by the physical evidence of the hat (ev10)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This is a direct claim of innocence, though it does not account for how he came to possess the victim's hat."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev5",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "John Henton and William Merritt were indicted for highway robbery. They were accused of assaulting Alexander Williams and his brother on the King's highway on April 22nd, putting Alexander Williams in fear, and stealing his hat, gloves, and approximately fifteen shillings.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18020602.xml",
+    "processed": true,
+    "transcript_length": 165933
+  }
+}

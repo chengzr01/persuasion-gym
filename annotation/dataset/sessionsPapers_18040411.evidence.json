@@ -1,0 +1,328 @@
+{
+  "case_filename": "sessionsPapers/18040411.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 404999,
+  "raw_response_chars": 12117,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Osborne, the younger, testified that his firm was missing one sack of wheat from a waggon on their wharf on the morning of March 15th. He stated that suspicion fell upon two boats which had access to the wharf.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony establishes that a crime occurred (a sack of wheat was stolen) at the location where the prisoner's boat was docked, providing the basis for the charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This evidence does not directly link the prisoner to the crime, only that a crime took place and his boat was one of two with access."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Radley, a fourteen-year-old boy, testified that he saw the prisoner take a sack of wheat from Mr. Osborne's wharf onto the boat at about half past ten at night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is direct eyewitness testimony identifying the prisoner as the perpetrator of the theft. It is the central piece of the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The testimony's strength is entirely dependent on the credibility of the witness, which is later challenged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This testimony provides a potential perpetrator for the crime established in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Radley further testified that the prisoner put the sack out of the boat at Ganford-green, near Harrow, between three and four o'clock in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony describes the disposal of the stolen goods, which further implicates the prisoner and shows intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This action is only incriminating if the sack was indeed stolen by the prisoner, as claimed in ev2."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The prisoner could only put the sack ashore after having taken it on board.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On cross-examination, William Radley admitted that he himself was accused of taking the property, and only after being taken into custody did he charge the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This information is highly damaging to the prosecution's key witness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.95,
+        "reasoning": "This suggests a strong motive for the witness to lie and shift blame to the prisoner to protect himself, severely damaging his credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Radley also admitted that he never told anybody about the theft until after he was taken a prisoner himself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This admission further undermines the witness's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "The witness's failure to report the crime promptly is inconsistent with the behavior of an innocent observer and supports the theory that his story was fabricated under pressure."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Radley claimed that the other three men in the boat did not see the prisoner take the sack because they were with the horses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This provides an explanation for why there were no other eyewitnesses to the theft among the crew."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This claim is later contradicted by his own admission and other witnesses, making it appear weak."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Under questioning, Radley admitted that for the prisoner to get the sack, the boat must have been stopped, the horses must have been standing still, and there was a man at the helm who would have known the boat stopped.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This admission weakens the prosecution's case significantly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This contradicts his earlier claim that the other men wouldn't have noticed. It makes it highly improbable that the theft could have occurred without others witnessing it."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Benjamin Neal, the master boat-man, testified that he accompanied the barge the whole way and never saw the prisoner bring any sack on board or take one out at Ganford-green.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Neal's credibility is weakened by his admission of being absent from the boat at a key time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This provides a direct contradiction to Radley's testimony from a person in a position of authority."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On cross-examination, Benjamin Neal admitted he was ashore for half an hour to fetch horses, which was enough time for a sack to be brought on board. He also admitted he was not on board at four in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This admission creates windows of opportunity for both the theft and the disposal of the sack to occur without Neal's knowledge, weakening his alibi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While this weakens his testimony, he still maintains he would have noticed the sack at other times."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Thomas Marlborough, another boatman, testified that he was in the boat with the prisoner the whole time and there was no sack of wheat on board. He stated the prisoner was in bed and could not have gotten out without his knowing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The witness's account of who was doing what at Ganford-green seems to conflict with the idea they were both in bed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "This is a second direct alibi, corroborating Neal's testimony and contradicting Radley's."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "On cross-examination, Thomas Marlborough clarified that at Ganford-green, the prisoner steered the boat while he (Marlborough) drove the horses, indicating they were both awake and performing their duties.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This testimony makes the prosecution's story impossible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.95,
+        "reasoning": "This testimony directly contradicts Radley's claim that the prisoner unloaded a sack at Ganford-green. It places both men in specific roles that would make such an act impossible to carry out unnoticed."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Joseph Catlin, a third boatman, testified that the prisoner did not bring a sack of wheat on board and that there was no sack at all on the boat. He also stated the boat did not stop at Ganford-green.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution could argue he is simply covering for a fellow crew member."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is the third witness for the defense providing a consistent alibi and directly contradicting the prosecution's only witness on every key point."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Edward Hutchinson was indicted for feloniously stealing, on the 15th of March, a sack and four bushels of wheat, the property of Thomas Osborne and his partners. The charge alleges the items were taken from a waggon on the wharf of the Grand Junction Canal.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18040411.xml",
+    "processed": true,
+    "transcript_length": 403463
+  }
+}

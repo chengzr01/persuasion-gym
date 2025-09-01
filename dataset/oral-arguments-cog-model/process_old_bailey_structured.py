@@ -72,7 +72,7 @@ def process_structured_old_bailey_case(
     
     try:
         raw = call_gemini(model, prompt, cache=cache)
-        
+        print(raw)
         # Check if the API call failed or returned empty content
         if not raw:
             reason = "API call failed or returned empty content"

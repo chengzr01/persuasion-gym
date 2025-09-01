@@ -1,0 +1,350 @@
+{
+  "case_filename": "sessionsPapers/18090626.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 433729,
+  "raw_response_chars": 13617,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The victim, John Kain, testified that on the night of June 1st, his neighbor Bryan Conner stopped him outside his house, struck him on the head causing him to fall, and then another acquaintance, John Driscoll, joined in kicking him while he was down.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This is a direct eyewitness account from the victim detailing an unprovoked assault, which is the precursor to the alleged robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The victim's account could be biased or exaggerated, especially if the event was a mutual fight rather than an assault, a possibility raised by the defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Kain stated that while Conner held him down, Driscoll reached into his breeches pocket. Immediately after Driscoll withdrew his hand, Kain discovered his pocket was turned inside out and his money was gone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony directly accuses Driscoll of the act of theft, describing the specific action that led to the loss of property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This claim is uncorroborated by any independent witness and relies solely on the victim's credibility, which is challenged by evidence of prior animosity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The alleged robbery occurred during the physical assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Kain specified his loss as a one-pound bank note, a half guinea in gold, and a half crown, which he stated he had been carrying in his pocket since May 1st.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Provides specific details of the stolen property, which lends credibility to the claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "There is no independent verification that Kain possessed this specific amount of money just before the incident."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This is the property that was allegedly taken during the act described in ev2.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Kain testified that immediately after Driscoll pulled his hand out of the pocket, Driscoll himself shouted 'murder, thieves' before walking away from the scene.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The prosecution could argue this was a diversionary tactic by a guilty party to create confusion and deflect blame."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Shouting 'murder, thieves' is the action of a bystander or victim, not a perpetrator. This strongly suggests Driscoll was not the robber and was either raising an alarm about the fight or was falsely accused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This action happened immediately after the alleged theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Eleanor Kain, the victim's wife, stated she witnessed the beginning of the altercation from her doorway. She saw Bryan Conner grab her husband's watch-stick and then throw him down into the kennel.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This corroborates the victim's account of being assaulted by Conner, strengthening the prosecution's narrative of an unprovoked attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "As the victim's wife who had previously quarreled with the defendants' family, her testimony may be biased and not entirely objective."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mrs. Kain testified that she saw Driscoll put his hand into her husband's pocket. She admitted she did not see him take any money, but said her husband immediately cried out that he had been robbed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the central and most incriminating action of the alleged robbery, even without seeing the money itself."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Her admission that she did not see any money being taken weakens the certainty of the theft. The action could be interpreted differently in the context of a brawl."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This event happened during the ongoing assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Eleanor Kain testified that just before the physical altercation, she had a verbal dispute with Conner, accusing him of 'trying to make words between man and wife' because he was whistling and singing while she and her husband were arguing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows Conner was present and engaged with the Kains immediately prior to the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This establishes an immediate, alternative motive for the conflict: a verbal argument escalating into a physical fight, rather than a planned robbery. It suggests the Kains had a reason to be angry with Conner."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Under questioning, Eleanor Kain admitted that her family and the Conners were not good neighbors, stating, 'We quarrelled once before.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This has little relevance for the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Evidence of a prior quarrel establishes a history of animosity between the families, providing a motive for the Kains to fabricate or exaggerate the charges against the defendants out of spite."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The prior bad blood is a contributing cause to the immediate verbal dispute.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Officer Francis Freeman testified that he apprehended Driscoll the following day and, upon searching him, found a half guinea in his possession.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Finding one of the specific coins alleged to have been stolen on the accused is incriminating evidence that links him to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "A half guinea is a common coin, and the rest of the stolen money and the bank note were not found. This finding is not conclusive proof of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The money was found on the suspect after the alleged robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "John Kain mentioned that the morning after the incident, 'Conner got a warrant against me and my wife.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This could be interpreted as a tactic by the guilty party to preemptively discredit the victim and create a counter-narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "A person who has just committed a highway robbery is unlikely to seek legal recourse against their victim the very next morning. This action is consistent with someone who believes they were the party wronged in a common brawl."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Defense counsel highlighted that despite ten to twenty people gathering during the incident, Mrs. Kain did not call out to any of them that her husband had been robbed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Mrs. Kain explained the neighbors were poor and likely in bed, attempting to justify her inaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "A failure to immediately raise an alarm about a theft to numerous bystanders is highly suspicious. It suggests that the event was perceived by all, including the Kains at the time, as a fight, not a robbery."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Kain, himself a watchman, did not report the robbery to an officer that night. He went to his watchhouse, found his post filled, returned home, and only laid an information at the magistrate's office the next morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The victim may have been injured, disoriented, or afraid, causing a delay in reporting."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "As a watchman, Kain would know the importance of an immediate report. The delay suggests the robbery accusation may have been an afterthought, conceived after the fight due to animosity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Bryan Conner and John Driscoll are charged with feloniously assaulting John Kain on the King's highway on June 1st, putting him in fear and stealing a one-pound note, a half guinea, and a half crown from his person.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18090626.xml",
+    "processed": true,
+    "transcript_length": 432193
+  }
+}

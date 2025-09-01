@@ -1,0 +1,255 @@
+{
+  "case_filename": "sessionsPapers/18001029.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 245312,
+  "raw_response_chars": 9515,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Benjamin White testified that on July 13th, he was in a field and discovered three ducks hidden under a piece of hay that had been pulled from a stack. This prompted him to seek a constable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that the ducks were deliberately concealed, making a simple 'finding' less plausible. It sets the stage for the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly involve the prisoner. Someone else could have hidden the ducks, and the prisoner could have found them later."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Witness Benjamin White stated that the three ducks he found were 'all three warm, and the blood in them.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This suggests the ducks were killed very recently, making it less likely they were lost or abandoned property that could be innocently found. It points to an active theft in progress."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While indicating a recent death, it does not prove who killed or hid them. Another party could be responsible, with the prisoner finding them shortly after."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This observation was made during the initial discovery of the ducks.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "After reporting the discovery, the constable instructed Benjamin White and Benjamin Bradford to watch the ducks. The one duck White had taken was returned to the hiding spot for this purpose.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This action establishes a controlled observation of the scene, lending credibility to the subsequent eyewitness testimonies."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This action by law enforcement is procedural and does not relate to the prisoner's intent or actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The decision to watch the ducks was a direct result of their discovery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Benjamin White testified that he saw the prisoner approach the stack, turn himself round 'as if to see is there was any body looking,' then kick off the hay, stoop down, and put the ducks in his basket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is a direct eyewitness account of the prisoner taking the concealed items and exhibiting behavior (looking around) that suggests guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The witness is interpreting the prisoner's actions. Looking around could be simple caution, not necessarily a sign of criminal intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "White's observation was possible only because he was positioned to watch the scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Benjamin Bradford testified from a different vantage point that he also saw the prisoner approach, look 'round about him,' stoop down, pick up the ducks, and place them in his basket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This testimony corroborates the account of the first eyewitness, strengthening the claim that the prisoner took the ducks and acted furtively."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Similar to the other testimony, this is an interpretation of behavior. The actions described are consistent with both stealing and finding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Bradford's observation was possible only because he was positioned to watch the scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Bradford testified that upon being stopped, the prisoner exclaimed 'he would be d-d if he had not found three ducks.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Such a quick and emphatic declaration of 'finding' could be seen as a pre-planned excuse rather than a genuine reaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This is the prisoner's immediate and consistent explanation for his possession of the ducks, directly supporting his formal defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This statement was made immediately after Bradford confronted the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Ann Want swore positively that two of the three ducks were hers, which she identified by a specific mark on their right foot.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony firmly establishes that the ducks were stolen property and not abandoned or wild, which is a necessary component of the theft charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "While it proves the ducks were owned, it does not prove that the prisoner was the one who initially stole them from Mrs. Want."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Mrs. Want identified the ducks after they were recovered from the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner's formal defense in court was the statement: 'I found them by the hay stack.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This simple defense is heavily contradicted by two eyewitnesses who saw him uncover the ducks and act suspiciously."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is the central argument for the defense. It provides an alternative, non-criminal explanation for his actions and is consistent with his on-the-scene statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This formal defense reiterates the statement made upon being caught.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "John Antient was indicted for the theft of two ducks, valued at 4 shillings, the property of William Want. The prosecution presented eyewitnesses who claimed to have observed the prisoner take the ducks from a hiding spot near a haystack. The prisoner's defense was that he found them.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18001029.xml",
+    "processed": true,
+    "transcript_length": 243776
+  }
+}

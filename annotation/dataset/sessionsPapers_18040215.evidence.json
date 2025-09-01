@@ -1,0 +1,422 @@
+{
+  "case_filename": "sessionsPapers/18040215.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 316366,
+  "raw_response_chars": 14779,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Britannia Lee testified that on January 3rd, a man followed her and Mrs. Frances Ashley in Canonbury-fields, threatened them with a knife, and demanded their money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is the core testimony establishing that a crime occurred. It is a direct account from the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense does not contest that a robbery happened, only that the defendant was the perpetrator. The testimony establishes the corpus delicti."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Lee described the attacker as wearing a dark-coloured coat, a very black linen apron, and a silk handkerchief that covered the top part of his face down to his lip.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides a physical description that can be matched to the defendant. The apron is a specific detail."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "The description is somewhat generic, but more importantly, the handkerchief covering the face significantly hinders a reliable identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This description is part of the victim's account of the event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "In court, Britannia Lee identified the prisoner, Joseph Scott, as the man who robbed her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This is the primary evidence directly linking the defendant to the crime. A positive identification from the victim is powerful for a jury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The value of this identification is questionable given the various weakening factors (disguise, lighting, fear, time)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The identification is of the person who committed the crime described in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Lee stated her identification was based on 'the lower part of his face, and his figure altogether.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "The witness provides a specific basis for her identification, suggesting it was not a complete guess."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Identifying someone based on only the area from the nose to the chin, especially under duress, is highly unreliable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This explains the reasoning behind the identification made in ev3.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Under cross-examination, Lee qualified her identification by saying, 'I think this is the man,' and also confirmed she was 'frightened' during the assault.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The prosecution can argue this shows honesty, not uncertainty, but it clearly weakens the testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This introduces reasonable doubt. The witness is not certain, and her perception was likely affected by fear."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This testimony directly undermines the certainty of the identification in ev3.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The robbery occurred between 3 and 4 o'clock in the afternoon and it was 'getting dark.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "It was not pitch black, so some visibility was possible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Poor lighting conditions further compromise the reliability of a visual identification, especially one based on subtle facial features."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes the environmental conditions during the crime.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Over twenty days passed between the crime (Jan 3rd) and the victim seeing the suspect again (on or after Jan 31st).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This is a significant weakness for the prosecution, as memory fades over time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "A long delay severely undermines the reliability of eyewitness memory, making a misidentification more likely."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The passage of time affects the reliability of the memory used for the identification.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Officer John Cox testified that he apprehended the prisoner on January 31st 'very near where he committed this robbery, in Canonbury-fields.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This places the defendant at the scene of the crime, albeit at a later date, suggesting he frequents the area."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Being in a public field weeks after a crime is not proof of guilt. The defendant also provided a reason for being there."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The attacker wielded a 'middling size clasp-knife' which he held open to the victim's breast.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes the use of a weapon, which is a key element of the charge of robbery with assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense does not dispute the details of the crime, only the identity of the criminal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides detail on how the assault was carried out.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Upon arresting Scott, Officer Cox found a knife in his left-hand waistcoat pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The defendant was found in possession of a weapon consistent with the one used in the robbery. This is strong corroborating evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Many people carry knives, and the description 'clasp-knife' is not unique. It's not proven to be the same knife."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The knife was found during the arrest described in ev8.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, the prisoner stated that when stopped by the officer, he was in the fields gathering mallow-leaves for his bad legs.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This provides an alternative explanation for his presence, which needs to be disproven."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This offers an innocent explanation for why he was in the location where he was arrested. If believed, it weakens the circumstantial evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains the defendant's presence at the location of his arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Officer Cox rebutted the prisoner's claim, testifying that the leaves in his pocket 'were quite dry; and were not gathered that day.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This directly contradicts the defendant's story, undermines his credibility, and suggests his reason for being in the field was a fabrication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The defense could argue the officer is mistaken or that the leaves could have been gathered earlier and kept."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "This is a direct contradiction of the defendant's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner called four witnesses who gave him a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does not negate the specific facts of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Good character suggests the defendant is less likely to have committed such a crime, which can be persuasive to a jury, especially in a case with weak identification."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Upon his arrest, Scott was found with four duplicates (pawn tickets) and no money in his possession.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Possession of pawn tickets could suggest a need for money, which might be a motive for robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The absence of money, particularly the one-pound note stolen, could be seen as exculpatory, although the money could have been spent in the intervening weeks."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "These items were found during the arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Joseph Scott was indicted for making an assault on Britannia Lee in a certain field called Canonbury-field, on the 3d of January, putting her in fear, and taking from her person a purse and a one-pound Bank-note.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18040215.xml",
+    "processed": true,
+    "transcript_length": 314830
+  }
+}

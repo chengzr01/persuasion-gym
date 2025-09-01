@@ -1,0 +1,338 @@
+{
+  "case_filename": "sessionsPapers/18030706.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 256683,
+  "raw_response_chars": 12413,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Jennett testified that he is an apothecary who lodges at No. 53, Compton-street. On May 31st, he lost a drab great coat which had been hanging inside his parlour door. He later identified the coat at the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes the ownership and loss of the specific item from the dwelling-house, which is the basis of the charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This testimony does not directly implicate the prisoner, only that a crime occurred."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Bryant, Mr. Jennett's servant, stated that on May 31st, the prisoner came to the shop claiming to be a 'medical man' and asked for blue ointment. The prisoner then requested to use the parlour to dress an ulcer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony places the prisoner at the scene and establishes a deceptive pretext to gain access to the area where the coat was located."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While the prisoner's presence is established, his actions at this point could be interpreted as unusual but not necessarily criminal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The prisoner's claim of being a medical man was the reason he was granted access to the parlour.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Bryant testified that he showed the prisoner into the parlour, the same room where Mr. Jennett stated the coat was hanging.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly places the prisoner alone in the location of the stolen item, providing opportunity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Opportunity alone does not prove the act of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This event occurs in the location specified in ev1.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "This is the direct result of the request made in ev2.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Bryant stated that after coming out of the parlour, the prisoner proposed to return at nine o'clock, suggesting they could 'knock up a few pills between us, and then you will have something in your own pocket.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This suggests a dishonest character and an attempt to corrupt the servant, which supports the narrative of criminal intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The statement is about a separate, potential dishonest act and does not directly prove the theft of the coat."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This statement establishes the prisoner's intent to return later, setting up the events of the evening.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Bryant testified the prisoner returned at nine o'clock and offered him a shilling to go around the corner to heat a spatula, thus sending the only witness away from the premises.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This act demonstrates a clear, premeditated effort by the prisoner to create an opportunity to commit the theft unobserved."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could argue it was a genuine request, though the context makes this highly improbable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This action created the window of opportunity during which the theft was committed and discovered.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon returning from the errand, Bryant testified he saw the prisoner walking out of the shop wearing his master's great coat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is the direct eyewitness account of the prisoner in possession of the stolen property, leaving the scene of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This is direct evidence of the act. The only defense would be to discredit the witness, but no attempt was made."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This observation was made possible by Bryant's return from the errand described in ev5.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Seeing the prisoner with the coat prompted Bryant to give chase and confront him.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Bryant ran after the prisoner, caught him, and accused him of taking a coat that did not belong to him. The prisoner then gave the coat back to Bryant.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Returning the property upon being caught is a strong indicator of guilt. An innocent person would likely protest their innocence rather than immediately surrender the item."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "A defender could argue this shows a lack of permanent intent to deprive, or that he was returning it to resolve a misunderstanding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The confrontation was a direct result of the observation in ev6.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After returning the coat, the prisoner tried to leave, stating, 'you have got the coat, what do you want more?' When Bryant insisted he come back, the prisoner got away from him momentarily.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This statement and the attempt to flee demonstrate consciousness of guilt and a desire to escape legal consequences, not merely to return property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be framed as panic or a desire to avoid an altercation, but this is a weak argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This occurred immediately after the coat was returned.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "When caught again, the prisoner offered Thomas Bryant half a guinea if he would let him go.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Attempting to bribe a witness to escape custody is an unambiguous admission of culpability and a separate criminal act demonstrating consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This action is almost impossible to explain in a way that is consistent with innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The bribe was offered after the attempt to flee failed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "A constable, John Alcock, produced the great coat in court, which was formally identified by the prosecutor, William Jennett, as his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This physically corroborates the testimony of Jennett (ev1) and Bryant (ev7), confirming that the object of the crime was recovered and is the same one that was stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This is corroborating evidence for the prosecution and offers no support for the defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner did not say anything in his defence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The prisoner's silence leaves the prosecution's entire narrative and body of evidence completely unchallenged, strengthening its persuasive force."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "The absence of a defense narrative means there is no counter-argument for the jury to consider."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "William Gibson was indicted for the felonious theft of a great coat, valued at 2 pounds 10 shillings, from the dwelling-house of William Jennett on May 31, 1803.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18030706.xml",
+    "processed": true,
+    "transcript_length": 255147
+  }
+}

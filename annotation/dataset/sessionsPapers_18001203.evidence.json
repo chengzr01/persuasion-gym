@@ -1,0 +1,331 @@
+{
+  "case_filename": "sessionsPapers/18001203.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 323628,
+  "raw_response_chars": 13050,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Christian Gayner, the prosecutor's wife, testified that on Monday morning, November 17th, she discovered a bed, bolster, and blankets were missing from a locked ground-floor room. She had last seen the items the previous night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony establishes that a theft occurred from a specific, secured location at a specific time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This only establishes a theft occurred, but does not directly link it to the prisoner."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Daniel Duna, a watchman, testified that he apprehended the prisoner, John Austin, carrying a bed, bolster, and blanket. When questioned, the prisoner claimed he was moving because he could not pay his lodgings, then dropped the items and fled. Duna gave chase, and the prisoner was caught after he tripped and fell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "The prisoner was caught in possession of items matching the description of those stolen, and his attempt to flee strongly indicates guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While suspicious, possession and flight are not absolute proof of theft. The prisoner offered an alternative explanation for his actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The capture of the prisoner with the goods occurs after the theft was committed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mrs. Gayner positively identified the bed, blankets, and bolster recovered from the prisoner by the watchman as the property she had lost from her house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This directly links the items found on the prisoner to the items stolen from the prosecutor's home, completing the chain of evidence for theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense does not contest the identity of the items, but rather how the prisoner came to possess them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The property identification happened at the watch-house after the prisoner was apprehended.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mrs. Gayner testified that the room from which the items were stolen was locked at 11 p.m. In the morning, she found the door half open with a different key in the lock, suggesting a break-in.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This evidence supports the charge of burglary, indicating that entry was forced or made with a false key, rather than through an open door."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "In a house with many lodgers, the security of any single room could be compromised by others, not necessarily the prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The discovery of the open door occurred at the same time as the discovery of the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty (Burglary)",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The prisoner's defense was that a man offered him one shilling to carry the bed, and that this man ran away when the watchman appeared.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is a self-serving and uncorroborated story that fails to explain why the prisoner himself fled from the watchman."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "It provides an alternative, non-criminal explanation for his possession of the goods. Fleeing could be attributed to panic or fear of being wrongly implicated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This statement is the prisoner's explanation for the events described by the watchman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mrs. Gayner testified that the prisoner lodged in the house, on a different floor from where the theft occurred. This suggests he had legitimate access to the building's common areas.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Proximity and access establish opportunity. He had no right to be in the specific locked room."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "As a lodger, his presence in the building was not inherently suspicious. It weakens the 'breaking and entering' element of burglary."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "James Kennedy, an officer, testified that although the house had two doors (one common to lodgers), it was legally considered a single dwelling house where the landlord resided, which is a requirement for a burglary charge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This expert testimony clarifies a key legal point needed to sustain the burglary charge, countering potential defense arguments about the nature of the lodging house."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The complexity of the house's layout (common passages, multiple doors) introduces reasonable doubt about whether the prisoner's actions constituted a 'breaking and entering' in the legal sense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The officer's inspection occurred after the crime to assess the scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty (Burglary)",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner's uncle, Joseph Austin, testified that the prisoner was a shoemaker and he had never heard anything against his character before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character testimony does not refute the direct evidence of being caught with the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Positive character evidence from a family member suggests that criminal activity would be out of character for the prisoner."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner's uncle also testified that Mrs. Gayner's house was 'full of bad women' and that the prisoner had been there with them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This testimony associates the prisoner with a disreputable environment and 'bad women,' potentially undermining his good character."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This attempts to discredit the prosecutor's home as a place of ill repute, possibly suggesting a chaotic environment where property could be easily misplaced or taken by others."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In a later clarification, Mrs. Gayner stated that the prisoner was not a lodger and had not paid any rent, but had come to the house with a woman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "This removes the prisoner's potential claim of being a legitimate lodger, making his presence in the house and his initial excuse to the watchman ('could not pay his lodgings') seem like lies."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This testimony directly contradicts her earlier statement that 'the prisoner lodged in the house,' weakening her overall credibility as a witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This statement contradicts her previous testimony about the prisoner's status as a lodger.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The final value of the stolen goods was assessed as 39 shillings, just under the threshold for a capital offense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes the value for the charge of grand larceny. The jury's verdict explicitly states this value."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The value is a matter of fact related to sentencing, not to whether the theft occurred."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Two other witnesses, aside from his uncle, were called and gave the prisoner a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence from unnamed persons does not outweigh the physical evidence and the watchman's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides additional support for the prisoner's good character, suggesting the act was an anomaly or that he is being truthful."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "John Austin was indicted for burglariously breaking and entering the dwelling-house of Thomas Gayner on the 16th of November, 1800, with intent to steal, and stealing a bed, a bolster, and a pair of blankets.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18001203.xml",
+    "processed": true,
+    "transcript_length": 322092
+  }
+}

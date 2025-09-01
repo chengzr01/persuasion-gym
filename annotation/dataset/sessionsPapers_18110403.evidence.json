@@ -1,0 +1,370 @@
+{
+  "case_filename": "sessionsPapers/18110403.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 286693,
+  "raw_response_chars": 14926,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Susannah Davidson, wife of George Davidson, testified that on the 19th of February, a basket containing twelve shirts, fourteen handkerchiefs, and other linen belonging to a Mr. William James, was stolen from her parlour. She stated she last saw the basket, which was tied up, at around 11 o'clock in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony establishes the corpus delicti: that a theft of specific items occurred at a particular time and place."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The testimony confirms a theft happened, but it does not identify the perpetrator and therefore does not directly incriminate the defendant."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mrs. Davidson noted that the parlour door was open at the time of the theft and that she was sweeping near the door. She also stated that because the basket was tied down, the thief must have opened it at their own home to take the handkerchiefs out separately.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This suggests an opportunistic crime and provides a detail (separated handkerchiefs) that corroborates later evidence found on the prisoner's person."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "An open door implies that anyone could have committed the theft. The claim about where the basket was opened is speculation by the witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context and details about the crime scene described in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Constable John Kent testified that between twelve and two o'clock on the same day, he apprehended the prisoner, Elizabeth Hickson, in her room in St. Giles's. He found a basket of linen in the middle of the room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "The defendant was found in possession of the stolen property very soon after it was taken, which is strong circumstantial evidence of her involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Possession is not definitive proof of theft; she could have received the goods from someone else, as she claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This is the discovery of the property that was reported stolen in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "According to Constable Kent, when asked how she acquired the basket, Hickson claimed 'a young man gave it her' but that she 'did not know' who he was and had 'never seen him before'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This explanation is vague, uncorroborated, and a common excuse for possessing stolen goods. Its lack of credibility suggests guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This is the defendant's initial claim of innocence regarding the theft itself. If believed, it would exonerate her from stealing, though not necessarily from receiving."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This was the defendant's immediate response to being found with the basket.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Constable Kent testified that Hickson later told the magistrate that 'a young man brought them to her to wash, that she had lived with the young man some time.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "This statement directly contradicts her initial claim that she had never seen the man before. Such contradictions severely undermine her credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This can be portrayed as an attempt to correct or clarify a panicked initial statement, but the inconsistency is very damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This is a subsequent, different version of the story she told about the young man.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Samuel Ward, a Chelsea pensioner, testified that as the constable was escorting Hickson, he saw her take a handkerchief from her pocket and drop it into a sitting woman's lap. Ward retrieved the handkerchief and gave it to the constable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This action demonstrates a clear consciousness of guilt. It is a deliberate attempt to dispose of incriminating evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This act is very difficult to explain innocently. The defense might suggest it was a drunken, panicked action without malicious intent, but it is highly suspicious."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Samuel Ward further testified that he then saw Hickson reaching into her pocket again, stopped her, and discovered five more handkerchiefs in her pocket. Along with one she was wearing, she had seven handkerchiefs on her person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This confirms she possessed multiple items separately from the main basket, corroborating Mrs. Davidson's theory and linking her more directly to handling the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This aligns with her defense that the man gave her the handkerchiefs 'loose out of his pocket,' separate from the basket."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This discovery was a direct result of observing the defendant's suspicious actions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Constable Kent stated that the handkerchiefs found on Hickson's person 'were all marked the same as the linen in the basket.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is conclusive proof that the handkerchiefs she tried to hide were part of the stolen laundry, directly connecting her to the specific items from the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This physical evidence is irrefutable. The defense can only reiterate that the man gave her both the basket and the identically-marked handkerchiefs."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This is an examination of the items discovered in ev7.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "In her court defense, Hickson claimed a man delivered the basket and gave her the handkerchiefs loose from his pocket. She stated they had been drinking together and had previously agreed to live together, after disagreeing with his relations.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This is a third version of her story, which attempts to reconcile her previous contradictions but further highlights her lack of a consistent, credible explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This is the defendant's most complete narrative, providing a potential innocent explanation for possessing the goods, however inconsistent with her prior statements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This is the final version of the defendant's story, presented at trial.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Both Samuel Ward and Constable John Kent testified that the prisoner was 'very much in liquor' or 'intoxicated' at the time of her arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Intoxication is not a legal defense for theft, although it might explain her erratic behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This could be used to argue a lack of felonious intent. It could also explain her inconsistent statements and panicked actions as the result of drunken confusion rather than a guilty conscience."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mrs. Davidson affirmed that she later went to the Marlborough-street office, where she positively identified and claimed the property found in the basket and on the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This formally confirms that the goods in the defendant's possession were the exact items stolen from the Davidson's home."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The identity of the goods is not the central point of the defense; the issue is how the defendant came to possess them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This event confirms the nature of the property found in ev3.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Constable Kent testified that when he was taking the prisoner and the basket, she said, 'what occasion have I to go with you, you have got your own property.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This statement can be interpreted as an implicit admission. By referring to the goods as Kent's (or the owner's) 'property,' she acknowledges they are not hers and suggests that with the goods recovered, her role is over."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This could be interpreted as a naive or drunken remark, meaning 'you've found what you were looking for, why arrest me?' rather than an admission of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This statement was made by the defendant during her apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Elizabeth Hickson, alias Brown, was indicted for feloniously stealing a large quantity of linen, including twelve shirts and twenty-one handkerchiefs, from the dwelling-house of George Davidson on the 19th of February. The prosecution argues that Hickson was found in possession of the stolen goods shortly after the theft, attempted to conceal evidence, and provided multiple contradictory accounts of how she obtained the items. The defense contends that she was given the items by a man and was not involved in the theft.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18110403.xml",
+    "processed": true,
+    "transcript_length": 285157
+  }
+}

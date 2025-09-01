@@ -1,0 +1,399 @@
+{
+  "case_filename": "sessionsPapers/18041205.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 353555,
+  "raw_response_chars": 15646,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "James Sinder, the ship-keeper for the ship Ganges, testified that a quantity of lead was present in the yard at his last sighting between ten and eleven o'clock in the morning, but was discovered to be missing at two o'clock in the afternoon on November 17th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes the corpus delicti: that a theft occurred within a specific timeframe. This is the foundation upon which the rest of the case is built."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This fact does not, by itself, implicate the defendants. It only confirms that a crime was committed by someone."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "James Sinder testified that the prisoners had been in the yard during the time the lead went missing. He stated, 'the lead was there when the prisoners were there, and when they were gone the lead was gone.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony strongly links the defendants to the crime by establishing opportunity, placing them at the scene at the precise time of the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While it establishes their presence, it is still circumstantial evidence. The witness did not see them take the lead, and their presence could be a coincidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This evidence provides context for the missing lead, linking the defendants' presence to its disappearance.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Henry Larwell, a Thames-police surveyor, testified that he saw the two prisoners coming out of Mr. Perry's yard at twelve o'clock, which was within the timeframe the lead went missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is testimony from a law enforcement officer that corroborates the defendants' presence at, and departure from, the scene of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Simply leaving the yard is not proof of theft. They worked in the area."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This provides a specific time for the defendants' departure, corroborating their presence at the scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Constable Larwell testified that when he saw the prisoners leaving the yard, 'Andrew Caithness had a roll of new lead on his shoulder, and Kelly had a bag of old lead.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is powerful evidence showing the defendants in possession of the stolen items immediately after leaving the scene of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense's position is that they had a legitimate reason for carrying the lead, which they provided when questioned."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This observation was made at the same time Larwell saw them leaving the yard.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Robert Rodman, a constable who was instructed to watch the men, corroborated Larwell's account, testifying that he also saw Caithness with a roll of new lead and Kelly with a bag of old lead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The corroboration from a second officer significantly strengthens the claim that the defendants were in possession of the lead."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This is a repetition of the same observation, and the defense's explanation for possession still applies."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This testimony directly corroborates the previous evidence from Constable Larwell.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When first questioned by Constable Larwell, the prisoners claimed they had been working for Mr. Spence, a master plumber, and were carrying the lead to their master.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "This is an exculpatory statement that the prosecution's subsequent evidence aims to disprove. If shown to be false, it demonstrates consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This provides a plausible and innocent explanation for possessing the lead, consistent with their occupations as a plumber and labourer."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This is the defendants' explanation for being in possession of the lead.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The defendants' initial story was plausible enough that Constable Larwell testified, 'I did not have any doubt but the lead was very right, I let them go with the lead.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This shows the officer's state of mind, which then changed upon reflection, highlighting his diligence in pursuing his suspicion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "The fact that an experienced officer initially found their explanation credible lends weight to its plausibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This was the immediate result of the explanation given by the defendants.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After letting them go, Constable Larwell became suspicious and had the prisoners followed. They were seen going to a public-house opposite an old iron shop, not towards their master's premises in Wapping.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This action directly contradicts their stated innocent purpose of taking the lead to their master, indicating their earlier statement was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "It's possible they were stopping for a break, though their destination being an iron shop is highly suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This action casts doubt upon the credibility of their earlier explanation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Constable Rodman testified that he watched the men enter the yard of Mr. Anderson's iron shop with the lead, and then saw them come out with only an empty bag before running to a public-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This testimony indicates the disposal of the stolen goods at a place consistent with fencing, not legitimate work, thereby providing strong evidence of felonious intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense can only argue that the officer is mistaken, as there is no plausible innocent explanation for this behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This details the specific actions taken at the suspicious location mentioned in the previous evidence item.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "When confronted at the public-house about the lead's whereabouts, the prisoners evasively told Constable Larwell 'they had left it where they knew where to find it, it was of no consequence to me what they had done with the lead.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Their defiant and non-cooperative response is indicative of guilt. An innocent person would likely have been more specific and helpful."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The statement could be interpreted as simple truculence rather than an admission of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "This was their initial response when questioned about the actions observed by Constable Rodman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In the iron shop, the owner Mr. Anderson, along with his wife and daughter, 'strongly denied' that the prisoners had left any lead in his shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "While this appears to contradict the officers, Anderson has a strong motive to lie if he is the receiver of stolen goods, which the prosecution implies he is."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "The denial by a third party creates a conflict in the evidence and could be used to cast doubt on the officers' version of events."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "This is the shop owner's denial of the event that Constable Rodman claims to have witnessed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The defendant Caithness directly contradicted the shop owner, stating to Anderson, 'what is the use of denying it, you took the lead from off my shoulder, and carried it backwards.' Caithness persisted in this claim.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is a direct admission by a defendant that they left the lead at the iron shop, which corroborates the officers' testimony and completely undermines their own initial alibi. It functions as a confession to the act of disposal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "This statement is almost entirely incriminating and effectively destroys the defense's primary explanation of their actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "This is the defendant's rebuttal to the shop owner's denial, creating a direct conflict between the alleged thieves and the alleged receiver.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoners called one witness to the stand, who gave them a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence is generally considered weak, especially when contrasted with strong factual and testimonial evidence of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Evidence of good character is intended to suggest that the defendants are not the type of people who would commit such a crime, potentially creating reasonable doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Edward Kelly and Andrew Caithness were indicted for stealing fifty pounds of lead, the property of John Perry and others, from a shipyard at Blackwall on November 17th, 1804.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18041205.xml",
+    "processed": true,
+    "transcript_length": 352019
+  }
+}

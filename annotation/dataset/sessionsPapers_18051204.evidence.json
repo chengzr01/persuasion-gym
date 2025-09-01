@@ -1,0 +1,417 @@
+{
+  "case_filename": "sessionsPapers/18051204.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 420146,
+  "raw_response_chars": 15340,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The prisoner, Mary Davis, came into the shop of Elizabeth Martin and John Betts on October 5th, where she purchased two yards of ribbon and two yards of worsted binding.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This testimony places the defendant at the scene of the crime immediately before the goods were discovered missing. The purchase was later confirmed by items found on her person."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While her presence is confirmed, it was as a legitimate customer. This fact alone does not prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This event establishes the defendant's presence in the shop just prior to the discovery of the theft.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Three parcels of untied white silk stockings were lying on the counter near where Mary Davis stood while making her purchase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This establishes that the defendant had the opportunity to take the specific items that were later reported stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Opportunity is not proof of action. The items were also accessible to others, and the shop assistant was not called to testify."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes the context and opportunity for the crime during the defendant's visit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "About a quarter of an hour after Davis left, and following a conversation with Mr. Lodge, Elizabeth Martin checked her counter and discovered that eleven pairs of silk stockings were missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is the core of the accusation, establishing that a theft occurred shortly after the defendant's departure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The discovery was not immediate, allowing a window of time where another person could have committed the theft. The other assistant in the shop was not called to testify."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The discovery of the theft follows the defendant's visit to the shop.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "A porter, Joseph Perkins, testified that he saw a woman dropping white silk stockings multiple times on the street near the shop. When she picked them up the third time, she dropped a card, which Perkins retrieved.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This links the stolen items to a person outside the shop and introduces the key piece of evidence (the card) that connects the events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The witness later expressed significant doubt that the woman he saw was the defendant, weakening this link in the causal chain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This event is a direct consequence of the stockings being taken from the shop.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Perkins and Mr. Lodge pursued the woman who dropped the stockings, but they lost sight of her when she turned a corner. Lodge stated he went back for his hat, which created the opportunity for her to disappear.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The pursuit shows an immediate attempt to apprehend a person believed to be the thief."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "The break in visual contact is a critical weakness in the prosecution's case, making it impossible to be certain that the woman pursued is the same one later found in the pub."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The pursuit was a direct result of observing the woman with the stockings.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mr. Lodge testified that he later saw the prisoner, Mary Davis, in the yard of the Berwick Arms public house, standing by the privy. He asked the landlord to detain her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This places the defendant at the location where the stolen goods were subsequently found."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "As visual contact was lost, there is no certainty this is the same woman who was pursued. Both Lodge and Perkins later expressed doubt about this identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This is the re-acquisition of a suspect after the pursuit failed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mr. Lodge gave the card from Perkins to Mrs. Martin, who identified it by her own mark as having been inside the stolen parcel of stockings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This is a crucial piece of physical evidence that strongly links the woman seen dropping stockings (ev4) with the items stolen from the shop (ev3)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense cannot effectively counter this physical evidence, but can argue it only links the stockings dropped on the street to the shop, not necessarily to the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The card was found during the events described in ev4.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mrs. Martin went to the public house, where she identified both the prisoner and the eleven pairs of stockings which were found in a dry tub in the yard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The stolen property was recovered from a location where the defendant was found, and the property owner identified both."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The stockings were found in a tub in a public yard, not on the defendant's person. Another person could have placed them there."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The identification occurred after the defendant was detained.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The identification of the card (ev7) led Martin to go to the pub.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "An officer found paper in the pub's privy, which Mrs. Martin identified as the wrapping for her stockings. The officer also found the ribbon and binding Davis had purchased on her person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This corroborates the defendant being the customer from ev1 and connects her to the location where wrapping from the stolen goods was discarded, suggesting concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Finding the purchased items only confirms she was a customer. The paper in a public privy is circumstantial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This search occurred after the defendant was detained and the stockings were found.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "When asked to identify the woman detained in the pub, Joseph Perkins stated, 'I really do not think this is the woman,' expressing doubt as to whether she was the person he saw dropping the stockings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution would argue that his initial pointing out of the woman was sufficient, and his later doubt is immaterial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is strong exculpatory evidence from a key prosecution witness, directly challenging the identity of the person seen with the goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This is Perkin's reaction upon seeing the detained woman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Perkins testified that the woman he first saw dropping stockings wore a light-colored gown, but the prisoner, when detained in the pub, was wearing a blue gown.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution could claim Perkins was mistaken about the color or that the woman changed her clothes, though no evidence supports this."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is a direct contradiction in the description of the culprit provided by a prosecution witness, strongly suggesting a case of mistaken identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "This specific detail supports Perkin's general doubt about the identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Under cross-examination, Mr. Lodge, who had pursued the woman with Perkins, stated, 'I do not mean to swear that the prisoner was the person that went by your house.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Lodge still believed her to be the person, even if he could not swear to it under oath."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "The second witness involved in the pursuit also refuses to positively identify the defendant as the person they followed, further breaking the chain of observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This testimony reflects on the uncertainty created by losing sight of the woman during the pursuit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner left her defense to her counsel and called four witnesses who gave her a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Character evidence does not refute the specific facts of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Positive character testimony can raise doubt in the minds of the jury about the defendant's likelihood to commit such a crime, especially when the identification evidence is weak."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Mary Davis was indicted for the theft of eleven pairs of silk stockings, valued at 5 pounds, from the shop of Elizabeth Martin and John Betts.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18051204.xml",
+    "processed": true,
+    "transcript_length": 418610
+  }
+}

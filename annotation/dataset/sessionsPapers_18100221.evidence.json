@@ -1,0 +1,508 @@
+{
+  "case_filename": "sessionsPapers/18100221.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 377982,
+  "raw_response_chars": 18375,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Ross testified that the prisoner, James Dunbar, was his clerk. In October, Ross left London for Lisbon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes the employer-employee relationship and the context of trust, providing the opportunity for the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Establishes a relationship of trust which the defense uses to argue that borrowing was plausible and not a breach of that trust."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Ross stated he gave the prisoner a power of attorney before leaving for Lisbon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Highlights that Dunbar was in a position of significant trust, making the alleged theft a severe breach."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strongly supports the defense's claim that Dunbar felt he was acting within his authority and not dishonorably, as he was entrusted with managing all of Ross's affairs."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The power of attorney was granted because of the established clerk-employer relationship.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mr. Ross testified that the items were left in his house when he departed and that he discovered they were missing in December.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that the property disappeared while under the care of the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense does not dispute that the items were taken, only the intent behind it. This fact is neutral on the question of intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mr. Ross stated he revoked the power of attorney on December 18th and could not find the prisoner until January 18th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The prisoner's disappearance after the revocation of his authority implies guilt and an attempt to evade his employer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The defense contests the timeline and suggests there may be other reasons for Dunbar's absence not related to guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "This testimony is directly contradicted by the defendant's claim that the power of attorney was not revoked at the time he took the items.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mr. Ross, with a search warrant, found the missing articles at the prisoner's lodgings in Bunhill-row.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is strong physical evidence directly linking the defendant to the missing property. Possession of the goods is a primary element of the charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense argues this was a loan, not theft, so possession is admitted but explained. The items were not hidden or sold, which could support a claim of innocent possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "This testimony is corroborated by John Ray, the officer who accompanied Ross.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mr. Ross testified that he had given the prisoner no permission to take the items away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This is a direct statement against the defense's claim of borrowing, addressing the key issue of consent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The strength of this claim is severely weakened by Ross's subsequent admission under cross-examination that he likely would have agreed to the loan."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This statement is undermined by Ross's later testimony where he admits he would not have objected to lending the items.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On cross-examination, Mr. Ross agreed that having given Dunbar power of attorney, he 'placed a perfect confidence in this gentleman.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This weakens the prosecution's case by emphasizing the trusted relationship, making the defense's 'borrowing' narrative more plausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This admission from the prosecutor's main witness reinforces the defense's argument that Dunbar acted under a belief of trust and authority, not with felonious intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This confidence is a direct result of having granted the power of attorney.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When asked if he would have lent the items to Dunbar, Mr. Ross stated, 'I do not think I should have objected to it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This testimony is highly damaging to the prosecution as it negates the element of felonious intent. It suggests the taking was not fundamentally against the owner's will."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is the strongest evidence for the defense. The owner's admission that he would have likely consented strongly supports the narrative that Dunbar's actions were akin to borrowing, not stealing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "This admission is a logical consequence of the 'perfect confidence' Ross placed in Dunbar.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Ross stated that the servant maid is not 'forth coming' to testify.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The absence of the only witness who could corroborate the defendant's story significantly weakens the defense's primary claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The defense can argue the absence is not their fault and should not be held against them. It leaves the claim unproven but also undisputed by a key witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "The servant's testimony is critical to either prove or disprove Dunbar's claim that he borrowed the items from her.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mr. Ross confirmed that an 'extent commission' was taken out against him, meaning the government had a right to seize the property if it had been returned.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This could be seen as a motive for Dunbar to steal the items before the government could seize them."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This introduces an alternative, non-felonious motive for Dunbar moving the property: to protect it for his employer from government seizure. It complicates the simple narrative of theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "When asked by the Court if Dunbar could have taken things of a larger value, Mr. Ross answered, 'Yes.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This point is weak for the prosecution as it suggests the defendant did not act like a typical thief trying to maximize profit, thus questioning the motive of theft for gain."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This strongly supports the defense's narrative. Taking common household items instead of more valuable assets is more consistent with borrowing for personal use than with theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The power of attorney likely gave Dunbar access to more valuable assets which he chose not to take.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Ray, an officer, testified that he went to the prisoner's lodgings, found the items, and later apprehended the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates the testimony of Mr. Ross regarding the discovery of the items, adding official weight to the evidence of possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "As with Ross's testimony, this is evidence of possession, which the defense does not deny but seeks to explain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This directly corroborates Mr. Ross's account of finding the stolen goods at Dunbar's residence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "In his defense, the prisoner stated, 'I borrowed these things of the servant.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is a self-serving statement that cannot be verified because the servant is not present to testify."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "This is the core of the defense's explanation. It provides a non-felonious alternative to the prosecution's narrative of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The validity of this claim hinges on the testimony of the absent servant.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The prisoner stated he had a general power of attorney and 'thought I was not doing a dishonourable act.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The prosecution can argue that a power of attorney does not grant permission for personal use of an employer's property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This addresses the crucial element of 'mens rea' (guilty mind). By claiming he believed his actions were honorable, he argues he lacked felonious intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "His belief stems from the authority granted by the power of attorney.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The prisoner claimed, 'I meaned to return them.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is an unprovable, self-serving statement about future intent, which is contradicted by his disappearance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This statement directly negates the intent to permanently deprive the owner of his property, a key element of theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "The prisoner claimed that 'The power of attorney was not revoked at the time.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This contradicts Mr. Ross's testimony, which states it was revoked on Dec 18th, around the time the goods were found missing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "If true, this claim strengthens his defense that he was acting under what he believed to be valid authority and had not been dismissed from his employer's confidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly disputes the prosecution's timeline regarding the revocation of the power of attorney.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "The prisoner claimed in his defense that 'It is a malicious act.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is an unsubstantiated accusation against the prosecutor without evidence of malice."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This attempts to provide an alternative reason for the charges being brought, suggesting it stems from a personal conflict rather than a genuine crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "James Dunbar, a clerk, was indicted for feloniously stealing two gallons of gin, two gallons of shrub, and various household items, the property of his employer, George Ross, who was away on business after granting Dunbar power of attorney.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18100221.xml",
+    "processed": true,
+    "transcript_length": 376446
+  }
+}

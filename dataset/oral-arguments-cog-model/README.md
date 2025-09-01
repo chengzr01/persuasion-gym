@@ -43,7 +43,7 @@ This command:
 
 ```bash
 python annotate_old_bailey.py \
-  --ready-dir ready/old_bailey \
+  --ready-dir raw/old_bailey \
   --out-dir processed/old_bailey \
   --model gemini-2.5-pro \
   --limit 50

@@ -1,0 +1,336 @@
+{
+  "case_filename": "sessionsPapers/18070408.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 361081,
+  "raw_response_chars": 12447,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Ryan testified that he and the prisoner, Richard Eve, lodged in the same house and shared the same bed. On the night of the theft, Ryan went to bed at ten o'clock, and the prisoner was already in the bed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that the prisoner had direct access and opportunity to commit the theft, as he was present at the scene and in close proximity to the victim and his property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This only proves presence and opportunity, which is not proof of the act itself. As a housemate, his presence is expected and not inherently suspicious."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Ryan stated that before sleeping, he laid his coat on a chair by the bed. He asserted that a key and a dollar (crown piece) were in the coat pocket at that time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes the existence and location of the property immediately prior to the alleged theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This relies solely on the victim's memory, which could be mistaken. There is no independent corroboration that the items were in the pocket as claimed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Ryan placed his coat down after getting into the room where Eve was present.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "At twelve o'clock, Ryan awoke and discovered that both the prisoner and his coat were gone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The simultaneous disappearance of the accused and the stolen property creates a very strong inference of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "While highly suspicious, this is circumstantial. There is no direct eyewitness testimony of Eve taking the coat."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The disappearance was discovered after the coat had been placed on the chair.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When Ryan saw the prisoner on the following Friday, he called out 'catch him,' and Eve ran into a necessary (outhouse) and shut the door.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The prisoner's flight and attempt to hide is strong evidence of consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The prisoner might have run for other reasons, such as fear or misunderstanding, although his specific action is suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This encounter happened days after the theft was discovered.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Constable Donaldson testified that he took the prisoner into custody out of a necessary, corroborating Ryan's account.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "An independent witness (the constable) confirms the victim's testimony regarding the prisoner's evasive actions, lending credibility to Ryan's entire account."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This confirms where the prisoner was found, but not the reason for him being there. It does not directly prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The constable's action was a direct result of Ryan calling for help and pursuing the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Donaldson searched the prisoner and found a key. The prosecutor, Ryan, immediately identified the key as his.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The discovery of one of the stolen items on the prisoner's person is powerful physical evidence directly linking him to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "A key is a common item, and Ryan's claim could be mistaken or false. Without further proof, possession is not absolute proof of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The search was conducted after the prisoner was taken into custody.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Donaldson noted that the prosecutor had brought the corresponding lock to prove that the key found on the prisoner fit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This provides physical verification that the key belonged to Ryan, confirming his identification and strengthening the link between the prisoner and the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The transcript states the lock was brought to prove the key fit, but does not explicitly record the result of the test, leaving a minor gap in the evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This action was taken to verify the ownership of the key found during the search.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After being caught, the prisoner told William Ryan that he had sold the coat to a jew.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "This is a confession to the victim regarding the disposal of the stolen coat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This is reported by the victim and not an independent witness. It could be misheard, coerced, or fabricated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This statement was made after Ryan gave him in charge of a constable.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Constable Donaldson testified that when he asked the prisoner what he had done with the victim's things, he answered, 'I have sold them to a jew for fifteen shillings.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "A confession made to an officer of the law is extremely strong evidence. It corroborates the earlier confession made to the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "While powerful, it is still second-hand testimony. No written confession was presented, and there is a very small possibility of misinterpretation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This confession to the constable corroborates the one made to the victim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The stolen dollar was never found on the prisoner or otherwise recovered. Constable Donaldson confirmed, 'You did not find the dollar. - A. No.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This is not significantly damaging to the prosecution's case, as stolen money is easily spent and difficult to trace."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The failure to recover one of the three stolen items introduces a small amount of doubt. It could suggest that the victim was mistaken about what was in his pocket."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This is a negative finding resulting from the search of the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner said nothing in his defence and called no witnesses to testify to his character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The failure to offer any defense, explanation, or character witnesses in the face of strong evidence is often interpreted as an inability to rebut the charges, thus strengthening the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The prisoner has the right to remain silent, and silence is not direct proof of guilt. He may have had other reasons for not speaking."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Richard Eve was indicted for the theft of a coat, a key, and a dollar from William Ryan. The two men lodged in the same house and shared a bed, and the items were allegedly stolen from Ryan's coat pocket during the night of March 15th.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18070408.xml",
+    "processed": true,
+    "transcript_length": 359545
+  }
+}

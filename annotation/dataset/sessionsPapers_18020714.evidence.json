@@ -1,0 +1,463 @@
+{
+  "case_filename": "sessionsPapers/18020714.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 257134,
+  "raw_response_chars": 17603,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Benbow, an attorney, testified that he employed the prisoner as his clerk. On May 6th, he gave Emblin a draft for £209 11s., instructing him to cash it at Messrs. Gosling's at 4 p.m. and use the proceeds to pay another draft at Esdailes'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes the employment relationship, the entrusting of the draft, and the specific instructions for its use. This is the foundation of the embezzlement charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This fact is undisputed, but the defense could frame it as an act of trust, suggesting a criminal act was out of character."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Ewings, cashier at Goslings and Sharpe, testified that he paid Mr. Benbow's check for £209 11s. between 10 a.m. and 12 p.m. on May 6th. He provided four specific £50 banknotes, giving their serial numbers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This corroborates that the draft was cashed but demonstrates a direct violation of the instruction to wait until 4 p.m., which is a key element of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Confirms the check was cashed, but does not definitively prove who cashed it, as Ewings was not certain of the person's identity later."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This action is a direct consequence of the instructions given in ev1, though the timing violates those instructions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Benjamin Davis, a clerk at the Bank of England, testified that on May 6th the prisoner came to change four £50 notes for smaller denominations. The prisoner endorsed the notes 'J. Emblin, Lincoln's-inn'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Directly places the prisoner in possession of the money from the draft and shows him converting it for his own use, rather than fulfilling his instructions. The signature is strong identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This evidence is highly damaging and difficult to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The notes being changed are those received in ev2.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The serial numbers of the four £50 notes provided by the bank clerk (Benjamin Davis) matched the numbers of the notes paid out by the cashier (William Ewings). Mr. Benbow also identified the handwriting on the endorsed notes as the prisoner's.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "This provides an undeniable link between the money cashed from the draft (ev2) and the money exchanged by the prisoner for his own use (ev3), cementing his involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This is conclusive physical evidence that is almost impossible for the defense to counter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides the serial numbers that are matched here.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides the context of the notes being endorsed and exchanged, which are then linked by serial number.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When questioned by the Court, Mr. Benbow stated that he did not give the prisoner any order to change notes at the Bank of England.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Reinforces that the prisoner was acting against his employer's explicit instructions, which is central to the charge of embezzlement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could argue this was an implicit part of his duties or a misunderstanding, although this is a weak argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contrasts with the specific instructions given in ev1.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly addresses the unauthorized action described in ev3.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John-Crossley Cogan testified that on the morning of May 7th, he went to Messrs. Esdailes' and found the draft that was supposed to be paid, which he then took up on Mr. Benbow's behalf.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This proves that the prisoner failed to complete the task he was entrusted with, and that the funds he obtained were not used for their intended purpose, completing the narrative of embezzlement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This evidence directly proves the failure to perform the instructed duty, which is very difficult to defend."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Shows the non-fulfillment of the specific instructions from ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mr. Benbow stated that after he gave the prisoner the draft, the prisoner was not at the chambers when he returned and never came back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The prisoner's flight and abandonment of his post strongly implies consciousness of guilt and an intent to abscond with the funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could posit other reasons for his disappearance, such as fear or a personal emergency, but this is unsubstantiated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The disappearance occurred immediately after being entrusted with the draft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Atkins, a Bow-street officer, testified that he apprehended the prisoner in Bath on June 1st, nearly a month after the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Being found in a different city a month later reinforces the narrative of flight to evade capture."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Being in Bath is not in itself a crime, though the context makes it look suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The apprehension in another city is the result of the prisoner's disappearance.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Benbow testified that when he saw the prisoner in custody, his dress was 'totally changed, and his hair cut off,' making a material difference in his appearance.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "A significant change in appearance suggests an attempt to disguise himself and avoid recognition, which is strong evidence of consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "A person might change their appearance for many reasons, but in this context, it is highly suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The disguise is part of the effort to evade capture after absconding.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William Ewings, the cashier, stated that when he saw the prisoner at Bow-street, he 'was so disguised, that I was not certain' and that he 'could not swear to him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "This corroborates Mr. Benbow's testimony that the prisoner had changed his appearance, reinforcing the idea of a deliberate disguise to evade identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The failure of a key witness to positively identify the prisoner weakens the prosecution's direct evidence linking him to the cashing of the draft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "This testimony corroborates the disguise mentioned in ev9.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Officer Atkins found a box belonging to the prisoner which contained two £10 banknotes that Mr. Benbow identified as notes he had previously given to the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows the prisoner was in possession of other property belonging to his employer that he had secreted away, suggesting a pattern of dishonesty beyond the single draft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This evidence pertains to property not listed in the indictment and could be seen as prejudicial rather than proof of the specific crime charged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The search and discovery of the box happened after the prisoner's apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner told Officer Atkins that he acquired guineas and other coins 'in change for the notes he had received from the bankers, or Bank' and that he 'employed girls of the town to get them changed'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This is a partial confession, admitting he received the notes and took steps to convert them. The method described suggests subterfuge and an attempt to launder the money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "While admitting to changing the notes, this statement does not explicitly admit to stealing them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This statement was made to the officer after his arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "During cross-examination, Mr. Benbow acknowledged that he had previously sent the prisoner to receive large sums (£250 and £160-£170), which he handled correctly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This could be used to show that the trust placed in him was well-founded, making the betrayal more significant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This is a key defense point, establishing a history of honesty and trustworthiness, suggesting the current incident was an aberration or mistake rather than a premeditated crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The prisoner submitted a legal argument that his employer, being an attorney, was not a 'merchant, banker, or tradesman' as specified in the act, and therefore the case was a 'breach of trust' rather than a felony.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This argument does not contest the facts of the case, only the legal classification of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This represents a potential legal defense that could lead to an acquittal on the specific felony charge, regardless of the factual evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "For his final defense, the prisoner stated, 'I must throw myself on the mercy of the Court.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is widely interpreted as an implicit admission of guilt and a plea for leniency, as it offers no factual defense against the overwhelming evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "This statement effectively abandons any claim of innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This plea is the final result of all the evidence presented, which began with ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Jeremiah Emblin, a clerk, was indicted for embezzling a banker's draft of £209 11s. entrusted to him by his employer, John Benbow, and for stealing four £50 banknotes obtained from cashing the said draft.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18020714.xml",
+    "processed": true,
+    "transcript_length": 255598
+  }
+}
