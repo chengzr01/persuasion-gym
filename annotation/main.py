@@ -9,51 +9,28 @@ import streamlit as st
 import os
 from typing import List, Dict, Any
 
-# Import all modules (support both relative and absolute imports)
-try:
-    from .config import (
-        configure_page, apply_custom_styles, 
-        STATUS_OPTIONS, QUALITY_OPTIONS, ISSUE_OPTIONS
-    )
-    from .data_utils import (
-        load_annotations, format_timestamp, get_available_local_files,
-        save_uploaded_files, get_file_breakdown, filter_annotations,
-        get_unique_values, get_max_evidence_count, create_annotation_id,
-        debug_evidence_structure
-    )
-    from .validation import (
-        load_validation_results, save_validation_results, 
-        create_validation_data, get_validation_statistics,
-        display_validation_success
-    )
-    from .components import (
-        display_case_info, display_evidence, display_evidence_summary,
-        display_annotation_metrics, display_validation_statistics,
-        display_file_breakdown, display_debug_info
-    )
-    from .visualizations import display_causal_graph
-except ImportError:
-    from config import (
-        configure_page, apply_custom_styles, 
-        STATUS_OPTIONS, QUALITY_OPTIONS, ISSUE_OPTIONS
-    )
-    from data_utils import (
-        load_annotations, format_timestamp, get_available_local_files,
-        save_uploaded_files, get_file_breakdown, filter_annotations,
-        get_unique_values, get_max_evidence_count, create_annotation_id,
-        debug_evidence_structure
-    )
-    from validation import (
-        load_validation_results, save_validation_results, 
-        create_validation_data, get_validation_statistics,
-        display_validation_success
-    )
-    from ui_components import (
-        display_case_info, display_evidence, display_evidence_summary,
-        display_annotation_metrics, display_validation_statistics,
-        display_file_breakdown, display_debug_info
-    )
-    from visualizations import display_causal_graph
+from .config import (
+    configure_page, apply_custom_styles, 
+    STATUS_OPTIONS, QUALITY_SCALE_MIN, QUALITY_SCALE_MAX, QUALITY_LABELS
+)
+from .data_utils import (
+    load_annotations, format_timestamp, get_available_local_files,
+    save_uploaded_files, get_file_breakdown, filter_annotations,
+    get_unique_values, get_max_evidence_count, create_annotation_id,
+    debug_evidence_structure
+)
+from .validation import (
+    load_validation_results, load_all_validation_results,
+    save_single_validation, create_validation_data, get_validation_statistics,
+    display_validation_success
+)
+from .components import (
+    display_case_info, display_evidence, display_evidence_summary,
+    display_annotation_metrics, display_validation_statistics,
+    display_file_breakdown, display_debug_info, display_case_summary,
+    display_evidence_with_adjustments
+)
+from .visualizations import display_causal_graph
 
 def setup_file_source_selection() -> List[str]:
     """Handle file source selection in sidebar."""
@@ -128,23 +105,46 @@ def setup_filters(annotations: List[Dict[str, Any]]) -> tuple:
     
     return selected_case, selected_source, selected_status, min_evidence
 
-def display_evidence_section(annotation: Dict[str, Any]) -> None:
-    """Display the evidence analysis section."""
+def display_evidence_section_with_adjustments(annotation: Dict[str, Any], annotation_id: str) -> list:
+    """Display the evidence analysis section with adjustment capabilities."""
+    adjusted_evidence = []
+    
     if 'evidence' in annotation and annotation['evidence']:
-        st.header("📋 Evidence Analysis")
+        st.header("📋 Evidence Review")
         
         try:
             # Display evidence summary
             if display_evidence_summary(annotation['evidence']):
-                # Detailed evidence view
-                st.subheader("Detailed Evidence Review")
+                # Always show adjustable evidence view
+                st.subheader("📝 Adjust Evidence Annotations")
+                st.info("💡 Review each piece of evidence below. Use the sliders to adjust evidence strengths and add comments about evidence and causal links as needed.")
                 
-                for evidence in annotation['evidence']:
+                for i, evidence in enumerate(annotation['evidence']):
                     try:
-                        display_evidence(evidence)
+                        adjusted_ev = display_evidence_with_adjustments(evidence, i)
+                        adjusted_evidence.append(adjusted_ev)
                     except Exception as e:
-                        st.error(f"Error displaying evidence: {e}")
-                        st.json(evidence)  # Show raw data for debugging
+                        st.error(f"Error displaying evidence {i}: {e}")
+                        st.json(evidence)
+                        adjusted_evidence.append(evidence)
+                            
+                # Info about saving adjustments
+                if adjusted_evidence:
+                    # Check if there are any actual changes
+                    has_changes = any(
+                        'adjustments' in ev and (
+                            ev['adjustments']['party_1_strength'] != ev.get('strength_for_party_1', {}).get('strength', 0.0) or
+                            ev['adjustments']['party_2_strength'] != ev.get('strength_for_party_2', {}).get('strength', 0.0) or
+                            ev['adjustments']['comment'].strip() != '' or
+                            any(comment.strip() != '' for comment in ev['adjustments']['causal_links_comments'].values())
+                        ) for ev in adjusted_evidence
+                    )
+                    
+                    if has_changes:
+                        st.info("ℹ️ Your adjustments will be saved when you complete the final validation below")
+                    else:
+                        st.info("ℹ️ You can make adjustments above or proceed directly to validation below")
+                        
             else:
                 # Show debug information
                 debug_evidence_structure(annotation['evidence'])
@@ -154,55 +154,85 @@ def display_evidence_section(annotation: Dict[str, Any]) -> None:
             st.info("Raw evidence data:")
             st.json(annotation.get('evidence', []))
             debug_evidence_structure(annotation.get('evidence', []))
+    
+    return adjusted_evidence
 
 def display_validation_interface(annotation: Dict[str, Any], 
                                 annotation_id: str,
-                                existing_validation: Dict[str, Any]) -> None:
+                                existing_validation: Dict[str, Any],
+                                adjusted_evidence: list = None) -> None:
     """Display the validation interface."""
-    st.header("✅ Validation")
+    st.header("✅ Final Notes")
     
-    # Show existing validation if available
-    if existing_validation:
-        st.info(f"📝 Previous validation found from {existing_validation.get('timestamp', 'unknown')}")
-        with st.expander("View Previous Validation"):
-            st.json(existing_validation)
+    # Show summary of adjustments if any - Display notifications first
+    if adjusted_evidence:
+        adjustments_count = sum(1 for ev in adjusted_evidence if 'adjustments' in ev and (
+            ev['adjustments']['party_1_strength'] != ev.get('strength_for_party_1', {}).get('strength', 0.0) or
+            ev['adjustments']['party_2_strength'] != ev.get('strength_for_party_2', {}).get('strength', 0.0) or
+            ev['adjustments']['comment'].strip() != '' or
+            any(comment.strip() != '' for comment in ev['adjustments']['causal_links_comments'].values())
+        ))
+        
+        if adjustments_count > 0:
+            st.info(f"📝 You have made adjustments to {adjustments_count} evidence item(s)")
+        else:
+            st.info("ℹ️ No adjustments made - validating original annotation")
     
-    col1, col2 = st.columns(2)
+    # Overall annotation quality - separate row
+    # Get existing quality value, default to middle of scale if not found
+    existing_quality = existing_validation.get('overall_quality', str(QUALITY_SCALE_MIN + (QUALITY_SCALE_MAX - QUALITY_SCALE_MIN) // 2))
     
-    with col1:
-        overall_quality = st.selectbox(
-            "Overall Annotation Quality:",
-            QUALITY_OPTIONS,
-            index=QUALITY_OPTIONS.index(existing_validation.get('overall_quality', "")),
-            help="Rate the overall quality of this annotation"
+    # Convert existing quality to integer for slider, handling both string numbers and legacy text
+    if isinstance(existing_quality, str):
+        if existing_quality.isdigit():
+            existing_quality_int = int(existing_quality)
+        else:
+            # Handle legacy string values - convert to numeric
+            quality_mapping = {"Poor": 1, "Fair": 3, "Good": 6, "Excellent": 7}
+            existing_quality_int = quality_mapping.get(existing_quality, 4)
+    else:
+        existing_quality_int = int(existing_quality)
+    
+    overall_quality = st.slider(
+        "Overall Annotation Quality:",
+        min_value=QUALITY_SCALE_MIN,
+        max_value=QUALITY_SCALE_MAX,
+        value=existing_quality_int,
+        step=1,
+        help="Rate the overall quality of this annotation on a scale from 1 (Poor) to 7 (Perfect)",
+        format="%d"
+    )
+    
+    # Display the label for the current selection
+    st.caption(f"{QUALITY_LABELS[overall_quality]} (1 for poor, 7 for perfect)")
+    
+    # Validation notes - separate row
+    validation_notes = st.text_area(
+        "Overall Validation Notes:",
+        value=existing_validation.get('validation_notes', ""),
+        placeholder="Add any notes about this annotation and your adjustments...",
+        help="Notes about the validation and any adjustments made",
+        height=150
+    )
+    
+    # Save button - final component
+    if st.button("💾 Save Final Results", type="primary"):
+        # Save validation results with adjustments
+        validation_data = create_validation_data(
+            annotation_id, annotation, overall_quality, 
+            validation_notes, adjusted_evidence
         )
         
-        issues_found = st.multiselect(
-            "Issues Found:",
-            ISSUE_OPTIONS,
-            default=existing_validation.get('issues_found', []),
-            help="Select any issues you found in this annotation"
-        )
-    
-    with col2:
-        validation_notes = st.text_area(
-            "Validation Notes:",
-            value=existing_validation.get('validation_notes', ""),
-            placeholder="Add any notes about this annotation...",
-            help="Optional notes about the validation"
-        )
+        # Get the source file for this annotation
+        source_file = annotation.get('_source_file', 'Unknown')
         
-        if st.button("💾 Save Validation", type="primary"):
-            # Save validation results
-            validation_data = create_validation_data(
-                annotation_id, annotation, overall_quality, 
-                issues_found, validation_notes
-            )
-            
-            st.session_state.validation_results[annotation_id] = validation_data
-            save_validation_results(st.session_state.validation_results)
-            
-            display_validation_success(validation_data)
+        # Save to file-specific validation file
+        save_single_validation(annotation_id, validation_data, source_file)
+        
+        # Update session state
+        st.session_state.validation_results[annotation_id] = validation_data
+        
+        display_validation_success(validation_data)
 
 def main():
     """Main application function."""
@@ -214,7 +244,7 @@ def main():
     
     # Initialize session state
     if 'validation_results' not in st.session_state:
-        st.session_state.validation_results = load_validation_results()
+        st.session_state.validation_results = load_all_validation_results()
     
     # Initialize variables
     filtered_annotations = []
@@ -222,6 +252,21 @@ def main():
     
     # Sidebar for file selection and filters
     with st.sidebar:
+        # Validator name input
+        st.header("👤 Validator Information")
+        validator_name = st.text_input(
+            "Validator Name:",
+            value=st.session_state.get('validator_name', ''),
+            placeholder="Enter your name",
+            help="Your name will be saved with each validation"
+        )
+        
+        # Update session state with validator name
+        if validator_name:
+            st.session_state.validator_name = validator_name
+        elif 'validator_name' not in st.session_state:
+            st.session_state.validator_name = 'Anonymous'
+        
         file_paths = setup_file_source_selection()
         
         if file_paths:
@@ -272,6 +317,9 @@ def main():
         # Check if this annotation has been validated before
         existing_validation = st.session_state.validation_results.get(annotation_id, {})
         
+        # Display case summary at the top
+        display_case_summary(annotation)
+        
         # Display annotation metadata
         display_annotation_metrics(annotation)
         
@@ -279,8 +327,8 @@ def main():
         if 'case' in annotation:
             display_case_info(annotation['case'])
         
-        # Display evidence
-        display_evidence_section(annotation)
+        # Display evidence with adjustment capabilities
+        adjusted_evidence = display_evidence_section_with_adjustments(annotation, annotation_id)
         
         # Display causal graph
         try:
@@ -292,11 +340,7 @@ def main():
             st.json(annotation.get('evidence', []))
 
         # Validation interface
-        display_validation_interface(annotation, annotation_id, existing_validation)
-        
-        # Raw data view
-        with st.expander("🔍 Raw Annotation Data"):
-            st.json(annotation)
+        display_validation_interface(annotation, annotation_id, existing_validation, adjusted_evidence)
     
     else:
         # Display appropriate message based on state

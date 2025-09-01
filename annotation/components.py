@@ -25,8 +25,142 @@ def create_strength_meter(strength: float, party_name: str, reasoning: str) -> s
     </div>
     """
 
+def display_evidence_with_adjustments(evidence: Dict[str, Any], ev_index: int) -> Dict[str, Any]:
+    """Display a single evidence item with adjustment controls."""
+    try:
+        # Safely get evidence fields with defaults
+        ev_id = evidence.get('id', 'Unknown')
+        description = evidence.get('description', 'No description available')
+        
+        # Safely get party strength information
+        party_1_data = evidence.get('strength_for_party_1', {})
+        party_2_data = evidence.get('strength_for_party_2', {})
+        
+        party_1_name = party_1_data.get('party', 'Party 1')
+        party_1_strength = party_1_data.get('strength', 0.0)
+        party_1_reasoning = party_1_data.get('reasoning', 'No reasoning provided')
+        
+        party_2_name = party_2_data.get('party', 'Party 2')
+        party_2_strength = party_2_data.get('strength', 0.0)
+        party_2_reasoning = party_2_data.get('reasoning', 'No reasoning provided')
+        
+        # Initialize session state for this evidence if not exists
+        if f'evidence_{ev_index}_adjustments' not in st.session_state:
+            st.session_state[f'evidence_{ev_index}_adjustments'] = {
+                'party_1_strength': party_1_strength,
+                'party_2_strength': party_2_strength,
+                'comment': '',
+                'causal_links_comments': {}
+            }
+        
+        adjustments = st.session_state[f'evidence_{ev_index}_adjustments']
+        
+        with st.container():
+            st.markdown(f"""
+            <div class="evidence-card">
+                <h4>Evidence {ev_id}</h4>
+                <p><strong>Description:</strong> {description}</p>
+            </div>
+            """, unsafe_allow_html=True)
+            
+            # Strength adjustment controls
+            st.markdown("#### 🎛️ Evidence Strength")
+            col1, col2 = st.columns(2)
+            
+            with col1:
+                st.markdown(f"**{party_1_name} Strength**")
+                new_party_1_strength = st.slider(
+                    f"Strength for {party_1_name}",
+                    min_value=0.0, max_value=1.0, 
+                    value=adjustments['party_1_strength'],
+                    step=0.1,
+                    key=f"slider_party1_{ev_index}"
+                )
+                adjustments['party_1_strength'] = new_party_1_strength
+                
+                # Display original reasoning
+                st.markdown(f"**Original Reasoning:** {party_1_reasoning}")
+            
+            with col2:
+                st.markdown(f"**{party_2_name} Strength**")
+                new_party_2_strength = st.slider(
+                    f"Strength for {party_2_name}",
+                    min_value=0.0, max_value=1.0,
+                    value=adjustments['party_2_strength'],
+                    step=0.1,
+                    key=f"slider_party2_{ev_index}"
+                )
+                adjustments['party_2_strength'] = new_party_2_strength
+                
+                # Display original reasoning
+                st.markdown(f"**Original Reasoning:** {party_2_reasoning}")
+            
+            # Evidence comment
+            adjustments['comment'] = st.text_area(
+                "Add your comment about this evidence:",
+                value=adjustments['comment'],
+                key=f"comment_{ev_index}",
+                placeholder="Add notes about the evidence strength, reasoning, or any observations...",
+                height=80
+            )
+            
+            # Display and edit causal links
+            causal_links = evidence.get('causal_link', [])
+            if causal_links:
+                st.markdown("#### 🔗 Causal Links")
+                for i, link in enumerate(causal_links):
+                    try:
+                        linked_to = link.get('linked_to', 'Unknown')
+                        reasoning = link.get('reasoning', 'No reasoning provided')
+                        position = link.get('position', 'Unknown')
+                        
+                        link_key = f"{linked_to}_{position}"
+                        
+                        st.markdown(f"**Link to {linked_to} ({position}):**")
+                        st.markdown(f"*Original reasoning:* {reasoning}")
+                        
+                        # Comment box for this causal link
+                        if link_key not in adjustments['causal_links_comments']:
+                            adjustments['causal_links_comments'][link_key] = ''
+                        
+                        adjustments['causal_links_comments'][link_key] = st.text_area(
+                            f"Comment on causal link to {linked_to}:",
+                            value=adjustments['causal_links_comments'][link_key],
+                            key=f"causal_comment_{ev_index}_{i}",
+                            placeholder=f"Add notes about the causal relationship with {linked_to}...",
+                            height=60
+                        )
+                        
+                    except Exception as e:
+                        st.warning(f"⚠️ Error displaying causal link: {e}")
+                        st.json(link)
+            
+            # Show changes indicator
+            changes_made = (
+                new_party_1_strength != party_1_strength or
+                new_party_2_strength != party_2_strength or
+                adjustments['comment'].strip() != '' or
+                any(comment.strip() != '' for comment in adjustments['causal_links_comments'].values())
+            )
+            
+            if changes_made:
+                st.info("✏️ Changes made to this evidence")
+            
+            st.divider()
+            
+        # Return the adjusted evidence data
+        adjusted_evidence = evidence.copy()
+        adjusted_evidence['adjustments'] = adjustments
+        return adjusted_evidence
+            
+    except Exception as e:
+        st.error(f"Error displaying evidence: {e}")
+        st.info("Raw evidence data:")
+        st.json(evidence)
+        return evidence
+
 def display_evidence(evidence: Dict[str, Any]) -> None:
-    """Display a single evidence item."""
+    """Display a single evidence item (original function for backward compatibility)."""
     try:
         # Safely get evidence fields with defaults
         ev_id = evidence.get('id', 'Unknown')
@@ -90,6 +224,19 @@ def display_evidence(evidence: Dict[str, Any]) -> None:
         st.error(f"Error displaying evidence: {e}")
         st.info("Raw evidence data:")
         st.json(evidence)
+
+def display_case_summary(annotation: Dict[str, Any]) -> None:
+    """Display case summary background information at the top of the interface."""
+    case_summary = annotation.get('case_summary', '')
+    
+    if case_summary:
+        st.markdown(f"""
+        <div style="background-color: #f0f8ff; padding: 20px; border-radius: 10px; border-left: 5px solid #4CAF50; margin-bottom: 20px;">
+            <strong>{case_summary}</strong>
+        </div>
+        """, unsafe_allow_html=True)
+        
+        st.divider()
 
 def display_case_info(case: Dict[str, Any]) -> None:
     """Display case information."""

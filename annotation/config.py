@@ -2,6 +2,7 @@
 Configuration and styling for the Annotation Validator Interface.
 """
 
+import os
 import streamlit as st
 
 def configure_page():
@@ -83,20 +84,22 @@ def apply_custom_styles():
     """, unsafe_allow_html=True)
 
 # Application constants
-VALIDATION_FILE = "validation_results.json"
+VALIDATION_FILE = os.path.join("results", "validation_results.json")
 TEMP_FILE_PREFIX = "temp_annotations_"
 
 # Filter options
 STATUS_OPTIONS = ["All", "Success", "Failed"]
-QUALITY_OPTIONS = ["", "Excellent", "Good", "Fair", "Poor"]
-ISSUE_OPTIONS = [
-    "Incorrect evidence strength",
-    "Missing causal links", 
-    "Poor reasoning",
-    "Factual errors",
-    "Incomplete analysis",
-    "Other"
-]
+QUALITY_SCALE_MIN = 1
+QUALITY_SCALE_MAX = 7
+QUALITY_LABELS = {
+    1: "1",
+    2: "2", 
+    3: "3",
+    4: "4",
+    5: "5",
+    6: "6",
+    7: "7"
+}
 
 # Graph settings
 DISAGREEMENT_THRESHOLD = 0.5

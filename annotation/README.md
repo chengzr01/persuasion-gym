@@ -3,6 +3,8 @@
 ## Quick Start
 
 ```bash
+cd annotation
+
 # Activate environment
 conda create -n annotation
 conda activate annotation
@@ -11,7 +13,7 @@ conda activate annotation
 pip install -r requirements.txt
 
 # Run the interface
-streamlit run annotation/app.py
+streamlit run app.py
 ```
 
 ## Guidelines
@@ -23,6 +25,10 @@ Therefore, we would like to check whether the marginal likelihoods and dependenc
 ## Usage
 
 1. Select data source (local files, upload, or file paths)
-2. Apply filters to focus on specific cases
-3. Review evidence and causal dependency graphs
+2. Enter annotator names
+3. Ajust evidence and causal dependency graphs
 4. Validate annotations and save results
+
+## References
+
+1. Cover, T. M., & Thomas, J. A. (1991). Elements of information theory. Wiley.

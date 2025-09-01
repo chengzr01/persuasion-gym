@@ -1,0 +1,135 @@
+{
+  "case_filename": "sessionsPapers/18000115.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 396591,
+  "raw_response_chars": 16554,
+  "evidence": [
+    {
+      "id": "ev2",
+      "description": "Ann Griffiths claimed that as she was trying to get up, Gowens tore a twenty-shilling note from her hand and put it in his own pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is the central claim of the robbery itself. If believed, it proves the defendant's guilt of the main charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The credibility of this claim is entirely dependent on the victim's testimony, which is later challenged. There is no other direct evidence of the theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev13",
+          "ev21"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Under cross-examination, Ann Griffiths claimed that she told the first Magistrate about the robbery, yet the Magistrate discharged Gowens.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "She maintains her story consistently, but the outcome she describes makes her claim less credible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This testimony is highly damaging to the prosecution. If a magistrate heard a charge of robbery and discharged the accused, it implies the magistrate found the accusation unbelievable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This refers to the reporting of the alleged robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev21",
+          "ev22"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Isabella Macdaniel testified that Ann Griffiths threw half a brickbat at Gowens's head.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This shows the victim engaged in serious violence, undermining her portrayal as a helpless victim of robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "This evidence transforms the narrative from a robbery into a mutual, violent brawl. It demonstrates that the accuser was also an aggressor, making her claims of being a simple victim of theft highly suspect."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Officer Brown testified that when he went to find Ann Griffiths to serve the warrant, 'she was very much in liquor,' and later, when he found her on the highway, 'she was then so intoxicated that she was obliged to be led by another woman.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "This testimony from a law officer completely destroys the credibility of the victim's claim to sobriety."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "This is a powerful and credible contradiction of the victim's own testimony (ev5) and corroborates the other witnesses' accounts of her drunkenness. Her intoxication garbles any testimony she provides."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "George Gowens was indicted for assaulting Ann Griffiths on the King's highway, putting her in fear, and forcibly taking a one-pound Banknote from her person, the property of her husband, Jonathan Griffiths.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18000115.xml",
+    "processed": true,
+    "transcript_length": 395055
+  },
+  "simplification_info": {
+    "original_evidence_count": 14,
+    "simplified_evidence_count": 4,
+    "ratio_requested": 0.25,
+    "ratio_actual": 0.2857142857142857,
+    "selection_strategy": "llm_based_intelligent_selection",
+    "model": "models/gemini-2.5-pro",
+    "processing_time_seconds": 44.82588291168213
+  }
+}

@@ -10,33 +10,61 @@ from datetime import datetime
 
 @st.cache_data
 def load_annotations(file_paths: List[str]) -> List[Dict[str, Any]]:
-    """Load annotations from multiple JSONL files."""
+    """Load annotations from multiple JSON files (one case per file)."""
     all_annotations = []
     for file_path in file_paths:
         try:
             with open(file_path, 'r') as f:
-                for line in f:
-                    if line.strip():
-                        annotation = json.loads(line)
-                        # Add source file information to each annotation
-                        annotation['_source_file'] = file_path
-                        all_annotations.append(annotation)
-            st.success(f"✅ Loaded annotations from {file_path}")
+                annotation = json.load(f)
+                
+                # Transform the data to be compatible with interface expectations
+                # Add source file information
+                annotation['_source_file'] = file_path
+                
+                # Calculate evidence_count from evidence array
+                if 'evidence' in annotation and isinstance(annotation['evidence'], list):
+                    annotation['evidence_count'] = len(annotation['evidence'])
+                else:
+                    annotation['evidence_count'] = 0
+                
+                # Map case_filename to case_slug for compatibility
+                if 'case_filename' in annotation and 'case_slug' not in annotation:
+                    # Extract case slug from filename (remove path and extension)
+                    case_filename = annotation['case_filename']
+                    case_slug = os.path.splitext(os.path.basename(case_filename))[0]
+                    annotation['case_slug'] = case_slug
+                
+                # Add timestamp if missing (use current time or file modification time)
+                if 'timestamp' not in annotation:
+                    annotation['timestamp'] = os.path.getmtime(file_path)
+                
+                # Add success flag if missing (assume successful processing)
+                if 'success' not in annotation:
+                    annotation['success'] = True
+                
+                all_annotations.append(annotation)
+            st.success(f"✅ Loaded annotation from {file_path}")
         except Exception as e:
-            st.error(f"Error loading annotations from {file_path}: {e}")
+            st.error(f"Error loading annotation from {file_path}: {e}")
     return all_annotations
 
 def format_timestamp(timestamp: float) -> str:
     """Format timestamp to readable date."""
     return datetime.fromtimestamp(timestamp).strftime('%Y-%m-%d %H:%M:%S')
 
-def get_available_local_files() -> List[str]:
-    """Get list of available local annotation files."""
+def get_available_local_files(dataset_dir: str = "dataset") -> List[str]:
+    """Get list of available local annotation files from dataset directory."""
     available_files = []
-    if os.path.exists("old_bailey_progress.jsonl"):
-        available_files.append("old_bailey_progress.jsonl")
-    if os.path.exists("processing_progress.jsonl"):
-        available_files.append("processing_progress.jsonl")
+    
+    # Check for files in the dataset directory
+    if os.path.exists(dataset_dir):
+        for file in os.listdir(dataset_dir):
+            if file.endswith('.json'):
+                available_files.append(os.path.join(dataset_dir, file))
+    
+    # Sort files for consistent ordering
+    available_files.sort()
+    
     return available_files
 
 def save_uploaded_files(uploaded_files) -> List[str]:

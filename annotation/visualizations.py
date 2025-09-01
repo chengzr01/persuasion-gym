@@ -186,12 +186,12 @@ def create_causal_dependency_graph(evidence: List[Dict[str, Any]]) -> go.Figure:
     return fig
 
 def display_causal_graph(evidence: List[Dict[str, Any]]) -> None:
-    """Display the causal dependency graph."""
+    """Display the causal graph."""
     if not evidence:
         st.warning("No evidence available to create causal graph")
         return
     
-    st.subheader("🔗 Causal Dependency Graph")
+    st.subheader("🔗 Review Causal Graph")
     
     # Create the graph
     fig = create_causal_dependency_graph(evidence)
