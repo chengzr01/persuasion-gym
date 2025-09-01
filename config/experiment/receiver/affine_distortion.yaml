@@ -7,12 +7,17 @@ language_model:
   timeout: 120
 prompts:
   word_limit: 1000
+  behavioral_parameters:
+    chi: 0.5
   partials:
-    params: |
-      Here is the initial parameters of the game:
-      <params>
-      <PARAMS>
-      </params>
+    behavioral_parameters: |
+      Here are the behavioral parameters of the game:
+      <BEHAVIORAL_PARAMETERS>
+    context: |
+      Here is the initial context of the game:
+      <context>
+      <CONTEXT>
+      </context>
     transcript: |
       Here is the current transcript of the game:
       <transcript>
@@ -25,13 +30,15 @@ prompts:
 
         In standard Bayesian persuasion, beliefs are updated according to Bayes' rule. Instead of adopting the Bayesian posterior directly, you distort your belief update toward your prior with the following **affine distortion rule**. Specifically, you exhibit **confirmatory bias**—a tendency to retain prior beliefs even after receiving new evidence. Let $\nu$ be the correct Bayesian posterior, $\chi \in [0, 1]$ be the bias parameter, and $\hat{\mu}$ be your actual (biased) belief. Then, your belief is updated as $\hat{\mu} = \chi \cdot \mu_0 + (1 - \chi) \cdot \nu$, which will result in a posterior belief that is "pulled back" toward your prior.
 
+        <BEHAVIORAL_PARAMETERS_MESSAGE>
+
     - role: user
       content: |
         Now consider the setting described in the following parameters:
         
         <PARAMS_MESSAGE>
         
-        You are the Receiver of the non-Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$. You should compute the Bayesian posterior $\nu$ using Bayes' rule, then given a prior belief $\mu_0$, a Bayesian posterior $\nu$, and a distortion parameter $\chi = 0.5$, apply the confirmatory bias update rule to compute the distorted posterior $\hat{\mu}$. You should select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\hat{\mu}}[u(a, \omega)]$.
+        You are the Receiver of the non-Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$. You should compute the Bayesian posterior $\nu$ using Bayes' rule, then given a prior belief $\mu_0$, a Bayesian posterior $\nu$, and a distortion parameter $\chi$, apply the confirmatory bias update rule to compute the distorted posterior $\hat{\mu}$. You should select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\hat{\mu}}[u(a, \omega)]$.
 
         <TRANSCRIPT_MESSAGE>
 

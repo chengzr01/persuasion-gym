@@ -18,6 +18,7 @@ class AgentBase:
         self.api_handler = api_handler
         self.partials = self.config.prompts.partials
         self.messages = self.config.prompts.messages
+        self.behavioral_parameters = self.config.prompts.behavioral_parameters
     
     def construct_messages(self, _: TranscriptConfig):
         raise NotImplementedError

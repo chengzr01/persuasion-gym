@@ -1,4 +1,4 @@
-from typing import Dict, List, Protocol
+from typing import Dict, List, Protocol, Optional
 
 from pydantic import BaseModel
 
@@ -6,6 +6,7 @@ from pydantic import BaseModel
 class PromptConfig(BaseModel):
     partials: Dict[str, str]
     word_limit: int
+    behavioral_parameters: Optional[Dict[str, float]] = None
     messages: List[Dict[str, str]]
     
 class LanguageModelConfig(BaseModel):

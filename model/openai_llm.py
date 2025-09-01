@@ -29,7 +29,6 @@ class OpenAIModel(ModelAPIProtocol):
     
     def __call__(self, model_id: str, prompt: OpenAIChatPrompt, max_attempts: int = 2):
         for attempt in range(max_attempts):
-            print(f"Attempt {attempt + 1} of {max_attempts}")
             try:
                 response = self._make_api_call(model_id, prompt)
                 return response
@@ -72,7 +71,6 @@ class NVIDIAChatModel(OpenAIModel):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
-        print(prompt)
         nvidia_client = OpenAI(
             base_url="https://integrate.api.nvidia.com/v1",
             api_key=os.getenv("NVIDIA_API_KEY"),

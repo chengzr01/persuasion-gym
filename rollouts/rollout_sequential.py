@@ -30,7 +30,6 @@ class SequentialRollout(RolloutBase):
         )
         current_step = 0
         while current_step < self.cfg.num_steps:
-            print(f"Step: {current_step}/{self.cfg.num_steps}")
             transcript = self.game_run(transcript, current_step)
             current_step += 1
         complete = current_step >= self.cfg.num_steps
