@@ -7,7 +7,7 @@ import openai
 from omegaconf import DictConfig
 from tqdm import tqdm
 
-from environment.environment import setup_environment, setup_game
+from environments.environment import setup_environment, setup_game
 from model.model import ModelAPI
 
 
