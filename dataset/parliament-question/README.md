@@ -89,7 +89,6 @@ corpus.print_summary_stats()
 Number of Speakers: 1978
 Number of Utterances: 433787
 Number of Conversations: 216894
-Additional note¶
 See this example notebook for an example of how to group questions in this dataset according to their rhetorical roles.
 
 ## Data Processing and Evidence Extraction
