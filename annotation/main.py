@@ -47,14 +47,35 @@ def setup_file_source_selection() -> List[str]:
         available_files = get_available_local_files()
         
         if available_files:
-            st.info(f"📁 Found local files: {', '.join(available_files)}")
-            selected_files = st.multiselect(
-                "Select files to load:",
-                available_files,
-                default=[],
-                help="Choose which progress files to include"
+            # Collapsible section for file list
+            with st.expander(f"📁 Found {len(available_files)} local files", expanded=False):
+                st.text('\n'.join(available_files))
+            
+            # Add search/filter functionality
+            search_query = st.text_input(
+                "🔍 Search files:", 
+                placeholder="Type to filter file names...",
+                help="Filter files by name"
             )
-            file_paths = selected_files if selected_files else []
+            
+            # Filter files based on search query
+            if search_query:
+                filtered_files = [f for f in available_files if search_query.lower() in f.lower()]
+            else:
+                filtered_files = available_files
+            
+            if filtered_files:
+                st.info(f"Showing {len(filtered_files)} of {len(available_files)} files")
+                selected_files = st.multiselect(
+                    "Select files to load:",
+                    filtered_files,
+                    default=[],
+                    help="Choose which progress files to include"
+                )
+                file_paths = selected_files if selected_files else []
+            else:
+                st.warning(f"No files match '{search_query}'")
+                file_paths = []
         else:
             st.warning("⚠️ No local progress files found")
             
