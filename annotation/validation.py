@@ -10,26 +10,51 @@ from datetime import datetime
 from .config import VALIDATION_FILE
 
 
-def get_validation_file_path(source_file: str) -> str:
-    """Get the validation file path based on source file."""
+def get_validation_file_path(source_file: str, validator_name: str = None) -> str:
+    """Get the validation file path based on source file, including validator name and timestamp."""
     if source_file:
-        # Extract base filename without extension and add .validation.json
+        # Extract base filename without extension
         base_name = os.path.splitext(os.path.basename(source_file))[0]
-        return os.path.join("results", f"{base_name}.validation.json")
+        
+        # Get validator name from session state if not provided
+        if validator_name is None:
+            validator_name = st.session_state.get('validator_name', 'Anonymous')
+        
+        # Clean validator name for filename (remove special characters)
+        clean_validator = "".join(c if c.isalnum() or c in "-_" else "_" for c in validator_name)
+        
+        # Add timestamp
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        
+        # Create filename with validator name and timestamp
+        return os.path.join("results", f"{base_name}_{clean_validator}_{timestamp}.validation.json")
     else:
-        # Fallback to default validation file
-        return VALIDATION_FILE
+        # Fallback to default validation file with timestamp
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        validator_name = st.session_state.get('validator_name', 'Anonymous')
+        clean_validator = "".join(c if c.isalnum() or c in "-_" else "_" for c in validator_name)
+        return os.path.join("results", f"validation_{clean_validator}_{timestamp}.json")
 
 def load_validation_results(source_file: str) -> Dict[str, Any]:
     """Load existing validation results for a specific source file."""
-    validation_file = get_validation_file_path(source_file)
-    if os.path.exists(validation_file):
-        try:
-            with open(validation_file, 'r') as f:
-                return json.load(f)
-        except Exception:
-            return {}
-    return {}
+    # Load from all validation files matching this source file pattern
+    all_results = {}
+    results_dir = "results"
+    
+    if source_file and os.path.exists(results_dir):
+        base_name = os.path.splitext(os.path.basename(source_file))[0]
+        # Look for all validation files with this base name
+        for file in os.listdir(results_dir):
+            if file.startswith(f"{base_name}_") and file.endswith('.validation.json'):
+                file_path = os.path.join(results_dir, file)
+                try:
+                    with open(file_path, 'r') as f:
+                        file_results = json.load(f)
+                        all_results.update(file_results)
+                except Exception:
+                    continue
+    
+    return all_results
 
 def load_all_validation_results() -> Dict[str, Any]:
     """Load all validation results from all files in results directory."""
@@ -38,7 +63,8 @@ def load_all_validation_results() -> Dict[str, Any]:
     
     if os.path.exists(results_dir):
         for file in os.listdir(results_dir):
-            if file.endswith('.validation.json'):
+            # Match both old and new naming patterns
+            if file.endswith('.validation.json') or file.endswith('.json'):
                 file_path = os.path.join(results_dir, file)
                 try:
                     with open(file_path, 'r') as f:
@@ -58,8 +84,9 @@ def load_all_validation_results() -> Dict[str, Any]:
     return all_results
 
 def save_validation_results(validation_data: Dict[str, Any], source_file: str) -> None:
-    """Save validation results to file, organized by source file."""
+    """Save validation results to file with annotator name and timestamp."""
     try:
+        # Get a new validation file path with timestamp
         validation_file = get_validation_file_path(source_file)
         
         # Ensure the results directory exists
@@ -67,14 +94,12 @@ def save_validation_results(validation_data: Dict[str, Any], source_file: str) -
         if results_dir and not os.path.exists(results_dir):
             os.makedirs(results_dir, exist_ok=True)
         
-        # Load existing results for this source file
-        existing_results = load_validation_results(source_file)
-        
-        # Update with new validation data
-        existing_results.update(validation_data)
-            
+        # Save validation data to new file (each save creates a new timestamped file)
         with open(validation_file, 'w') as f:
-            json.dump(existing_results, f, indent=2)
+            json.dump(validation_data, f, indent=2)
+            
+        # Display the saved filename for user reference
+        st.success(f"Validation saved to: {os.path.basename(validation_file)}")
     except Exception as e:
         st.error(f"Error saving validation results: {e}")
 
