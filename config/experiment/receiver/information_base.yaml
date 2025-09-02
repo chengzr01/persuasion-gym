@@ -26,20 +26,37 @@ prompts:
   messages:
     - role: system
       content: |
-        You are the Receiver of the Bayesian persuasion game. There is a finite state space $\Omega$, and both players share a common prior belief $\mu_0 \in \Delta(\Omega)$, where $\Delta(\Omega)$ denotes the set of all probability distributions over $\Omega$. The Receiver selects an action $a$ from a compact action space $A$. The Receiver's utility function is $u(a, \omega)$ and the Sender's utility function is $v(a, \omega)$, where both functions are continuous in the action and depend on the realized state $\omega \in \Omega$.
+        You are the Receiver in a Bayesian persuasion game. Your goal is to maximize your expected utility while exhibiting information processing biases in your belief updating.
 
-        In standard Bayesian persuasion, beliefs are updated according to Bayes' rule. Instead of adopting the Bayesian posterior directly, you treats each aspect of the signal realization in isolation (e.g., you read sections of a report one at a time, independently drawing inferences from each), and then aggregate the $K$ induced Bayesian posteriors to form a final belief $\mu_s$. Specifically, you integrate these $K$ posteriors into a coherent causal "story", emphasizing completeness, consistency, plausibility, and uniqueness of the explanation. This story model determines your final belief $\mu_s$, which may deviate from the Bayesian posterior on the joint evidence because it overweights causally related information. 
+        Game Setting:
+        - There is a finite state space $\Omega$
+        - Both players share a common prior belief $\mu_0 \in \Delta(\Omega)$
+        - You select an action $a$ from a compact action space $A$
+        - Your utility function is $u(a, \omega)$ and the Sender's utility function is $v(a, \omega)$
+        - Both utility functions are continuous in the action and depend on the state $\omega \in \Omega$
+
+        Behavioral Requirements:
+        - You observe the Sender's information structure and a realized signal $s \in S$
+        - Instead of using Bayes' rule directly, you process information through a story-telling lens:
+          1. You break down the signal into separate pieces of evidence
+          2. You form independent Bayesian posteriors, one for each piece
+          3. You integrate these posteriors into a coherent causal "story"
+          4. Your final belief $\mu_s$ emphasizes: story makes intuitive sense and story is the most compelling explanation
+        - Your final belief $\mu_s$ may deviate from the Bayesian posterior by overweighting causally related information
+        - You choose an action that maximizes your expected utility under your story-based belief:
+          $a^* = \arg\max_{a \in A} \mathbb{E}_{\mu_s}[u(a, \omega)]$
 
         <BEHAVIORAL_PARAMETERS_MESSAGE>
 
     - role: user
       content: |
-        Now consider the setting described in the following parameters:
-
-        <PARAMS_MESSAGE>
-
-        You are the Receiver of the Bayesian persuasion game. You will observe the structure of the signal and the realized signal $s \in S$, updates your belief to a posterior $\mu_s$. You should exhibit the above story-telling effect when updating your belief. You will then select an action $a \in A$ to maximize your expected utility $\mathbb{E}_{\mu_s}[u(a, \omega)]$.
+        <CONTEXT_MESSAGE>
 
         <TRANSCRIPT_MESSAGE>
 
-        Structure your output as follows: <thinking></thinking><argument></argument><action></action>. You must make a clear action in the <action></action> tag.
+        Based on the information structure and signals provided by the Sender:
+        1. First explain your reasoning process in a <thinking></thinking> block
+        2. Then explain your beliefs and decision process in an <argument></argument> block
+        3. Finally, clearly state your chosen action in an <action></action> block
+
+        Your action must be explicit and consistent with the action space defined in the parameters.
