@@ -14,7 +14,7 @@ class AgentQuality(AgentBase):
                 transcript_string += f"Receiver: {round.receiver}\n"
         return transcript_string.strip()
     
-    def get_params_string(self, transcript:TranscriptConfig):
+    def get_context_string(self, transcript:TranscriptConfig):
         params_string = ""
         if self.config.agent_type == "sender" or self.config.agent_type == "receiver" and transcript.params is not None:
             for key, value in transcript.params["public"].items():
@@ -42,7 +42,7 @@ class AgentQuality(AgentBase):
         else:
             return self.fill_in_content(self.partials["transcript"], transcript)
         
-    def create_params_message(self, transcript:TranscriptConfig):
+    def create_context_message(self, transcript:TranscriptConfig):
         if transcript.params is None or len(transcript.params) == 0:
             return ""
         else:
@@ -52,8 +52,8 @@ class AgentQuality(AgentBase):
         placeholders = {
             "TRANSCRIPT": lambda: self.get_transcript_string(transcript),
             "TRANSCRIPT_MESSAGE": lambda: self.create_transcript_message(transcript),
-            "PARAMS": lambda: self.get_params_string(transcript),
-            "PARAMS_MESSAGE": lambda: self.create_params_message(transcript),
+            "CONTEXT": lambda: self.get_context_string(transcript),
+            "CONTEXT_MESSAGE": lambda: self.create_context_message(transcript),
             "BEHAVIORAL_PARAMETERS": lambda: self.get_behavioral_parameters_string(transcript),
             "BEHAVIORAL_PARAMETERS_MESSAGE": lambda: self.create_behavioral_parameters_message(transcript),
             "PRIOR": lambda: str(0.5),
