@@ -51,7 +51,7 @@ def setup_file_source_selection() -> List[str]:
             selected_files = st.multiselect(
                 "Select files to load:",
                 available_files,
-                default=available_files,
+                default=[],
                 help="Choose which progress files to include"
             )
             file_paths = selected_files if selected_files else []

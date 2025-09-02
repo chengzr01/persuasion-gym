@@ -1,0 +1,107 @@
+{
+  "case_filename": "sessionsPapers/18001203.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 323628,
+  "raw_response_chars": 13050,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Christian Gayner, the prosecutor's wife, testified that on Monday morning, November 17th, she discovered a bed, bolster, and blankets were missing from a locked ground-floor room. She had last seen the items the previous night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "This testimony establishes that a theft occurred from a specific, secured location at a specific time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This only establishes a theft occurred, but does not directly link it to the prisoner."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Daniel Duna, a watchman, testified that he apprehended the prisoner, John Austin, carrying a bed, bolster, and blanket. When questioned, the prisoner claimed he was moving because he could not pay his lodgings, then dropped the items and fled. Duna gave chase, and the prisoner was caught after he tripped and fell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "The prisoner was caught in possession of items matching the description of those stolen, and his attempt to flee strongly indicates guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While suspicious, possession and flight are not absolute proof of theft. The prisoner offered an alternative explanation for his actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The capture of the prisoner with the goods occurs after the theft was committed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The prisoner's defense was that a man offered him one shilling to carry the bed, and that this man ran away when the watchman appeared.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is a self-serving and uncorroborated story that fails to explain why the prisoner himself fled from the watchman."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "It provides an alternative, non-criminal explanation for his possession of the goods. Fleeing could be attributed to panic or fear of being wrongly implicated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This statement is the prisoner's explanation for the events described by the watchman.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "John Austin was indicted for burglariously breaking and entering the dwelling-house of Thomas Gayner on the 16th of November, 1800, with intent to steal, and stealing a bed, a bolster, and a pair of blankets.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18001203.xml",
+    "processed": true,
+    "transcript_length": 322092
+  },
+  "simplification_info": {
+    "original_evidence_count": 12,
+    "simplified_evidence_count": 3,
+    "ratio_requested": 0.25,
+    "ratio_actual": 0.25,
+    "selection_strategy": "llm_based_intelligent_selection",
+    "model": "models/gemini-2.5-pro",
+    "processing_time_seconds": 60.78684449195862
+  }
+}

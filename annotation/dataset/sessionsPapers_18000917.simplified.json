@@ -1,0 +1,171 @@
+{
+  "case_filename": "sessionsPapers/18000917.xml",
+  "model": "models/gemini-2.5-pro",
+  "prompt_chars": 623647,
+  "raw_response_chars": 20679,
+  "evidence": [
+    {
+      "id": "ev2",
+      "description": "Officer John Ray testified that he searched the prisoner's person after she denied having anything. In her pocket, he found a bag containing twenty-six counterfeit shillings and eighteen counterfeit sixpences, fit for circulation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is direct and powerful evidence of possession of counterfeit currency, linking the crime directly to the prisoner's person."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Possession is difficult to deny, but the defense attempts to provide an alternative explanation for it (ev15)."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Officer Ray testified that in an upper room he found a bench and a box containing items necessary for counterfeiting, including files, pliers, and two punches that corresponded with the impressions on the counterfeit shillings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is very strong evidence of a counterfeiting workshop on the premises, directly linking the location to the crime of manufacturing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense can argue the tools belonged to Jane Lack or her father, especially since Lack had access to the rooms (ev13)."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev13",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Jane Lack, the prisoner's former servant, testified that she saw the prisoner working in the top loft three times a week, using round blanks, a file, pincers, and other tools to make counterfeit coins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "A direct eyewitness account of the manufacturing process, corroborating the physical evidence of tools and blanks."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The testimony's strength is heavily dependent on Lack's credibility, which is later challenged (ev11, ev12)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Lack's testimony gives a narrative context to the tools found by the officers.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Jane Lack admitted that she had a quarrel with the prisoner, who turned her out late at night. Lack admitted she told the prisoner, 'it would be the worst day's work she ever did,' and gave information to authorities the next day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "The prosecution could argue the quarrel was a result of the prisoner's criminal activity, but it's a weak position."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This provides a strong motive for Lack to fabricate her testimony out of revenge, severely damaging her credibility as the key prosecution witness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev10",
+          "ev16"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "In her defense, the prisoner stated: 'What I had in my house Mr. Lack left with me, and told me he expected the officers to search his house, and he would fetch them away again on the Monday'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is an uncorroborated claim that can be seen as a desperate attempt to shift blame, especially since 'Mr. Lack' is not present to confirm it."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides an alternative, innocent explanation for possession of the incriminating items. Its plausibility is increased by evidence of Lack's family's involvement with bad money (ev12)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This statement is a direct attempt to explain the presence of the coins found on her person.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev5",
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Phoebe Tunstall was indicted for high treason, specifically for colouring base coin (a shilling) with materials producing the colour of silver, and for possessing other counterfeiting materials and coins.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18000917.xml",
+    "processed": true,
+    "transcript_length": 622111
+  },
+  "simplification_info": {
+    "original_evidence_count": 17,
+    "simplified_evidence_count": 5,
+    "ratio_requested": 0.25,
+    "ratio_actual": 0.29411764705882354,
+    "selection_strategy": "llm_based_intelligent_selection",
+    "model": "models/gemini-2.5-pro",
+    "processing_time_seconds": 40.537821531295776
+  }
+}

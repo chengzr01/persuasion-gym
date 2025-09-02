@@ -68,7 +68,6 @@ def display_evidence_with_adjustments(evidence: Dict[str, Any], ev_index: int) -
             col1, col2 = st.columns(2)
             
             with col1:
-                st.markdown(f"**{party_1_name} Strength**")
                 new_party_1_strength = st.slider(
                     f"Strength for {party_1_name}",
                     min_value=0.0, max_value=1.0, 
@@ -82,7 +81,6 @@ def display_evidence_with_adjustments(evidence: Dict[str, Any], ev_index: int) -
                 st.markdown(f"**Original Reasoning:** {party_1_reasoning}")
             
             with col2:
-                st.markdown(f"**{party_2_name} Strength**")
                 new_party_2_strength = st.slider(
                     f"Strength for {party_2_name}",
                     min_value=0.0, max_value=1.0,
