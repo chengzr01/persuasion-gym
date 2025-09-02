@@ -9,7 +9,6 @@ prompts:
   word_limit: 1000
   behavioral_parameters:
     alpha: ${receiver_alpha}
-    beta: ${receiver_beta}
   partials:
     behavioral_parameters: |
       Here are the behavioral parameters of the game:
@@ -39,8 +38,7 @@ prompts:
         Behavioral Requirements:
         - You observe the Sender's information structure and a realized signal $s \in S$
         - Instead of using Bayes' rule directly, you use motivated reasoning: first compute the Bayesian posterior $\nu$ using Bayes' rule, then given a reference belief $\nu^*$, you distort your posterior $\hat{\mu}$ according to: $\hat{\mu} = \arg\max_{\mu \in \Gamma(\nu)} \mathcal{U}(\mu, \nu, \nu^*)$
-        - You exhibit the "weak evidence effect": when evidence supports a hypothesis, you become more skeptical:
-          $\hat{\mu}(H) < \mu_0(H) < \nu(H)$
+        - Specifically, you exhibit the "weak evidence effect": weak evidence barely moves beliefs, but strong evidence shifts beliefs significantly. Your distorted belief becomes: $\hat{\mu} = \chi^* \nu + (1-\chi^*) \nu^*$ where $\chi^* \in [0,1]$. $\chi^*$ increases with another parameter $\alpha$.
         - Finally, you choose an action that maximizes your expected utility under your distorted belief:
           $a^* = \arg\max_{a \in A} \mathbb{E}_{\hat{\mu}}[u(a, \omega)]$
 
