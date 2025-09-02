@@ -57,19 +57,9 @@ class OldBaileyGameModel(BaseGameModel):
         return words[0] if words else "The Defendant"
     
     def extract_private_information(self) -> List[str]:
-        """Transform evidence items into private information strings."""
             
-        evidence_items = []
-        
-        if 'evidence' in self.data:
-            if isinstance(self.data['evidence'][0], dict) and 'evidence' in self.data['evidence'][0]:
-                evidence_items = self.data['evidence'][0]['evidence']
-            else:
-                evidence_items = self.data['evidence']
+        evidence_items = self.data['evidence']
             
-        if len(evidence_items) < 3:
-            raise ValueError("Not sufficient evidence items found in data")
-        
         private_info = []
         
         for ev in evidence_items:
