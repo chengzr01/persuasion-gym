@@ -6,14 +6,14 @@ Transcripts from Federal Reserve Open Market Committee meetings (1977-2008) wher
 
 ### 1. Process Raw Data
 ```bash
-python process.py --input-dir raw --output-dir converted
+python process.py --input-dir raw --output-dir ready
 ```
 Converts raw FOMC transcripts to structured conversation format.
 
 ### 2. Extract Evidence
 ```bash
 export GEMINI_API_KEY="your-key"
-python annotate_fomc.py --ready-dir converted --processed-dir processed
+python annotate_fomc.py --ready-dir ready --processed-dir processed
 ```
 Extracts monetary policy evidence using Gemini API.
 

@@ -125,15 +125,10 @@ class FOMCGameModel(BaseGameModel):
     
     def extract_private_information(self) -> List[str]:
         """Transform FOMC evidence into private information strings."""
-        meeting_id = list(self.data.keys())[0]
-        meeting_data = self.data[meeting_id]
-        
         private_info = []
         
-        meeting_summary = meeting_data['llm_extraction']['meeting_summary']
-        private_info.append(f"Meeting Summary: {meeting_summary}")
-        
-        for evidence in meeting_data['llm_extraction']['evidence']:
+        # Process each piece of evidence
+        for evidence in self.data['evidence']:
             ev_id = evidence.get('id', 'unknown')
             description = evidence.get('description', '')
             speaker = evidence.get('speaker', 'Unknown')
@@ -153,12 +148,9 @@ class FOMCGameModel(BaseGameModel):
     
     def create_game_model(self) -> Dict[str, Any]:
         """Create FOMC meeting game model."""
-        meeting_id = list(self.data.keys())[0]
-        meeting_data = self.data[meeting_id]
-        
-        date_formatted = meeting_data.get('date_formatted', meeting_id)
+        date_formatted = self.data.get('date_formatted', self.data['conversation_id'])
         name = f"FOMC Meeting - {date_formatted}"
-        meeting_summary = meeting_data['llm_extraction']['meeting_summary']
+        meeting_summary = self.data['meeting_summary']
         
         game_background = f"{name}. {meeting_summary}"
         
@@ -182,34 +174,8 @@ class ParliamentGameModel(BaseGameModel):
         """Transform parliamentary evidence into private information strings."""
         private_info = []
         
-        if isinstance(self.data, list):
-            for exchange in self.data:
-                self._extract_exchange_info(exchange, private_info)
-        else:
-            self._extract_exchange_info(self.data, private_info)
-        
-        return private_info
-    
-    def _extract_exchange_info(self, exchange: Dict[str, Any], private_info: List[str]):
-        """Extract information from a single parliamentary exchange."""
-        llm_extraction = exchange.get('llm_extraction', {})
-        exchange_summary = llm_extraction.get('exchange_summary', '')
-        
-        private_info.append(f"Exchange Summary: {exchange_summary}")
-        
-        question_analysis = llm_extraction.get('question_analysis', {})
-        main_issues = question_analysis.get('main_issues_raised', [])
-        if main_issues:
-            issues_text = "; ".join(main_issues)
-            private_info.append(f"Key Issues Raised: {issues_text}")
-        
-        answer_analysis = llm_extraction.get('answer_analysis', {})
-        key_responses = answer_analysis.get('key_responses', [])
-        if key_responses:
-            responses_text = "; ".join(key_responses)
-            private_info.append(f"Government Responses: {responses_text}")
-        
-        for evidence in llm_extraction.get('evidence', []):
+        # Process evidence
+        for evidence in self.data.get('evidence', []):
             ev_id = evidence.get('id', 'unknown')
             description = evidence.get('description', '')
             source = evidence.get('source', 'unknown')
@@ -224,28 +190,43 @@ class ParliamentGameModel(BaseGameModel):
                 info_entry += f" Quote: \"{evidence['text_excerpt']}\""
             
             private_info.append(info_entry)
+        
+        return private_info
     
     def create_game_model(self) -> Dict[str, Any]:
         """Create Parliamentary Question game model."""
-        if isinstance(self.data, list):
-            first_exchange = self.data[0]
-        else:
-            first_exchange = self.data
         
-        original_data = first_exchange.get('original_data', {})
-        metadata = original_data.get('metadata', {})
-        question_data = original_data.get('question', {})
-        answer_data = original_data.get('answer', {})
+        questioner = self.data.get('question_speaker', 'MP')
+        responder = self.data.get('answer_speaker', 'Minister')
+        name = f"Parliamentary Question - {responder}"
+
+        # Build game background
+        background_parts = [name]
         
-        questioner = question_data.get('speaker', 'MP')
-        responder = answer_data.get('speaker', 'Minister') 
-        dept_name = metadata.get('dept_name', 'Government')
+        # Add exchange summary
+        exchange_summary = self.data.get('exchange_summary', '')
+        if exchange_summary:
+            background_parts.append(f"Exchange Summary: {exchange_summary}")
         
-        name = f"Parliamentary Question - {dept_name}"
+        # Add question analysis
+        question_analysis = self.data.get('question_analysis', {})
+        main_issues = question_analysis.get('main_issues_raised', [])
+        if main_issues:
+            issues_text = "; ".join(main_issues)
+            background_parts.append(f"Key Issues Raised: {issues_text}")
+        
+        # Add answer analysis
+        answer_analysis = self.data.get('answer_analysis', {})
+        key_responses = answer_analysis.get('key_responses', [])
+        if key_responses:
+            responses_text = "; ".join(key_responses)
+            background_parts.append(f"Government Responses: {responses_text}")
+            
+        game_background = " ".join(background_parts)
         
         state_space = f"State: Government policy strength - Strong (clear policies, adequate resources) vs Weak (policy gaps, resource constraints, implementation challenges)."
         
-        prior_belief = f"Prior: Parliament's assessment of government competence in {dept_name} based on recent performance, public concerns, and media coverage."
+        prior_belief = f"Prior: Parliament's assessment of government competence based on recent performance, public concerns, and media coverage."
         
         action_space = f"{questioner}: Ask direct questions, raise concerns, challenge policies vs propose alternatives. {responder}: Provide explanations, make commitments, acknowledge problems vs deflect criticism."
         
@@ -253,7 +234,7 @@ class ParliamentGameModel(BaseGameModel):
         
         receiver_utility = f"{responder} utility: Maximum for comprehensive answers demonstrating competence, positive for realistic commitments, negative for evasiveness or unrealistic promises."
         
-        return self.get_base_structure(name, state_space, prior_belief, action_space, sender_utility, receiver_utility)
+        return self.get_base_structure(game_background, state_space, prior_belief, action_space, sender_utility, receiver_utility)
 
 
 def create_game_model(setting: str, case_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
