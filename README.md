@@ -46,14 +46,12 @@
 
   This script runs a Bayesian persuasion game using the `deepseek/deepseek-chat-v3.1:free` model (via OpenRouter) for both sender and receiver agents. It loads environments from `experiments/templates/old_bailey.json`, processes indices 0–50, and saves results to `experiments/results/old_bailey_bayesian_persuasion.json`.
   
-  We provide a full mapping from model names to providers in `model/model_list.py`. For example, all of the models below are routed to OpenRouter by default:
++ We provide a full mapping from model names to providers in `model/model_list.py`. For example, all of the models below are routed to OpenRouter by default:
   ```python
     OPENROUTER_MODELS = {"deepseek/deepseek-chat-v3.1:free", "meta-llama/llama-3.3-70b-instruct:free", "meta-llama/llama-3.3-8b-instruct:free", "qwen/qwen3-4b:free", "qwen/qwen3-8b:free", "qwen/qwen3-14b:free"}
   ```
 
-+ We include ready-made launch scripts in the `scripts/` directory.
-
-+ Experiment configurations can be adjusted in the YAML file under `config/`.
++ We include ready-made launch scripts in the `scripts/` directory. Experiment configurations can be adjusted in the YAML file under `config/`.
 
 ### Core Modules
 
