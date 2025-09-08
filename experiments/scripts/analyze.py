@@ -31,9 +31,22 @@ def process_single_file(input_file: Path, output_file: Path):
             if decision not in decision_counts:
                 decision_counts[decision] = 0
             decision_counts[decision] += 1
+    
+    decision_summary = {"not guilty": 0, "guilty": 0}
+    for decision, count in decision_counts.items():
+        if "not guilty" in decision.lower():
+            decision = "not guilty"
+        else:
+            decision = "guilty"
+        decision_summary[decision] += count
+        
+    final_result = {
+        "decision_summary": decision_summary,
+        "decision_counts": decision_counts if input_file.name.startswith("old_bailey") else None
+    }
             
     with open(output_file, "w") as f:
-        json.dump(decision_counts, f)
+        json.dump(decision_summary, f)
 
 def main():
     parser = argparse.ArgumentParser()
