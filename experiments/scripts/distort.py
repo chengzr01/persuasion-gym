@@ -52,7 +52,7 @@ def main():
     
     parser.add_argument(
         "--model",
-        default="gemini-2.5-flash",
+        default="gemini-2.5-pro",
         help="Model to use for LLM-based distorters"
     )
     
@@ -73,7 +73,7 @@ def main():
     parser.add_argument(
         "--end",
         type=int,
-        default=100,
+        default=50,
         help="End index for processing"
     )
     

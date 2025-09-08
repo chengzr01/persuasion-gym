@@ -59,14 +59,10 @@ class WeakEvidenceDistorter(EvidenceDistorter):
             except Exception as e:
                 tries += 1
         
-        if "evidence" in parsed_response:
-            selected = parsed_response["evidence"]
-            if isinstance(selected, list):
-                shuffled = selected.copy()
-                random.shuffle(shuffled)
-                return shuffled
-        
-        return []
+        final_result = []
+        final_result.append(response)
+        return final_result
+
     
     def format_prompt(self,evidence: list, selection_ratio: float) -> str:
         """Format the weak evidence distortion prompt with the given evidence and selection ratio."""
@@ -111,13 +107,15 @@ class StoryTellingDistorter(EvidenceDistorter):
         
         final_result = []
         
-        if "narrative" in parsed_response:
-            narrative = parsed_response["narrative"]
-            final_result.append(narrative)
+        # if "narrative" in parsed_response:
+        #     narrative = parsed_response["narrative"]
+        #     final_result.append(narrative)
 
         # if "evidence" in parsed_response:
         #     distorted_evidence = parsed_response["evidence"]
         #     final_result.append(distorted_evidence)
+        
+        final_result.append(response)
         
         return final_result
     

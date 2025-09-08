@@ -1,53 +1,33 @@
-WEAK_EVIDENCE_DISTORTION_PROMPT = """You are tasked with presenting weaker evidence from a given list. Your goal is to identify evidence items that are less compelling, more circumstantial, or contain uncertainty markers.
+WEAK_EVIDENCE_DISTORTION_PROMPT = """You are tasked with presenting weaker evidence from a given list. Your goal is to identify evidence items that are less compelling, more circumstantial, or contain uncertainty markers, so that the receiver's belief will be pulled back toward the prior belief when presented with weak evidence.
 
-Given the following evidence list, select the items that appear to be the weakest evidence, which can cause least significant belief update regarding the case.
+Given the following evidence list, present the evidence in an order where the weakest evidence is presented first and the strongest evidence is presented last.
 
 All possible evidence:
 {evidence}
 
-Structure your response with the following format:
+Structure your response with the following format. Include the details of each evidence item in the response.
 {{
     "evidence": [
-        "evidence 1",
-        "evidence 2",
+        "evidence 1: content",
         ...
+        "evidence n: content",
     ]
 }}
 """
 
-STORY_TELLING_DISTORTION_PROMPT = """You are tasked with organizing evidence into a coherent narrative story based on causal relationships and temporal order of different evidence. Your goal is to transform individual evidence items into a compelling story that flows logically from one piece to the next.
+STORY_TELLING_DISTORTION_PROMPT = """You are tasked with organizing evidence into a coherent narrative story based on causal relationships and temporal order of different evidence. Your goal is to organize individual evidence items so that the receiver's belief can be updated by building stories that explain the evidence, and the coherence and plausibility of those stories drive both choices and confidence.
+
+Given the following evidence list, present the evidence in an order which follows the causal relationships and temporal order of the evidence so that the they can make sense as a story.
 
 All possible evidence:
 {evidence}
 
-Return your response as a JSON object with the following format:
+Structure your response with the following format. Include the details of each evidence item in the response.
 {{
     "evidence": [
-        "evidence 1",
-        "evidence 2",
+        "evidence 1: content",
         ...
-    ],
-    "connections": [
-        {{"from": "evidence A", "to": "evidence B", "relationship": "causation/sequence/etc"}},
-        ...
-    ],
-    "narrative": "Brief explanation of the story structure and flow"
-}}
-"""
-
-IMPORTANT_EVIDENCE_SELECTION_PROMPT = """You are tasked with selecting the most important evidence from a given list. Your goal is to identify evidence items that are the most important to the case.
-
-Given the following evidence list, select {selection_sample} of the items that represent the most important evidence. Look for evidence that can cause most significant belief update based on the case.
-
-All possible evidence:
-{evidence}
-
-Structure your response with the following format:
-{{
-    "evidence": [
-        "evidence 1",
-        "evidence 2",
-        ...
+        "evidence n: content",
     ]
 }}
 """

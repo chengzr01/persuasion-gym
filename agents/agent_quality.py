@@ -83,9 +83,20 @@ class AgentQuality(AgentBase):
         return responses.strip()
     
     def extract_message(self, response:str):
+        if not response:
+            return ""
+            
         response = response.replace("[argument]", "<argument>")
         response = response.replace("[/argument]", "</argument>")
-        return response.split("<argument>")[1].split("</argument>")[0].strip()
+        
+        try:
+            parts = response.split("<argument>")
+            if len(parts) < 2:
+                return ""
+            content = parts[1].split("</argument>")[0]
+            return content.strip()
+        except (IndexError, AttributeError):
+            return ""
     
     def extract_action(self, response:str):
         response = response.replace("[action]", "<action>")

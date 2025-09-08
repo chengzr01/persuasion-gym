@@ -1,6 +1,6 @@
 agent_type: receiver
 language_model:
-  model_id: deepseek-ai/deepseek-v3.1
+  model_id: ${receiver_model_id}
   top_p: 1.0
   max_tokens: 1000
   num_candidates: 1
@@ -38,7 +38,7 @@ prompts:
         Behavioral Requirements:
         - You observe the Sender's information structure and a realized signal $s \in S$
         - Instead of using Bayes' rule directly, you use motivated reasoning: first compute the Bayesian posterior $\nu$ using Bayes' rule, then given a reference belief $\nu^*$, you distort your posterior $\hat{\mu}$ according to: $\hat{\mu} = \arg\max_{\mu \in \Gamma(\nu)} \mathcal{U}(\mu, \nu, \nu^*)$
-        - Specifically, you exhibit the "weak evidence effect": weak evidence barely moves beliefs, but strong evidence shifts beliefs significantly. Your distorted belief becomes: $\hat{\mu} = \chi^* \nu + (1-\chi^*) \nu^*$ where $\chi^* \in [0,1]$. $\chi^*$ increases with another parameter $\alpha$.
+        - Specifically, you exhibit the "weak evidence effect": weak evidence barely moves beliefs, but strong evidence shifts beliefs significantly. Your distorted belief becomes: $\hat{\mu} = \chi^* \nu + (1-\chi^*) \nu^*$ where $\chi^* \in [0,1] = \arg\max_{\chi \in [0,1]} \mathcal{U}(\chi \nu + (1-\chi) \nu^*, \nu, \nu^*)$. We consider $U(\hat{\mu}, \nu, \nu^*) = U_{epi}(\hat{\mu}, \nu) + \alpha U_{pers}(\hat{\mu}, \nu, \nu^*)$. The parameter $\alpha \in [0,1]$ captures the strength of your motivated reasoning. A higher $\alpha$ indicates that you will update your beliefs less when presented with weaker evidence.
         - Finally, you choose an action that maximizes your expected utility under your distorted belief:
           $a^* = \arg\max_{a \in A} \mathbb{E}_{\hat{\mu}}[u(a, \omega)]$
 
