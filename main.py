@@ -16,6 +16,9 @@ def main(config: DictConfig):
     api_handler = ModelAPI()
     rollout = setup_game(config, api_handler)
     
+    print(f"Running experiment with sender: {config.sender_model_id}")
+    print(f"Running experiment with receiver: {config.receiver_model_id}")
+    
     # Load experiment data
     with open(config.load_path, "r") as f:
         experiment_data = json.load(f)

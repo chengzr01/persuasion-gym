@@ -27,7 +27,7 @@ class GeminiClient:
         self.model = genai.GenerativeModel(model_name=model_name)
         self.temperature = temperature
     
-    def call(self, prompt: str, max_tokens: int = 4000, expect_json: bool = True) -> str:
+    def call(self, prompt: str, max_tokens: int = 32768, expect_json: bool = True) -> str:
         """Make a call to Gemini API."""
         cfg = genai.types.GenerationConfig(
             temperature=self.temperature,

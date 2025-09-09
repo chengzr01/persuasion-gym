@@ -49,7 +49,7 @@ def call_gemini(model, prompt: str, temperature: float = 1, cache: Optional[Dict
     cfg = genai.types.GenerationConfig(
         temperature=temperature,
         candidate_count=1,
-        max_output_tokens=16000,
+        max_output_tokens=32768,
         response_mime_type="application/json",
     )
     # We ask for JSON; some models still wrap in text. We'll parse defensively.

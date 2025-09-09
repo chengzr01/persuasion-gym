@@ -36,8 +36,6 @@ class ModelAPI:
             else:
                 raise ValueError(f"Unsupported: {mid}")
         
-        print(f"Model ID: {model_id}")
-
         if isinstance(model_id, list):
             return [model_id_to_class(mid)(model_id=mid, prompt=prompt) for mid in model_id]
         else:

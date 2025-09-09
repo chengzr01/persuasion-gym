@@ -54,6 +54,7 @@ def main():
     parser.add_argument("--output-file", type=Path)
     parser.add_argument("--input-dir", type=Path)
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--setting", type=str)
     args = parser.parse_args()
 
     if args.input_file and args.output_file:
@@ -63,8 +64,10 @@ def main():
         if not args.output_dir.exists():
             args.output_dir.mkdir(parents=True)
             
-        # Process all json files in input directory
+        # Process json files in input directory that match setting if specified
         for input_file in args.input_dir.glob("*.json"):
+            if args.setting and args.setting not in input_file.name:
+                continue
             output_file = args.output_dir / input_file.name
             process_single_file(input_file, output_file)
     else:
