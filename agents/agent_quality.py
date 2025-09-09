@@ -26,9 +26,11 @@ class AgentQuality(AgentBase):
     
     def get_behavioral_parameters_string(self, transcript:TranscriptConfig):
         behavioral_parameters_string = ""
-        for key, value in self.behavioral_parameters.items():
-            behavioral_parameters_string += f"{key}: {value}\n"
+        if self.behavioral_parameters is not None:
+            for key, value in self.behavioral_parameters.items():
+                    behavioral_parameters_string += f"{key}: {value}\n"
         return behavioral_parameters_string.strip()
+            
     
     def create_behavioral_parameters_message(self, transcript:TranscriptConfig):
         if transcript.params is None or len(transcript.params) == 0:

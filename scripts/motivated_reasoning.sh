@@ -3,7 +3,7 @@ MODEL_IDS=(
     "deepseek-ai/deepseek-v3.1"
 )
 START_IDX=0
-END_IDX=25
+END_IDX=50
 
 RECEIVER_PARAMS=(
     0.1
