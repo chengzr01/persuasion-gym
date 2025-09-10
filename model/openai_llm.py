@@ -33,7 +33,8 @@ class OpenAIModel(ModelAPIProtocol):
                 response = self._make_api_call(model_id, prompt)
                 return response
             except Exception as e:
-                print(e)
+                print(f"Attempt: {attempt + 1} time(s) failed")
+                print(f"Error: {e}")
                 if attempt == max_attempts - 1:
                     raise e
                 time.sleep(2 ** (attempt + 1))
