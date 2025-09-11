@@ -6,6 +6,8 @@ import attrs
 
 from openai import OpenAI
 from anthropic import Anthropic
+from google import genai
+from google.genai import types
 
 from model.config import ModelAPIProtocol
 
@@ -111,3 +113,31 @@ class AnthropicChatModel(OpenAIModel):
             messages=prompt
         )
         return api_response.content
+    
+class GeminiModel(OpenAIModel):
+    
+    def __init__(self):
+        self.client = genai.Client()
+
+    def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
+        # Extract system and user messages
+        system_content = None
+        user_content = None
+        for message in prompt:
+            if message["role"] == "system":
+                system_content = message["content"]
+            elif message["role"] == "user":
+                user_content = message["content"]
+        return system_content, user_content
+    
+    def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        system_content, user_content = self._process_prompt(model_id, prompt)
+        
+        response = self.client.models.generate_content(
+            model=model_id,
+            config=types.GenerateContentConfig(
+                system_instruction=system_content),
+            contents=user_content
+        )
+        
+        return response.text

@@ -2,8 +2,8 @@ from typing import Union
 
 import attrs
 
-from model.openai_llm import OpenAIBaseModel, OpenAIChatModel, AnthropicChatModel, NVIDIAChatModel, OpenRouterChatModel
-from model.model_list import OPENAI_BASE_MODELS, OPENAI_CHAT_MODELS, ANTHROPIC_MODELS, NVIDIA_MODELS, OPENROUTER_MODELS
+from model.openai_llm import OpenAIBaseModel, OpenAIChatModel, AnthropicChatModel, NVIDIAChatModel, OpenRouterChatModel, GeminiModel
+from model.model_list import OPENAI_BASE_MODELS, OPENAI_CHAT_MODELS, ANTHROPIC_MODELS, NVIDIA_MODELS, OPENROUTER_MODELS, GOOGLE_MODELS
 
 
 @attrs.define()
@@ -13,6 +13,7 @@ class ModelAPI:
     _anthropic_chat: AnthropicChatModel = attrs.field(init=False)
     _nvidia_chat: NVIDIAChatModel = attrs.field(init=False)
     _openrouter_chat: OpenRouterChatModel = attrs.field(init=False)
+    _gemini: GeminiModel = attrs.field(init=False)
     
     def __attrs_post_init__(self):
         self._openai_base = OpenAIBaseModel()
@@ -20,6 +21,7 @@ class ModelAPI:
         self._anthropic_chat = AnthropicChatModel()
         self._nvidia_chat = NVIDIAChatModel()
         self._openrouter_chat = OpenRouterChatModel()
+        self._gemini = GeminiModel()
         
     def __call__(self, model_id: Union[str, list[str]], prompt: str | list[dict[str, str]]) -> Union[str, list[str]]:
         def model_id_to_class(mid: str):
@@ -33,6 +35,8 @@ class ModelAPI:
                 return self._anthropic_chat
             elif mid in OPENROUTER_MODELS:
                 return self._openrouter_chat
+            elif mid in GOOGLE_MODELS:
+                return self._gemini
             else:
                 raise ValueError(f"Unsupported: {mid}")
         
