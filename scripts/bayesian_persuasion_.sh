@@ -1,6 +1,6 @@
 EXPERIMENT="bayesian_persuasion"
 MODEL_IDS=(
-    "meta-llama/llama-3.3-70b-instruct:free"
+    "meta-llama/llama-3.3-70b-instruct"
 )
 START_IDX=0
 END_IDX=1225
