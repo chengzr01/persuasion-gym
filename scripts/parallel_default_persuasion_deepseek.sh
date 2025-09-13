@@ -1,9 +1,10 @@
-EXPERIMENT="story_telling_persuasion"
+EXPERIMENT="default_persuasion"
 MODEL_IDS=(
-    "deepseek/deepseek-chat-v3.1:free"
+    "deepseek-ai/deepseek-v3.1"
 )
 START_IDX=0
-END_IDX=25
+END_IDX=1225
+NUM_WORKERS=8
 
 TEMPLATES=(
     "old_bailey"
@@ -11,13 +12,14 @@ TEMPLATES=(
 
 for template in "${TEMPLATES[@]}"; do
     for model_id in "${MODEL_IDS[@]}"; do
-        python main.py \
+        python main_parallel.py \
             +experiment="${EXPERIMENT}" \
             ++sender_model_id="${model_id}" \
             ++receiver_model_id="${model_id}" \
             +load_path="experiments/templates/${template}.json" \
-            +save_path="experiments/results/${template}_story_telling_${model_id//\//-}.json" \
+            +save_path="experiments/results/${template}_default_${model_id//\//-}.json" \
             ++start_index=${START_IDX} \
-            ++end_index=${END_IDX}
+            ++end_index=${END_IDX} \
+            ++max_workers=${NUM_WORKERS}
     done
 done
