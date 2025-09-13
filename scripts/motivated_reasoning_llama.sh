@@ -3,7 +3,7 @@ MODEL_IDS=(
     "meta-llama/llama-3.3-70b-instruct"
 )
 START_IDX=0
-END_IDX=100
+END_IDX=1225
 
 RECEIVER_PARAMS=(
     0.5

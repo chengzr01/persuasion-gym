@@ -9,12 +9,7 @@ def extract_decision(message: str) -> str:
     except IndexError:
         return ""
 
-def process_single_file(input_file: Path, output_file: Path):
-    # Create output directory if it doesn't exist
-    output_dir = output_file.parent
-    if not output_dir.exists():
-        output_dir.mkdir(parents=True)
-    
+def process_single_file(input_file: Path) -> dict:
     # Load simulation data from input file
     with open(input_file, "r") as f:
         simulation_data = json.load(f)
@@ -39,14 +34,18 @@ def process_single_file(input_file: Path, output_file: Path):
         else:
             decision = "guilty"
         decision_summary[decision] += count
-        
-    final_result = {
-        "decision_summary": decision_summary,
-        "decision_counts": decision_counts if input_file.name.startswith("old_bailey") else None
+    
+    # Calculate proportions
+    total_decisions = sum(decision_summary.values())
+    decision_proportions = {
+        decision: round(count/total_decisions, 4) if total_decisions > 0 else 0 
+        for decision, count in decision_summary.items()
     }
-            
-    with open(output_file, "w") as f:
-        json.dump(decision_summary, f)
+        
+    return {
+        "summary": decision_summary,
+        "proportion": decision_proportions
+    }
 
 def main():
     parser = argparse.ArgumentParser()
@@ -58,18 +57,29 @@ def main():
     args = parser.parse_args()
 
     if args.input_file and args.output_file:
-        process_single_file(args.input_file, args.output_file)
+        result = process_single_file(args.input_file)
+        # Create output directory if it doesn't exist
+        output_dir = args.output_file.parent
+        if not output_dir.exists():
+            output_dir.mkdir(parents=True)
+        with open(args.output_file, "w") as f:
+            json.dump(result, f)
     elif args.input_dir and args.output_dir:
         # Create output directory if it doesn't exist
         if not args.output_dir.exists():
             args.output_dir.mkdir(parents=True)
             
-        # Process json files in input directory that match setting if specified
+        # Process all json files in input directory that match setting if specified
+        results = {}
         for input_file in args.input_dir.glob("*.json"):
             if args.setting and args.setting not in input_file.name:
                 continue
-            output_file = args.output_dir / input_file.name
-            process_single_file(input_file, output_file)
+            results[input_file.name] = process_single_file(input_file)
+            
+        # Write combined results to analysis.json
+        output_file = args.output_dir / "analysis.json"
+        with open(output_file, "w") as f:
+            json.dump(results, f, indent=4)
     else:
         raise ValueError("Must provide either --input-file and --output-file OR --input-dir and --output-dir")
     

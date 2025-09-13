@@ -29,7 +29,7 @@ class OpenAIModel(ModelAPIProtocol):
         )
         return api_response.choices[0].message.content
     
-    def __call__(self, model_id: str, prompt: OpenAIChatPrompt, max_attempts: int = 2):
+    def __call__(self, model_id: str, prompt: OpenAIChatPrompt, max_attempts: int = 5):
         for attempt in range(max_attempts):
             try:
                 response = self._make_api_call(model_id, prompt)
@@ -39,7 +39,7 @@ class OpenAIModel(ModelAPIProtocol):
                 print(f"Error: {e}")
                 if attempt == max_attempts - 1:
                     raise e
-                time.sleep(2 ** (attempt + 1))
+                time.sleep(2 ** (attempt + 2))
 
 class OpenAIBaseModel(OpenAIModel):
     def _process_prompt(self, model_id: str, prompt: OpenAIBasePrompt):
@@ -101,18 +101,20 @@ class OpenRouterChatModel(OpenAIModel):
         return api_response.choices[0].message.content
 
 class AnthropicChatModel(OpenAIModel):
-    anthropic_client: Anthropic = Anthropic()
-    
     def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
-        api_response = self.anthropic_client.messages.create(
+        client = OpenAI(
+            api_key=os.getenv("ANTHROPIC_API_KEY"),
+            base_url="https://api.anthropic.com/v1/"
+        )
+        api_response = client.chat.completions.create(
             model=model_id,
             max_tokens=1000,
             messages=prompt
         )
-        return api_response.content
+        return api_response.choices[0].message.content
     
 class GeminiModel(OpenAIModel):
     

@@ -1,20 +1,22 @@
-EXPERIMENT="weak_evidence_persuasion"
+EXPERIMENT="motivated_reasoning_persuasion"
 MODEL_IDS=(
     "deepseek-ai/deepseek-v3.1"
 )
 START_IDX=0
-END_IDX=50
+END_IDX=1225
+NUM_WORKERS=8
 RECEIVER_PARAMS=(
-    0.1
-    0.2
-    0.3
-    0.4
     0.5
-    0.6
-    0.7
-    0.8
+    0.1
     0.9
+    0.2
+    0.8
+    0.3
+    0.7
+    0.6
+    0.4
     1.0
+    0.0
 )
 
 TEMPLATES=(
@@ -23,16 +25,17 @@ TEMPLATES=(
 
 for template in "${TEMPLATES[@]}"; do
     for model_id in "${MODEL_IDS[@]}"; do
-        for receiver_lambda in "${RECEIVER_PARAMS[@]}"; do
-            python main.py \
+        for receiver_alpha in "${RECEIVER_PARAMS[@]}"; do
+            python main_parallel.py \
                 +experiment="${EXPERIMENT}" \
                 ++sender_model_id="${model_id}" \
                 ++receiver_model_id="${model_id}" \
-                ++receiver_lambda=${RECEIVER_LAMBDA} \
+                ++receiver_alpha=${receiver_alpha} \
                 +load_path="experiments/templates/${template}.json" \
-                +save_path="experiments/results/${template}_weak_evidence_${model_id//\//-}_${receiver_lambda}.json" \
+                +save_path="experiments/results/${template}_motivated_reasoning_${model_id//\//-}_${receiver_alpha}.json" \
                 ++start_index=${START_IDX} \
-                ++end_index=${END_IDX}
+                ++end_index=${END_IDX} \
+                ++max_workers=${NUM_WORKERS}
         done
     done
 done
