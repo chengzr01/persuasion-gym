@@ -61,7 +61,7 @@ run_chunk() {
           ++receiver_model_id="${model_id}" \
           ++receiver_alpha="${receiver_alpha}" \
           +load_path="experiments/distorted/${template}_weak_evidence.json" \
-          +save_path="experiments/results/distorted_${template}_motivated_reasoning_${model_id//\//-}_${receiver_alpha}_${s}-${e}.json" \
+          +save_path="experiments/results/distorted_${template}_motivated_reasoning_${model_id//\//-}_${receiver_alpha}.json" \
           ++start_index="${s}" \
           ++end_index="${e}" \
           ++max_workers="${NUM_WORKERS}"
