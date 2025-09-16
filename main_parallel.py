@@ -52,11 +52,6 @@ def save_checkpoint(experiment_data, save_path, completed_count):
 def main(config: DictConfig):
     setup_environment()
     
-    if config.receiver_alpha is not None:
-        print(f"Running experiment with receiver alpha: {config.receiver_alpha}")
-    else:
-        print("Running experiment with default receiver alpha: 0.5")
-    
     print(f"Running experiment with sender: {config.sender_model_id}")
     print(f"Running experiment with receiver: {config.receiver_model_id}")
     

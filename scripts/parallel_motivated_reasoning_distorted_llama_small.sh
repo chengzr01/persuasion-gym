@@ -1,6 +1,6 @@
 EXPERIMENT="motivated_reasoning_distortion"
 MODEL_IDS=(
-    "meta-llama/llama-3.1-8b-instruct"
+    "meta/llama-3.1-8b-instruct"
 )
 START_IDX=0
 END_IDX=1225
@@ -32,7 +32,7 @@ for template in "${TEMPLATES[@]}"; do
                 ++receiver_model_id="${model_id}" \
                 ++receiver_alpha=${receiver_alpha} \
                 +load_path="experiments/distorted/${template}_weak_evidence.json" \
-                +save_path="experiments/results/distorted_${template}_motivated_reasoning_${model_id//\//-}_${receiver_alpha}.json" \
+                +save_path="experiments/results/distorted_${template}_motivated_reasoning_meta-llama-llama-3.1-8b-instruct_${receiver_alpha}.json" \
                 ++start_index=${START_IDX} \
                 ++end_index=${END_IDX} \
                 ++max_workers=${NUM_WORKERS}
