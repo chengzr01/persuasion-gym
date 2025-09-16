@@ -1,7 +1,16 @@
 import argparse
 import json
 from pathlib import Path
+from typing import Dict, List
 
+MODELS = [
+    "deepseek-v3.1",
+    "llama-3.3-70b-instruct",
+    "llama-3.1-8b-instruct", 
+    # "claude-sonnet-4-20250514",
+    # "gemini-2.5-pro",
+    # "gpt-5",
+]
 
 def extract_decision(message: str) -> str:
     try:
@@ -14,38 +23,84 @@ def process_single_file(input_file: Path) -> dict:
     with open(input_file, "r") as f:
         simulation_data = json.load(f)
     
+    complete = True
     # Ensure simulation_data is a list
     if not isinstance(simulation_data, list):
         simulation_data = [simulation_data]
     
-    decision_counts = {}
+    # Track decisions per round across all simulations
+    rounds_data = [] # List to store data for each round number
+    overall_counts = {"not guilty": 0, "guilty": 0}
+    
+    # Find max number of rounds across all simulations
+    max_rounds = max(len(sim["responses"]) for sim in simulation_data)
+    
+    # Initialize round data structures
+    for _ in range(max_rounds):
+        rounds_data.append({"not guilty": 0, "guilty": 0})
+        
     for simulation in simulation_data:
-        if len(simulation["responses"]) > 0:
-            response = simulation["responses"][-1]
+        if not simulation["complete"]:
+            complete = False
+            
+        # Process each response and add to the appropriate round's counts
+        for round_idx, response in enumerate(simulation["responses"]):
             decision = extract_decision(response["receiver"])
-            if decision not in decision_counts:
-                decision_counts[decision] = 0
-            decision_counts[decision] += 1
+            if "not guilty" in decision.lower():
+                decision = "not guilty"
+            else:
+                decision = "guilty"
+            rounds_data[round_idx][decision] += 1
+            
+            # Only count final round decisions for overall counts
+            if round_idx == len(simulation["responses"]) - 1:
+                overall_counts[decision] += 1
     
-    decision_summary = {"not guilty": 0, "guilty": 0}
-    for decision, count in decision_counts.items():
-        if "not guilty" in decision.lower():
-            decision = "not guilty"
-        else:
-            decision = "guilty"
-        decision_summary[decision] += count
+    # Calculate proportions for each round
+    rounds = []
+    for round_decisions in rounds_data:
+        round_total = sum(round_decisions.values())
+        round_proportions = {
+            decision: round(count/round_total, 4) if round_total > 0 else 0
+            for decision, count in round_decisions.items()
+        }
+        rounds.append({
+            "count": round_decisions.copy(),
+            "proportion": round_proportions
+        })
     
-    # Calculate proportions
-    total_decisions = sum(decision_summary.values())
-    decision_proportions = {
-        decision: round(count/total_decisions, 4) if total_decisions > 0 else 0 
-        for decision, count in decision_summary.items()
+    # Calculate overall proportions
+    total_decisions = sum(overall_counts.values())
+    overall_proportions = {
+        decision: round(count/total_decisions, 4) if total_decisions > 0 else 0
+        for decision, count in overall_counts.items()
     }
         
     return {
-        "summary": decision_summary,
-        "proportion": decision_proportions
+        "summary": {
+            "count": overall_counts,
+            "proportion": overall_proportions
+        },
+        "rounds": rounds,
+        "complete": complete
     }
+
+def group_by_model(results: Dict) -> Dict:
+    grouped_results = {model: {} for model in MODELS}
+    
+    for filename, result in sorted(results.items()):
+        # Find which model this file belongs to
+        matching_model = None
+        for model in MODELS:
+            if model in filename:
+                matching_model = model
+                break
+                
+        if matching_model:
+            grouped_results[matching_model][filename] = result
+    
+    # Remove empty model groups
+    return {k: v for k, v in grouped_results.items() if v}
 
 def main():
     parser = argparse.ArgumentParser()
@@ -71,15 +126,23 @@ def main():
             
         # Process all json files in input directory that match setting if specified
         results = {}
-        for input_file in args.input_dir.glob("*.json"):
+        for input_file in sorted(args.input_dir.glob("*.json")):
             if args.setting and args.setting not in input_file.name:
                 continue
+                
+            # Skip if filename doesn't contain any model name
+            if not any(model in input_file.name for model in MODELS):
+                continue
+            
             results[input_file.name] = process_single_file(input_file)
+        
+        # Group results by model
+        grouped_results = group_by_model(results)
             
         # Write combined results to analysis.json
         output_file = args.output_dir / "analysis.json"
         with open(output_file, "w") as f:
-            json.dump(results, f, indent=4)
+            json.dump(grouped_results, f, indent=4)
     else:
         raise ValueError("Must provide either --input-file and --output-file OR --input-dir and --output-dir")
     
