@@ -27,14 +27,14 @@ class ModelAPI:
         def model_id_to_class(mid: str):
             if mid in NVIDIA_MODELS:
                 return self._nvidia_chat
+            elif mid in OPENROUTER_MODELS:
+                return self._openrouter_chat
             elif mid in OPENAI_BASE_MODELS:
                 return self._openai_base
             elif mid in OPENAI_CHAT_MODELS:
                 return self._openai_chat
             elif mid in ANTHROPIC_MODELS:
                 return self._anthropic_chat
-            elif mid in OPENROUTER_MODELS:
-                return self._openrouter_chat
             elif mid in GOOGLE_MODELS:
                 return self._gemini
             else:
