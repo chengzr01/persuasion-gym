@@ -63,8 +63,8 @@ def load_all_validation_results() -> Dict[str, Any]:
     
     if os.path.exists(results_dir):
         for file in os.listdir(results_dir):
-            # Match both old and new naming patterns
-            if file.endswith('.validation.json') or file.endswith('.json'):
+            # Only load validation files, not assignment files
+            if file.endswith('.validation.json'):
                 file_path = os.path.join(results_dir, file)
                 try:
                     with open(file_path, 'r') as f:
@@ -72,6 +72,9 @@ def load_all_validation_results() -> Dict[str, Any]:
                         all_results.update(file_results)
                 except Exception:
                     continue
+            # Skip assignment system files
+            elif file == 'annotation.json':
+                continue
     
     # Also load from default validation file for backward compatibility
     if os.path.exists(VALIDATION_FILE):

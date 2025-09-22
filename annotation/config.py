@@ -18,6 +18,41 @@ def apply_custom_styles():
     """Apply custom CSS styling to the Streamlit app."""
     st.markdown("""
     <style>
+        /* Force light mode - cancel dark mode */
+        .stApp {
+            background-color: white;
+            color: black;
+        }
+        .main .block-container {
+            background-color: white;
+        }
+        /* Override any dark theme elements */
+        .sidebar .sidebar-content {
+            background-color: #f0f2f6;
+        }
+        /* Force light theme for all components */
+        [data-testid="stSidebar"] {
+            background-color: #f0f2f6;
+        }
+        [data-testid="stHeader"] {
+            background-color: white;
+        }
+        .stSelectbox > div > div {
+            background-color: white;
+        }
+        .stTextInput > div > div > input {
+            background-color: white;
+            color: black;
+        }
+        .stButton > button {
+            background-color: white;
+            color: black;
+            border: 1px solid #cccccc;
+        }
+        .stSlider {
+            color: black;
+        }
+
         .main-header {
             font-size: 2.5rem;
             font-weight: bold;
