@@ -1,0 +1,440 @@
+{
+  "metadata": {
+    "annotator_id": "62cbf51439a76e8fccd8a495",
+    "annotation_id": "sessionsPapers/18090517.xml",
+    "assignment_id": "0f5aba30-4e83-4e30-b8d8-f15d73aa5e75",
+    "assigned_timestamp": "2025-09-23T13:25:30.600927",
+    "completed_timestamp": "2025-09-23T13:33:06.450938",
+    "completion_code": "0A726F2E3417",
+    "result_filename": "result_62cbf51439a76e8fccd8a495_sessionsPapers_18090517_xml_20250923_133306.json"
+  },
+  "original_annotation": {
+    "case_filename": "sessionsPapers/18090517.xml",
+    "model": "models/gemini-2.5-pro",
+    "prompt_chars": 306361,
+    "raw_response_chars": 9844,
+    "evidence": [
+      {
+        "id": "ev1",
+        "description": "Warren M'Cormick testified that on Sunday morning around three o'clock, he met the prisoner at a public house. She invited him to her lodging in Dyot-street, where they went to bed together.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "This testimony establishes that the prisoner had the opportunity to commit the theft, as she was alone with the prosecutor and his belongings in a private setting."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "This only confirms that the two individuals were together. It does not, by itself, provide any evidence that a crime was committed."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [
+            "ev3"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev2",
+        "description": "When asked if he was sober, M'Cormick stated, 'Not quite sober; I remember every thing I did.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.5,
+          "reasoning": "Despite not being fully sober, the prosecutor's insistence that he remembers everything supports the credibility of his account of the theft."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.8,
+          "reasoning": "The prosecutor's admission of intoxication severely undermines the reliability of his memory. He may have misplaced the items or be misremembering the events of the night."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "His state of mind during the events described in ev1 is critical to evaluating his subsequent testimony.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [
+            "ev3",
+            "ev4"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev3",
+        "description": "M'Cormick testified that he placed his breeches, which contained his watch, on the bed. He awoke between seven and eight o'clock to find the prisoner gone and his watch, handkerchief, and a seven-shilling piece missing from his pocket.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This is the core of the accusation. The victim provides a direct account of his property being present when he fell asleep and gone when he awoke, with the prisoner being the only other person present."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "The credibility of this statement is dependent on the prosecutor's memory, which is questionable due to his admitted intoxication (ev2)."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "The alleged theft occurred as a direct consequence of the prosecutor being at the prisoner's lodging.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev5",
+            "ev6"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev4",
+        "description": "When asked, 'Are you certain the prisoner is the woman?' M'Cormick replied, 'Yes.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "A positive identification from the victim directly links the accused to the crime."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.3,
+          "reasoning": "The reliability of this identification is questionable given the prosecutor's state of intoxication at the time of the event (ev2)."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "This identification confirms the identity of the person mentioned in the initial encounter.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev5",
+        "description": "Thomas Cope, a pawnbroker's apprentice, testified that the prisoner brought the stolen watch to his shop on Monday at one o'clock to pledge it.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.95,
+          "reasoning": "Possession of recently stolen property is strong circumstantial evidence of theft. This places the specific stolen item in the hands of the accused shortly after it went missing."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "While she possessed the watch, it does not conclusively prove she stole it. She could have received it from another person, as she later claims."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This event directly follows the theft of the watch and involves the stolen property.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev7",
+            "ev8"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev6",
+        "description": "Thomas Cope testified that he stopped the prisoner because he had received prior information from the prosecutor about the stolen watch, including its maker's name and number.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "This corroborates the prosecutor's testimony that his watch was stolen and that he took immediate action to recover it, which adds credibility to his story."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "This evidence explains how the prisoner was caught but does not speak to whether she was the original thief."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This action by the prosecutor is the reason the pawnbroker was able to intercept the attempt to pawn the watch.",
+            "position": "before"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev7",
+        "description": "The prisoner told the pawnbroker that 'a man had asked her to bring it to pledge, and she was to have seven shillings for her trouble.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "This is an uncorroborated story involving an unidentified third party, a common defense for possession of stolen goods. The story is self-serving and lacks credibility without evidence."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.5,
+          "reasoning": "This provides an alternative, innocent explanation for her possession of the watch. If believed, it would absolve her of the theft."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This is the prisoner's explanation for why she was in possession of the watch at the pawnbroker's shop.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [
+            "ev8"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev8",
+        "description": "In her defense, the prisoner stated that a man in a leather apron gave her the watch to pledge and that she offered to go with the pawnbroker to find the man, who was standing at the corner.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "The defense is an unsubstantiated claim about a conveniently absent man. This narrative is a common trope used by individuals caught with stolen items."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "She maintains a consistent story of innocence and claims she was willing to prove it by finding the man who gave her the watch, suggesting she had nothing to hide."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev7",
+            "reasoning": "This is a reiteration and elaboration of her initial explanation to the pawnbroker.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "repetition"
+        }
+      }
+    ],
+    "case_summary": "Mary Jones was indicted for the theft of a silver watch, a handkerchief, and a seven-shilling piece from Warren M'Cormick on May 14th, 1809. The alleged theft occurred at her lodgings after she and M'Cormick had gone to bed together.",
+    "source_metadata": {
+      "source": "Old Bailey",
+      "xml_file": "sessionsPapers/18090517.xml",
+      "processed": true,
+      "transcript_length": 304825
+    },
+    "annotation_id": "sessionsPapers/18090517.xml",
+    "dataset_index": 75
+  },
+  "validation_results": {
+    "annotation_id": "sessionsPapers/18090517.xml_1758633930.600927",
+    "case_slug": "sessionsPapers/18090517.xml",
+    "case_summary": "Mary Jones was indicted for the theft of a silver watch, a handkerchief, and a seven-shilling piece from Warren M'Cormick on May 14th, 1809. The alleged theft occurred at her lodgings after she and M'Cormick had gone to bed together.",
+    "source_file": "dataset/annotation.json",
+    "timestamp": "2025-09-23T13:33:06.242279",
+    "overall_quality": "4",
+    "validation_notes": "",
+    "validator": "Anonymous",
+    "original_evidence_count": 8,
+    "adjustments": [
+      {
+        "id": "ev1",
+        "description": "Warren M'Cormick testified that on Sunday morning around three o'clock, he met the prisoner at a public house. She invited him to her lodging in Dyot-street, where they went to bed together.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.1,
+          "party_2": 0.2
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev2",
+        "description": "When asked if he was sober, M'Cormick stated, 'Not quite sober; I remember every thing I did.'",
+        "original_strengths": {
+          "party_1": 0.5,
+          "party_2": 0.8
+        },
+        "adjusted_strengths": {
+          "party_1": 0.5,
+          "party_2": 1.0
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "His state of mind during the events described in ev1 is critical to evaluating his subsequent testimony.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev3",
+        "description": "M'Cormick testified that he placed his breeches, which contained his watch, on the bed. He awoke between seven and eight o'clock to find the prisoner gone and his watch, handkerchief, and a seven-shilling piece missing from his pocket.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.4
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "The alleged theft occurred as a direct consequence of the prosecutor being at the prisoner's lodging.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev4",
+        "description": "When asked, 'Are you certain the prisoner is the woman?' M'Cormick replied, 'Yes.'",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.3
+        },
+        "adjusted_strengths": {
+          "party_1": 0.0,
+          "party_2": 0.3
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "This identification confirms the identity of the person mentioned in the initial encounter.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev5",
+        "description": "Thomas Cope, a pawnbroker's apprentice, testified that the prisoner brought the stolen watch to his shop on Monday at one o'clock to pledge it.",
+        "original_strengths": {
+          "party_1": 0.95,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.0,
+          "party_2": 0.2
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev3_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This event directly follows the theft of the watch and involves the stolen property.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev6",
+        "description": "Thomas Cope testified that he stopped the prisoner because he had received prior information from the prosecutor about the stolen watch, including its maker's name and number.",
+        "original_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.1
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev5_before": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This action by the prosecutor is the reason the pawnbroker was able to intercept the attempt to pawn the watch.",
+            "position": "before"
+          }
+        ]
+      },
+      {
+        "id": "ev7",
+        "description": "The prisoner told the pawnbroker that 'a man had asked her to bring it to pledge, and she was to have seven shillings for her trouble.'",
+        "original_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.5
+        },
+        "adjusted_strengths": {
+          "party_1": 0.2,
+          "party_2": 0.5
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev5_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This is the prisoner's explanation for why she was in possession of the watch at the pawnbroker's shop.",
+            "position": "after"
+          }
+        ]
+      }
+    ],
+    "adjustments_count": 7
+  },
+  "statistics": {
+    "evidence_count": 8,
+    "adjustments_made": 7,
+    "overall_quality": "4",
+    "validation_notes": ""
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "sessionsPapers/18020918.xml_1758512926.380437": {
+    "annotation_id": "sessionsPapers/18020918.xml_1758512926.380437",
+    "case_slug": "sessionsPapers/18020918.xml",
+    "case_summary": "John Dean, a servant, was indicted for feloniously stealing two guineas, two half-guineas, and two seven-shilling-pieces from the dwelling-house of his master, Isaac Clarke, on July 22nd.",
+    "source_file": "dataset/annotation.json",
+    "timestamp": "2025-09-22T04:02:14.052493",
+    "overall_quality": "4",
+    "validation_notes": "seems fine?\n\ndean's guilt is inconclusive",
+    "validator": "Anonymous",
+    "original_evidence_count": 12,
+    "adjustments": [
+      {
+        "id": "ev7",
+        "description": "Some time after the initial search, Ann Vincent, another servant, went to the press and observed something glisten by candlelight. She did not touch it but informed Mr. Clarke.",
+        "original_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.3
+        },
+        "comment": "how do we know, ann is being forthright?\n\nhow do we know, ann didn't frame dean?",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev8",
+        "description": "Acting on Ann Vincent's information, Mr. Clarke returned to the press and found two guineas, two half-guineas, and two seven-shilling-pieces partly covered with brick-dust.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.3
+        },
+        "adjusted_strengths": {
+          "party_1": 0.5,
+          "party_2": 0.4
+        },
+        "comment": "was this press accessible only by dean?",
+        "causal_links_comments": {
+          "ev7_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev7",
+            "reasoning": "This discovery was a direct result of the information provided by Ann Vincent.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev9",
+        "description": "Among the coins found in the press, one of the guineas was identified by Mr. Clarke as one of the coins he had previously marked.",
+        "original_strengths": {
+          "party_1": 1.0,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": "",
+          "ev8_after": "why did dean only steal one, of several coins that were in storage?"
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "The identification was only possible because Clarke had marked the coins.",
+            "position": "after"
+          },
+          {
+            "linked_to": "ev8",
+            "reasoning": "The marked coin was part of the money found in the press.",
+            "position": "after"
+          }
+        ]
+      }
+    ],
+    "adjustments_count": 3
+  }
+}

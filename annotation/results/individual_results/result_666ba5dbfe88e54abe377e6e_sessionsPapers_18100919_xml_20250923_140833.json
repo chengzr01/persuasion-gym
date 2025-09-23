@@ -1,0 +1,556 @@
+{
+  "metadata": {
+    "annotator_id": "666ba5dbfe88e54abe377e6e",
+    "annotation_id": "sessionsPapers/18100919.xml",
+    "assignment_id": "60ef16bd-deb6-4c6d-bf02-cd938a605e27",
+    "assigned_timestamp": "2025-09-23T13:50:36.491431",
+    "completed_timestamp": "2025-09-23T14:08:33.873487",
+    "completion_code": "3492CB2CA501",
+    "result_filename": "result_666ba5dbfe88e54abe377e6e_sessionsPapers_18100919_xml_20250923_140833.json"
+  },
+  "original_annotation": {
+    "case_filename": "sessionsPapers/18100919.xml",
+    "model": "models/gemini-2.5-pro",
+    "prompt_chars": 370486,
+    "raw_response_chars": 13865,
+    "evidence": [
+      {
+        "id": "ev1",
+        "description": "On the 5th of July, while watching a boat race on Westminster-bridge, Henry Stone was surrounded by a group of people. One person pushed him down, and shortly after, Mr. Stone discovered his pocket-book was missing.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This testimony establishes that a theft occurred at the specified time and place, forming the basis of the charge."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "While it establishes a crime, it does not identify the perpetrator, leaving open the possibility that the prisoner was not involved in the actual theft."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev2",
+        "description": "Mr. Stone testified that his stolen pocket-book contained bank notes amounting to one hundred and twenty pounds, as well as the specific warrant (check) for 19 l. 18 s. 9 d.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This specifies the item that connects the initial theft to the prisoner, who was later found in possession of it."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "This is a statement of loss but does not directly implicate the prisoner in the theft itself."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "Details the specific contents of the pocket-book that was stolen in the event described in ev1.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev1"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev3",
+        "description": "When shown the warrant that the prisoner presented at the bank, Mr. Stone positively identified it as the same one that had been in his stolen pocket-book.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 1.0,
+          "reasoning": "This provides a direct link between the object stolen from the victim and the object possessed by the prisoner."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.0,
+          "reasoning": "The defense does not contest that the warrant is the stolen item, only how the prisoner came to possess it."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "Confirms the identity of the specific stolen item mentioned in ev2.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev2"
+          ],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev4",
+        "description": "Officer Charles Humphreys testified that on the morning of July 6th, he was at the bank when the prisoner, John Thompson, came in and presented the stolen warrant to be cashed.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 1.0,
+          "reasoning": "This testimony places the stolen property directly in the prisoner's hands, establishing possession."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense does not deny possession but offers an alternative explanation for it."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "Describes the event where the stolen item from ev3 was discovered in the prisoner's possession.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev5",
+        "description": "Upon being questioned by Officer Humphreys, the prisoner claimed that an unknown gentleman in a black coat had given him a shilling to go and get the warrant cashed for him.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "The explanation is convenient, unverifiable, and a common excuse, which raises suspicion."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "This provides a potential innocent explanation for possessing the stolen item, though it is weak and lacks corroboration."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev4",
+            "reasoning": "This is the prisoner's immediate explanation for the action described in ev4.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [
+            "ev4"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev6",
+        "description": "Officer Humphreys testified that he searched the area but could not find the person described. When he brought a suspect back to the prisoner, the prisoner denied it was the man who gave him the warrant.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "The failure to find the alleged gentleman and the prisoner's denial casts significant doubt on his story."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "It is plausible that the man had already left the area, so not finding him is not conclusive proof that he never existed."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This describes the unsuccessful attempt to verify the prisoner's claim in ev5.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev5"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev7",
+        "description": "At the police office, the prisoner contradicted his earlier statement, claiming that the very first man Officer Humphreys had detained as a suspect was actually the man who gave him the warrant.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.95,
+          "reasoning": "This direct contradiction severely damages the prisoner's credibility and strongly suggests that his entire story was fabricated."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.05,
+          "reasoning": "The contradictory statement is highly incriminating and leaves almost no room for a credible defense based on this narrative."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev6",
+            "reasoning": "This is a direct contradiction of the prisoner's denial described in ev6.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev5",
+            "ev6"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev8",
+        "description": "Officer Humphreys noted that he had not been able to find this newly identified man since, making it impossible to verify the prisoner's second story.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "The convenient disappearance of the only person who could corroborate the prisoner's new story makes it highly suspicious."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.3,
+          "reasoning": "It is possible the man absconded for his own reasons, not necessarily because the prisoner's story is false."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev7",
+            "reasoning": "This describes the outcome following the prisoner's new claim in ev7, which also cannot be verified.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev7"
+          ],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev9",
+        "description": "In his defense, the prisoner claimed he could prove he was not on Westminster-bridge on the day of the robbery, but showed confusion over the date, mentioning July 6th while the robbery was on the 5th.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "The prisoner's confusion about the date of the crime weakens the relevance and credibility of his attempted alibi."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.3,
+          "reasoning": "It shows an attempt to form a defense based on an alibi, but the error in dates undermines its effectiveness."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev10",
+        "description": "James Catman, a victualler, was called as an alibi witness and testified that he saw the prisoner at his establishment on the evening of July 6th.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "The testimony is for July 6th, the day after the robbery on July 5th. This fails to provide an alibi for the time the crime was committed."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "While intended as an alibi, it addresses the wrong day and is therefore largely irrelevant to the charge of theft on the 5th."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev9",
+            "reasoning": "This witness was called to provide the alibi mentioned by the prisoner in ev9.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [
+            "ev9"
+          ],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev11",
+        "description": "When pressed by the court, witness James Catman admitted he could not be certain of the date, stating, 'I did not recollect until it was mentioned to me... I cannot speak to the day.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.95,
+          "reasoning": "This admission completely invalidates the witness's testimony as a reliable alibi, revealing it to be prompted and uncertain."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.05,
+          "reasoning": "The witness's uncertainty renders his testimony useless for the defense, effectively destroying the attempted alibi."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev10",
+            "reasoning": "This statement directly undermines the credibility and certainty of the testimony provided in ev10.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev10"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev12",
+        "description": "Robert Carr, a clerk for the bank Messrs. Courts and Co., confirmed that the warrant was valid and would have been paid, establishing its monetary value.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "This confirms a necessary element of the crime of felony theft \u2013 that the item stolen was of value."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "This point of fact is not contested by the defense and does not address the question of who stole the warrant."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "Corroborates that the stolen item described in ev2 was a valid and valuable financial instrument.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev2"
+          ],
+          "effect_type": "repetition"
+        }
+      }
+    ],
+    "case_summary": "John Thompson was indicted for feloniously stealing, on the 5th of July, a warrant for the payment of 19 l. 18 s. 9 d., the property of Henry Stone. The warrant was allegedly stolen from Mr. Stone's pocket-book on Westminster-bridge, and the prisoner was apprehended the next day attempting to cash it at a bank.",
+    "source_metadata": {
+      "source": "Old Bailey",
+      "xml_file": "sessionsPapers/18100919.xml",
+      "processed": true,
+      "transcript_length": 368950
+    },
+    "annotation_id": "sessionsPapers/18100919.xml",
+    "dataset_index": 85
+  },
+  "validation_results": {
+    "annotation_id": "sessionsPapers/18100919.xml_1758635436.491431",
+    "case_slug": "sessionsPapers/18100919.xml",
+    "case_summary": "John Thompson was indicted for feloniously stealing, on the 5th of July, a warrant for the payment of 19 l. 18 s. 9 d., the property of Henry Stone. The warrant was allegedly stolen from Mr. Stone's pocket-book on Westminster-bridge, and the prisoner was apprehended the next day attempting to cash it at a bank.",
+    "source_file": "dataset/annotation.json",
+    "timestamp": "2025-09-23T14:08:33.647181",
+    "overall_quality": "4",
+    "validation_notes": "The defense case started strong but was proven to be weak. ",
+    "validator": "Anonymous",
+    "original_evidence_count": 12,
+    "adjustments": [
+      {
+        "id": "ev1",
+        "description": "On the 5th of July, while watching a boat race on Westminster-bridge, Henry Stone was surrounded by a group of people. One person pushed him down, and shortly after, Mr. Stone discovered his pocket-book was missing.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.7
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev2",
+        "description": "Mr. Stone testified that his stolen pocket-book contained bank notes amounting to one hundred and twenty pounds, as well as the specific warrant (check) for 19 l. 18 s. 9 d.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.9
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "Details the specific contents of the pocket-book that was stolen in the event described in ev1.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev3",
+        "description": "When shown the warrant that the prisoner presented at the bank, Mr. Stone positively identified it as the same one that had been in his stolen pocket-book.",
+        "original_strengths": {
+          "party_1": 1.0,
+          "party_2": 0.0
+        },
+        "adjusted_strengths": {
+          "party_1": 1.0,
+          "party_2": 0.8
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev2_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "Confirms the identity of the specific stolen item mentioned in ev2.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev4",
+        "description": "Officer Charles Humphreys testified that on the morning of July 6th, he was at the bank when the prisoner, John Thompson, came in and presented the stolen warrant to be cashed.",
+        "original_strengths": {
+          "party_1": 1.0,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 1.0,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev3_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "Describes the event where the stolen item from ev3 was discovered in the prisoner's possession.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev5",
+        "description": "Upon being questioned by Officer Humphreys, the prisoner claimed that an unknown gentleman in a black coat had given him a shilling to go and get the warrant cashed for him.",
+        "original_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.4
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.2
+        },
+        "comment": "This explanation does not make sense.  If the prisoner was given the warrant by an unknown gentleman to cash, how would he find him to return the proceeds after cashing the warrant. ",
+        "causal_links_comments": {
+          "ev4_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev4",
+            "reasoning": "This is the prisoner's immediate explanation for the action described in ev4.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev6",
+        "description": "Officer Humphreys testified that he searched the area but could not find the person described. When he brought a suspect back to the prisoner, the prisoner denied it was the man who gave him the warrant.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "comment": "If the unknown man was waiting to receive the proceeds after the prisoner cashed the warrants, why would they leave without receiving the cash?",
+        "causal_links_comments": {
+          "ev5_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This describes the unsuccessful attempt to verify the prisoner's claim in ev5.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev11",
+        "description": "When pressed by the court, witness James Catman admitted he could not be certain of the date, stating, 'I did not recollect until it was mentioned to me... I cannot speak to the day.'",
+        "original_strengths": {
+          "party_1": 0.95,
+          "party_2": 0.05
+        },
+        "adjusted_strengths": {
+          "party_1": 0.95,
+          "party_2": 0.05
+        },
+        "comment": "The witness not knowing the date further weakens the defense. ",
+        "causal_links_comments": {
+          "ev10_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev10",
+            "reasoning": "This statement directly undermines the credibility and certainty of the testimony provided in ev10.",
+            "position": "after"
+          }
+        ]
+      }
+    ],
+    "adjustments_count": 7
+  },
+  "statistics": {
+    "evidence_count": 12,
+    "adjustments_made": 7,
+    "overall_quality": "4",
+    "validation_notes": "The defense case started strong but was proven to be weak. "
+  }
+}

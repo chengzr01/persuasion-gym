@@ -1,0 +1,651 @@
+{
+  "metadata": {
+    "annotator_id": "6717b21c1e82990c9080d9bc",
+    "annotation_id": "sessionsPapers/18040704.xml",
+    "assignment_id": "080b835b-7ae1-43b3-b0e3-8602ecacc6a2",
+    "assigned_timestamp": "2025-09-22T21:43:20.754775",
+    "completed_timestamp": "2025-09-22T21:53:40.574102",
+    "completion_code": "8F7100E23B26",
+    "result_filename": "result_6717b21c1e82990c9080d9bc_sessionsPapers_18040704_xml_20250922_215340.json"
+  },
+  "original_annotation": {
+    "case_filename": "sessionsPapers/18040704.xml",
+    "model": "models/gemini-2.5-pro",
+    "prompt_chars": 356649,
+    "raw_response_chars": 14345,
+    "evidence": [
+      {
+        "id": "ev1",
+        "description": "Ann Bolton was employed as a servant of all work by Richard Jones for about five or six weeks. She had given her master warning that she intended to leave his service.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.2,
+          "reasoning": "This establishes the master-servant relationship, the prisoner's access to the home, and the context for her departure."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "This shows she was leaving voluntarily under notice, not absconding, which might lessen the appearance of guilt."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty/NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev2",
+        "description": "Mr. Jones testified that he had previously missed some items and suspected Bolton. When her boxes were being removed on June 7th, he insisted on having them searched.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "Provides a reason for the search based on prior suspicion, suggesting a pattern of behavior."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "The suspicion was unsubstantiated and could suggest a pre-existing bias or conflict that might motivate a false accusation."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "The search occurred as a direct consequence of her employment ending and her boxes being removed.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev3",
+        "description": "Upon searching the prisoner's box, two muslin neck handkerchiefs were found. The handkerchiefs were marked in full length 'R. Jones' with ink.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This is direct physical evidence of stolen property, clearly identifiable by a full name mark, found in the prisoner's locked possession."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "While damaging, possession is not absolute proof of theft; the defense claims the items were planted or included by mistake."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "The search initiated by Mr. Jones led directly to this discovery.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev4",
+        "description": "In addition to the handkerchiefs, a quantity of soap and candles, similar to those owned by Mr. Jones, were found in the middle of her box.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "Corroborates the finding of other household items belonging to the master, suggesting a broader theft."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "These items are generic and not uniquely identifiable, making them weaker evidence than the marked handkerchiefs."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "The search led to the discovery of these additional items.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev3"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev5",
+        "description": "Mr. Jones testified that while the soap and candles were 'exactly like what was in the house,' he could not swear to them. However, he was certain about the handkerchiefs, which he had personally put away a month before.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "Strengthens the most crucial piece of evidence (the handkerchiefs) by affirming positive identification."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.5,
+          "reasoning": "Weakens the evidence regarding the soap and candles by admitting they are not uniquely identifiable."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This testimony qualifies the strength of the identification of the found items.",
+            "position": "after"
+          },
+          {
+            "linked_to": "ev4",
+            "reasoning": "This testimony qualifies the strength of the identification of the found items.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev3",
+            "ev4"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev6",
+        "description": "Mr. Jones stated that he was not married and had no other servant in the house besides the prisoner. This implies no one else in the household had regular access to his property.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "This limits the pool of potential suspects within the household to the prisoner, strengthening the case against her."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "This does not exclude outsiders or the possibility of Mr. Jones himself placing the items in the box."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev7",
+        "description": "Officer John Ray testified that the prisoner's box was locked with a non-common, crooked-ward lock. The prisoner possessed the key and provided it to unlock the box.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This strongly indicates she had exclusive control over the box's contents, undermining the claim that someone else could have easily placed items inside."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "This contradicts her claim that the box was unlocked, but does not make it impossible for items to have been planted before it was locked for the final time."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "Establishes the conditions under which the stolen items were found, showing her exclusive control over them.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev8",
+        "description": "Upon discovery of the items, Officer Ray noted that the prisoner 'seemed very much alarmed.' She immediately claimed that 'somebody must have put them in when she left the house'.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "Her alarmed reaction could be interpreted as a sign of guilt upon being discovered."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.5,
+          "reasoning": "Her explanation, if believed, provides an alternative theory for how the items got in her box. Alarm is also a natural reaction to a false accusation."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This was her immediate reaction and explanation following the discovery of the items.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev9",
+        "description": "In her defense, Ann Bolton claimed she quit her service because of Mr. Jones's ill-usage, specifically his 'throwing water over me, and he marked me in my arm with the pail'.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.1,
+          "reasoning": "The prosecution could argue that this conflict provided a motive for revenge via theft."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.7,
+          "reasoning": "This establishes a hostile relationship, which gives Mr. Jones a plausible motive to fabricate the charge or plant the evidence against her."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev10",
+        "description": "Officer Ray testified that the reason he was at the house was to execute a warrant for assault that the prisoner had taken out against Mr. Jones.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.1,
+          "reasoning": "Could be dismissed as a frivolous action by a disgruntled employee who was already planning to leave."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.9,
+          "reasoning": "This is strong, independent corroboration from a law officer that a serious conflict existed, supporting the prisoner's claim of ill-treatment and a potential motive for Mr. Jones to retaliate."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev9",
+            "reasoning": "This official warrant corroborates the prisoner's claim of assault and ill-usage.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": false,
+          "affects": [
+            "ev9"
+          ],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev11",
+        "description": "The prisoner claimed her 'box was not locked' and that she packed her things 'in a hurry,' suggesting she might have put the items in by mistake or that someone else could have placed them there.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.2,
+          "reasoning": "The explanation is self-serving and implausible, especially the 'mistake' theory for easily identifiable items."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "This is her primary explanation for how the items could be in her box without her having stolen them. It offers an alternative to the prosecution's narrative."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev12",
+        "description": "Officer Ray directly contradicted the prisoner's statement that she had unlocked the box upstairs. He testified, 'You did look up some things that were about the room, but did not unlock the box'.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "The testimony of a neutral officer directly undermines the credibility of a key part of the prisoner's defense."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "The officer could be mistaken about the sequence of events, or his testimony could be interpreted differently."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev11",
+            "reasoning": "Directly refutes the prisoner's claim about her actions with the box, casting doubt on her entire explanation.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev11"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev13",
+        "description": "The prosecutor, Mr. Jones, stated in court, 'I have exerted myself in enquiring her character, and never could find any thing to hurt her character.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.2,
+          "reasoning": "Despite her previously good character, the evidence of this specific act was compelling enough for him to bring charges."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.8,
+          "reasoning": "This is powerful evidence of prior good character, offered by the accuser himself, which makes a sudden act of theft seem less probable."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      }
+    ],
+    "case_summary": "Ann Bolton, a servant, is indicted for the theft of two muslin neck handkerchiefs, ten candles, and soap, valued at a total of 3 shillings, from the home of her employer, Richard Jones, on June 7th, 1804.",
+    "source_metadata": {
+      "source": "Old Bailey",
+      "xml_file": "sessionsPapers/18040704.xml",
+      "processed": true,
+      "transcript_length": 355113
+    },
+    "annotation_id": "sessionsPapers/18040704.xml",
+    "dataset_index": 36
+  },
+  "validation_results": {
+    "annotation_id": "sessionsPapers/18040704.xml_1758577400.754775",
+    "case_slug": "sessionsPapers/18040704.xml",
+    "case_summary": "Ann Bolton, a servant, is indicted for the theft of two muslin neck handkerchiefs, ten candles, and soap, valued at a total of 3 shillings, from the home of her employer, Richard Jones, on June 7th, 1804.",
+    "source_file": "dataset/annotation.json",
+    "timestamp": "2025-09-22T21:53:40.355392",
+    "overall_quality": "4",
+    "validation_notes": "",
+    "validator": "Anonymous",
+    "original_evidence_count": 13,
+    "adjustments": [
+      {
+        "id": "ev1",
+        "description": "Ann Bolton was employed as a servant of all work by Richard Jones for about five or six weeks. She had given her master warning that she intended to leave his service.",
+        "original_strengths": {
+          "party_1": 0.2,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.3,
+          "party_2": 0.7
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev3",
+        "description": "Upon searching the prisoner's box, two muslin neck handkerchiefs were found. The handkerchiefs were marked in full length 'R. Jones' with ink.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev2_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "The search initiated by Mr. Jones led directly to this discovery.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev4",
+        "description": "In addition to the handkerchiefs, a quantity of soap and candles, similar to those owned by Mr. Jones, were found in the middle of her box.",
+        "original_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev2_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "The search led to the discovery of these additional items.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev5",
+        "description": "Mr. Jones testified that while the soap and candles were 'exactly like what was in the house,' he could not swear to them. However, he was certain about the handkerchiefs, which he had personally put away a month before.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.5
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev3_after": "",
+          "ev4_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This testimony qualifies the strength of the identification of the found items.",
+            "position": "after"
+          },
+          {
+            "linked_to": "ev4",
+            "reasoning": "This testimony qualifies the strength of the identification of the found items.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev6",
+        "description": "Mr. Jones stated that he was not married and had no other servant in the house besides the prisoner. This implies no one else in the household had regular access to his property.",
+        "original_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev7",
+        "description": "Officer John Ray testified that the prisoner's box was locked with a non-common, crooked-ward lock. The prisoner possessed the key and provided it to unlock the box.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.1
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev3_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "Establishes the conditions under which the stolen items were found, showing her exclusive control over them.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev8",
+        "description": "Upon discovery of the items, Officer Ray noted that the prisoner 'seemed very much alarmed.' She immediately claimed that 'somebody must have put them in when she left the house'.",
+        "original_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.5
+        },
+        "adjusted_strengths": {
+          "party_1": 0.1,
+          "party_2": 0.9
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev3_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This was her immediate reaction and explanation following the discovery of the items.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev9",
+        "description": "In her defense, Ann Bolton claimed she quit her service because of Mr. Jones's ill-usage, specifically his 'throwing water over me, and he marked me in my arm with the pail'.",
+        "original_strengths": {
+          "party_1": 0.1,
+          "party_2": 0.7
+        },
+        "adjusted_strengths": {
+          "party_1": 0.1,
+          "party_2": 0.9
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev10",
+        "description": "Officer Ray testified that the reason he was at the house was to execute a warrant for assault that the prisoner had taken out against Mr. Jones.",
+        "original_strengths": {
+          "party_1": 0.1,
+          "party_2": 0.9
+        },
+        "adjusted_strengths": {
+          "party_1": 0.0,
+          "party_2": 1.0
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev9_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev9",
+            "reasoning": "This official warrant corroborates the prisoner's claim of assault and ill-usage.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev11",
+        "description": "The prisoner claimed her 'box was not locked' and that she packed her things 'in a hurry,' suggesting she might have put the items in by mistake or that someone else could have placed them there.",
+        "original_strengths": {
+          "party_1": 0.2,
+          "party_2": 0.4
+        },
+        "adjusted_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.3
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev12",
+        "description": "Officer Ray directly contradicted the prisoner's statement that she had unlocked the box upstairs. He testified, 'You did look up some things that were about the room, but did not unlock the box'.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.3,
+          "party_2": 0.6
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev11_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev11",
+            "reasoning": "Directly refutes the prisoner's claim about her actions with the box, casting doubt on her entire explanation.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev13",
+        "description": "The prosecutor, Mr. Jones, stated in court, 'I have exerted myself in enquiring her character, and never could find any thing to hurt her character.'",
+        "original_strengths": {
+          "party_1": 0.2,
+          "party_2": 0.8
+        },
+        "adjusted_strengths": {
+          "party_1": 0.0,
+          "party_2": 1.0
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      }
+    ],
+    "adjustments_count": 12
+  },
+  "statistics": {
+    "evidence_count": 13,
+    "adjustments_made": 12,
+    "overall_quality": "4",
+    "validation_notes": ""
+  }
+}

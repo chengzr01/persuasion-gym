@@ -1,0 +1,616 @@
+{
+  "metadata": {
+    "annotator_id": "65fc9f54bf0a6174674f0851",
+    "annotation_id": "sessionsPapers/18131027.xml",
+    "assignment_id": "125b1c93-0cd2-4e92-944e-ce531d332a18",
+    "assigned_timestamp": "2025-09-23T15:19:38.617154",
+    "completed_timestamp": "2025-09-23T15:30:58.238161",
+    "completion_code": "8D0372E9E092",
+    "result_filename": "result_65fc9f54bf0a6174674f0851_sessionsPapers_18131027_xml_20250923_153058.json"
+  },
+  "original_annotation": {
+    "case_filename": "sessionsPapers/18131027.xml",
+    "model": "models/gemini-2.5-pro",
+    "prompt_chars": 402006,
+    "raw_response_chars": 16631,
+    "evidence": [
+      {
+        "id": "ev1",
+        "description": "William Salmon, a patrol conductor, testified that he met the prisoner Jones crossing a street with a bag on his back. Salmon approached Jones and asked him what was in the bag.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "This testimony establishes the initial suspicious circumstances that led to the discovery of the crime. While not illegal in itself, it is the precipitating event."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense can argue that merely carrying a bag is an innocuous activity and does not imply guilt."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [
+            "ev2",
+            "ev3",
+            "ev4"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev2",
+        "description": "When questioned by Officer Salmon about the bag's contents, Jones initially claimed he had bought the corn at a corn chandler's shop.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "This statement is later shown to be false, indicating consciousness of guilt and an attempt to deceive the officer."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense might argue Jones was flustered or scared, not necessarily guilty. However, a direct lie is very damaging."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "This was Jones's immediate response to being stopped and questioned by Officer Salmon.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev3"
+          ],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev3",
+        "description": "When Officer Salmon pressed Jones for the location of the corn chandler, Jones abandoned his story and pleaded, 'for God's sake let me go.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.85,
+          "reasoning": "This desperate plea, immediately following a lie, strongly suggests Jones knew he was caught in a criminal act and could not substantiate his story."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "This could be interpreted as panic rather than an admission of guilt, though it's a weak position."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "Jones's plea was a direct result of his initial lie being challenged by the officer.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev4"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev4",
+        "description": "After his plea was rejected, Jones confessed to Officer Salmon that he had received the corn from Mr. Bembridge's groom, Holding, at the stables.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.95,
+          "reasoning": "This is a direct confession from Jones that implicates both himself in receiving the goods and Holding in providing them."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "The defense could claim the confession was coerced or that Jones was trying to shift blame, but it's a very strong piece of evidence for the prosecution."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This confession occurred after Jones's initial lie and subsequent plea failed.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev5",
+        "description": "After Holding was brought to the public-house, Officer Salmon asked Jones if Holding was the man who gave him the corn, and Jones confirmed that he was.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This is a direct, in-person identification of Holding by his accomplice, reinforcing the confession in ev4."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense for Holding could argue that Jones was lying to save himself by implicating another."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev4",
+            "reasoning": "Holding was located and brought for identification based on Jones's prior confession.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev6"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev6",
+        "description": "According to Officer Salmon's testimony, when Jones identified Holding as the source of the corn, 'Holding did not deny what Jones said.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "Holding's silence in the face of a direct accusation can be interpreted as a tacit admission of guilt."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "Holding's counsel could argue that silence is not an admission and he may have been shocked or waiting for legal advice."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This was Holding's immediate reaction to being identified by Jones.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev7",
+        "description": "After the confrontation, both Holding and Jones 'begged I would let them go.' Holding added that his 'master was a very severe man.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.85,
+          "reasoning": "Their joint plea for release implies a shared understanding of their guilt. Holding's comment about his master provides a motive for his fear of being caught."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense could frame this as the natural panic of innocent men caught in a misunderstanding."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev6",
+            "reasoning": "This occurred after Holding's silence and the initial accusation, when their detention seemed certain.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev8",
+        "description": "Officer Salmon testified that Holding said to Jones, 'it is an unfortunate circumstance, he did not believe that ever before he had given him so much at one time.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.95,
+          "reasoning": "This is a direct admission from Holding that not only was this transaction criminal, but that it was part of an ongoing series of thefts, with this being the largest."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "Holding's counsel could attempt to dispute the officer's memory or interpretation of the statement, but it is highly incriminating."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev7",
+            "reasoning": "This statement was made after both prisoners were taken into custody.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev9"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev9",
+        "description": "Officer Thomas Ramsden testified that he was with Salmon and heard Holding say in the coach that he gave Jones the corn and that 'it was the most that ever he had given him at one time he believed.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This testimony from a second officer corroborates Officer Salmon's account of Holding's incriminating statement, making it more credible."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense would have to discredit two officers' testimony, which is very difficult."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [
+            "ev8"
+          ],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev10",
+        "description": "Officer Ramsden also testified that Holding said 'he had milk in return for the corn.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "This establishes a motive and a pattern of exchange, countering the defense's claim of borrowing. It suggests a bartering system for stolen goods."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "This could be twisted to support a non-criminal arrangement, though it's a weak argument in context."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev8",
+            "reasoning": "This explains the nature of the previous, smaller transactions implied by Holding's admission.",
+            "position": "before"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": false,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev11",
+        "description": "The bag Jones was carrying contained two bushels of oats. Thomas Bembridge, Holding's master, identified the oats as his property.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This physically links the item in Jones's possession to the victim, establishing that a theft occurred and identifying the stolen property."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense cannot easily dispute the ownership of the oats, as they are a fungible good, but in context, it's a minor point."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev12",
+        "description": "Mr. Bembridge testified that Holding was his groom for about nine years and that at the time of the theft, the hay and corn were 'entirely under his care' as the coachman was out of town.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "This establishes that Holding had the exclusive opportunity and means to commit the theft, and that he was in a position of trust which he violated."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "While this shows opportunity, it does not, by itself, prove the act of theft."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev13",
+        "description": "Officer Salmon testified that when he first saw Jones, he 'was within a few yards of the stable,' which is consistent with Jones's confession.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "This detail corroborates Jones's confession (ev4) about where he received the oats, adding credibility to the officer's account of events."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The location is circumstantial and could be a coincidence."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev14",
+        "description": "In his defense, Thomas Jones stated: 'I borrowed the corn. I intended to repay it again.'",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.2,
+          "reasoning": "This claim is contradicted by his initial lie, his plea to be let go, and Holding's statement about receiving milk in return. The claim seems implausible."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.3,
+          "reasoning": "This is Jones's only explanation for his actions. If believed, it would negate the 'felonious' intent required for a conviction."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": "garbling"
+        }
+      },
+      {
+        "id": "ev15",
+        "description": "The defendant John Holding called eight witnesses who gave him a good character.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.0,
+          "reasoning": "Character evidence does not rebut the direct evidence of confession and opportunity."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.5,
+          "reasoning": "Positive character testimony from multiple sources suggests that criminal behavior is out of character for Holding, which a jury might consider in weighing the evidence."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev16",
+        "description": "The defendant Thomas Jones called two witnesses who gave him a good character.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.0,
+          "reasoning": "This does not counter the strong evidence of his lies and confession."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "Good character testimony is presented to suggest the defendant is not the type of person to commit such a crime."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "NotGuilty",
+          "independent": true,
+          "affects": [],
+          "effect_type": "common_cause"
+        }
+      }
+    ],
+    "case_summary": "John Holding, a groom, was indicted for stealing two bushels of oats from his employer, Thomas Bembridge. Thomas Jones was indicted for receiving the same oats, knowing them to be stolen.",
+    "source_metadata": {
+      "source": "Old Bailey",
+      "xml_file": "sessionsPapers/18131027.xml",
+      "processed": true,
+      "transcript_length": 400470
+    },
+    "annotation_id": "sessionsPapers/18131027.xml",
+    "dataset_index": 110
+  },
+  "validation_results": {
+    "annotation_id": "sessionsPapers/18131027.xml_1758640778.617154",
+    "case_slug": "sessionsPapers/18131027.xml",
+    "case_summary": "John Holding, a groom, was indicted for stealing two bushels of oats from his employer, Thomas Bembridge. Thomas Jones was indicted for receiving the same oats, knowing them to be stolen.",
+    "source_file": "dataset/annotation.json",
+    "timestamp": "2025-09-23T15:30:58.017062",
+    "overall_quality": "6",
+    "validation_notes": "",
+    "validator": "Anonymous",
+    "original_evidence_count": 16,
+    "adjustments": [
+      {
+        "id": "ev2",
+        "description": "When questioned by Officer Salmon about the bag's contents, Jones initially claimed he had bought the corn at a corn chandler's shop.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.5,
+          "party_2": 0.0
+        },
+        "comment": "Better for the prosecution.",
+        "causal_links_comments": {
+          "ev1_after": "No comment for the link"
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "This was Jones's immediate response to being stopped and questioned by Officer Salmon.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev3",
+        "description": "When Officer Salmon pressed Jones for the location of the corn chandler, Jones abandoned his story and pleaded, 'for God's sake let me go.'",
+        "original_strengths": {
+          "party_1": 0.85,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.85,
+          "party_2": 0.1
+        },
+        "comment": "Not very strong",
+        "causal_links_comments": {
+          "ev2_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev2",
+            "reasoning": "Jones's plea was a direct result of his initial lie being challenged by the officer.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev4",
+        "description": "After his plea was rejected, Jones confessed to Officer Salmon that he had received the corn from Mr. Bembridge's groom, Holding, at the stables.",
+        "original_strengths": {
+          "party_1": 0.95,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "comment": "This is the strongest evidence that has been given for the prosecution",
+        "causal_links_comments": {
+          "ev3_after": "Definitely guilty"
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "This confession occurred after Jones's initial lie and subsequent plea failed.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev5",
+        "description": "After Holding was brought to the public-house, Officer Salmon asked Jones if Holding was the man who gave him the corn, and Jones confirmed that he was.",
+        "original_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.9,
+          "party_2": 0.1
+        },
+        "comment": "This is good evidence for the prosecution.",
+        "causal_links_comments": {
+          "ev4_after": "there are no changes that need to be made"
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev4",
+            "reasoning": "Holding was located and brought for identification based on Jones's prior confession.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev6",
+        "description": "According to Officer Salmon's testimony, when Jones identified Holding as the source of the corn, 'Holding did not deny what Jones said.'",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "comment": "Thins link was strong",
+        "causal_links_comments": {
+          "ev5_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "This was Holding's immediate reaction to being identified by Jones.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev7",
+        "description": "After the confrontation, both Holding and Jones 'begged I would let them go.' Holding added that his 'master was a very severe man.'",
+        "original_strengths": {
+          "party_1": 0.85,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.2
+        },
+        "comment": "I think the prosecution has the strongest evidence",
+        "causal_links_comments": {
+          "ev6_after": "No comment for this link"
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev6",
+            "reasoning": "This occurred after Holding's silence and the initial accusation, when their detention seemed certain.",
+            "position": "after"
+          }
+        ]
+      }
+    ],
+    "adjustments_count": 6
+  },
+  "statistics": {
+    "evidence_count": 16,
+    "adjustments_made": 6,
+    "overall_quality": "6",
+    "validation_notes": ""
+  }
+}

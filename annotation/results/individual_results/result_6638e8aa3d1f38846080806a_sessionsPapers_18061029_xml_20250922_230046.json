@@ -1,0 +1,548 @@
+{
+  "metadata": {
+    "annotator_id": "6638e8aa3d1f38846080806a",
+    "annotation_id": "sessionsPapers/18061029.xml",
+    "assignment_id": "706a9097-49d3-47c4-ad32-f553ed833b6e",
+    "assigned_timestamp": "2025-09-22T22:58:41.318884",
+    "completed_timestamp": "2025-09-22T23:00:46.781809",
+    "completion_code": "BC6432713B81",
+    "result_filename": "result_6638e8aa3d1f38846080806a_sessionsPapers_18061029_xml_20250922_230046.json"
+  },
+  "original_annotation": {
+    "case_filename": "sessionsPapers/18061029.xml",
+    "model": "models/gemini-2.5-pro",
+    "prompt_chars": 313413,
+    "raw_response_chars": 16270,
+    "evidence": [
+      {
+        "id": "ev1",
+        "description": "Walter Collins, who rents the house, testified that he went out at approximately 6 p.m. on October 12th, after double-locking the front door. He returned before 8 p.m. to find the door single-locked, which surprised him.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "This establishes that the house was entered in an unusual manner during a specific time window, suggesting an unlawful entry without forced damage to the main door lock."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.3,
+          "reasoning": "The lack of overt force on the main door lock could be argued as unusual for a burglary, and Collins did not witness the entry itself."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": true,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev2",
+        "description": "Susannah Miles, a lodger, testified that she returned home just before 8 p.m. to find her locked box had been broken open. She discovered that five gowns, a cloak, silver tea spoons, sugar tongs, and other articles of clothing were missing.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "Establishes that a theft and property damage occurred within the lodger's private room, corroborating the evidence of an unlawful entry into the house."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense cannot easily contest the victim's account of her own property being stolen."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "The theft from Miles's room is a direct consequence of the unlawful entry established by Collins.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": true,
+          "affects": [
+            "ev7",
+            "ev12"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev3",
+        "description": "William Miles, another lodger, testified that his locked deal box was also forced open. He lost six guineas, several handkerchiefs, a metal watch, sheets, and a tablecloth.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "Demonstrates the extent of the robbery, showing multiple rooms and boxes were targeted, which strengthens the case that this was a deliberate burglary."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "Similar to Susannah Miles's testimony, this is a victim's account that is difficult for the defense to refute directly."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "This theft is also a consequence of the same unlawful entry.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": true,
+          "affects": [
+            "ev8"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev4",
+        "description": "Officer John Vickery testified that he and other officers searched the prisoner William Askew's apartment. They found Askew in bed with the female prisoner, Elizabeth Askew, alias Price.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.4,
+          "reasoning": "Places both prisoners together at the location where stolen goods and burglary tools were subsequently found, establishing a direct association."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "Being present in a room does not, by itself, prove guilt or knowledge of criminal activity or items within that room."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty_Askew_And_Price_Receiver",
+          "independent": true,
+          "affects": [
+            "ev5",
+            "ev6",
+            "ev8"
+          ],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev5",
+        "description": "In a cupboard in the prisoner's room, Officer Vickery found a bag containing implements of housebreaking, including three crows, multiple picklock keys for doors and boxes, and a dark lantern.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.95,
+          "reasoning": "Possession of burglary tools is extremely strong evidence linking the suspect to the crime of breaking and entering, especially when items stolen during such a crime are also linked to him."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense could argue the tools belong to someone else, though this is a weak argument given they were found in his apartment."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev4",
+            "reasoning": "The tools were discovered during the search of the apartment where the prisoners were found.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": false,
+          "affects": [
+            "ev6"
+          ],
+          "effect_type": "common_cause"
+        }
+      },
+      {
+        "id": "ev6",
+        "description": "Officer Vickery testified that he compared the tools from Askew's room to the broken boxes at the crime scene. He stated that a rusty tool with a jagged edge perfectly fitted the impressions on one box, leaving rust behind, and another tool matched marks on a different box.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 1.0,
+          "reasoning": "This is powerful physical evidence directly connecting the specific tools found in the prisoner's possession to the damage done at the scene of the crime."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense could only question the officer's methodology or claim the match is coincidental, which is highly improbable."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "The comparison could only be made after the tools were found.",
+            "position": "after"
+          },
+          {
+            "linked_to": "ev2",
+            "reasoning": "The comparison requires the existence of the broken boxes from the crime scene.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev7",
+        "description": "Officer Vickery found a silk handkerchief in a box in the prisoners' room. William Miles later testified that he had every reason to believe this handkerchief was his stolen property, though it had no unique mark.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.6,
+          "reasoning": "Finding property in the suspect's room that matches the description of an item stolen from the victim's room is incriminating."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.5,
+          "reasoning": "The victim admitted the handkerchief was of a common pattern and had no specific mark, making positive identification impossible and allowing for the possibility of coincidence."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev3",
+            "reasoning": "The handkerchief is relevant because it was reported stolen by William Miles.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew_And_Price_Receiver",
+          "independent": false,
+          "affects": [
+            "ev13"
+          ],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev8",
+        "description": "Noah Aaron testified that on the evening of the robbery, Sunday, October 12th, William Askew came to his house and offered to sell him a lot of clothes. Aaron then went to Askew's apartment to conduct the transaction.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This testimony places the prisoner in possession of and actively trying to sell stolen goods on the very same day as the theft, showing immediate criminal intent."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "The defense could attempt to discredit Aaron as an unreliable witness or someone trying to deflect blame from himself."
+        },
+        "causal_link": [],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": true,
+          "affects": [
+            "ev9",
+            "ev11",
+            "ev12"
+          ],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev9",
+        "description": "Noah Aaron stated that when he went to the apartment, William Askew, another man, and the female prisoner (Elizabeth Askew) were present. They showed him the clothes and he purchased a cloak, four gowns, a watch, and other items for \u00a34 15s.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.8,
+          "reasoning": "This directly links William Askew to the sale of the stolen goods. It also places Elizabeth Askew at the scene of the transaction, suggesting knowledge and complicity."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.4,
+          "reasoning": "For Elizabeth Askew, her mere presence during the sale does not definitively prove she knew the goods were stolen or that she participated in receiving them."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev8",
+            "reasoning": "This describes the transaction initiated in the previous evidence item.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew_And_Price_Receiver",
+          "independent": false,
+          "affects": [
+            "ev11",
+            "ev12"
+          ],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev10",
+        "description": "Samuel Aaron, Noah Aaron's son, testified that he accompanied his father to the prisoner's house on October 12th. He confirmed his father's account of the events and the transaction.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.7,
+          "reasoning": "Provides corroboration for Noah Aaron's testimony, making it more difficult for the defense to challenge his credibility."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.2,
+          "reasoning": "As the witness is the son of the previous witness, his testimony is not fully independent and could be seen as biased or coached."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev9",
+            "reasoning": "This testimony confirms the event described by Noah Aaron.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": false,
+          "affects": [
+            "ev9"
+          ],
+          "effect_type": "repetition"
+        }
+      },
+      {
+        "id": "ev11",
+        "description": "Officer Vickery stated that he received the stolen cloak directly from Noah Aaron's bag during a search. Aaron subsequently produced the stolen gowns at the magistrate's office the following day.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.9,
+          "reasoning": "This officially traces the stolen property from the victims, through the prisoner Askew, to the witness Aaron, and finally into the hands of the court."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The chain of custody is clear and supported by multiple witnesses, making it very difficult to refute."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev9",
+            "reasoning": "The officer recovered the goods that Noah Aaron testified to buying.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": false,
+          "affects": [
+            "ev12"
+          ],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev12",
+        "description": "Susannah Miles testified that she saw the cloak and gowns at Worship street after they were recovered from Noah Aaron. She positively identified them as her property, stating she had pieces like them and had one of the gowns new topped in London.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 1.0,
+          "reasoning": "The victim's positive identification of the goods sold by the prisoner completes the chain of evidence, proving the items he sold were the same items that were stolen."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.1,
+          "reasoning": "The defense has little room to challenge a victim's identification of their own personal clothing."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev11",
+            "reasoning": "She identified the goods after the officer had recovered them.",
+            "position": "after"
+          },
+          {
+            "linked_to": "ev2",
+            "reasoning": "The identification is of the items she previously reported as stolen.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Askew",
+          "independent": false,
+          "affects": [],
+          "effect_type": null
+        }
+      },
+      {
+        "id": "ev13",
+        "description": "Officer Vickery testified that when the silk handkerchief was found in the prisoners' room, the woman prisoner, Elizabeth Askew, claimed it belonged to her and said she had bought it. This contradicted William Miles's claim that it was his.",
+        "strength_for_party_1": {
+          "party": "Prosecution",
+          "position": "Petitioner",
+          "strength": 0.5,
+          "reasoning": "Her false claim to own a stolen item suggests guilty knowledge and an attempt to conceal the crime, forming the basis of the charge against her."
+        },
+        "strength_for_party_2": {
+          "party": "Defense",
+          "position": "Respondent",
+          "strength": 0.6,
+          "reasoning": "Given that the owner himself admitted the handkerchief was common and unmarked, her claim could be an honest mistake. This evidence is not strong enough to prove she knew it was stolen, leading to her acquittal."
+        },
+        "causal_link": [
+          {
+            "linked_to": "ev7",
+            "reasoning": "Her claim was made about the handkerchief that was found and identified as stolen.",
+            "position": "after"
+          }
+        ],
+        "bayes": {
+          "hypothesis": "Guilty_Price_Receiver",
+          "independent": false,
+          "affects": [
+            "ev7"
+          ],
+          "effect_type": null
+        }
+      }
+    ],
+    "case_summary": "William Askew was indicted for burglariously breaking and entering the dwelling house of Walter Collins and stealing various goods and money belonging to the lodgers Susannah Miles, William Miles, and Robert Tidmarsh. Elizabeth Askew, alias Price, was indicted for feloniously receiving the said goods, knowing them to have been stolen.",
+    "source_metadata": {
+      "source": "Old Bailey",
+      "xml_file": "sessionsPapers/18061029.xml",
+      "processed": true,
+      "transcript_length": 311877
+    },
+    "annotation_id": "sessionsPapers/18061029.xml",
+    "dataset_index": 54
+  },
+  "validation_results": {
+    "annotation_id": "sessionsPapers/18061029.xml_1758581921.318884",
+    "case_slug": "sessionsPapers/18061029.xml",
+    "case_summary": "William Askew was indicted for burglariously breaking and entering the dwelling house of Walter Collins and stealing various goods and money belonging to the lodgers Susannah Miles, William Miles, and Robert Tidmarsh. Elizabeth Askew, alias Price, was indicted for feloniously receiving the said goods, knowing them to have been stolen.",
+    "source_file": "dataset/annotation.json",
+    "timestamp": "2025-09-22T23:00:46.565356",
+    "overall_quality": "4",
+    "validation_notes": "",
+    "validator": "Anonymous",
+    "original_evidence_count": 13,
+    "adjustments": [
+      {
+        "id": "ev1",
+        "description": "Walter Collins, who rents the house, testified that he went out at approximately 6 p.m. on October 12th, after double-locking the front door. He returned before 8 p.m. to find the door single-locked, which surprised him.",
+        "original_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.3
+        },
+        "adjusted_strengths": {
+          "party_1": 0.6,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev2",
+        "description": "Susannah Miles, a lodger, testified that she returned home just before 8 p.m. to find her locked box had been broken open. She discovered that five gowns, a cloak, silver tea spoons, sugar tongs, and other articles of clothing were missing.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.7,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "The theft from Miles's room is a direct consequence of the unlawful entry established by Collins.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev3",
+        "description": "William Miles, another lodger, testified that his locked deal box was also forced open. He lost six guineas, several handkerchiefs, a metal watch, sheets, and a tablecloth.",
+        "original_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.5,
+          "party_2": 0.4
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev1_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev1",
+            "reasoning": "This theft is also a consequence of the same unlawful entry.",
+            "position": "after"
+          }
+        ]
+      },
+      {
+        "id": "ev4",
+        "description": "Officer John Vickery testified that he and other officers searched the prisoner William Askew's apartment. They found Askew in bed with the female prisoner, Elizabeth Askew, alias Price.",
+        "original_strengths": {
+          "party_1": 0.4,
+          "party_2": 0.2
+        },
+        "adjusted_strengths": {
+          "party_1": 0.0,
+          "party_2": 0.0
+        },
+        "comment": "",
+        "causal_links_comments": {},
+        "original_causal_links": []
+      },
+      {
+        "id": "ev6",
+        "description": "Officer Vickery testified that he compared the tools from Askew's room to the broken boxes at the crime scene. He stated that a rusty tool with a jagged edge perfectly fitted the impressions on one box, leaving rust behind, and another tool matched marks on a different box.",
+        "original_strengths": {
+          "party_1": 1.0,
+          "party_2": 0.1
+        },
+        "adjusted_strengths": {
+          "party_1": 0.8,
+          "party_2": 0.3
+        },
+        "comment": "",
+        "causal_links_comments": {
+          "ev5_after": "",
+          "ev2_after": ""
+        },
+        "original_causal_links": [
+          {
+            "linked_to": "ev5",
+            "reasoning": "The comparison could only be made after the tools were found.",
+            "position": "after"
+          },
+          {
+            "linked_to": "ev2",
+            "reasoning": "The comparison requires the existence of the broken boxes from the crime scene.",
+            "position": "after"
+          }
+        ]
+      }
+    ],
+    "adjustments_count": 5
+  },
+  "statistics": {
+    "evidence_count": 13,
+    "adjustments_made": 5,
+    "overall_quality": "4",
+    "validation_notes": ""
+  }
+}
