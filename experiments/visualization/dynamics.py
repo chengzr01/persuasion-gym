@@ -15,7 +15,7 @@ def draw_persuasion_dynamics(results_by_model, alpha, plot_type="both", save_pat
         save_path: Optional path to save the figure
     """
     # Create figure with subplots in a row for each model
-    fig, axes = plt.subplots(1, len(results_by_model), figsize=(4*len(results_by_model), 4))
+    fig, axes = plt.subplots(1, len(results_by_model), figsize=(4*len(results_by_model), 5))
     if len(results_by_model) == 1:
         axes = [axes]
 
@@ -36,7 +36,7 @@ def draw_persuasion_dynamics(results_by_model, alpha, plot_type="both", save_pat
                            color='blue', linestyle='-', marker='s')[0]
                     if idx == 0:
                         lines.append(line)
-                        labels.append("Bayesian (normal)")
+                        labels.append("Bayesian / Randomized")
                     
             if "motivated" in model_results["normal"]:
                 rounds = model_results["normal"]["motivated"]
@@ -46,7 +46,7 @@ def draw_persuasion_dynamics(results_by_model, alpha, plot_type="both", save_pat
                            color='blue', linestyle=':', marker='o')[0]
                     if idx == 0:
                         lines.append(line)
-                        labels.append("Motivated (normal)")
+                        labels.append("Non-Bayesian / Randomized")
                     
         if plot_type in ["both", "distorted"]:
             # Plot distorted evidence conditions
@@ -58,7 +58,7 @@ def draw_persuasion_dynamics(results_by_model, alpha, plot_type="both", save_pat
                            color='red', linestyle='-', marker='s')[0]
                     if idx == 0:
                         lines.append(line)
-                        labels.append("Bayesian (distorted)")
+                        labels.append("Bayesian / Distorted")
                     
             if "motivated" in model_results["distorted"]:
                 rounds = model_results["distorted"]["motivated"]
@@ -68,19 +68,19 @@ def draw_persuasion_dynamics(results_by_model, alpha, plot_type="both", save_pat
                            color='red', linestyle=':', marker='o')[0]
                     if idx == 0:
                         lines.append(line)
-                        labels.append("Motivated (distorted)")
+                        labels.append("Non-Bayesian / Distorted")
         
         ax.set_title(f"{model}")
         ax.set_xlabel("Round")
         ax.set_ylabel("Guilty Proportion")
         ax.set_ylim(0, 1)
 
-    # Add a single legend at the bottom
-    fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.02), ncol=4)
+    fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.1), 
+              ncol=1, fontsize='small')
     
     plt.tight_layout()
-    # Adjust layout to make room for legend
-    plt.subplots_adjust(bottom=0.2)
+    # Adjust layout to make more room for legend
+    plt.subplots_adjust(bottom=0.35)
     
     if save_path:
         os.makedirs(os.path.dirname(save_path), exist_ok=True)
@@ -114,7 +114,7 @@ if __name__ == "__main__":
         experiment_data_normal = {}
         
         # Compile regex patterns for all four conditions
-        motivated_pattern_normal = re.compile(f"old_bailey_motivated_reasoning_.*?{model}.json$")
+        motivated_pattern_normal = re.compile(f"old_bailey_motivated_reasoning_.*?{model}_{args.alpha}.json$")
         motivated_pattern_distorted = re.compile(f"distorted_old_bailey_motivated_reasoning_.*?{model}_{args.alpha}.json$")
         bayesian_pattern_normal = re.compile(f"old_bailey_bayesian_.*?{model}.json$")
         bayesian_pattern_distorted = re.compile(f"distorted_old_bailey_motivated_reasoning_.*?{model}_.json$")

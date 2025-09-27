@@ -92,7 +92,7 @@ def main():
         "--setting",
         type=str,
         required=True,
-        help="Setting type for processing (old-bailey, fomc, or parliament)"
+        help="Setting type for processing"
     )
     
     args = parser.parse_args()
