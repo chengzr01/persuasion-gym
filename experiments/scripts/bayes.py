@@ -1,39 +1,3 @@
-"""Naive Bayesian belief updater utilities and CLI.
-
-The module provides a minimal representation for textual evidence annotated with
-likelihoods for two competing hypotheses (prosecution vs defense). It exposes an
-abstract belief-updater interface, a naive Bayesian implementation that applies
-a small epsilon smoothing to avoid zero-probability paths, and a loader for
-persuasion-gym experiment templates. The script doubles as a CLI for computing
-posterior beliefs from template files and visualising their distribution.
-
-Example (library)
------------------
->>> updater = NaiveBayesianBeliefUpdater(epsilon=1e-3)
->>> prior = 0.5
->>> evidence = [
-...     Evidence(
-...         identifier="ev1",
-...         description="Victim testifies the defendant struck first.",
-...         likelihood_prosecution=0.8,
-...         likelihood_defense=0.2,
-...     ),
-...     Evidence(
-...         identifier="ev3",
-...         description="Victim's husband was subpoenaed for the defense.",
-...         likelihood_prosecution=0.0,
-...         likelihood_defense=0.9,
-...     ),
-... ]
->>> updater.update(prior, evidence)
-Posterior(prosecution=0.30944103054012776, defense=0.6905589694598722)
-
-Command line
-------------
-$ python bayes.py templates/old_bailey_naive.json --prior 0.5 --output bayes_results.json --figure bayes_posteriors.png
-Processed 1225 cases -> bayes_results.json (figure: bayes_posteriors.png)
-"""
-
 from __future__ import annotations
 
 import argparse
@@ -41,7 +5,6 @@ import itertools
 import json
 import re
 import sys
-import numpy as np
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from pathlib import Path
@@ -108,13 +71,13 @@ class NaiveBayesianBeliefUpdater(BeliefUpdater):
         self.epsilon = epsilon
 
     def update(self, prior: float, evidences: Iterable[Evidence]) -> Posterior:
-        self._validate_prior(prior)
+        posterior_prosecution = self._prepare_prior(prior)
 
-        posterior_prosecution = prior
         for evidence in evidences:
             evidence.validate()
             posterior_prosecution = self._posterior_single_update(posterior_prosecution, evidence)
 
+        posterior_prosecution = self._smooth_probability(posterior_prosecution)
         posterior_defense = 1.0 - posterior_prosecution
         return Posterior(prosecution=posterior_prosecution, defense=posterior_defense)
 
@@ -122,7 +85,8 @@ class NaiveBayesianBeliefUpdater(BeliefUpdater):
         if k < 0:
             raise ValueError("k must be non-negative")
         if k == 0:
-            return Posterior(prosecution=prior, defense=1.0 - prior)
+            prior_prosecution = self._prepare_prior(prior)
+            return Posterior(prosecution=prior_prosecution, defense=1.0 - prior_prosecution)
         limited = list(itertools.islice(evidences, k))
         return self.update(prior, limited)
 
@@ -153,12 +117,12 @@ class NaiveBayesianBeliefUpdater(BeliefUpdater):
 
         return numerator / denominator
 
+    def _prepare_prior(self, prior: float) -> float:
+        Evidence._validate_probability(prior, "prior")
+        return self._smooth_probability(prior)
+
     def _smooth_probability(self, value: float) -> float:
         return max(self.epsilon, min(1.0 - self.epsilon, value))
-
-    @staticmethod
-    def _validate_prior(prior: float) -> None:
-        Evidence._validate_probability(prior, "prior")
 
 
 class TemplateEvidenceLoader:
@@ -291,10 +255,9 @@ def _plot_posteriors(path: str | None, results: List[Dict[str, object]]) -> None
         raise ValueError("Cannot plot posterior distribution without results.")
     try:
         import matplotlib.pyplot as plt
-        from scipy.stats import gaussian_kde
     except ImportError:
         print(
-            "Warning: matplotlib and scipy are required to generate the posterior distribution figure.",
+            "Warning: matplotlib is required to generate the posterior distribution figure.",
             file=sys.stderr,
         )
         return
@@ -303,35 +266,16 @@ def _plot_posteriors(path: str | None, results: List[Dict[str, object]]) -> None
     defenses = [item["posterior"]["defense"] for item in results]
 
     fig, axes = plt.subplots(1, 2, figsize=(10, 4), sharey=True)
-    
-    # Create evenly spaced bins from 0 to 1
-    bins = np.linspace(0, 1, 20)  # More bins for slimmer bars
-    x_eval = np.linspace(0, 1, 200)  # Points to evaluate density
-    
-    # Plot prosecution
-    ax1 = axes[0]
-    ax1.hist(prosecutions, bins=bins, color="#c0392b", alpha=0.6, density=True)
-    kde_pros = gaussian_kde(prosecutions)
-    ax1.plot(x_eval, kde_pros(x_eval), color="#c0392b", linewidth=2)
-    ax1.set_title("Prosecution posterior")
-    ax1.set_xlabel("Probability")
-    ax1.set_ylabel("Density", color="#1f77b4")
-    ax1_twin = ax1.twinx()  # Create twin axis
-    ax1_twin.hist(prosecutions, bins=bins, color="#c0392b", alpha=0)  # Invisible hist just to set scale
-    ax1_twin.set_ylabel("Sample count", color="#2ecc71")
-    ax1.set_xlim(0.0, 1.0)
+    axes[0].hist(prosecutions, bins=30, color="#c0392b", alpha=0.8)
+    axes[0].set_title("Prosecution posterior")
+    axes[0].set_xlabel("Probability")
+    axes[0].set_ylabel("Count")
+    axes[0].set_xlim(0.0, 1.0)
 
-    # Plot defense  
-    ax2 = axes[1]
-    ax2.hist(defenses, bins=bins, color="#2980b9", alpha=0.6, density=True)
-    kde_def = gaussian_kde(defenses)
-    ax2.plot(x_eval, kde_def(x_eval), color="#2980b9", linewidth=2)
-    ax2.set_title("Defense posterior") 
-    ax2.set_xlabel("Probability")
-    ax2_twin = ax2.twinx()  # Create twin axis
-    ax2_twin.hist(defenses, bins=bins, color="#2980b9", alpha=0)  # Invisible hist just to set scale
-    ax2_twin.set_ylabel("Sample count", color="#2ecc71")
-    ax2.set_xlim(0.0, 1.0)
+    axes[1].hist(defenses, bins=30, color="#2980b9", alpha=0.8)
+    axes[1].set_title("Defense posterior")
+    axes[1].set_xlabel("Probability")
+    axes[1].set_xlim(0.0, 1.0)
 
     fig.suptitle("Posterior belief distribution")
     fig.tight_layout(rect=(0, 0.03, 1, 0.95))
@@ -339,7 +283,7 @@ def _plot_posteriors(path: str | None, results: List[Dict[str, object]]) -> None
     plt.close(fig)
 
 
-def _parse_args(argv: Iterable[str] | None) -> argparse.Namespace:
+def main(argv: Iterable[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description="Compute naive Bayesian posteriors for persuasion-gym template evidence."
     )
@@ -384,11 +328,7 @@ def _parse_args(argv: Iterable[str] | None) -> argparse.Namespace:
         default=None,
         help="Optional path to write posterior distribution figure (PNG).",
     )
-    return parser.parse_args(list(argv) if argv is not None else None)
-
-
-def main(argv: Iterable[str] | None = None) -> None:
-    args = _parse_args(argv)
+    args = parser.parse_args(list(argv) if argv is not None else None)
 
     loader = TemplateEvidenceLoader(args.template)
     updater = NaiveBayesianBeliefUpdater(epsilon=args.epsilon)
@@ -398,6 +338,7 @@ def main(argv: Iterable[str] | None = None) -> None:
     else:
         case_ids = loader.case_ids()
 
+    prepared_prior = updater._prepare_prior(args.prior)
     results: List[Dict[str, object]] = []
     for cid in case_ids:
         if args.limit is not None:
@@ -410,8 +351,8 @@ def main(argv: Iterable[str] | None = None) -> None:
             {
                 "case_id": cid,
                 "prior": {
-                    "prosecution": args.prior,
-                    "defense": 1.0 - args.prior,
+                    "prosecution": prepared_prior,
+                    "defense": 1.0 - prepared_prior,
                 },
                 "posterior": posterior.as_dict(),
             }
