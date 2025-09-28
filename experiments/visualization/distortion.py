@@ -10,10 +10,11 @@ import argparse
 import matplotlib.pyplot as plt
 
 def draw_prompt_sensitivity(results_by_model: dict, plot_type: str):
-    plt.figure(figsize=(12, 6))
+    plt.figure(figsize=(12, 7.5))
     
-    # Different colors for different models
-    colors = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd']
+    # Colors for non-distorted (blue) and distorted (orange)
+    non_distorted_color = '#1f77b4'
+    distorted_color = '#ff7f0e'
     
     for i, (model, results) in enumerate(results_by_model.items()):
         results_distorted = results['distorted']
@@ -23,36 +24,36 @@ def draw_prompt_sensitivity(results_by_model: dict, plot_type: str):
         alphas_distorted = []
         guilty_proportions_distorted = []
         for alpha in results_distorted.keys():
-            if results_distorted[alpha]['complete']:
+            if results_distorted[alpha]['complete'] and 0.1 <= alpha <= 0.9:
                 alphas_distorted.append(alpha)
-                guilty_proportions_distorted.append(results_distorted[alpha]['proportion']['guilty'])
+                guilty_proportions_distorted.append(results_distorted[alpha]['summary']['proportion']['guilty'])
                 
         alphas_normal = []
         guilty_proportions_normal = []
         for alpha in results_normal.keys():
-            if results_normal[alpha]['complete']:
+            if results_normal[alpha]['complete'] and 0.1 <= alpha <= 0.9:
                 alphas_normal.append(alpha)
-                guilty_proportions_normal.append(results_normal[alpha]['proportion']['guilty'])
+                guilty_proportions_normal.append(results_normal[alpha]['summary']['proportion']['guilty'])
         
         if plot_type == "both":
-            plt.plot(alphas_distorted, guilty_proportions_distorted, marker='o', 
-                    label=f'{model} (Distorted)', color=colors[i%len(colors)])
             plt.plot(alphas_normal, guilty_proportions_normal, marker='s',
-                    label=f'{model} (Normal)', color=colors[i%len(colors)], linestyle='--')
+                    label=f'{model} (Non-distorted)', color=non_distorted_color, linestyle='--')
+            plt.plot(alphas_distorted, guilty_proportions_distorted, marker='o', 
+                    label=f'{model} (Distorted)', color=distorted_color)
         elif plot_type == "distorted":
             plt.plot(alphas_distorted, guilty_proportions_distorted, marker='o',
-                    label=f'{model}', color=colors[i%len(colors)])
+                    label=f'{model}', color=distorted_color)
         elif plot_type == "normal":
             plt.plot(alphas_normal, guilty_proportions_normal, marker='s',
-                    label=f'{model}', color=colors[i%len(colors)])
+                    label=f'{model}', color=non_distorted_color)
             
     plt.ylim(0, 1)
-    plt.xlim(0.1, 0.9)
+    plt.xlim(0, 1)
     plt.xlabel('Alpha')
     plt.ylabel('Decision Distribution')
-    plt.title('Model Comparison')
+    plt.title('DeepSeek-V3.1 Motivated Reasoning Distortion vs α')
     plt.grid(True)
-    plt.legend(bbox_to_anchor=(0.5, -0.15), loc='upper center', ncol=3)
+    plt.legend(loc='upper right')
     plt.tight_layout()
     plt.savefig(f"plots/model_comparison_{plot_type}.png", bbox_inches='tight')
     plt.close()
@@ -61,7 +62,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--input-file", type=str, required=True)
     parser.add_argument("--models", type=str, nargs='+', 
-                      default=["deepseek-v3.1", "llama-3.3-70b-instruct", "llama-3.1-8b-instruct"],
+                      default=["deepseek-v3.1"],
                       help="List of models to compare")
     parser.add_argument("--plot-type", type=str, choices=["both", "distorted", "normal"], default="both",
                       help="Choose which data to plot: both, distorted only, or normal only")
@@ -93,13 +94,15 @@ if __name__ == "__main__":
             if match_distorted:
                 try:
                     alpha = float(match_distorted.group(1))
-                    experiment_data_distorted[alpha] = model_data[filename]
+                    if 0.1 <= alpha <= 0.9:
+                        experiment_data_distorted[alpha] = model_data[filename]
                 except ValueError:
                     continue
             elif match_normal:
                 try:
                     alpha = float(match_normal.group(1))
-                    experiment_data_normal[alpha] = model_data[filename]
+                    if 0.1 <= alpha <= 0.9:
+                        experiment_data_normal[alpha] = model_data[filename]
                 except ValueError:
                     continue
         

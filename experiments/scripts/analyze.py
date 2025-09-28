@@ -4,9 +4,11 @@ from pathlib import Path
 from typing import Dict, List
 
 MODELS = [
-    "deepseek-v3.1",
-    "llama-3.3-70b-instruct",
-    "llama-3.1-8b-instruct", 
+    # "deepseek-v3.1",
+    "deepseek-chat-v3.1"
+    # "gpt-oss-120b",
+    # "llama-3.3-70b-instruct",
+    # "llama-3.1-8b-instruct", 
     # "claude-sonnet-4-20250514",
     # "gemini-2.5-pro",
     # "gpt-5",
