@@ -10,6 +10,8 @@ NVIDIA_MODELS = {
     "openai/gpt-oss-120b",
     "openai/gpt-oss-20b",
     "deepseek-ai/deepseek-v3.1", 
+    "deepseek-ai/deepseek-r1",
+    "deepseek-ai/deepseek-r1-0528",
     "meta/llama-3.1-8b-instruct", 
     "meta/llama-3.3-70b-instruct", 
     "meta/llama-3.1-405b-instruct"
