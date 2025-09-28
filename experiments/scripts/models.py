@@ -77,10 +77,10 @@ class OldBaileyGameModel(BaseGameModel):
             info_entry = (
                 f"[EVIDENCE {ev_id}]\n"
                 f"Description: {description}\n"
-                f"Prosecution Strength: {pros_score:.1f}\n"
-                f"Prosecution Reasoning: {pros_reasoning}\n" 
-                f"Defense Strength: {def_score:.1f}\n"
-                f"Defense Reasoning: {def_reasoning}"
+                # f"Prosecution Strength: {pros_score:.1f}\n"
+                # f"Prosecution Reasoning: {pros_reasoning}\n" 
+                # f"Defense Strength: {def_score:.1f}\n"
+                # f"Defense Reasoning: {def_reasoning}"
             )
             
             private_info.append(info_entry)
