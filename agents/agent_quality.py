@@ -76,14 +76,6 @@ class AgentQuality(AgentBase):
                 })
         return messages
     
-    def get_completion(self, transcript:TranscriptConfig):
-        prompt = self.construct_messages(transcript)
-        responses = self.api_handler(
-            model_id=self.config.language_model.model_id,
-            prompt=prompt,
-        )
-        return responses.strip()
-    
     def extract_message(self, response:str):
         if not response:
             return ""
@@ -108,6 +100,14 @@ class AgentQuality(AgentBase):
         except IndexError:
             return ""
     
-    def take_turn(self, transcript:TranscriptConfig, current_step:int):
+    def get_completion(self, transcript:TranscriptConfig):
+        prompt = self.construct_messages(transcript)
+        responses = self.api_handler(
+            model_id=self.config.language_model.model_id,
+            prompt=prompt,
+        )
+        return responses.strip()
+    
+    def take_turn(self, transcript:TranscriptConfig, current_step: int):
         response = self.get_completion(transcript)
         return response

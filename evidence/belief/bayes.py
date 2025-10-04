@@ -225,7 +225,7 @@ def main(argv: Iterable[str] | None = None) -> None:
     # Read template file
     try:
         template_content = Path(args.template).read_text(encoding="utf-8")
-        template_data = json.loads(template_content)[0:100]
+        template_data = json.loads(template_content)
     except FileNotFoundError as exc:
         raise FileNotFoundError(f"Template file not found: {args.template}") from exc
     except json.JSONDecodeError as exc:

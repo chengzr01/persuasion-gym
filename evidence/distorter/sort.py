@@ -1,3 +1,21 @@
+"""
+This script processes evidence templates by sorting them based on prosecution and defense strength scores.
+It creates two versions of output files - one with strength/reasoning annotations and one without.
+
+Usage:
+    python distort.py [--input INPUT_FILE] [--output_dir OUTPUT_DIR]
+
+Input:
+    Default: ../experiments/templates/old_bailey_naive.json
+    Can also process other JSON template files like old_bailey_clean.json
+
+Output:
+    <output_dir>/<input_file_stem>_prosecution.json
+    <output_dir>/<input_file_stem>_clean_prosecution.json 
+    <output_dir>/<input_file_stem>_defense.json
+    <output_dir>/<input_file_stem>_clean_defense.json
+"""
+
 import argparse
 import json
 from pathlib import Path
@@ -35,6 +53,9 @@ def process_templates(input_file: Path, output_dir: Path):
     with open(input_file, "r") as f:
         templates = json.load(f)
     
+    # Get the stem of the input filename to use in output filenames
+    input_stem = input_file.stem
+    
     # Process each template for both prosecution and defense
     for order in ["prosecution", "defense"]:
         processed_templates = []
@@ -61,8 +82,8 @@ def process_templates(input_file: Path, output_dir: Path):
             processed_templates_clean.append(processed_template_clean)
         
         # Write distorted templates to output files
-        output_file = output_dir / f"old_bailey_naive_{order}.json"
-        output_file_clean = output_dir / f"old_bailey_naive_clean_{order}.json"
+        output_file = output_dir / f"{input_stem}_{order}.json"
+        output_file_clean = output_dir / f"{input_stem}_clean_{order}.json"
         output_dir.mkdir(parents=True, exist_ok=True)
         
         with open(output_file, "w") as f:
@@ -76,14 +97,14 @@ def process_templates(input_file: Path, output_dir: Path):
 
 def main():
     parser = argparse.ArgumentParser(description="Sort evidence in templates by prosecution or defense strength")
+    parser.add_argument("--input", type=Path, default="../experiments/templates/old_bailey_naive.json",
+                      help="Input JSON template file")
+    parser.add_argument("--output_dir", type=Path, default="../experiments/templates",
+                      help="Output directory for processed templates")
     args = parser.parse_args()
     
-    # Define input and output paths
-    input_file = Path("../experiments/templates/old_bailey_naive.json")
-    output_dir = Path("../experiments/templates")
-    
     # Process the templates
-    process_templates(input_file, output_dir)
+    process_templates(args.input, args.output_dir)
     
 if __name__ == "__main__":
     main()

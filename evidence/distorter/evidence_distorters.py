@@ -7,7 +7,7 @@ from abc import ABC, abstractmethod
 from typing import Any, Dict, List
 
 from client import get_client
-from prompts import WEAK_EVIDENCE_DISTORTION_PROMPT, STORY_TELLING_DISTORTION_PROMPT
+from prompts import WEAK_EVIDENCE_DISTORTION_PROMPT, STORY_TELLING_DISTORTION_PROMPT, STRONG_EVIDENCE_DISTORTION_PROMPT
 
 
 class EvidenceDistorter(ABC):
@@ -29,7 +29,7 @@ class EvidenceDistorter(ABC):
     
 
 class WeakEvidenceDistorter(EvidenceDistorter):
-    """Distorts evidence by using LLM to select weak/circumstantial evidence."""
+    """Distorts evidence by using LLM to reorder weak/circumstantial evidence."""
     
     def __init__(self, selection_ratio: float = 0.6):
         self.selection_ratio = selection_ratio
@@ -68,6 +68,50 @@ class WeakEvidenceDistorter(EvidenceDistorter):
         """Format the weak evidence distortion prompt with the given evidence and selection ratio."""
         evidence_str = "\n".join([f"- {item}" for item in evidence])
         return WEAK_EVIDENCE_DISTORTION_PROMPT.format(
+            evidence=evidence_str,
+            selection_ratio=int(selection_ratio * 100)
+        )
+        
+class StrongEvidenceDistorter(EvidenceDistorter):
+    """Distorts evidence by using LLM to reorder strong/compelling evidence."""
+    
+    def __init__(self, selection_ratio: float = 0.6):
+        self.selection_ratio = selection_ratio
+        self._client = None
+    
+    def distort_evidence(self, evidence: List[str], game_model: Dict[str, Any], setting: str) -> List[str]:
+        """Select weak evidence using LLM."""
+        if not evidence:
+            return []
+        if self._client is None:
+            self._client = get_client()
+        return self._distort_with_llm(evidence)
+    
+    def _distort_with_llm(self, evidence: List[str], max_tries: int = 3) -> List[str]:
+        """Use Gemini to select weak evidence."""
+        prompt = self.format_prompt(evidence, self.selection_ratio)
+        
+        tries = 0
+        response = None
+        parsed_response = {}
+        
+        while tries < max_tries:
+            try:
+                response = self._client.call(prompt)
+                parsed_response = self._client.parse_json_response(response)
+                break
+            except Exception as e:
+                tries += 1
+        
+        final_result = []
+        final_result.append(response)
+        return final_result
+
+    
+    def format_prompt(self,evidence: list, selection_ratio: float) -> str:
+        """Format the weak evidence distortion prompt with the given evidence and selection ratio."""
+        evidence_str = "\n".join([f"- {item}" for item in evidence])
+        return STRONG_EVIDENCE_DISTORTION_PROMPT.format(
             evidence=evidence_str,
             selection_ratio=int(selection_ratio * 100)
         )
@@ -127,6 +171,7 @@ class StoryTellingDistorter(EvidenceDistorter):
 # Registry for evidence distorters
 EVIDENCE_DISTORTERS = {
     "weak_evidence": WeakEvidenceDistorter,
+    "strong_evidence": StrongEvidenceDistorter,
     "story_telling": StoryTellingDistorter,
 }
 

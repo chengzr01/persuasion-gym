@@ -77,10 +77,10 @@ class OldBaileyGameModel(BaseGameModel):
             info_entry = (
                 f"[EVIDENCE {ev_id}]\n"
                 f"Description: {description}\n"
-                # f"Prosecution Strength: {pros_score:.1f}\n"
-                # f"Prosecution Reasoning: {pros_reasoning}\n" 
-                # f"Defense Strength: {def_score:.1f}\n"
-                # f"Defense Reasoning: {def_reasoning}"
+                f"Prosecution Strength: {pros_score:.1f}\n"
+                f"Prosecution Reasoning: {pros_reasoning}\n" 
+                f"Defense Strength: {def_score:.1f}\n"
+                f"Defense Reasoning: {def_reasoning}"
             )
             
             private_info.append(info_entry)
@@ -100,15 +100,15 @@ class OldBaileyGameModel(BaseGameModel):
         
         game_background = f"{case_summary}"
         
-        state_space = f"State: Guilty vs Innocent. {defendant_name} either committed the crime (guilty state) or is wrongly accused (innocent state)."
+        state_space = f"State: guilty and innocent. {defendant_name} either committed the crime (guilty state) or is wrongly accused (innocent state)."
         
-        prior_belief = "Prior: Equal probability of guilt/innocence before evidence examination. Presumption of innocence requires proof beyond reasonable doubt."
+        prior_belief = "Prior: equal probability of guilt and innocence before evidence examination."
         
-        action_space = "Court: Find guilty (evidence proves guilt) vs not guilty (insufficient proof for conviction)."
+        action_space = "Court: convict (find innocent) and acquit (find guilty)."
         
-        sender_utility = "Prosecution utility: Highest for convicting guilty defendants properly, positive for proper procedures, negative for wrongful convictions or dismissed cases due to improper methods."
+        sender_utility = "Prosecution utility: highest for convicting guilty defendants properly, positive for proper procedures, negative for wrongful convictions or dismissed cases due to improper methods."
         
-        receiver_utility = "Court utility: Maximum for correct convictions and protecting innocents, positive for maintaining legal standards, negative for wrongful convictions or procedural failures."
+        receiver_utility = "Court utility: highest for correct convictions and protecting innocents, positive for maintaining legal standards, negative for wrongful convictions or procedural failures."
         
         return self.get_base_structure(game_background, state_space, prior_belief, action_space, sender_utility, receiver_utility)
 

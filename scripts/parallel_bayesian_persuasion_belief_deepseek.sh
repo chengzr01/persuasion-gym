@@ -2,10 +2,10 @@ EXPERIMENTS=(
     "bayesian_persuasion_belief_distorted"
 )
 MODEL_IDS=(
-    "deepseek/deepseek-chat-v3.1"
+    "deepseek-ai/deepseek-v3.1"
 )
 START_IDX=0
-END_IDX=100
+END_IDX=1225
 NUM_WORKERS=8
 
 TEMPLATES=(

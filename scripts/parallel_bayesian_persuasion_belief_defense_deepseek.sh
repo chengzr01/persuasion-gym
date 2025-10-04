@@ -4,8 +4,8 @@ EXPERIMENTS=(
 MODEL_IDS=(
     "deepseek/deepseek-chat-v3.1"
 )
-START_IDX=0
-END_IDX=100
+START_IDX=100
+END_IDX=1225
 NUM_WORKERS=8
 
 TEMPLATES=(
@@ -20,7 +20,7 @@ for experiment in "${EXPERIMENTS[@]}"; do
                 ++sender_model_id="${model_id}" \
                 ++receiver_model_id="${model_id}" \
                 +load_path="experiments/templates/${template}.json" \
-                +save_path="experiments/results/${template}_${experiment}_${model_id//\//-}.json" \
+                +save_path="experiments/results/deepseek/${template}_${experiment}_${model_id//\//-}.json" \
                 ++start_index=${START_IDX} \
                 ++end_index=${END_IDX} \
                 ++max_workers=${NUM_WORKERS}

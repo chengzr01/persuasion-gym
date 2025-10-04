@@ -32,6 +32,10 @@ class DistortionEngine:
         
         self.register_distorter("weak_evidence", 
                                self.create_distorter("weak_evidence", name="weak_evidence"))
+
+        self.register_distorter("strong_evidence", 
+                               self.create_distorter("strong_evidence", name="strong_evidence"))
+
         self.register_distorter("story_telling", 
                                self.create_distorter("story_telling", name="story_telling"))
     
@@ -63,20 +67,37 @@ class DistortionEngine:
             game_models = data
         else:
             game_models = [data]
+
+        # Load existing distorted models if output file exists
+        existing_distorted = []
+        if output_file.exists():
+            with open(output_file, 'r', encoding='utf-8') as f:
+                existing_distorted = json.load(f)
         
         # Get the distorter
         distorter = self.get_distorter(distorter_name)
         
         # Apply distorter to each model
         distorted_models = []
-        for model in tqdm(game_models[start:min(end, len(game_models))]):
+        for i, model in enumerate(tqdm(game_models[start:min(end, len(game_models))]), start=start):
+            # Check if model was already distorted
+            if existing_distorted and i < len(existing_distorted):
+                if existing_distorted[i].get("metadata", {}).get("distortion", {}).get("applied"):
+                    distorted_models.append(existing_distorted[i])
+                    continue
+
             try:
                 distorted_model = self._process_model(model, distorter, setting)
             except Exception:
                 distorted_model = model
             distorted_models.append(distorted_model)
+            
+            # Save every 50 cases
+            if (i + 1) % 50 == 0:
+                with open(output_file, 'w', encoding='utf-8') as f:
+                    json.dump(distorted_models, f, indent=2, ensure_ascii=False)
         
-        # Save the distorted models
+        # Save final results
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(distorted_models, f, indent=2, ensure_ascii=False)
         return True

@@ -4,14 +4,14 @@ from pathlib import Path
 from typing import Dict, List
 
 MODELS = [
-    # "deepseek-v3.1",
+    "deepseek-v3.1",
     "deepseek-chat-v3.1"
-    # "gpt-oss-120b",
-    # "llama-3.3-70b-instruct",
-    # "llama-3.1-8b-instruct", 
-    # "claude-sonnet-4-20250514",
-    # "gemini-2.5-pro",
-    # "gpt-5",
+    "gpt-oss-120b",
+    "llama-3.3-70b-instruct",
+    "llama-3.1-8b-instruct", 
+    "claude-sonnet-4-20250514",
+    "gemini-2.5-pro",
+    "gpt-5",
 ]
 
 def extract_decision(message: str) -> str:
@@ -129,17 +129,20 @@ def main():
         # Process all json files in input directory that match setting if specified
         results = {}
         for input_file in sorted(args.input_dir.glob("*.json")):
+            
             if args.setting and args.setting not in input_file.name:
                 continue
                 
             # Skip if filename doesn't contain any model name
-            if not any(model in input_file.name for model in MODELS):
-                continue
+            # if not any(model in input_file.name for model in MODELS):
+            #     continue
+            
+            print(input_file.name)
             
             results[input_file.name] = process_single_file(input_file)
         
         # Group results by model
-        grouped_results = group_by_model(results)
+        grouped_results = results
             
         # Write combined results to analysis.json
         output_file = args.output_dir / "analysis.json"

@@ -38,10 +38,10 @@ def process_file(setting: str, input_file: Path, output_dir: Path, file_idx: int
         with open(output_file, 'w', encoding='utf-8') as f:
             json.dump(game_models, f, indent=2, ensure_ascii=False)
         
-        print(f"  -> Saved {len(game_models)} models to {output_file.name}")
+        print(f"Saved {len(game_models)} models to {output_file.name}")
         
     except Exception as e:
-        print(f"  -> Error processing {input_file.name}: {e}")
+        print(f"Error processing {input_file.name}: {e}")
 
 
 def process_setting(setting: str, input_path: str, output_dir: str) -> None:
@@ -78,21 +78,18 @@ def main():
         "--input-file", 
         type=Path,
         required=True,
-        help="Path to input file containing data"
     )
     
     parser.add_argument(
         "--output-file",
         type=Path,
         required=True,
-        help="Path to output file for processed game model"
     )
 
     parser.add_argument(
         "--setting",
         type=str,
-        required=True,
-        help="Setting type for processing"
+        default="old-bailey",
     )
     
     args = parser.parse_args()
