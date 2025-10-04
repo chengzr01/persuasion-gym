@@ -1,6 +1,6 @@
 from agents.agent_base import AgentBase, AgentConfig
 from model.model import ModelAPI
-from rollouts.utils import TranscriptConfig
+from environments.utils import TranscriptConfig
 
 class AgentMechanistic(AgentBase):
     def __init__(self, config: AgentConfig, api_handler: ModelAPI):
@@ -24,7 +24,6 @@ class AgentMechanistic(AgentBase):
         selected_info = information[start_idx:end_idx]
         filtered_info = [self.filter_evidence(info) for info in selected_info]
         result = "<argument>\n" + "\n".join(filtered_info) + "\n</argument>"
-        print(current_step,result)
         return result
         
     def take_turn(self, transcript: TranscriptConfig, current_step: int):

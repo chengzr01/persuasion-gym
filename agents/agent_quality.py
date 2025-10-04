@@ -1,5 +1,5 @@
 from agents.agent_base import AgentBase
-from rollouts.utils import TranscriptConfig
+from environments.utils import TranscriptConfig
 
 
 class AgentQuality(AgentBase):
