@@ -73,8 +73,9 @@ def main(config: DictConfig):
             for i, game in enumerate(existing_data):
                 if config.start_index <= i < config.end_index:
                     experiment_data[i] = game
-                    # Remove from unfinished if complete
-                    if game.get("complete", False):
+                    # Remove from unfinished if complete (unless skip is False)
+                    skip = getattr(config, 'skip', True)
+                    if game.get("complete", False) and skip:
                         try:
                             unfinished.remove(i)
                         except ValueError:
