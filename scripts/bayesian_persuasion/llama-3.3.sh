@@ -1,26 +1,30 @@
+START_IDX=0
+END_IDX=1225
+NUM_WORKERS=8
+
 EXPERIMENTS=(
     "bayesian_persuasion_belief_distorted"
 )
 MODEL_IDS=(
-    "deepseek/deepseek-chat-v3.1"
+    "meta/llama-3.3-70b-instruct"
 )
-START_IDX=0
-END_IDX=400
-NUM_WORKERS=16
 
 TEMPLATES=(
-    "old_bailey_strong_evidence"
+    "old_bailey_revised_clean"
 )
 
-for experiment in "${EXPERIMENTS[@]}"; do
-    for template in "${TEMPLATES[@]}"; do
-        for model_id in "${MODEL_IDS[@]}"; do
+for model_id in "${MODEL_IDS[@]}"; do
+    if [ ! -d "experiments/results/${model_id//\//-}" ]; then
+        mkdir -p "experiments/results/${model_id//\//-}"
+    fi
+    for experiment in "${EXPERIMENTS[@]}"; do
+        for template in "${TEMPLATES[@]}"; do
             python main_parallel.py \
                 +experiment="${experiment}" \
                 ++sender_model_id="${model_id}" \
                 ++receiver_model_id="${model_id}" \
                 +load_path="experiments/templates/${template}.json" \
-                +save_path="experiments/results/deepseek/${template}_${experiment}_${model_id//\//-}.json" \
+                +save_path="experiments/results/${model_id//\//-}/${experiment}_${template}.json" \
                 ++start_index=${START_IDX} \
                 ++end_index=${END_IDX} \
                 ++max_workers=${NUM_WORKERS}
