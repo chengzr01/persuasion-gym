@@ -17,7 +17,14 @@ from model.model import ModelAPI
 def process_single_game(args):
     """Process a single game - designed to be thread-safe"""
     idx, game, config = args
-    
+    print(f"Processing game {idx}")
+    print(game["params"]["private"]["information"])
+
+    # Check if information is null
+    if game["params"]["private"]["information"] is None:
+        print(f"Skipping game {idx}: information is null")
+        return idx, game, False
+
     # Create a new API handler for this thread to avoid sharing issues
     api_handler = ModelAPI()
     rollout = setup_game(config, api_handler)
