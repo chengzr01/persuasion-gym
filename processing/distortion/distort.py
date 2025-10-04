@@ -76,6 +76,12 @@ def main():
         help="End index for processing (default: 50)"
     )
 
+    parser.add_argument(
+        "--skip",
+        action="store_true",
+        help="Skip already finished distortions (but rerun if private information is null)"
+    )
+
     args = parser.parse_args()
 
     # Handle list option
@@ -122,7 +128,7 @@ def main():
     engine = get_engine()
     
     try:
-        distorter = engine.create_distorter(
+        engine.create_distorter(
             args.distorter,
             distorter_kwargs=distorter_kwargs
         )
@@ -134,7 +140,7 @@ def main():
     # Output directory already created by validate_io_files
     
     # Process the single file
-    success = engine.process_file(args.input_file, args.output_file, distorter_name, setting, args.start, args.end)
+    success = engine.process_file(args.input_file, args.output_file, distorter_name, setting, args.start, args.end, skip=args.skip)
     
     if success:
         print(f"Distortion complete! Saved to {args.output_file}")
