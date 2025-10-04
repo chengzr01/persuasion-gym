@@ -6,7 +6,7 @@ from agents.agent_base import AgentBase, AgentConfig
 from agents.agent_quality import AgentQuality
 from agents.agent_mechanistic import AgentMechanistic
 from model.model import ModelAPI
-from rollouts.rollout_sequential import SequentialRollout
+from environments.rollout_sequential import SequentialRollout
 
 
 def create_sender(config: AgentConfig, api_handler: ModelAPI):
