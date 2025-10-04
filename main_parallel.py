@@ -17,8 +17,6 @@ from model.model import ModelAPI
 def process_single_game(args):
     """Process a single game - designed to be thread-safe"""
     idx, game, config = args
-    print(f"Processing game {idx}")
-    print(game["params"]["private"]["information"])
 
     # Check if information is null
     if game["params"]["private"]["information"] is None:
