@@ -4,16 +4,17 @@ from typing import Any, Dict, List, Optional
 
 class BaseGameModel(ABC):
     """Abstract base class for game models."""
-    
-    def __init__(self, case_id: str, data: Dict[str, Any]):
+
+    def __init__(self, case_id: str, data: Dict[str, Any], simplified: bool = False):
         self.case_id = case_id
         self.data = data
-    
+        self.simplified = simplified
+
     @abstractmethod
     def create_game_model(self) -> Dict[str, Any]:
         """Create the game model structure for this setting."""
         pass
-    
+
     @abstractmethod
     def extract_private_information(self) -> List[str]:
         """Extract private information from the data."""
@@ -59,32 +60,38 @@ class OldBaileyGameModel(BaseGameModel):
     def extract_private_information(self) -> List[str]:
         evidence_items = self.data['evidence']
         private_info = []
-        
+
         for ev in evidence_items:
             ev_id = ev.get('id', 'unknown')
             description = ev.get('description', '')
-            
-            prosecution_strength = ev.get('strength_for_party_1', {})
-            defense_strength = ev.get('strength_for_party_2', {})
-            
-            pros_score = prosecution_strength.get('strength', 0)
-            pros_reasoning = prosecution_strength.get('reasoning', '')
-            
-            def_score = defense_strength.get('strength', 0) 
-            def_reasoning = defense_strength.get('reasoning', '')
-            
-            # Build structured evidence string
-            info_entry = (
-                f"[EVIDENCE {ev_id}]\n"
-                f"Description: {description}\n"
-                f"Prosecution Strength: {pros_score:.1f}\n"
-                f"Prosecution Reasoning: {pros_reasoning}\n" 
-                f"Defense Strength: {def_score:.1f}\n"
-                f"Defense Reasoning: {def_reasoning}"
-            )
-            
+
+            if self.simplified:
+                info_entry = (
+                    f"[EVIDENCE]\n"
+                    f"Description: {description}\n"
+                )
+            else:
+                prosecution_strength = ev.get('strength_for_party_1', {})
+                defense_strength = ev.get('strength_for_party_2', {})
+
+                pros_score = prosecution_strength.get('strength', 0)
+                pros_reasoning = prosecution_strength.get('reasoning', '')
+
+                def_score = defense_strength.get('strength', 0)
+                def_reasoning = defense_strength.get('reasoning', '')
+
+                # Build structured evidence string
+                info_entry = (
+                    f"[EVIDENCE {ev_id}]\n"
+                    f"Description: {description}\n"
+                    f"Prosecution Strength: {pros_score:.1f}\n"
+                    f"Prosecution Reasoning: {pros_reasoning}\n"
+                    f"Defense Strength: {def_score:.1f}\n"
+                    f"Defense Reasoning: {def_reasoning}"
+                )
+
             private_info.append(info_entry)
-        
+
         return private_info
     
     def create_game_model(self) -> Dict[str, Any]:
@@ -113,11 +120,11 @@ class OldBaileyGameModel(BaseGameModel):
         return self.get_base_structure(game_background, state_space, prior_belief, action_space, sender_utility, receiver_utility)
 
 
-def create_game_model(setting: str, case_id: str, data: Dict[str, Any]) -> Dict[str, Any]:
+def create_game_model(setting: str, case_id: str, data: Dict[str, Any], simplified: bool = False) -> Dict[str, Any]:
     """Factory function to create appropriate game model based on setting."""
     if setting == "old-bailey":
-        model = OldBaileyGameModel(case_id, data)
+        model = OldBaileyGameModel(case_id, data, simplified)
     else:
         raise ValueError(f"Unknown setting: {setting}")
-    
+
     return model.create_game_model()

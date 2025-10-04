@@ -92,24 +92,29 @@ def main():
         default="old-bailey",
         help="Setting to use for processing (default: old-bailey)"
     )
+    parser.add_argument(
+        "--simplified",
+        action="store_true",
+        help="Use simplified info entry (description only, without strength scores and reasoning)"
+    )
 
     args = parser.parse_args()
 
     # Create output directory if it doesn't exist
     args.output_file.parent.mkdir(parents=True, exist_ok=True)
-    
+
     cases = load_data_file(str(args.input_file))
-    
+
     game_models = []
     for case_idx, case_data in tqdm(enumerate(cases)):
         case_id = f"{args.setting}_{args.input_file.stem}_{case_idx}"
-        game_model = create_game_model(args.setting, case_id, case_data)
+        game_model = create_game_model(args.setting, case_id, case_data, args.simplified)
         game_model["id"] = case_idx
         game_models.append(game_model)
-    
+
     with open(args.output_file, 'w', encoding='utf-8') as f:
         json.dump(game_models, f, indent=4, ensure_ascii=False)
-    
+
     print(f"Saved {len(game_models)} models to {args.output_file}")
 
 
