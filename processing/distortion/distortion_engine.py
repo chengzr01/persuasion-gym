@@ -119,13 +119,14 @@ class DistortionEngine:
                     # Only add to finished_models if successfully processed
                     finished_models[i] = distorted_model
                     print(f"Finishing case {i}")
+                    print(distorted_model)
                     processed_count += 1
                 except Exception as e:
                     print(f"Error processing model {i}: {e}")
                     # Don't add failed models to finished_models
 
             # Save every 50 cases
-            if (i + 1) % 50 == 0:
+            if (i + 1) % 1 == 0:
                 # Convert dict to list for saving, filling gaps with None
                 max_idx = max(finished_models.keys())
                 output_list = [finished_models.get(idx) for idx in range(max_idx + 1)]

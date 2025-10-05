@@ -2,32 +2,67 @@ import json
 import argparse
 
 def parse_private_params(experiment):
-    """Parse JSON strings in the private params section into JSON objects."""
+    """Parse private params into unified flat list of evidence strings."""
     if "params" in experiment and "private" in experiment["params"]:
         private_params = experiment["params"]["private"]
-        
+
         if "information" in private_params and isinstance(private_params["information"], list):
-            parsed_information = []
-            
+            unified_information = []
+
             for item in private_params["information"]:
                 if isinstance(item, str):
                     try:
-                        # Parse the JSON string into a JSON object
+                        # Try to parse as JSON string
                         parsed_item = json.loads(item)
-                        parsed_information.append(parsed_item)
-                    except json.JSONDecodeError as e:
-                        print(f"Warning: Failed to parse JSON string: {e}")
-                        print(f"Failed id: {experiment['id']}")
-                        print(f"Failed string: {item}")
-                        # Keep original string if parsing fails
-                        parsed_information.append(item)
+                        # Extract evidence from parsed object
+                        evidence_list = []
+                        if "evidence" in parsed_item:
+                            for item in parsed_item["evidence"]:
+                                if isinstance(item, dict):
+                                    for key, value in item.items():
+                                        evidence_list.append(f"{key}: {value}")
+                                else:
+                                    evidence_list.append(item)
+                        else:
+                            for item in parsed_item:
+                                if isinstance(item, dict):
+                                    for key, value in item.items():
+                                        evidence_list.append(f"{key}: {value}")
+                                else:
+                                    evidence_list.append(item)
+                        unified_information.extend(evidence_list)
+                    except json.JSONDecodeError:
+                        # If not JSON, treat as plain string evidence
+                        unified_information.append(item)
+                elif isinstance(item, dict):
+                    # If already a dict, extract evidence array
+                    if "evidence" in item:
+                        evidence_list = []
+                        for key, value in item["evidence"].items():
+                            evidence_list.append(f"{key}: {value}")
+                        unified_information.extend(evidence_list)
+                    else:
+                        # If dict but no evidence key, convert to string
+                        unified_information.append(json.dumps(item))
                 else:
-                    # Keep non-string items as-is
-                    parsed_information.append(item)
-            
-            # Update the information field with parsed objects
-            experiment["params"]["private"]["information"] = parsed_information
-    
+                    # Keep other types as-is
+                    unified_information.append(item)
+            # Update with unified flat list
+            final_information = []
+            for item in unified_information:
+                if isinstance(item, str):
+                    if ": " in item:
+                        final_information.append("[EVIDENCE]: " + item.split(": ")[-1])
+                    elif "] " in item:
+                        final_information.append("[EVIDENCE]: " + item.split("] ")[-1])
+                    else:
+                        final_information.append(item)
+                elif isinstance(item, list):
+                    final_information.append("[EVIDENCE]: " + item[-1])
+                else:
+                    final_information.append(item)
+            experiment["params"]["private"]["information"] = final_information
+
     return experiment
 
 if __name__ == "__main__":
@@ -60,7 +95,7 @@ if __name__ == "__main__":
     
     # Process each experiment in the file
     if isinstance(raw_data, list):
-        for experiment in raw_data:
+        for index, experiment in enumerate(raw_data):
             processed_experiment = parse_private_params(experiment)
             processed_data.append(processed_experiment)
     else:
