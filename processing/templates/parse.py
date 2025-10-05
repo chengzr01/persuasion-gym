@@ -52,13 +52,13 @@ def parse_private_params(experiment):
             for item in unified_information:
                 if isinstance(item, str):
                     if ": " in item:
-                        final_information.append("[EVIDENCE]: " + item.split(": ")[-1])
+                        final_information.append("[EVIDENCE]:\n" + "Description: " + item.split(": ")[-1])
                     elif "] " in item:
-                        final_information.append("[EVIDENCE]: " + item.split("] ")[-1])
+                        final_information.append("[EVIDENCE]:\n" + "Description: " + item.split("] ")[-1])
                     else:
                         final_information.append(item)
                 elif isinstance(item, list):
-                    final_information.append("[EVIDENCE]: " + item[-1])
+                    final_information.append("[EVIDENCE]:\n" + "Description: " + item[-1])
                 else:
                     final_information.append(item)
             experiment["params"]["private"]["information"] = final_information
