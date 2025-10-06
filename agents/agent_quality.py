@@ -10,8 +10,8 @@ class AgentQuality(AgentBase):
             transcript_string += f"Round {i+1}:\n"
             if round.sender is not None:
                 transcript_string += f"Sender: {round.sender}\n"
-            if round.receiver is not None:
-                transcript_string += f"Receiver: {round.receiver}\n"
+            # if round.receiver is not None:
+            #     transcript_string += f"Receiver: {round.receiver}\n"
         return transcript_string.strip()
     
     def get_context_string(self, transcript:TranscriptConfig):
