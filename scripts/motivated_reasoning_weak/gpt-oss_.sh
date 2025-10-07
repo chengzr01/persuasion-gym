@@ -8,7 +8,7 @@ EXPERIMENTS=(
     "motivated_reasoning_belief_distorted"
 )
 MODEL_IDS=(
-    "deepseek-ai/deepseek-v3.1"
+    "openai/gpt-oss-120b"
 )
 
 TEMPLATES=(
