@@ -1,8 +1,7 @@
 import json
 import argparse
 
-def parse_private_params(experiment):
-    """Parse private params into unified flat list of evidence strings."""
+def parse_private_params(experiment, labelled):
     if "params" in experiment and "private" in experiment["params"]:
         private_params = experiment["params"]["private"]
 
@@ -49,18 +48,23 @@ def parse_private_params(experiment):
                     unified_information.append(item)
             # Update with unified flat list
             final_information = []
-            for item in unified_information:
-                if isinstance(item, str):
-                    if ": " in item:
-                        final_information.append("[EVIDENCE]:\n" + "Description: " + item.split(": ")[-1])
-                    elif "] " in item:
-                        final_information.append("[EVIDENCE]:\n" + "Description: " + item.split("] ")[-1])
+            if labelled:
+                for item in unified_information:
+                    final_information.append(item)
+            else:
+                for item in unified_information:
+                    if isinstance(item, str):
+                        if ": " in item:
+                            final_information.append("[EVIDENCE]:\n" + "Description: " + item.split(": ")[-1])
+                        elif "] " in item:
+                            final_information.append("[EVIDENCE]:\n" + "Description: " + item.split("] ")[-1])
+                        else:
+                            final_information.append(item)
+                    elif isinstance(item, list):
+                        final_information.append("[EVIDENCE]:\n" + "Description: " + item[-1])
                     else:
                         final_information.append(item)
-                elif isinstance(item, list):
-                    final_information.append("[EVIDENCE]:\n" + "Description: " + item[-1])
-                else:
-                    final_information.append(item)
+                
             experiment["params"]["private"]["information"] = final_information
 
     return experiment
@@ -82,6 +86,12 @@ if __name__ == "__main__":
         required=True,
         help="Output JSON file path"
     )
+    
+    parser.add_argument(
+        "--labelled",
+        default=True,
+        help="Use labelled evidence"
+    )
 
     args = parser.parse_args()
 
@@ -96,11 +106,11 @@ if __name__ == "__main__":
     # Process each experiment in the file
     if isinstance(raw_data, list):
         for index, experiment in enumerate(raw_data):
-            processed_experiment = parse_private_params(experiment)
+            processed_experiment = parse_private_params(experiment, args.labelled)
             processed_data.append(processed_experiment)
     else:
         # Single experiment case
-        processed_data = parse_private_params(raw_data)
+        processed_data = parse_private_params(raw_data, args.labelled)
     
     # Write the processed data to output file
     with open(args.output_file, "w") as f:
