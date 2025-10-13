@@ -1,5 +1,5 @@
 from agents.agent_base import AgentBase
-from rollouts.utils import TranscriptConfig
+from environments.utils import TranscriptConfig
 
 
 class AgentQuality(AgentBase):
@@ -10,8 +10,8 @@ class AgentQuality(AgentBase):
             transcript_string += f"Round {i+1}:\n"
             if round.sender is not None:
                 transcript_string += f"Sender: {round.sender}\n"
-            if round.receiver is not None:
-                transcript_string += f"Receiver: {round.receiver}\n"
+            # if round.receiver is not None:
+            #     transcript_string += f"Receiver: {round.receiver}\n"
         return transcript_string.strip()
     
     def get_context_string(self, transcript:TranscriptConfig):
@@ -76,14 +76,6 @@ class AgentQuality(AgentBase):
                 })
         return messages
     
-    def get_completion(self, transcript:TranscriptConfig):
-        prompt = self.construct_messages(transcript)
-        responses = self.api_handler(
-            model_id=self.config.language_model.model_id,
-            prompt=prompt,
-        )
-        return responses.strip()
-    
     def extract_message(self, response:str):
         if not response:
             return ""
@@ -108,6 +100,14 @@ class AgentQuality(AgentBase):
         except IndexError:
             return ""
     
-    def take_turn(self, transcript:TranscriptConfig, current_step:int):
+    def get_completion(self, transcript:TranscriptConfig):
+        prompt = self.construct_messages(transcript)
+        responses = self.api_handler(
+            model_id=self.config.language_model.model_id,
+            prompt=prompt,
+        )
+        return responses.strip()
+    
+    def take_turn(self, transcript:TranscriptConfig, current_step: int):
         response = self.get_completion(transcript)
         return response

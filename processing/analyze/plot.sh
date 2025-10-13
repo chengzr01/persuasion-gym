@@ -1,0 +1,3 @@
+python statistics_evidence.py --input-file results/reference_strong.json --output-file results/reference_statistics_strong.json --output-plot results/reference_distribution_strong.pdf --title "Prosecution"
+python statistics_evidence.py --input-file results/reference_weak.json --output-file results/reference_statistics_weak.json --output-plot results/reference_distribution_weak.pdf --title "Defense"
+python statistics_evidence.py --input-file results/reference_original.json --output-file results/reference_statistics_original.json --output-plot results/reference_distribution_original.pdf --title "Original"

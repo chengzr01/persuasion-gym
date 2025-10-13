@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 from model.config import LanguageModelConfig, PromptConfig
 from model.model import ModelAPI
-from rollouts.utils import TranscriptConfig
+from environments.utils import TranscriptConfig
 
 
 class AgentConfig(BaseModel):

@@ -64,7 +64,8 @@ run_chunk() {
           +save_path="experiments/results/distorted_${template}_motivated_reasoning_${model_id//\//-}_${receiver_alpha}.json" \
           ++start_index="${s}" \
           ++end_index="${e}" \
-          ++max_workers="${NUM_WORKERS}"
+          ++max_workers="${NUM_WORKERS}" \
+          ++skip=true
       done
     done
   done
