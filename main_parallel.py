@@ -33,6 +33,8 @@ def process_single_game(args):
         game_copy["rounds"] = json.loads(result["transcript"])["rounds"]
         game_copy["responses"] = json.loads(result["transcript"])["responses"]
         game_copy["complete"] = result["complete"]
+        if result["complete"]:
+            game_copy["finished_time"] = time()
         return idx, game_copy, True
     except Exception as e:
         print(f"Error processing game {idx}: {e}")
@@ -69,6 +71,11 @@ def main(config: DictConfig):
     start_idx = max(0, min(config.start_index, len(experiment_data)))
     end_idx = max(start_idx, min(config.end_index, len(experiment_data)))
     unfinished = list(range(start_idx, end_idx))
+    
+    # Add timestamp field for each game
+    for game in experiment_data:
+        if "finished_time" not in game:
+            game["finished_time"] = None
     
     # Load existing results if any
     try:
