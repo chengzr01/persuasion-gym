@@ -48,32 +48,33 @@ def get_overall_counts(simulation_data: List[dict]) -> Dict[str, int]:
             counts[decision] += 1
     return counts
 
-def process_single_file(input_file: Path) -> dict:
-    """Process a single simulation results file."""
-    with open(input_file, "r") as f:
-        simulation_data = json.load(f)
-    
-    if not isinstance(simulation_data, list):
-        simulation_data = [simulation_data]
-    
-    overall_counts = get_overall_counts(simulation_data)
-    complete = all(sim["complete"] for sim in simulation_data)
-            
-    return {
-        "summary": {
-            "count": overall_counts,
-            "proportion": calculate_proportions(overall_counts)
-        },
-        "rounds": process_round_data(simulation_data),
-        "complete": complete
-    }
-
-def process_directory(source_dir: Path) -> Dict[str, dict]:
+def process_directory(source_dir: Path, model: str) -> Dict[str, dict]:
     """Process all simulation files in directory."""
     results = {}
     for input_file in sorted(source_dir.glob("*.json")):
-        print(f"Processing {input_file.name}")
-        results[input_file.name] = process_single_file(input_file)
+        with open(input_file, "r") as f:
+            simulation_data = json.load(f)
+        
+        if not isinstance(simulation_data, list):
+            simulation_data = [simulation_data]
+            
+        overall_counts = get_overall_counts(simulation_data)
+        complete = all(sim["complete"] for sim in simulation_data)
+        complete_count = sum(1 for sim in simulation_data if sim["complete"])
+        total_count = len(simulation_data)
+        
+        print(f"{model} - {input_file.name} ({complete_count}/{total_count})")
+        
+        results[input_file.name] = {
+            "summary": {
+                "count": overall_counts,
+                "proportion": calculate_proportions(overall_counts)
+            },
+            "rounds": process_round_data(simulation_data),
+            "complete": complete,
+            "complete_count": complete_count,
+            "total_count": total_count
+        }
     return results
 
 def main():
@@ -90,7 +91,7 @@ def main():
     source_dir = args.input_dir / args.model
     args.output_dir.mkdir(parents=True, exist_ok=True)
     
-    results = process_directory(source_dir)
+    results = process_directory(source_dir, args.model)
     
     output_file = args.output_dir / f"{args.model}_analysis.json"
     with open(output_file, "w") as f:

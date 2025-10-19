@@ -51,7 +51,7 @@ def plot_strength_distributions(game_strengths: List[Dict], output_plot: str, ti
         for round_num, strength in enumerate(game["strengths"]):
             strengths_by_round[round_num].append(strength)
     
-    plt.figure(figsize=(6, 4))
+    plt.figure(figsize=(4, 3))
     
     # Create color gradient from dark to light blue
     colors = plt.cm.Blues(np.linspace(0.8, 0.4, rounds))

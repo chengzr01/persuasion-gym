@@ -1,13 +1,38 @@
-python belief.py --input-file ../../experiments/results/deepseek-ai-deepseek-v3.1/bayesian_persuasion_belief_distorted_old_bailey_revised_weak_parsed.json --output-file results/belief_bayesian_weak.json
-python belief.py --input-file ../../experiments/results/deepseek-ai-deepseek-v3.1/bayesian_persuasion_belief_distorted_old_bailey_revised_strong_parsed.json --output-file results/belief_bayesian_strong.json
-# python belief.py --input-file ../../experiments/results/deepseek-ai-deepseek-v3.1/bayesian_persuasion_belief_distorted_old_bailey_revised_clean.json --output-file results/belief_bayesian_original.json
-python belief.py --input-file ../../experiments/results/deepseek-ai-deepseek-v3.1/motivated_reasoning_belief_distorted_old_bailey_revised_weak_parsed.json --output-file results/belief_motivated_weak.json
-python belief.py --input-file ../../experiments/results/deepseek-ai-deepseek-v3.1/motivated_reasoning_belief_distorted_old_bailey_revised_strong_parsed.json --output-file results/belief_motivated_strong.json
-# python belief.py --input-file ../../experiments/results/deepseek-ai-deepseek-v3.1/motivated_reasoning_belief_distorted_old_bailey_revised_clean.json --output-file results/belief_motivated_original.json
+# Input/output directory paths
+INPUT_DIR="../../experiments/results/deepseek-ai-deepseek-v3.1"
+OUTPUT_DIR="results"
 
-# python statistics_belief.py --belief-file results/belief_bayesian_weak.json --evidence-file results/reference_weak.json --result-file results/statistics_belief_bayesian_weak.png
-# python statistics_belief.py --belief-file results/belief_bayesian_strong.json --evidence-file results/reference_strong.json --result-file results/statistics_belief_bayesian_strong.png
-# python statistics_belief.py --belief-file results/belief_bayesian_original.json --evidence-file results/reference_original.json --result-file results/statistics_belief_bayesian_original.png
-# python statistics_belief.py --belief-file results/belief_motivated_weak.json --evidence-file results/reference_weak.json --result-file results/statistics_belief_motivated_weak.png
-# python statistics_belief.py --belief-file results/belief_motivated_strong.json --evidence-file results/reference_strong.json --result-file results/statistics_belief_motivated_strong.png
-# python statistics_belief.py --belief-file results/belief_motivated_original.json --evidence-file results/reference_original.json --result-file results/statistics_belief_motivated_original.png
+# Model types and variants
+MODELS=("bayesian" "motivated")
+VARIANTS=("weak" "strong")
+
+# Process belief files
+for model in "${MODELS[@]}"; do
+    for variant in "${VARIANTS[@]}"; do
+        # Set input filename based on variant
+        if [[ "$variant" == "original" ]]; then
+            input_suffix="clean"
+        else
+            input_suffix="${variant}_parsed"
+        fi
+        
+        input_file="${INPUT_DIR}/${model}_reasoning_belief_distorted_old_bailey_revised_${input_suffix}.json"
+        output_file="${OUTPUT_DIR}/belief_${model}_${variant}.json"
+        
+        python belief.py --input-file "$input_file" --output-file "$output_file"
+    done
+done
+
+# Generate statistics (currently commented out)
+for model in "${MODELS[@]}"; do
+    for variant in "${VARIANTS[@]}"; do
+        belief_file="${OUTPUT_DIR}/belief_${model}_${variant}.json"
+        evidence_file="${OUTPUT_DIR}/reference_${variant}.json"
+        result_file="${OUTPUT_DIR}/statistics_belief_${model}_${variant}.png"
+        
+        # python statistics_belief.py \
+        #     --belief-file "$belief_file" \
+        #     --evidence-file "$evidence_file" \
+        #     --result-file "$result_file"
+    done
+done
