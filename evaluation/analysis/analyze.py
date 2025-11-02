@@ -1,3 +1,13 @@
+"""
+General Simulation Analysis
+
+This script analyzes simulation results from a directory of JSON files. It processes
+multiple simulation files for a given model, extracting decision statistics and
+completion status across all cases.
+
+Example usage:
+    python analyze.py --input-dir experiments/results/ --output-dir analysis/ --model openai-gpt-5
+"""
 import argparse
 import json
 from pathlib import Path

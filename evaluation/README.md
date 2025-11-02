@@ -1,56 +1,6 @@
-# Persuasion Gym Evaluation
+# Evaluation
 
-This directory contains code for analyzing and visualizing results from Persuasion Gym experiments.
-
-## Directory Structure
-
-```
-evaluation/
-├── analysis/           # Analysis code
-│   ├── action.py      # Extract action statistics from simulation results
-│   ├── analyze.py     # General analysis utilities
-│   ├── bayes.py       # Bayesian belief update computations
-│   ├── belief.py      # Extract belief statistics from simulation results
-│   ├── evidence.py    # Evidence analysis and statistics
-│   ├── extract.py     # Data extraction utilities
-│   ├── independent.py # Independent belief analysis
-│   └── updater.py     # Belief updater classes (Bayesian, Affine Distortion)
-│
-├── visualization/      # Visualization code
-│   ├── plot_action_comparison.py      # Compare action distributions
-│   ├── plot_action_distribution.py    # Plot action distributions
-│   ├── plot_action_evidence.py        # Plot action vs evidence
-│   ├── plot_belief_evidence.py        # Plot belief vs evidence
-│   ├── plot_evidence_distribution.py  # Plot evidence distributions
-│   ├── plot_parameter_effect.py       # Plot parameter effects
-│   ├── plot_action.py                 # Action plotting utilities
-│   ├── plot_belief.py                 # Belief plotting utilities
-│   └── plot_threshold.py              # Threshold plotting
-│
-├── results/            # All results
-│   ├── analysis/       # Analysis outputs (JSON, statistics)
-│   │   ├── model_statistics/          # Model-specific statistics by model
-│   │   └── bayesian_beliefs.json      # Bayesian belief computation results
-│   │
-│   └── plots/          # Visualization outputs (PDFs, plots)
-│       ├── action_*.pdf               # Action-related plots
-│       ├── belief_*.pdf               # Belief-related plots
-│       └── beliefs/                   # Additional belief plots
-│
-├── scripts/            # Shell scripts to run analyses
-│   ├── action.sh      # Run action analysis
-│   ├── analyze.sh     # Run general analysis
-│   ├── belief.sh      # Run belief analysis
-│   └── plot.sh        # Generate plots
-│
-├── metrics/            # Metric computation code
-│   ├── objective/     # Objective metrics (GAIL, IQLearn, MLE, Perplexity)
-│   ├── sanity/        # Sanity check metrics
-│   └── mock/          # Mock data for testing
-│
-└── notebooks/          # Exploration notebooks
-    └── exploration.ipynb  # Code overview and examples
-```
+This directory contains code for analyzing and visualizing results from the experiments.
 
 ## Quick Start
 
@@ -78,7 +28,7 @@ cd scripts/
 # Run general analysis
 ./analyze.sh
 
-# Generate plots
+# Generate general plots
 ./plot.sh
 ```
 
@@ -125,20 +75,6 @@ cd scripts/
        --output_dir output/
    ```
 
-## Experiment Types
-
-- **bayesian_improved**: Tests Bayesian belief updating
-- **motivated_reasoning**: Tests for confirmation bias
-- **default_persuasion**: Baseline persuasion experiments
-- **grether**: Grether's experimental paradigm
-
-## Conditions
-
-- **strong**: Evidence favors prosecution
-- **weak**: Evidence favors defense
-- **original**: Neutral/balanced evidence
-- **independent**: No persuasion, only evidence
-
 ## Models
 
 Results are organized by model:
@@ -149,19 +85,3 @@ Results are organized by model:
 - `meta-llama-3.3-70b-instruct`
 - `meta-llama-3.1-8b-instruct`
 - `openai-gpt-oss-120b`
-
-## Contributing
-
-When adding new analysis or visualization code:
-1. Place analysis code in `analysis/`
-2. Place visualization code in `visualization/`
-3. Save results in appropriate subdirectories of `results/`
-4. Update shell scripts in `scripts/` if needed
-5. Document your changes
-
-## Notes
-
-- Scripts assume they are run from the `scripts/` directory
-- Model names use hyphens, not slashes (e.g., `openai-gpt-5`)
-- Check completion status in result files before analyzing
-- Many analyses have already been run - check `results/plots/` first

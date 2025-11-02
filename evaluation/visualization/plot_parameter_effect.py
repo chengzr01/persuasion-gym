@@ -1,3 +1,12 @@
+"""
+Parameter Effect Plotter
+
+This script visualizes how different parameter settings affect decision dynamics.
+Useful for analyzing motivated reasoning experiments with varying distortion parameters.
+
+Example usage:
+    python plot_parameter_effect.py --input-dir results/ --output-file parameter_effects.pdf
+"""
 import json
 import argparse
 import matplotlib.pyplot as plt

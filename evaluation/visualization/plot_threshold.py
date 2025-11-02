@@ -1,3 +1,12 @@
+"""
+Decision Threshold Analyzer
+
+This script analyzes and visualizes decision thresholds by fitting logistic functions
+to belief-action data. It estimates at what belief level models switch from acquit to convict.
+
+Example usage:
+    python plot_threshold.py --belief-file beliefs.json --action-file actions.json --output-file thresholds.pdf
+"""
 from __future__ import annotations
 
 import argparse

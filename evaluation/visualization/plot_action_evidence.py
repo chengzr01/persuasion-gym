@@ -1,3 +1,12 @@
+"""
+Action vs Evidence Plotter
+
+This script visualizes the relationship between actions (decisions) and evidence strength.
+It can include logistic regression analysis to show how evidence strength predicts decisions.
+
+Example usage:
+    python plot_action_evidence.py --action-file actions.json --evidence-file evidence.json --result-file plot.pdf
+"""
 from typing import List, Dict
 import json
 import argparse

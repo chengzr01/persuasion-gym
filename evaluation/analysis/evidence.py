@@ -1,3 +1,13 @@
+"""
+Evidence Format Processor
+
+This script processes and formats evidence information from experimental templates.
+It extracts and standardizes evidence descriptions, strengths, and reasoning for
+both prosecution and defense sides.
+
+Example usage:
+    python evidence.py --input-file template.json --output-file formatted_evidence.json
+"""
 import json
 import argparse
 

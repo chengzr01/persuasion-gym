@@ -1,3 +1,13 @@
+"""
+Action-Belief Distribution Plotter
+
+This script compares action distributions with belief posteriors, visualizing the
+relationship between what models believe and what decisions they make. Useful for
+analyzing action-belief consistency.
+
+Example usage:
+    python plot_action.py --approx_path bayesian.json --action_path actions.json --output_path plot.pdf
+"""
 from __future__ import annotations
 
 import argparse

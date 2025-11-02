@@ -1,3 +1,12 @@
+"""
+Belief Extractor with LLM Fallback
+
+This script extracts belief values from text, using rule-based parsing first and
+falling back to LLM extraction if needed. Supports batch processing of multiple cases.
+
+Example usage:
+    python extract.py --input-file results.json --output-file beliefs.json
+"""
 import argparse
 import json
 from tqdm import tqdm

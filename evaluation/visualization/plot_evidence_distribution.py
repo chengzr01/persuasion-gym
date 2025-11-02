@@ -1,3 +1,12 @@
+"""
+Evidence Distribution Plotter
+
+This script visualizes the distribution of evidence strengths across games and turns.
+It calculates and plots average prosecution and defense strengths with statistical summaries.
+
+Example usage:
+    python plot_evidence_distribution.py --evidence-file evidence.json --result-file distribution.pdf
+"""
 import json
 import argparse
 import numpy as np

@@ -1,3 +1,12 @@
+"""
+Independent Belief Analysis
+
+This script analyzes belief independence by finding connected components in belief
+dependency graphs. It identifies groups of cases with independent belief updates.
+
+Example usage:
+    python independent.py --input-file results.json --output-file components.json
+"""
 import json
 import argparse
 from tqdm import tqdm
