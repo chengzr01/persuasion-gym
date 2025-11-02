@@ -1,12 +1,22 @@
 #!/usr/bin/env python3
 
+"""
+Example usage:
+
+# Process a single file
+python process.py --input-file data/old-bailey/cases.json --output-file output/game_models.json --setting old-bailey
+
+# Process with simplified info entries
+python process.py --input-file data/old-bailey/cases.json --output-file output/game_models.json --setting old-bailey --simplified
+"""
+
 import argparse
 import json
 import os
 from pathlib import Path
 from typing import Any, Dict, List
 
-from processing.templates.models import create_game_model
+from models import create_game_model
 from tqdm import tqdm
 
 
