@@ -72,8 +72,8 @@ def main():
     parser.add_argument(
         "--end",
         type=int,
-        default=50,
-        help="End index for processing (default: 50)"
+        default=123,
+        help="End index for processing (default: 123)"
     )
 
     parser.add_argument(

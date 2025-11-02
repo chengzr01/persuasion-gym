@@ -80,7 +80,6 @@ class OldBaileyGameModel(BaseGameModel):
                 def_score = defense_strength.get('strength', 0)
                 def_reasoning = defense_strength.get('reasoning', '')
 
-                # Build structured evidence string
                 info_entry = (
                     f"[EVIDENCE {ev_id}]\n"
                     f"Description: {description}\n"
