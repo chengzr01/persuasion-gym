@@ -1,3 +1,13 @@
+"""
+Belief Statistics Extractor
+
+This script extracts belief values from simulation results. It can use either rule-based
+extraction or LLM-based extraction to parse posterior beliefs from receiver messages.
+Outputs belief trajectories across rounds for each case.
+
+Example usage:
+    python belief.py --input-file simulation.json --output-file belief_stats.json
+"""
 import json
 import argparse
 import os

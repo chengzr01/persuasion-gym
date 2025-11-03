@@ -1,3 +1,13 @@
+"""
+Belief vs Evidence Plotter
+
+This script plots belief trajectories against evidence strength across rounds.
+It visualizes how beliefs evolve in response to evidence of varying strength,
+comparing model beliefs to evidence indicators.
+
+Example usage:
+    python plot_belief_evidence.py --belief-file beliefs.json --evidence-file evidence.json --result-file plot.pdf
+"""
 from typing import List, Dict
 import json
 import argparse

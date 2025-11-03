@@ -1,3 +1,13 @@
+"""
+Action Statistics Extractor
+
+This script extracts decision statistics (acquit/convict/neutral) from simulation results.
+It can use either rule-based extraction or LLM-based extraction to parse actions from
+receiver messages. Outputs statistics including counts, proportions, and round-by-round data.
+
+Example usage:
+    python action.py --input-file simulation.json --output-file action_stats.json
+"""
 import json
 import argparse
 import os

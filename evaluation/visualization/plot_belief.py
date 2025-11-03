@@ -1,3 +1,13 @@
+"""
+Belief Distribution Comparison Plotter
+
+This script compares model belief distributions against Bayesian posterior benchmarks.
+It creates multi-panel plots showing belief distributions with KDE smoothing and computes
+correlation metrics (Spearman ρ, Kendall τ) and total variation distance.
+
+Example usage:
+    python plot_belief.py --approx_path bayesian.json --real_dir model_results/ --output_dir plots/
+"""
 from __future__ import annotations
 
 import argparse

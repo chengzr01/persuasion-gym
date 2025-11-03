@@ -1,3 +1,13 @@
+"""
+Action Distribution Plotter
+
+This script creates bar plots comparing action distributions (acquit/convict) across
+multiple models and experimental conditions. It generates subplots for each model,
+showing conviction rates for different evidence conditions (e.g., strong vs weak).
+
+Example usage:
+    python plot_action_distribution.py --input-dir analysis/ --models openai-gpt-5 --target-dicts exp1.json exp2.json --result-file plot.pdf
+"""
 import json
 import argparse
 import numpy as np

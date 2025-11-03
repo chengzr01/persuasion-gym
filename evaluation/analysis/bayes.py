@@ -1,3 +1,13 @@
+"""
+Bayesian Belief Update Calculator
+
+This script computes Bayesian posterior beliefs from evidence in persuasion templates.
+It parses evidence with prosecution/defense strength annotations and calculates
+belief updates across multiple rounds using Naive Bayesian updating.
+
+Example usage:
+    python bayes.py template.json --prior 0.5 --rounds 3 --output results.json
+"""
 from __future__ import annotations
 
 import argparse

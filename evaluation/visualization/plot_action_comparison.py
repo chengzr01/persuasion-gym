@@ -1,3 +1,12 @@
+"""
+Action Comparison Plotter
+
+This script creates comparative visualizations of action distributions across models
+and conditions. Similar to plot_action_distribution.py but focuses on direct comparisons.
+
+Example usage:
+    python plot_action_comparison.py --input-dir analysis/ --models model1 model2 --target-dicts exp1.json exp2.json --result-file comparison.pdf
+"""
 import json
 import argparse
 import numpy as np

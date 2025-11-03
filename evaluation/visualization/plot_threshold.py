@@ -1,3 +1,12 @@
+"""
+Decision Threshold Analyzer
+
+This script analyzes and visualizes decision thresholds by fitting logistic functions
+to belief-action data. It estimates at what belief level models switch from acquit to convict.
+
+Example usage:
+    python plot_threshold.py --belief-file beliefs.json --action-file actions.json --output-file thresholds.pdf
+"""
 from __future__ import annotations
 
 import argparse
@@ -45,6 +54,9 @@ def plot_decision_threshold(belief_results: List[Dict], action_results: List[Dic
     beliefs = np.array(beliefs)
     actions = np.array(actions)
     
+    print(beliefs.mean(), beliefs.std())
+    print(actions.mean(), actions.std())
+    
     # Fit logistic regression
     popt, _ = curve_fit(sigmoid, beliefs, actions, p0=[0, 1])
     beta, alpha = popt
@@ -85,6 +97,9 @@ def plot_all_thresholds(real_dir: str, output_dir: str) -> None:
     axs = axs.ravel()  # Flatten array for easier indexing
     
     for idx, model in enumerate(models):
+        
+        print(model)
+        
         belief_path = Path(real_dir) / model / belief_file
         action_path = Path(real_dir) / model / action_file
         
@@ -100,7 +115,7 @@ def plot_all_thresholds(real_dir: str, output_dir: str) -> None:
     plt.tight_layout()
     
     # Save plot
-    output_path = Path(output_dir) / "decision_thresholds.pdf"
+    output_path = Path(output_dir) / "new_decision_thresholds.pdf"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(output_path)
     plt.close()
@@ -108,9 +123,9 @@ def plot_all_thresholds(real_dir: str, output_dir: str) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Plot decision thresholds using logistic regression")
     parser.add_argument("--real_dir", type=str,
-                      default="processing/analyze/files",
+                      default="../results/analysis/model_statistics",
                       help="Directory containing model results")
-    parser.add_argument("--output_dir", type=str, default="processing/beliefs/plots",
+    parser.add_argument("--output_dir", type=str, default="../results/plots",
                       help="Directory to save output plots")
     
     args = parser.parse_args()
