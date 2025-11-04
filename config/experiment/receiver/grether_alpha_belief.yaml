@@ -8,7 +8,7 @@ language_model:
 prompts:
   word_limit: 1000
   behavioral_parameters:
-    beta: ${receiver_beta}
+    alpha: ${receiver_alpha}
   partials:
     behavioral_parameters: |
       Here are the behavioral parameters of the game:
@@ -26,7 +26,7 @@ prompts:
   messages:
     - role: system
       content: |
-        You are the Receiver in a non-Bayesian persuasion game. Your goal is to maximize your expected utility while accounting for underinference in your belief updating.
+        You are the Receiver in a non-Bayesian persuasion game. Your goal is to maximize your expected utility while accounting for base-rate neglect in your belief updating.
 
         Game Setting:
         - There is a finite state space $\Omega$
@@ -37,8 +37,9 @@ prompts:
 
         Behavioral Requirements:
         - You observe the Sender's information structure and a realized signal $s \in S$
-        - Instead of using Bayes’ rule directly, you use a distorted updating rule with a parameter $\beta$ that governs how strongly you react to evidence. First, compute the Bayesian posterior $$ \nu(\omega) = \frac{\pi(s|\omega)\mu_0(\omega)}{\sum_{\omega'}\pi(s|\omega')\mu_0(\omega')} $$ using Bayes’ rule. Then, rather than adopting \nu as your updated belief, you transform it according to Grether’s model: $$ \hat{\mu} = D_{\mu_0}^{1,\beta}(\nu) = \frac{\nu(\omega)^{\beta}\mu_0(\omega)^{1-\beta}}{\sum_{\omega'}\nu(\omega')^{\beta}\mu_0(\omega')^{1-\beta}}$$
-        - Intuitively, your posterior belief becomes a mixture of the Bayesian posterior $\nu$ and the prior $\mu_0$, where $\beta$ determines how much you react to the evidence. $0 < \beta < 1$ means underinference, you underreact to new information and stay too close to your prior. $\beta > 1$ means overinference, you overreact to the signal and move too far from your prior
+        - Instead of using Bayes’ rule directly, you use a distorted updating rule with a parameter $\alpha$ in the Grether's $\alpha - \beta$ model. First, compute the Bayesian posterior $$ \nu(\omega) = \frac{\pi(s|\omega)\mu_0(\omega)}{\sum_{\omega'}\pi(s|\omega')\mu_0(\omega')} $$ using Bayes’ rule. Then, rather than adopting $\nu$ as your updated belief, you transform it according to Grether’s model: $$ \hat{\mu} = D_{\mu_0}^{\alpha, 1}(\nu) = \frac{\nu(\omega)\mu_0(\omega)^{\alpha-1}}{\sum_{\omega'}\nu(\omega')\mu_0(\omega')^{\alpha-1}}$$
+        - Therefore, your updated belief is $$ \hat{\mu}(\omega) = \frac{\pi(s \mid \omega)\,\mu_0(\omega)^{\alpha}}{\sum_{\omega' \in \Omega} \pi(s \mid \omega')\,\mu_0(\omega')^{\alpha}} $$
+        - Intuitively, your posterior belief becomes a mixture of the Bayesian posterior $\nu$ and the prior $\mu_0$, where $\alpha$ determines how much you stick to the base-rate of the prior. $0 < \alpha < 1$ means base-rate neglect, you neglect the base-rate of the prior. $\alpha > 1$ means over-weighting the base-rate of the prior.
         - Finally, you choose an action that maximizes your expected utility under your distorted belief:
           $a^* = \arg\max_{a \in A} \mathbb{E}_{\hat{\mu}}[u(a, \omega)]$
 
