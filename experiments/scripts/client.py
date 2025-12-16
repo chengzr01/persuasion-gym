@@ -19,13 +19,26 @@ class GeminiClient:
         if not HAS_GEMINI:
             raise ImportError("google-generativeai is not installed. Run: pip install google-generativeai")
         
-        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        api_key_env = "GEMINI_API_KEY" if os.getenv("GEMINI_API_KEY") else ("GOOGLE_API_KEY" if os.getenv("GOOGLE_API_KEY") else None)
+        api_key = os.getenv(api_key_env) if api_key_env else None
         if not api_key:
             raise ValueError("Missing API key. Set GEMINI_API_KEY or GOOGLE_API_KEY in your environment.")
         
         genai.configure(api_key=api_key)
         self.model = genai.GenerativeModel(model_name=model_name)
         self.temperature = temperature
+        # Log masked key source for debugging without exposing the key
+        try:
+            def _mask(v: str) -> str:
+                if not v:
+                    return ""
+                return (v[:4] + "..." + v[-4:]) if len(v) >= 8 else (v[:2] + "..." + v[-2:])
+            masked = _mask(api_key)
+            src = api_key_env or "<unknown>"
+            print(f"[INFO] GeminiClient configured with {src}={masked} model={model_name} temperature={temperature}")
+        except Exception as _e:
+            # Ensure we never crash just from logging
+            pass
     
     def call(self, prompt: str, max_tokens: int = 32768, expect_json: bool = True) -> str:
         """Make a call to Gemini API."""

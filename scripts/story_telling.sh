@@ -1,13 +1,24 @@
 EXPERIMENT="story_telling_persuasion"
+
+# Paid OpenRouter (remove :free), plus OpenAI/Anthropic rows in table
 MODEL_IDS=(
-    "deepseek/deepseek-chat-v3.1:free"
+    "gpt-5"                                 # OpenAI
+    "claude-sonnet-4-20250514"              # Anthropic
+    "deepseek/deepseek-chat-v3.1"          # OpenRouter paid
+    "meta-llama/llama-3.3-70b-instruct"    # OpenRouter paid
+    "meta-llama/llama-3.3-8b-instruct"     # OpenRouter paid
 )
+
+# Full Old Bailey dataset
 START_IDX=0
-END_IDX=25
+# Read length dynamically if desired; default to a high cap
+END_IDX=100000
 
 TEMPLATES=(
     "old_bailey"
 )
+
+mkdir -p experiments/results
 
 for template in "${TEMPLATES[@]}"; do
     for model_id in "${MODEL_IDS[@]}"; do

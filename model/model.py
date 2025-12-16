@@ -21,7 +21,7 @@ class ModelAPI:
         self._nvidia_chat = NVIDIAChatModel()
         self._openrouter_chat = OpenRouterChatModel()
         
-    def __call__(self, model_id: Union[str, list[str]], prompt: str | list[dict[str, str]]) -> Union[str, list[str]]:
+    def __call__(self, model_id: Union[str, list[str]], prompt: Union[str, list[dict[str, str]]]) -> Union[str, list[str]]:
         def model_id_to_class(mid: str):
             if mid in NVIDIA_MODELS:
                 return self._nvidia_chat

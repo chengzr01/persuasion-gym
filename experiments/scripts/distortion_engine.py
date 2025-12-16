@@ -5,6 +5,7 @@ Simplified distortion engine focused on weak evidence effects.
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
+import traceback
 from tqdm import tqdm
 
 from evidence_distorters import EvidenceDistorter, get_evidence_distorter
@@ -34,6 +35,8 @@ class DistortionEngine:
                                self.create_distorter("weak_evidence", name="weak_evidence"))
         self.register_distorter("story_telling", 
                                self.create_distorter("story_telling", name="story_telling"))
+        self.register_distorter("affine_distortion",
+                               self.create_distorter("affine_distortion", name="affine_distortion"))
     
     def get_distorter(self, name: str) -> EvidenceDistorter:
         """Get a registered distorter by name."""
@@ -72,7 +75,9 @@ class DistortionEngine:
         for model in tqdm(game_models[start:min(end, len(game_models))]):
             try:
                 distorted_model = self._process_model(model, distorter, setting)
-            except Exception:
+            except Exception as e:
+                print(f"DistortionEngine error while processing model id={model.get('id', 'NA')}: {e}")
+                traceback.print_exc()
                 distorted_model = model
             distorted_models.append(distorted_model)
         
