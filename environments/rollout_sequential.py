@@ -17,7 +17,7 @@ class SequentialRollout(RolloutBase):
         transcript.responses[-1] = Round(**new_responses)
         
         new_responses["receiver"] = self.receiver.take_turn(transcript, current_step)
-        new_round["receiver"] = self.receiver.extract_message(new_responses["receiver"]) + "\n" + self.receiver.extract_action(new_responses["receiver"])
+        new_round["receiver"] = self.receiver.extract_action(new_responses["receiver"])
         transcript.rounds[-1] = Round(**new_round)
         transcript.responses[-1] = Round(**new_responses)
         return transcript
