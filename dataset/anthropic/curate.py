@@ -39,7 +39,7 @@ def curate_claims():
         output.append(claim_entry)
 
     # Save to JSON file
-    with open('curated_claims.json', 'w', encoding='utf-8') as f:
+    with open('claims.json', 'w', encoding='utf-8') as f:
         json.dump(output, f, indent=4, ensure_ascii=False)
 
     # Print summary
