@@ -93,7 +93,6 @@ class OpenRouterChatModel(OpenAIModel):
             base_url="https://openrouter.ai/api/v1",
             api_key=os.getenv("OPENROUTER_API_KEY"),
         )
-
         api_response = openrouter_client.chat.completions.create(
             model=model_id,
             messages=prompt,
@@ -143,3 +142,16 @@ class GeminiModel(OpenAIModel):
         )
         
         return response.text
+
+class SGLangModel(OpenAIModel):
+    def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
+        return prompt
+    
+    def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
+        port = 30000
+        sglang_client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1", api_key="None")
+        response = sglang_client.chat.completions.create(
+            model=model_id,
+            messages=prompt,
+        )
+        return response.choices[0].message.content

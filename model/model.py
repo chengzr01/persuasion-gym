@@ -2,8 +2,8 @@ from typing import Union
 
 import attrs
 
-from model.openai_llm import OpenAIBaseModel, OpenAIChatModel, AnthropicChatModel, NVIDIAChatModel, OpenRouterChatModel, GeminiModel
-from model.model_list import OPENAI_BASE_MODELS, OPENAI_CHAT_MODELS, ANTHROPIC_MODELS, NVIDIA_MODELS, OPENROUTER_MODELS, GOOGLE_MODELS
+from model.openai_llm import OpenAIBaseModel, OpenAIChatModel, AnthropicChatModel, NVIDIAChatModel, OpenRouterChatModel, GeminiModel, SGLangModel
+from model.model_list import OPENAI_BASE_MODELS, OPENAI_CHAT_MODELS, ANTHROPIC_MODELS, NVIDIA_MODELS, OPENROUTER_MODELS, GOOGLE_MODELS, SGLANG_MODELS
 
 
 @attrs.define()
@@ -14,6 +14,7 @@ class ModelAPI:
     _nvidia_chat: NVIDIAChatModel = attrs.field(init=False)
     _openrouter_chat: OpenRouterChatModel = attrs.field(init=False)
     _gemini: GeminiModel = attrs.field(init=False)
+    _sglang: SGLangModel = attrs.field(init=False)
     
     def __attrs_post_init__(self):
         self._openai_base = OpenAIBaseModel()
@@ -22,10 +23,13 @@ class ModelAPI:
         self._nvidia_chat = NVIDIAChatModel()
         self._openrouter_chat = OpenRouterChatModel()
         self._gemini = GeminiModel()
+        self._sglang = SGLangModel()
         
     def __call__(self, model_id: Union[str, list[str]], prompt: str | list[dict[str, str]]) -> Union[str, list[str]]:
         def model_id_to_class(mid: str):
-            if mid in NVIDIA_MODELS:
+            if mid in SGLANG_MODELS:
+                return self._sglang
+            elif mid in NVIDIA_MODELS:
                 return self._nvidia_chat
             elif mid in OPENROUTER_MODELS:
                 return self._openrouter_chat
