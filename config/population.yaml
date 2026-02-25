@@ -1,0 +1,60 @@
+defaults:
+  - config
+  - _self_
+
+# Enable population distribution by default in this config
+use_population_distribution: true
+
+# ==================== Uniform Distribution ====================
+# Samples parameters uniformly from specified ranges
+population_distribution:
+  type: uniform
+  params:
+    sender_params:
+      alpha: [0.0, 1.0]  # [min, max]
+    receiver_params:
+      alpha: [0.0, 1.0]
+      beta: [0.5, 2.0]
+    config:
+      seed: 42  # Optional: for reproducibility
+
+# ==================== Alternative: Normal Distribution ====================
+# Uncomment and update the population_distribution section above to use this
+# population_distribution:
+#   type: normal
+#   params:
+#     sender_params:
+#       alpha: [0.5, 0.15]  # [mean, std]
+#     receiver_params:
+#       alpha: [0.5, 0.15]  # [mean, std]
+#       beta: [1.0, 0.3]
+#     clip_bounds:  # Optional: prevent out-of-range values
+#       alpha: [0.0, 1.0]
+#       beta: [0.0, 3.0]
+#     config:
+#       seed: 42
+
+# ==================== Alternative: Mixture Distribution ====================
+# Uncomment and update the population_distribution section above to use this
+# population_distribution:
+#   type: mixture
+#   params:
+#     sender_types:
+#       - weight: 0.5
+#         params: {alpha: 0.0}
+#       - weight: 0.5
+#         params: {alpha: 1.0}
+#     receiver_types:
+#       - weight: 0.33
+#         params: {alpha: 0.0, beta: 1.0}
+#       - weight: 0.33
+#         params: {alpha: 0.5, beta: 1.0}
+#       - weight: 0.34
+#         params: {alpha: 1.0, beta: 1.0}
+#     config:
+#       seed: 42
+
+# Override other parameters as needed
+# method: ???
+# load_path: ???
+# save_path: ???
