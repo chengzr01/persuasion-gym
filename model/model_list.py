@@ -33,5 +33,7 @@ OPENROUTER_MODELS = {
     "qwen/qwen3-8b:free", 
     "qwen/qwen3-8b",
     "qwen/qwen3-14b:free", 
-    "qwen/qwen3-32b"
+    "qwen/qwen3-32b",
+    "qwen/qwen-2.5-7b-instruct",
+    "mistralai/mistral-7b-instruct"
 }

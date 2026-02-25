@@ -1,3 +1,4 @@
+from ctypes import POINTER
 import os
 import time
 from typing import Union
@@ -13,6 +14,15 @@ from model.config import ModelAPIProtocol
 
 OpenAIChatPrompt = list[dict[str, str]]
 OpenAIBasePrompt = Union[str, list[str]]
+
+PORT_MAP = {
+    "Llama3.1-8b-mixed": 30000,
+    "Llama3.1-8b-baseline": 29999,
+    "Mistral-7b-mixed": 30002,
+    "Mistral-7b-baseline": 29998,
+    "Qwen2.5-7b-mixed": 30003,
+    "Qwen2.5-7b-baseline": 29997,
+}
 
 @attrs.define
 class OpenAIModel(ModelAPIProtocol):
@@ -148,7 +158,7 @@ class SGLangModel(OpenAIModel):
         return prompt
     
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
-        port = 30000
+        port = 30001
         sglang_client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1", api_key="None")
         response = sglang_client.chat.completions.create(
             model=model_id,
