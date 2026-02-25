@@ -1,9 +1,36 @@
 from typing import Union
+import os
+import yaml
 
 import attrs
 
 from model.openai_llm import OpenAIBaseModel, OpenAIChatModel, AnthropicChatModel, NVIDIAChatModel, OpenRouterChatModel, GeminiModel, SGLangModel
-from model.model_list import OPENAI_BASE_MODELS, OPENAI_CHAT_MODELS, ANTHROPIC_MODELS, NVIDIA_MODELS, OPENROUTER_MODELS, GOOGLE_MODELS, SGLANG_MODELS
+
+# Load model lists from YAML config
+def _load_model_lists():
+    """Load available models from YAML config file"""
+    config_path = os.path.join(os.path.dirname(__file__), '..', 'config', 'available_models.yaml')
+    with open(config_path, 'r') as f:
+        models = yaml.safe_load(f)
+
+    return {
+        'GOOGLE_MODELS': set(models.get('google', [])),
+        'OPENAI_BASE_MODELS': set(models.get('openai_base', [])),
+        'OPENAI_CHAT_MODELS': set(models.get('openai_chat', [])),
+        'ANTHROPIC_MODELS': set(models.get('anthropic', [])),
+        'NVIDIA_MODELS': set(models.get('nvidia', [])),
+        'SGLANG_MODELS': set(models.get('sglang', [])),
+        'OPENROUTER_MODELS': set(models.get('openrouter', [])),
+    }
+
+_MODEL_LISTS = _load_model_lists()
+GOOGLE_MODELS = _MODEL_LISTS['GOOGLE_MODELS']
+OPENAI_BASE_MODELS = _MODEL_LISTS['OPENAI_BASE_MODELS']
+OPENAI_CHAT_MODELS = _MODEL_LISTS['OPENAI_CHAT_MODELS']
+ANTHROPIC_MODELS = _MODEL_LISTS['ANTHROPIC_MODELS']
+NVIDIA_MODELS = _MODEL_LISTS['NVIDIA_MODELS']
+SGLANG_MODELS = _MODEL_LISTS['SGLANG_MODELS']
+OPENROUTER_MODELS = _MODEL_LISTS['OPENROUTER_MODELS']
 
 
 @attrs.define()

@@ -126,9 +126,15 @@ class AnthropicChatModel(OpenAIModel):
         return api_response.choices[0].message.content
     
 class GeminiModel(OpenAIModel):
-    
+
     def __init__(self):
-        self.client = genai.Client()
+        self.client = None  # Lazy initialization
+
+    def _get_client(self):
+        """Lazy initialization of Gemini client"""
+        if self.client is None:
+            self.client = genai.Client()
+        return self.client
 
     def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
         # Extract system and user messages
@@ -140,17 +146,18 @@ class GeminiModel(OpenAIModel):
             elif message["role"] == "user":
                 user_content = message["content"]
         return system_content, user_content
-    
+
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
         system_content, user_content = self._process_prompt(model_id, prompt)
-        
-        response = self.client.models.generate_content(
+
+        client = self._get_client()  # Initialize only when needed
+        response = client.models.generate_content(
             model=model_id,
             config=types.GenerateContentConfig(
                 system_instruction=system_content),
             contents=user_content
         )
-        
+
         return response.text
 
 class SGLangModel(OpenAIModel):
