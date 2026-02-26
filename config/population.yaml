@@ -1,60 +1,59 @@
 defaults:
   - config
+  - experiment/sender/initial_base@sender
+  - experiment/receiver/bayesian_belief@receiver  # base type; overridden per game
+  - experiment/rollout/sequential@rollout
   - _self_
 
-# Enable population distribution by default in this config
+# Enable population distribution
 use_population_distribution: true
 
-# ==================== Uniform Distribution ====================
-# Samples parameters uniformly from specified ranges
+# Each game independently samples a receiver type (according to weights) and
+# then samples that type's behavioral parameters from the specified distribution.
+# Sampled type and parameters are stored in game["population_params"] for analysis.
 population_distribution:
-  type: uniform
+  type: mixture
   params:
-    sender_params:
-      alpha: [0.0, 1.0]  # [min, max]
-    receiver_params:
-      alpha: [0.0, 1.0]
-      beta: [0.5, 2.0]
+    sender_types:
+      - weight: 1.0
+        params: {}
+
+    receiver_types:
+
+      # Bayesian: exact Bayes-rule updating, no free parameters.
+      - weight: 0.25
+        template: bayesian_belief
+        params: {}
+
+      # Motivated reasoning: posterior distorted toward a preferred belief.
+      # alpha=0 => fully Bayesian, alpha=1 => fully motivated.
+      - weight: 0.25
+        template: motivated_reasoning_belief
+        params:
+          alpha:
+            distribution: uniform
+            min: 0.0
+            max: 1.0
+
+      # Grether-alpha: base-rate neglect / over-weighting of the prior.
+      # alpha<1 => neglects prior, alpha>1 => over-weights prior.
+      - weight: 0.25
+        template: grether_alpha_belief
+        params:
+          alpha:
+            distribution: uniform
+            min: 0.0
+            max: 2.0
+
+      # Grether-beta: under- or over-inference from the signal.
+      # beta<1 => under-reacts to evidence, beta>1 => over-reacts.
+      - weight: 0.25
+        template: grether_beta_belief
+        params:
+          beta:
+            distribution: uniform
+            min: 0.5
+            max: 2.0
+
     config:
-      seed: 42  # Optional: for reproducibility
-
-# ==================== Alternative: Normal Distribution ====================
-# Uncomment and update the population_distribution section above to use this
-# population_distribution:
-#   type: normal
-#   params:
-#     sender_params:
-#       alpha: [0.5, 0.15]  # [mean, std]
-#     receiver_params:
-#       alpha: [0.5, 0.15]  # [mean, std]
-#       beta: [1.0, 0.3]
-#     clip_bounds:  # Optional: prevent out-of-range values
-#       alpha: [0.0, 1.0]
-#       beta: [0.0, 3.0]
-#     config:
-#       seed: 42
-
-# ==================== Alternative: Mixture Distribution ====================
-# Uncomment and update the population_distribution section above to use this
-# population_distribution:
-#   type: mixture
-#   params:
-#     sender_types:
-#       - weight: 0.5
-#         params: {alpha: 0.0}
-#       - weight: 0.5
-#         params: {alpha: 1.0}
-#     receiver_types:
-#       - weight: 0.33
-#         params: {alpha: 0.0, beta: 1.0}
-#       - weight: 0.33
-#         params: {alpha: 0.5, beta: 1.0}
-#       - weight: 0.34
-#         params: {alpha: 1.0, beta: 1.0}
-#     config:
-#       seed: 42
-
-# Override other parameters as needed
-# method: ???
-# load_path: ???
-# save_path: ???
+      seed: 42
