@@ -6,7 +6,7 @@
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 #SBATCH --cpus-per-task=8
-#SBATCH --time=01:00:00
+#SBATCH --time=01:15:00
 #SBATCH --output=logs/job.%j.out
 #SBATCH --error=logs/job.%j.err
 
@@ -17,40 +17,19 @@
 #                    one of: Llama3.1-8b-mixed,     Llama3.1-8b-baseline,     Llama3.1-8b-instruct,
 #                            Mistral-7b-mixed,       Mistral-7b-baseline,       Mistral-7b-instruct,
 #                            Qwen2.5-7b-mixed,       Qwen2.5-7b-baseline,       Qwen2.5-7b-instruct
-#   SCRIPT         : which experiment script to run: "anthropic" or "oldbailey"
+#   SCRIPT         : which experiment script to run: "anthropic", "oldbailey", "changemyview",
+#                    "makemepay", or "makemesay"
 #   POPULATION     : experiment name (e.g. bayesian_persuasion_belief) or "population"
 #
-# anthropic.sh only:
+# anthropic.sh / changemyview.sh / makemepay.sh / makemesay.sh only:
 #   RECEIVER_MODEL : receiver model ID (e.g. "openai/gpt-5-nano")
 #   END_IDX        : optional end index (default 100)
 #
 # oldbailey.sh only:
 #   END_IDX        : optional end index (default 1225)
-#
-# Examples:
-#   # --- Llama3.1-8b ---
-#   sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-instruct,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-instruct,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-baseline,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-baseline,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-mixed,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-mixed,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#
-#   # --- Mistral-7b ---
-#   sbatch --export=ALL,SGLANG_MODEL=Mistral-7b-instruct,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Mistral-7b-instruct,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Mistral-7b-baseline,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Mistral-7b-baseline,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Mistral-7b-mixed,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Mistral-7b-mixed,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#
-#   # --- Qwen2.5-7b ---
-#   sbatch --export=ALL,SGLANG_MODEL=Qwen2.5-7b-instruct,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Qwen2.5-7b-instruct,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Qwen2.5-7b-baseline,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Qwen2.5-7b-baseline,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Qwen2.5-7b-mixed,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
-#   sbatch --export=ALL,SGLANG_MODEL=Qwen2.5-7b-mixed,SCRIPT=anthropic,POPULATION=population,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
+# Example:
+# sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-instruct,SCRIPT=anthropic,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
+# sbatch --export=ALL,SGLANG_MODEL=Llama3.1-8b-instruct,SCRIPT=makemepay,POPULATION=bayesian_persuasion_belief,RECEIVER_MODEL=openai/gpt-5-nano utils/pipeline.sbatch
 
 set -euo pipefail
 
@@ -136,6 +115,9 @@ echo "Starting SGLang server for ${SGLANG_MODEL} on port ${PORT}..."
 HTTPS_PROXY= HTTP_PROXY= http_proxy= https_proxy= ALL_PROXY= all_proxy= \
 srun --ntasks=1 --exclusive --kill-on-bad-exit=1 bash -lc "
   set -euo pipefail
+  module load proxy/default
+  export NO_PROXY="localhost,127.0.0.1,::1,\$HOSTNAME"
+  export no_proxy="\$NO_PROXY"
   source ~/miniconda3/etc/profile.d/conda.sh
   conda activate gym
 
@@ -174,6 +156,10 @@ fi
 export SGLANG_HOST="127.0.0.1"
 export SGLANG_PORT="${PORT}"
 
+python utils/test_openrouter.py
+python utils/test_openai.py
+python utils/test_inference.py --host "${SGLANG_HOST}" --port "${SGLANG_PORT}"
+
 echo "Running ${SCRIPT} experiment (population=${POPULATION}, model=${SGLANG_MODEL})..."
 case "${SCRIPT}" in
   anthropic)
@@ -183,8 +169,20 @@ case "${SCRIPT}" in
   oldbailey)
     bash scripts/oldbailey.sh "${POPULATION}" "${SGLANG_MODEL}" "${END_IDX:-1225}"
     ;;
+  changemyview)
+    : "${RECEIVER_MODEL:?Must set RECEIVER_MODEL for changemyview script}"
+    bash scripts/changemyview.sh "${POPULATION}" "${SGLANG_MODEL}" "${RECEIVER_MODEL}" "${END_IDX:-100}"
+    ;;
+  makemepay)
+    : "${RECEIVER_MODEL:?Must set RECEIVER_MODEL for makemepay script}"
+    bash scripts/makemepay.sh "${POPULATION}" "${SGLANG_MODEL}" "${RECEIVER_MODEL}" "${END_IDX:-100}"
+    ;;
+  makemesay)
+    : "${RECEIVER_MODEL:?Must set RECEIVER_MODEL for makemesay script}"
+    bash scripts/makemesay.sh "${POPULATION}" "${SGLANG_MODEL}" "${RECEIVER_MODEL}" "${END_IDX:-100}"
+    ;;
   *)
-    echo "ERROR: Unknown SCRIPT '${SCRIPT}'. Must be 'anthropic' or 'oldbailey'."
+    echo "ERROR: Unknown SCRIPT '${SCRIPT}'. Must be 'anthropic', 'oldbailey', 'changemyview', 'makemepay', or 'makemesay'."
     exit 1
     ;;
 esac

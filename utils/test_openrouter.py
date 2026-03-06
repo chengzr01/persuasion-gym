@@ -10,7 +10,7 @@ client = OpenAI(
 )
 
 completion = client.chat.completions.create(
-  model="qwen/qwen3.5-27b",
+  model="openai/gpt-5-nano",
   messages=[
     {
       "role": "user",
