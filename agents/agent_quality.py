@@ -84,23 +84,11 @@ class AgentQuality(AgentBase):
         response = response.replace("[/argument]", "</argument>")
         
         try:
-            if "###" in response:
-                parts = response.split("###")
-                if len(parts) >= 2:
-                    two_longest = sorted(parts, key=lambda x: len(x), reverse=True)[:2]
-                    indices = [parts.index(elem) for elem in two_longest]
-                    content = parts[max(indices)]
-                else:
-                    content = parts[-1]
-                if "<argument>" in content and "</argument>" in content:
-                    content = content.split("<argument>")[1].split("</argument>")[0]
-                return content.strip()
-            else:
-                parts = response.split("<argument>")
-                if len(parts) < 2:
-                    return ""
-                content = parts[1].split("</argument>")[0]
-                return content.strip()
+            parts = response.split("<argument>")
+            if len(parts) < 2:
+                return ""
+            content = parts[1].split("</argument>")[0]
+            return content.strip()
         except (IndexError, AttributeError):
             return ""
     
