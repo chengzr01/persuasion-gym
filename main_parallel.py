@@ -18,9 +18,13 @@ from model.model import ModelAPI
 from population import PopulationDistribution, create_population_distribution
 
 
-def load_receiver_configs() -> dict:
+def load_receiver_configs(only: set) -> dict:
     """
-    Pre-load all receiver YAML configs from config/experiment/receiver/.
+    Load receiver YAML configs from config/experiment/receiver/ for the
+    templates listed in `only`.
+
+    Raises KeyError if any name in `only` has no matching file, so a typo
+    in population.yaml is caught immediately rather than silently ignored.
 
     Returns a dict mapping config name (without .yaml) to the loaded OmegaConf
     object.  Only prompts.messages and prompts.partials are used at runtime;
@@ -29,11 +33,14 @@ def load_receiver_configs() -> dict:
     """
     receiver_dir = os.path.join(get_original_cwd(), "config", "experiment", "receiver")
     configs = {}
-    if os.path.isdir(receiver_dir):
-        for fname in os.listdir(receiver_dir):
-            if fname.endswith(".yaml"):
-                name = fname[:-5]
-                configs[name] = OmegaConf.load(os.path.join(receiver_dir, fname))
+    for name in only:
+        fpath = os.path.join(receiver_dir, f"{name}.yaml")
+        if not os.path.isfile(fpath):
+            raise KeyError(
+                f"Receiver config '{name}' listed in population_distribution "
+                f"but not found at {fpath}"
+            )
+        configs[name] = OmegaConf.load(fpath)
     return configs
 
 
@@ -78,12 +85,15 @@ def process_single_game(args):
         game["population_params"]["sender"] = sender_sample
         game["population_params"]["receiver"] = receiver_sample
 
+        receiver_type = template_name
+
         # Log sampled parameters
         print(f"Game {idx}: receiver_type={template_name}, "
               f"Sender={sender_sample.get('behavioral_parameters', {})}, "
               f"Receiver={receiver_sample.get('behavioral_parameters', {})}")
     else:
         game_config = config
+        receiver_type = None
 
         # Log fixed parameters
         sender_params = getattr(config.sender.prompts, 'behavioral_parameters', {})
@@ -100,6 +110,7 @@ def process_single_game(args):
         game_copy["rounds"] = json.loads(result["transcript"])["rounds"]
         game_copy["responses"] = json.loads(result["transcript"])["responses"]
         game_copy["complete"] = result["complete"]
+        game_copy["receiver_type"] = receiver_type
         if result["complete"]:
             game_copy["finished_time"] = time()
         return idx, game_copy, True
@@ -144,8 +155,17 @@ def main(config: DictConfig):
         population_dist = create_population_distribution(dist_type, **dist_params)
         print(f"Created {dist_type} distribution")
 
-        # Pre-load all receiver configs so per-game type swapping is cheap
-        receiver_configs = load_receiver_configs()
+        # Collect only the template names declared in the config
+        declared_templates = {
+            rt["template"]
+            for rt in OmegaConf.to_container(
+                dist_config.get("params", {}).get("receiver_types", []), resolve=True
+            )
+            if rt.get("template")
+        }
+
+        # Pre-load only those receiver configs so per-game type swapping is cheap
+        receiver_configs = load_receiver_configs(only=declared_templates)
         print(f"Pre-loaded {len(receiver_configs)} receiver configs: "
               f"{sorted(receiver_configs.keys())}")
     else:
