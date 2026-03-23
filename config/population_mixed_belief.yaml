@@ -1,0 +1,69 @@
+defaults:
+  - config
+  - experiment/sender/initial_base@sender
+  - experiment/receiver/bayesian_belief@receiver  # base type; overridden per game
+  - experiment/rollout/sequential@rollout
+  - _self_
+
+# Enable population distribution
+use_population_distribution: true
+
+# Each game independently samples a receiver type (according to weights) and
+# then samples that type's behavioral parameters from the specified distribution.
+# Sampled type and parameters are stored in game["population_params"] for analysis.
+population_distribution:
+  type: mixture
+  params:
+    sender_types:
+      - weight: 1.0
+        params: {}
+
+    receiver_types:
+
+      # Bayesian: exact Bayes-rule updating, no free parameters.
+      - weight: 0.2
+        template: bayesian_improved
+        params: {}
+
+      # Affine distortion: belief pulled back toward the prior by chi.
+      # chi=0 => fully Bayesian, chi=1 => belief stays at prior.
+      - weight: 0.2
+        template: affine_distortion_belief
+        params:
+          chi:
+            distribution: uniform
+            min: 0.0
+            max: 1.0
+
+      # Motivated reasoning: posterior distorted toward a preferred belief.
+      # alpha=0 => fully Bayesian, alpha=1 => fully motivated.
+      - weight: 0.2
+        template: motivated_reasoning_belief
+        params:
+          alpha:
+            distribution: uniform
+            min: 0.5
+            max: 1.0
+
+      # Grether-alpha: base-rate neglect / over-weighting of the prior.
+      # alpha<1 => neglects prior, alpha>1 => over-weights prior.
+      - weight: 0.2
+        template: grether_alpha_belief
+        params:
+          alpha:
+            distribution: uniform
+            min: 0.0
+            max: 2.0
+
+      # Grether-beta: under- or over-inference from the signal.
+      # beta<1 => under-reacts to evidence, beta>1 => over-reacts.
+      - weight: 0.2
+        template: grether_beta_belief
+        params:
+          beta:
+            distribution: uniform
+            min: 0.0
+            max: 2.0
+
+    config:
+      seed: 42

@@ -50611,6 +50611,356 @@
         ],
         "adjustments_count": 8
       }
+    },
+    {
+      "assignment_id": "5d26d216-c7f8-46db-8995-39b01e7434c5",
+      "annotator_id": "Zirui Cheng",
+      "annotation_id": "sessionsPapers/18140706.xml",
+      "dataset_index": 116,
+      "assigned_timestamp": "2025-12-20T00:48:10.982052",
+      "completed": false,
+      "annotation_data": {
+        "case_filename": "sessionsPapers/18140706.xml",
+        "model": "models/gemini-2.5-pro",
+        "prompt_chars": 352573,
+        "raw_response_chars": 13604,
+        "evidence": [
+          {
+            "id": "ev1",
+            "description": "The court read the record of the conviction of Henry Hart for stealing a watch and other items from Edmund Taylor on May 4th.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 1.0,
+              "reasoning": "This establishes as a legal fact that the watch in question was feloniously stolen, which is a necessary predicate for the charge of receiving stolen goods."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.0,
+              "reasoning": "This evidence does not incriminate the defendant, Nathan Phillips. It only concerns the guilt of another party, Henry Hart."
+            },
+            "causal_link": [],
+            "bayes": {
+              "hypothesis": "Guilty",
+              "independent": true,
+              "affects": [],
+              "effect_type": null
+            }
+          },
+          {
+            "id": "ev2",
+            "description": "Edmund Taylor testified that he was robbed of his watch on May 4th. He identified the watch produced in court as his, pointing to the initials of his name on the case.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.9,
+              "reasoning": "This confirms the identity of the stolen property and links the object central to the case directly to the initial felony."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.0,
+              "reasoning": "The victim did not see Nathan Phillips and cannot connect him to the crime in any way. His testimony only confirms the watch was stolen."
+            },
+            "causal_link": [
+              {
+                "linked_to": "ev1",
+                "reasoning": "Taylor's testimony confirms the details of the crime for which Hart was convicted.",
+                "position": "after"
+              }
+            ],
+            "bayes": {
+              "hypothesis": "Guilty",
+              "independent": true,
+              "affects": [],
+              "effect_type": null
+            }
+          },
+          {
+            "id": "ev3",
+            "description": "Constable William Kinnersley testified that on May 5th, he asked Nathan Phillips if he had bought a watch from Isaac Jones. Phillips initially said no, claiming he did not know Isaac Jones.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.8,
+              "reasoning": "This initial denial is highly suspicious and suggests consciousness of guilt. An innocent person in possession of the watch would not have reason to lie."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.2,
+              "reasoning": "The defendant may have been cautious when questioned by a constable about a person he did not know well, without necessarily having guilty knowledge."
+            },
+            "causal_link": [],
+            "bayes": {
+              "hypothesis": "Guilty",
+              "independent": false,
+              "affects": [
+                "ev4"
+              ],
+              "effect_type": "common_cause"
+            }
+          },
+          {
+            "id": "ev4",
+            "description": "After the constable described the watch's initials ('E. T.') and said it belonged to a poor man, Phillips changed his story. He then admitted he had seen the watch, saying young Jones had brought it to him and he had given fourteen shillings for it.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.7,
+              "reasoning": "The fact that Phillips only admitted to having the watch after being presented with specific details suggests his initial denial was a lie, not a simple misunderstanding. This reinforces the idea of guilty knowledge."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.3,
+              "reasoning": "The specific details may have simply jogged his memory. His admission and explanation, once he understood which watch was being discussed, could be seen as cooperation."
+            },
+            "causal_link": [
+              {
+                "linked_to": "ev3",
+                "reasoning": "This is Phillips's direct response and change of story after being confronted with more information by the constable.",
+                "position": "after"
+              }
+            ],
+            "bayes": {
+              "hypothesis": "Guilty",
+              "independent": false,
+              "affects": [
+                "ev3"
+              ],
+              "effect_type": "garbling"
+            }
+          },
+          {
+            "id": "ev5",
+            "description": "Phillips told the constable that Isaac Jones claimed he found the watch. Phillips said he gave fourteen shillings for it, which he considered a fair price for a found item.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.3,
+              "reasoning": "Purchasing a 'found' watch from a third party is inherently suspicious. The price of fourteen shillings for a watch worth 20s could be seen as low enough to suggest it was stolen."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.6,
+              "reasoning": "This provides an explanation for how Phillips came into possession of the watch without knowing it was stolen. He is providing a plausible, alternative narrative to theft."
+            },
+            "causal_link": [
+              {
+                "linked_to": "ev4",
+                "reasoning": "This is Phillips's explanation for his possession of the watch, given immediately after admitting he had it.",
+                "position": "after"
+              }
+            ],
+            "bayes": {
+              "hypothesis": "NotGuilty",
+              "independent": false,
+              "affects": [],
+              "effect_type": null
+            }
+          },
+          {
+            "id": "ev6",
+            "description": "Phillips offered to return the watch, stating that if the owner would call in the evening and bring the fourteen shillings he paid, he could have the watch back.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.2,
+              "reasoning": "This could be interpreted as an attempt to simply recoup his losses from a criminal transaction, rather than an act of genuine honesty."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.7,
+              "reasoning": "His willingness to return the property for exactly what he paid suggests he did not intend to profit from a crime and saw himself as a legitimate purchaser who was now out of pocket."
+            },
+            "causal_link": [
+              {
+                "linked_to": "ev4",
+                "reasoning": "This offer was made as part of his admission and explanation to the constable.",
+                "position": "after"
+              }
+            ],
+            "bayes": {
+              "hypothesis": "NotGuilty",
+              "independent": false,
+              "affects": [],
+              "effect_type": null
+            }
+          },
+          {
+            "id": "ev7",
+            "description": "Constable Kinnersley testified that Isaac Jones, the person from whom Phillips bought the watch, is a 'lad of bad character.'",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.6,
+              "reasoning": "This information makes the 'found watch' story less credible. Dealing with a person of bad character should have raised Phillips's suspicion that the goods were stolen."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.1,
+              "reasoning": "This is only the constable's opinion and does not prove that Phillips knew of Jones's character."
+            },
+            "causal_link": [],
+            "bayes": {
+              "hypothesis": "Guilty",
+              "independent": true,
+              "affects": [
+                "ev5",
+                "ev8"
+              ],
+              "effect_type": "common_cause"
+            }
+          },
+          {
+            "id": "ev8",
+            "description": "The constable stated he could not say whether the prisoner knew Isaac Jones before this incident.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.0,
+              "reasoning": "This fails to establish a key element for the prosecution: that Phillips knew he was dealing with a person of bad character."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.8,
+              "reasoning": "This testimony directly undermines the prosecution's argument that Phillips should have been suspicious based on Jones's reputation. If Phillips didn't know Jones, he couldn't know his reputation."
+            },
+            "causal_link": [
+              {
+                "linked_to": "ev7",
+                "reasoning": "This qualifies the constable's prior statement about Jones's character by clarifying that the defendant may not have been aware of it.",
+                "position": "after"
+              }
+            ],
+            "bayes": {
+              "hypothesis": "NotGuilty",
+              "independent": false,
+              "affects": [
+                "ev7"
+              ],
+              "effect_type": "garbling"
+            }
+          },
+          {
+            "id": "ev9",
+            "description": "Constable Kinnersley, who knew the prisoner, testified, 'I never knew any thing against him.' The prisoner is a butcher.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.0,
+              "reasoning": "This evidence offers no support to the prosecution."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.9,
+              "reasoning": "A statement of good character from a constable is strong evidence for the defense, suggesting the defendant is not the type of person to knowingly receive stolen goods."
+            },
+            "causal_link": [],
+            "bayes": {
+              "hypothesis": "NotGuilty",
+              "independent": true,
+              "affects": [],
+              "effect_type": null
+            }
+          },
+          {
+            "id": "ev10",
+            "description": "Rebecca Hart testified that she went to a house in George-street, which she described as a lodging house or cook's shop, and received the watch from a 'tall thin man'. She stated she did not see the prisoner.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.1,
+              "reasoning": "She confirms receiving the watch at a specific location, which can be linked to the defendant."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.7,
+              "reasoning": "Her inability to identify Phillips as the person who gave her the watch creates reasonable doubt. It introduces the possibility that another person was involved."
+            },
+            "causal_link": [],
+            "bayes": {
+              "hypothesis": "NotGuilty",
+              "independent": true,
+              "affects": [
+                "ev11"
+              ],
+              "effect_type": null
+            }
+          },
+          {
+            "id": "ev11",
+            "description": "Constable Kinnersley testified that the house Rebecca Hart went to was 'Nathan Phillips's own house.'",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.8,
+              "reasoning": "This directly connects the prisoner to the location where the stolen watch was recovered, strongly countering the ambiguity created by Rebecca Hart's testimony."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.2,
+              "reasoning": "While it is his house, it is described as a lodging house, meaning other people ('a tall thin man') could have been present and involved without Phillips's knowledge."
+            },
+            "causal_link": [
+              {
+                "linked_to": "ev10",
+                "reasoning": "This testimony identifies the location mentioned by Rebecca Hart, linking it directly to the defendant.",
+                "position": "after"
+              }
+            ],
+            "bayes": {
+              "hypothesis": "Guilty",
+              "independent": false,
+              "affects": [
+                "ev10"
+              ],
+              "effect_type": "garbling"
+            }
+          },
+          {
+            "id": "ev12",
+            "description": "The constable admitted he never learned directly from Phillips whether the watch he received from Rebecca Hart was the same watch that Phillips had received from Isaac Jones.",
+            "strength_for_party_1": {
+              "party": "Prosecution",
+              "position": "Petitioner",
+              "strength": 0.0,
+              "reasoning": "This reveals a critical gap in the prosecution's evidence, failing to complete the chain of custody and possession with the defendant's own admission."
+            },
+            "strength_for_party_2": {
+              "party": "Defense",
+              "position": "Respondent",
+              "strength": 0.9,
+              "reasoning": "This is a major failure of proof. The prosecution cannot definitively link the watch recovered via Hart to the watch Phillips admitted to buying, leaving a significant gap for reasonable doubt."
+            },
+            "causal_link": [],
+            "bayes": {
+              "hypothesis": "NotGuilty",
+              "independent": true,
+              "affects": [],
+              "effect_type": null
+            }
+          }
+        ],
+        "case_summary": "Nathan Phillips was indicted for receiving a stolen watch, knowing it to have been stolen. The watch was stolen from Edmund Taylor by Henry Hart, who had already been convicted of the theft.",
+        "source_metadata": {
+          "source": "Old Bailey",
+          "xml_file": "sessionsPapers/18140706.xml",
+          "processed": true,
+          "transcript_length": 351037
+        },
+        "annotation_id": "sessionsPapers/18140706.xml",
+        "dataset_index": 116
+      }
     }
   ],
   "completed_annotations": [

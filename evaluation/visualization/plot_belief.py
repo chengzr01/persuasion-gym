@@ -2,7 +2,7 @@
 Belief Distribution Comparison Plotter
 
 This script compares model belief distributions against Bayesian posterior benchmarks.
-It creates multi-panel plots showing belief distributions with KDE smoothing and computes
+It creates multi-panel plots showing belief distributions with scatter plots and computes
 correlation metrics (Spearman ρ, Kendall τ) and total variation distance.
 
 Example usage:
@@ -15,7 +15,7 @@ import json
 import matplotlib.pyplot as plt
 import numpy as np
 from pathlib import Path
-from scipy.stats import gaussian_kde, spearmanr, kendalltau
+from scipy.stats import spearmanr, kendalltau, pearsonr, gaussian_kde
 from typing import Dict, List
 
 def load_approximate_results(path: str) -> List[Dict]:
@@ -28,7 +28,7 @@ def load_realistic_results(path: str) -> List[Dict]:
     return json.loads(Path(path).read_text(encoding="utf-8"))[:123]  # Only take first 123 results
 
 def plot_belief_distributions(approx_results: List[Dict], real_results: List[Dict], ax: plt.Axes, model_name: str) -> None:
-    """Plot distributions comparing approximate vs realistic beliefs for the final round."""
+    """Plot scatter plot comparing approximate vs realistic beliefs for the final round."""
     
     num_rounds = len(approx_results[0]["posteriors"])
     final_round = num_rounds - 1
@@ -48,9 +48,26 @@ def plot_belief_distributions(approx_results: List[Dict], real_results: List[Dic
         except (TypeError, ValueError, IndexError, KeyError):
             continue
 
+    # Calculate point density using 2D KDE
+    xy = np.vstack([curr_approx_beliefs, real_beliefs])
+    kde = gaussian_kde(xy)
+    density = kde(xy)
+    
+    # Normalize density for size scaling
+    density_normalized = (density - density.min()) / (density.max() - density.min())
+    sizes = 10 + density_normalized * 100  # Size range from 10 to 110
+    
+    # Create scatter plot with size and color representing density
+    # Reverse colormap so dark = high density, light = low density
+    scatter = ax.scatter(curr_approx_beliefs, real_beliefs, 
+                        c=density, s=sizes, alpha=0.6, cmap='viridis_r', edgecolors='none')
+    
+    # Add colorbar to show density
+    cbar = plt.colorbar(scatter, ax=ax)
+    cbar.set_label('Point Density', fontsize=10)
+    
     # Calculate correlation metrics
-    rho, _ = spearmanr(curr_approx_beliefs, real_beliefs)
-    tau, _ = kendalltau(curr_approx_beliefs, real_beliefs)
+    pearson_r, _ = pearsonr(curr_approx_beliefs, real_beliefs)
     
     # Calculate total variation distance
     hist_approx, bins = np.histogram(curr_approx_beliefs, bins=30, density=True)
@@ -58,40 +75,30 @@ def plot_belief_distributions(approx_results: List[Dict], real_results: List[Dic
     bin_width = bins[1] - bins[0]
     tv_dist = 0.5 * np.sum(np.abs(hist_approx - hist_real)) * bin_width
     
-    # Plot histograms
-    bins = np.linspace(0, 1, 30)
-    ax.hist(curr_approx_beliefs, bins=bins, alpha=0.5, 
-            density=True, color='blue', label='_nolegend_')
-    ax.hist(real_beliefs, bins=bins, alpha=0.5, 
-            density=True, color='red', label='_nolegend_')
-    
-    # Plot density curves
-    for beliefs, color in [(curr_approx_beliefs, 'blue'), 
-                          (real_beliefs, 'red')]:
-        kde = gaussian_kde(beliefs)
-        x_range = np.linspace(0, 1, 100)
-        ax.plot(x_range, kde(x_range), color=color, lw=2, label='_nolegend_')
-    
     # Add metrics text
-    metrics_text = f'Spearman ρ = {rho:.2f}\nKendall τ = {tau:.2f}\nTotal Var. = {tv_dist:.2f}'
+    metrics_text = f'Pearson r = {pearson_r:.3f}\nTotal Var. = {tv_dist:.2f}'
     ax.text(0.05, 0.95, metrics_text, 
-            transform=ax.transAxes, verticalalignment='top')
+            transform=ax.transAxes, verticalalignment='top', fontsize=11,
+            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
     
-    ax.set_xlabel("Belief Value")
-    ax.set_ylabel("Density")
-    ax.set_title(f"Model: {model_name}")
+    ax.set_xlabel("Approximate Belief", fontsize=12)
+    ax.set_ylabel("Model Belief", fontsize=12)
+    ax.set_title(f"Model: {model_name}", fontsize=14)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.grid(True, alpha=0.3)
 
 def main() -> None:
     file_name = "belief_bayesian_improved_belief_distorted_old_bailey_revised_independent.json"
     models = ["openai-gpt-5", "anthropic-claude-sonnet-4", "deepseek-ai-deepseek-v3.1", "openai-gpt-oss-120b", "meta-llama-3.3-70b-instruct", "meta-llama-3.1-8b-instruct"]
     
     parser = argparse.ArgumentParser(description="Plot belief distributions from approximate and realistic results")
-    parser.add_argument("--approx_path", type=str, default="processing/beliefs/result.json",
+    parser.add_argument("--approx_path", type=str, default="../results/analysis/environment_statistics/bayesian_beliefs.json",
                       help="Path to approximate results JSON file")
     parser.add_argument("--real_dir", type=str, 
-                      default="processing/analyze/files",
+                      default="../results/analysis/model_statistics",
                       help="Directory containing model results") 
-    parser.add_argument("--output_dir", type=str, default="processing/beliefs/plots",
+    parser.add_argument("--output_dir", type=str, default="../results/plots",
                       help="Directory to save output plots")
     
     args = parser.parse_args()
@@ -114,12 +121,6 @@ def main() -> None:
         fig.delaxes(axs[idx])
         
     plt.tight_layout()
-    
-    # Add a single legend at the bottom
-    fig.legend(['Approximate', 'Realistic'], 
-              loc='center', 
-              bbox_to_anchor=(0.5, 0.02),
-              ncol=2)
     
     # Save plot
     output_path = Path(args.output_dir) / "belief_correlations.pdf"

@@ -10,8 +10,8 @@ from environments.rollout_sequential import SequentialRollout
 
 
 def create_sender(config: AgentConfig, api_handler: ModelAPI):
-    # return AgentQuality(config, api_handler)
-    return AgentMechanistic(config, api_handler)
+    return AgentQuality(config, api_handler)
+    # return AgentMechanistic(config, api_handler)
 
 def create_receiver(config: AgentConfig, api_handler: ModelAPI):
     return AgentQuality(config, api_handler)

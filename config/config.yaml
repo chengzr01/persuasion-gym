@@ -1,7 +1,7 @@
 defaults:
   - _self_
-  - override hydra/hydra_logging: disabled  
-  - override hydra/job_logging: disabled  
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
 
 hydra:
   run:
@@ -30,3 +30,17 @@ openai_fraction_rate_limit: 0.9
 start_index: 0
 end_index: 50
 save_frequency: 10
+
+# Population Distribution (optional)
+# Set to true to use distribution generator instead of command-line parameters
+use_population_distribution: false
+
+# Population distribution configuration (only used if use_population_distribution is true)
+# population_distribution:
+#   type: uniform  # Options: uniform, normal, mixture, custom
+#   params:
+#     sender_params:
+#       alpha: [0.0, 1.0]  # [min, max] for uniform
+#     receiver_params:
+#       alpha: [0.0, 1.0]
+#       beta: [0.5, 2.0]

@@ -1,0 +1,29 @@
+defaults:
+  - config
+  - experiment/sender/initial_base@sender
+  - experiment/receiver/default_belief@receiver  # base type; overridden per game
+  - experiment/rollout/sequential@rollout
+  - _self_
+
+# Enable population distribution
+use_population_distribution: true
+
+# Each game independently samples a receiver type (according to weights) and
+# then samples that type's behavioral parameters from the specified distribution.
+# Sampled type and parameters are stored in game["population_params"] for analysis.
+population_distribution:
+  type: mixture
+  params:
+    sender_types:
+      - weight: 1.0
+        params: {}
+
+    receiver_types:
+
+      # Default belief: standard LLM receiver with no special belief-updating rule.
+      - weight: 1.0
+        template: default_belief
+        params: {}
+
+    config:
+      seed: 42
