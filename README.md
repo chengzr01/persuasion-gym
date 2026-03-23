@@ -1,6 +1,7 @@
 # Using Cognitive Models to Improve Language Model Simulation of Human Persuasion Games
 
 **Zirui Cheng\*, Zeyu Shen\*, Thomas L. Griffiths, Peter Henderson**
+
 Princeton University &nbsp;·&nbsp; \*Equal contribution
 
 > When we simulate people in strategic settings — evaluations of model persuasion capabilities, safety and alignment testing for model manipulation behaviors, or helping make decisions through LLM-based simulations — we need to cover the full range of how humans actually update beliefs. Not everyone is a Bayesian and persona prompting will only provide so much structure. We suggest leveraging existing models and tools from cognitive science with the **Equation-to-Behavior** approach.
