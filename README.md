@@ -1,17 +1,14 @@
 # Using Cognitive Models to Improve Language Model Simulation of Human Persuasion Games
 
 **Zirui Cheng\*, Zeyu Shen\*, Thomas L. Griffiths, Peter Henderson**
+
 Princeton University &nbsp;·&nbsp; \*Equal contribution
 
 > When we simulate people in strategic settings — evaluations of model persuasion capabilities, safety and alignment testing for model manipulation behaviors, or helping make decisions through LLM-based simulations — we need to cover the full range of how humans actually update beliefs. Not everyone is a Bayesian and persona prompting will only provide so much structure. We suggest leveraging existing models and tools from cognitive science with the **Equation-to-Behavior** approach.
 
----
-
 ## Overview
 
 This repository provides a framework for simulating and studying strategic decision-making in persuasion games using large language models (LLMs) specified by different cognitive science models. Rather than relying on unconstrained persona prompting, we use established computational models of belief updating from cognitive science, including Bayesian updating, motivated reasoning, and Grether's $\alpha$-$\beta$ model, to control the model's behavior. This produces more realistic and controllable simulations of heterogeneous human decision-making.
-
----
 
 ## Setup
 
@@ -28,8 +25,6 @@ Set API keys for the model providers you intend to use:
 ```bash
 export OPENROUTER_API_KEY='<OPENROUTER_API_KEY>'
 ```
-
----
 
 ## Usage
 
@@ -79,8 +74,6 @@ Convenience scripts for each dataset are provided under `scripts/`:
 bash scripts/makemepay.sh bayesian_persuasion_belief \
     "mistralai/mistral-7b-instruct" "openai/gpt-5-nano" 200
 ```
----
-
 ## Citation
 
 ```bibtex
