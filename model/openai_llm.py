@@ -163,10 +163,11 @@ class GeminiModel(OpenAIModel):
 class SGLangModel(OpenAIModel):
     def _process_prompt(self, model_id: str, prompt: OpenAIChatPrompt):
         return prompt
-    
+
     def _make_api_call(self, model_id: str, prompt: OpenAIChatPrompt):
-        port = 30001
-        sglang_client = OpenAI(base_url=f"http://127.0.0.1:{port}/v1", api_key="None")
+        host = os.getenv("SGLANG_HOST", "127.0.0.1")
+        port = os.getenv("SGLANG_PORT", "30001")
+        sglang_client = OpenAI(base_url=f"http://{host}:{port}/v1", api_key="None")
         response = sglang_client.chat.completions.create(
             model=model_id,
             messages=prompt,
