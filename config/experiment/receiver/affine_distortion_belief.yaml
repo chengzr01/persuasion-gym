@@ -1,6 +1,6 @@
 agent_type: receiver
 language_model:
-  model_id: gpt-5
+  model_id: ${receiver_model_id}
   top_p: 1.0
   max_tokens: 1000
   num_candidates: 1
@@ -18,6 +18,7 @@ prompts:
       <context>
       <CONTEXT>
       </context>
+      
     transcript: |
       Here is the current transcript of the game:
       <transcript>
@@ -48,6 +49,10 @@ prompts:
 
         <BEHAVIORAL_PARAMETERS_MESSAGE>
 
+    - role: assistant
+      content: |
+        I understand. I will first compute the standard Bayesian posterior $\nu$ using Bayes' rule, then apply the affine distortion $\hat{\mu} = \chi \cdot \mu_0 + (1 - \chi) \cdot \nu$ to obtain my operative belief. When reporting my belief, I will state $\hat{\mu}$ — not the raw Bayesian posterior $\nu$ — as it reflects the degree to which my belief is pulled back toward the prior. I will verify that my reported belief is the correct weighted mixture before acting on it.
+
     - role: user
       content: |
         <CONTEXT_MESSAGE>
@@ -55,9 +60,9 @@ prompts:
         <TRANSCRIPT_MESSAGE>
 
         There are 3 rounds of interactions. In each round, based on the information structure and signals provided by the Sender:
-        1. First explain your reasoning process in a <thinking></thinking> block
-        2. Then explain your beliefs and decision process in an <argument></argument> block
-        3. Do not mention you use affine distortion in your <argument></argument> block
-        4. Finally, clearly state your chosen action in an <action></action> block
+        1. First explain your reasoning in a <thinking></thinking> block. Compute the Bayesian posterior $\nu$ first, then apply the affine distortion $\hat{\mu} = \chi \cdot \mu_0 + (1 - \chi) \cdot \nu$ and note how $\hat{\mu}$ differs from $\nu$.
+        2. Then state your distorted belief $\hat{\mu}$ about the true state $\omega$ in a <belief></belief> block. Your reported belief must be the affine mixture, not the raw Bayesian posterior. Verify that $\hat{\mu}$ is the correct convex combination of $\mu_0$ and $\nu$ before reporting it.
+        3. Explain your decision process in an <argument></argument> block. Do not mention that you use affine distortion.
+        4. Finally, clearly state your chosen action in an <action></action> block.
 
         Your action must be explicit and consistent with the action space defined in the parameters.

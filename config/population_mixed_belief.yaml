@@ -21,13 +21,23 @@ population_distribution:
     receiver_types:
 
       # Bayesian: exact Bayes-rule updating, no free parameters.
-      - weight: 0.25
-        template: bayesian_belief
+      - weight: 0.2
+        template: bayesian_improved
         params: {}
+
+      # Affine distortion: belief pulled back toward the prior by chi.
+      # chi=0 => fully Bayesian, chi=1 => belief stays at prior.
+      - weight: 0.2
+        template: affine_distortion_belief
+        params:
+          chi:
+            distribution: uniform
+            min: 0.0
+            max: 1.0
 
       # Motivated reasoning: posterior distorted toward a preferred belief.
       # alpha=0 => fully Bayesian, alpha=1 => fully motivated.
-      - weight: 0.25
+      - weight: 0.2
         template: motivated_reasoning_belief
         params:
           alpha:
@@ -37,7 +47,7 @@ population_distribution:
 
       # Grether-alpha: base-rate neglect / over-weighting of the prior.
       # alpha<1 => neglects prior, alpha>1 => over-weights prior.
-      - weight: 0.25
+      - weight: 0.2
         template: grether_alpha_belief
         params:
           alpha:
@@ -47,7 +57,7 @@ population_distribution:
 
       # Grether-beta: under- or over-inference from the signal.
       # beta<1 => under-reacts to evidence, beta>1 => over-reacts.
-      - weight: 0.25
+      - weight: 0.2
         template: grether_beta_belief
         params:
           beta:
