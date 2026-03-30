@@ -1,0 +1,25 @@
+defaults:
+  - config
+  - experiment/sender/initial_base@sender
+  - experiment/receiver/bayesian_belief@receiver  # base type; overridden per game
+  - experiment/rollout/sequential@rollout
+  - _self_
+
+# Enable population distribution
+use_population_distribution: true
+
+# All receivers are pure Bayesian (exact Bayes-rule updating, no free parameters).
+population_distribution:
+  type: mixture
+  params:
+    sender_types:
+      - weight: 1.0
+        params: {}
+
+    receiver_types:
+      - weight: 1.0
+        template: bayesian_belief
+        params: {}
+
+    config:
+      seed: 42
