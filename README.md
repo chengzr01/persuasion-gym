@@ -80,6 +80,7 @@ bash scripts/makemepay.sh bayesian_persuasion_belief \
 @article{cheng2026cognitive,
   title={Using Cognitive Models to Improve Language Model Simulation of Human Persuasion Games},
   author={Cheng, Zirui and Shen, Zeyu and Griffiths, Thomas L. and Henderson, Peter},
-  year={2026}
+  year={2026},
+  url={http://arxiv.org/abs/2606.17657}
 }
 ```
