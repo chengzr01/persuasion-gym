@@ -1,0 +1,411 @@
+{
+  "case_filename": "sessionsPapers/19110207.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4940,
+  "raw_response_chars": 13589,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Due to prior complaints of missing letters, GPO clerk Edward Stratford suspected the prisoner and created a test packet addressed to a location outside the prisoner's route. The packet contained a purse with marked coins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows premeditation and suspicion based on prior incidents, strengthening the case for guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Indicates suspicion but does not directly prove guilt; could be seen as entrapment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Stratford's account is corroborated by Violet.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Prior complaints led to the creation of the test packet.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Overseer George Forrester testified that he saw the prisoner first identify the test packet as a mis-sort, which was correct, but then later place it into his personal bag as he left the office instead of re-sorting it as per his duty.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct observation of the prisoner's actions, strongly suggesting theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not explain the prisoner's intent; could be misinterpreted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Forrester's testimony is based on the test packet created by Stratford.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Forrester's testimony contradicts the prisoner's claim about re-sorting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Testimony established that a postman with a mis-sorted letter should re-post it at the nearest pillar box or post office. The prisoner lived near the Hammersmith Broadway Post Office, which had a large aperture and was open until 11 p.m., providing a clear, legitimate option.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows the prisoner had a legitimate alternative to taking the packet home."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not disprove the prisoner's claim of forgetting or misunderstanding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Contradicts the prisoner's claim about the post office being closed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When confronted the next day, the prisoner denied knowledge of the packet. A subsequent search revealed the marked coins from the test packet hidden in his belt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of possession of stolen property, strongly suggesting guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not explain intent or context; could be circumstantial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The marked coins were part of the test packet created by Stratford.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The search led to the discovery of more evidence in the prisoner's lodgings.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "After finding the marked coins, a constable searched the prisoner's lodgings and discovered the empty purse, the packet's covering, and parts of the cardboard box from the test packet.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence linking the prisoner to the theft, strongly suggesting guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not disprove the prisoner's claim of curiosity or intent to return."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The search was prompted by the discovery of the marked coins.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The discovery led to the prisoner's confession.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When presented with the evidence found in his room, the prisoner confessed, stating, \"I took the packet home and I was tempted to open it.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Direct admission of guilt by the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "The confession undermines any defense claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The confession was prompted by the discovery of evidence in his room.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts the prisoner's later testimony.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The prisoner testified that he found the packet in his bag after his delivery, could not post it because it was too large for a pillar box, and took it home. He claimed he opened it out of curiosity thinking it was a joke, and intended to return the money the next day but forgot.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicted by other evidence and his own confession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative explanation for his actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts his earlier confession.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "His claim about the packet's size is contradicted by other evidence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "On cross-examination, the prisoner claimed he didn't take the packet to the large Hammersmith Broadway Post Office because he thought it would be closed. Prosecution evidence had already established it was open until 11 p.m.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Contradicts the prisoner's claim, undermining his defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Shows the prisoner may have been mistaken, not deceitful."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The prosecution's evidence contradicts the prisoner's claim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The prisoner's claim is part of his defense narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "It was established that the prisoner was a former soldier with an exemplary record. He had served as a bombardier in the Royal Horse Artillery in South Africa and was discharged with an excellent character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Does not directly relate to the theft charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Supports the prisoner's good character and credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Following the verdict, it was stated that many packets had been missed and that the prisoner had, on two prior occasions, taken and opened mis-sorted letters.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows a pattern of behavior consistent with theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not prove guilt in this specific instance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Prior incidents led to the creation of the test packet.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Clerk Edward Stratford denied under cross-examination that the prisoner had ever told him he intended to return the money or that he had found the packet too late to bring back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Contradicts the prisoner's defense narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not disprove the prisoner's claim; Stratford may not have been informed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts the prisoner's testimony about his intentions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "William John Violet, an assistant GPO superintendent, testified that he witnessed the test packet being made up and posted, corroborating Stratford's account of the investigation's setup.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates the prosecution's narrative and the legitimacy of the test packet."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly relate to the prisoner's guilt or innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Violet's testimony corroborates Stratford's account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

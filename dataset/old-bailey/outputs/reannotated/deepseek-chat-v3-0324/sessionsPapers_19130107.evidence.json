@@ -1,0 +1,315 @@
+{
+  "case_filename": "sessionsPapers/19130107.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4351,
+  "raw_response_chars": 10862,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Testimony from Michael Burns, a carman. On the afternoon of November 22, he saw the two prisoners hanging about outside the wharf around 3 PM and again at 5 PM. On the second occasion, Cornish had a barrow with some sacks on it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the prosecution by showing the defendants were present at the scene at relevant times with suspicious items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Presence alone does not confirm guilt, and having a barrow is not inherently criminal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The barrow mentioned is likely the same one Cornish admitted to having.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Testimony from Charles Living, a van guard. He saw the two prisoners loitering in the yard, with Cornish carrying a sack under his arm. He then witnessed both men enter an unoccupied warehouse and informed the police.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strongly supports the prosecution by directly linking the defendants to entering the warehouse under suspicious circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not prove theft or intent to steal, and the defense could argue the men were innocently present."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Living's testimony is challenged by his failure to identify Hall.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Living's report likely led to the police investigation on the roof.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Charles Living's admission under cross-examination by Hall. When asked to identify Hall at the station, Living stated, 'I failed to pick you out.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens the prosecution's case by casting doubt on Living's ability to identify Hall accurately."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strongly supports the defense by undermining the credibility of a key witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Living's identification failure contradicts his earlier testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Testimony from Police-constable Arthur Hunt. After gaining access to the roof, he saw Hall standing by a quantity of lead that had been ripped off. When addressed, Hall said, 'All right, governor; my mate is along there on the right.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongly supports the prosecution by placing Hall directly at the scene of the theft, with incriminating remarks."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal support; the defense would struggle to explain Hall's presence and statement innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Hunt's presence on the roof likely resulted from Living's report.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Hall's statement contradicts his later claim of innocent presence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Testimony from Police-constable Alfred Rawlings. He stated that while waiting to be charged, Cornish said, 'It is hard luck; I was outside with a barrow.' After being identified, Cornish allegedly said, 'My luck is right out; he did not see me go in.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strongly supports the prosecution by implying Cornish's guilt through incriminating spontaneous statements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Offers little support; the defense could argue the statements were taken out of context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Cornish's admission about the barrow confirms its presence as described by Burns.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Testimony from Police-sergeant William Herring. He confirmed that entry was forced by breaking a padlock. On the roof, he found a jemmy and sacks that corresponded to those found in the barrow outside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports the prosecution by linking the tools and sacks to the defendants' equipment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly link the tools to the defendants, only their presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The sacks found correspond to those described by Burns.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Testimony from Detective John Philby. He was watching the unattended barrow outside when Cornish approached. When asked if it was his barrow, Cornish confirmed that it was.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports the prosecution by confirming Cornish's association with the barrow."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Owning a barrow is not inherently incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms the barrow described by Burns belonged to Cornish.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Statement from prisoner Edward Hall (not on oath). He said he saw the warehouse door open and went in with no intention of stealing. He heard the police, panicked, and went onto the roof to hide.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens the prosecution if the jury believes Hall's explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strongly supports the defense by providing an innocent explanation for Hall's actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Hall's statement attempts to explain his presence on the roof.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Statement from prisoner William Cornish (not on oath). He denied that he had anything to do with the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Minimal impact; a simple denial without evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides a direct denial, though unsworn and uncorroborated."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Testimony from Arthur Trenton, cashier for the Standard Life Assurance Company. He confirmed the company owned the warehouse and stated the value of the stolen lead was approximately £6.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Supports the prosecution by confirming the theft occurred and its monetary value."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal relevance to the defendants' guilt or innocence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

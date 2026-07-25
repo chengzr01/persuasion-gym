@@ -1,0 +1,521 @@
+{
+  "case_filename": "sessionsPapers/18220220.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5381,
+  "raw_response_chars": 21037,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The gardener, William Duckett, testified that he secured the house at 10 p.m. on January 15th. After midnight, he was awoken and confronted by two armed men who had broken in. He later found a scullery window broken, which was the apparent point of entry.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that a burglary occurred and provides timeline and method of entry. Strong foundational evidence for the prosecution's case that a crime was committed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate any defendant. Only establishes that unknown intruders broke in. Could support defense argument that others committed the crime."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The confrontation with intruders led to Duckett hearing voices and gathering additional details about the perpetrators",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The broken window entry point may have been known to someone familiar with the house layout",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Duckett stated he heard at least three, possibly four, distinct voices during the robbery. One of the intruders spoke in an Irish tone. He also heard one of them call out the name 'Riches' to another, suggesting a coordinated group.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes multiple perpetrators working together and provides identifying characteristics (Irish accent, name 'Riches'). Supports conspiracy charge and group coordination."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct identification of the defendants. The name 'Riches' doesn't match any defendant. Could suggest others were involved instead of or in addition to the accused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "These observations occurred during the confrontation described in ev1",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mrs. Maria Kelly testified that the defendant Edwin Cochran had been in her service for seven months. He was therefore familiar with the layout of the house, including a concealed door to the cellar where candles were kept, which were used during the burglary.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes Cochran had inside knowledge of the house layout, including concealed areas. The use of candles from that specific location strongly suggests insider involvement and directly implicates Cochran."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Circumstantial evidence only. Knowledge of the house doesn't prove participation. Others could have learned about the layout from Cochran or through other means."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Cochran's knowledge of the house layout could have facilitated the method of entry and burglary execution",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "His prior employment establishes identity and connection to the crime scene, making his later flight more incriminating",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Officer William Scott testified that on January 21st, five days after the robbery, he observed defendants Cochran and Osborne, along with another man, talking together multiple times, which aroused his suspicion and led to their arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes association between Cochran and Osborne after the crime. Suggests coordination and conspiracy. Provides basis for their arrest together."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Weak evidence. People talking together is not inherently suspicious or criminal. No evidence of what they discussed. Could be innocent association."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The observation of the defendants together led to their arrest, which resulted in Cochran's attempted escape",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The observation led to Osborne's arrest, during which he attempted to conceal the watch",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Constable Isaac Sayer testified that upon being apprehended, Edwin Cochran gave a false name (James Morrison) and then attempted to escape by jumping out of a fifteen-foot high window.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Consciousness of guilt evidence. Giving a false name and attempting dangerous escape strongly suggests guilty knowledge. Very damaging to Cochran's defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Extremely difficult to explain away. Could argue panic or fear of police, but false name and extreme escape attempt strongly indicate guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The arrest that resulted from the observation led directly to this attempted escape",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "His identity as former servant and knowledge of the house makes his flight more incriminating",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Officers Scott and Maybank testified that a pick-lock or 'complete skeleton key' was found on Edwin Cochran's person during his search.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Possession of burglary tools strongly implicates Cochran in criminal activity. Pick-locks have no legitimate purpose for ordinary citizens. Direct physical evidence linking him to burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Very difficult to explain possession of burglary tools innocently. Could argue it was planted, but no evidence of police misconduct presented."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The search that revealed the pick-lock occurred during the same arrest where Cochran attempted to escape",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer William Scott testified that when he arrested William Osborne, Osborne attempted to conceal a watch by dropping it down his trousers, stamping on it, and finally throwing it against a fireplace.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong consciousness of guilt evidence. Desperate attempts to destroy evidence show Osborne knew the watch was stolen. His behavior directly contradicts the innocent purchase story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Nearly impossible to explain away. If legitimately purchased, no reason to destroy it. Actions demonstrate guilty knowledge of stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The arrest resulting from the observation led to Osborne's attempt to conceal the watch",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The recovered watch fragments were later identified as stolen property",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "His actions directly contradict the defense claim of innocent purchase",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mrs. Kelly and her servant Mary Bowen positively identified the watch, seal, key, and gold chain that were recovered from Osborne as the property stolen from her house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct evidence linking stolen property to Osborne. Two witnesses positively identified specific items. Combined with his attempts to destroy it, this is extremely incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Defense claim of innocent purchase is undermined by positive identification and his destructive behavior. Very difficult to overcome this evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The watch that Osborne tried to destroy was recovered and then identified",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The identification contradicts the defense claim that the watch was innocently purchased",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "In their defense, Osborne and Cochran claimed that Osborne had bought the watch for 25 shillings from three men in a public house that same morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The defense story appears contrived and unsupported. No corroborating witnesses. Price seems suspiciously low for valuable items. Story contradicted by Osborne's behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Provides alternative explanation for possession, but lacks credibility and corroboration. Contradicted by Osborne's attempts to destroy the watch. Weak defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The defense story attempts to explain possession of the watch that Osborne tried to destroy",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The defense claim is contradicted by the positive identification of the property as stolen",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Officer Robert Chapman searched John Clare's apartment and found several pieces of ribbon in a chest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Discovery of potential stolen property in Clare's possession. Provides basis for connecting Clare to the burglary, but depends on identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Ribbon is common item. Finding ribbon doesn't prove it's stolen property. Requires positive identification to be incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The ribbons found were subsequently identified by Mrs. Kelly",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Clare's explanation attempts to account for possession of the ribbons found in the search",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mrs. Kelly positively identified the ribbons found in Clare's lodging as hers, noting they were stained with sea water from a shipwreck in 1809 and one piece had a particular pattern and buckle holes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Very specific identification details (shipwreck stains from 1809, particular pattern, buckle holes) make this compelling evidence. Directly links Clare to stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Specific identifying characteristics are difficult to challenge. However, ribbons could have been obtained secondhand or given to Clare innocently as he claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "The ribbons discovered in the search were positively identified",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The identification contradicts Clare's explanation of how he obtained the ribbons",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "When questioned about the ribbons, John Clare claimed they were given to him three years prior by a young woman who had since gone to America.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Convenient and unverifiable story. Woman allegedly in America cannot corroborate. Timeline (three years) doesn't match burglary but doesn't preclude guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Provides alternative explanation for possession. However, unverifiable and appears convenient. Difficult to prove or disprove, weakening its credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Clare's explanation attempts to account for the ribbons found in the search",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "His explanation conflicts with the specific identification of the ribbons as recently stolen property",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Clare later contradicts this explanation by denying knowledge of the ribbons entirely",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "A pistol was found in Clare's apartment. However, George Crockford, an apprentice coachmaker, testified that the pistol was his and he had given it to Clare, a painter, to stain the handle a fortnight before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Initially suspicious given armed robbery, but credible explanation provided by third-party witness. Legitimate work-related reason for possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong corroborated explanation for pistol possession. Independent witness (Crockford) confirms legitimate reason. Undermines prosecution's implied connection to armed burglary."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "George Crockford, Clare's colleague, testified that Clare attended his work as a painter as usual during the investigation, even after his lodgings had been searched.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Continuing normal work routine could be interpreted as attempting to appear innocent. However, generally favors defense more than prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Innocent behavior consistent with someone who has nothing to hide. Contrast with Cochran's flight. Shows Clare was not evading investigation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Clare's normal behavior contrasts with Cochran's flight, suggesting different levels of guilt",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "In his defense, John Clare stated, 'I have no knowledge of the ribbons, I have no deal box in my room.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Complete denial contradicts his earlier explanation (ev12) about receiving ribbons from a woman. Inconsistent defense suggests deception and guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Weak defense. Contradicts his own earlier statement. Inconsistency damages credibility. Could argue confusion or misunderstanding, but appears evasive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "This statement directly contradicts his earlier explanation about the ribbons",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "His denial conflicts with the physical discovery of ribbons in his room",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

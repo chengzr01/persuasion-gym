@@ -1,0 +1,608 @@
+{
+  "case_filename": "sessionsPapers/18900303.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 7529,
+  "raw_response_chars": 26046,
+  "evidence": [
+    {
+      "id": "ev1_carpenter_loan",
+      "description": "Alfred William Carpenter, a banker, testified that a woman calling herself Miss Annie Walton borrowed a total of \u00111,100 against two freehold houses. He advanced the money on the strength of her being the rightful owner and signing the mortgage deed. He later discovered she was Emily Walton and that the deed was a forgery when the real Annie Walton initiated legal proceedings against him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct victim testimony of impersonation and forged deed used to obtain funds. Strongly supports that Emily uttered a forged instrument and obtained the loan by fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only marginally compatible with a theory of authorization; the witness identifies the borrower as 'Annie Walton' and later as Emily, pointing to false personation rather than agency."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_taylor_corroboration",
+          "reasoning": "Taylor's witnessing and payments enabled the advance Carpenter described.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4_annie_discovery",
+          "reasoning": "Annie's discovery led to legal proceedings which triggered Carpenter's realization of forgery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2_taylor_corroboration"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2_taylor_corroboration",
+      "description": "John Taylor, Mr. Carpenter's solicitor, testified that the female prisoner came to his office, identified herself as Annie Walton, and signed the mortgage deed in his presence as 'Annie Walton'. He then gave her the loan money on three separate occasions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness corroboration of false personation and the act of signing 'Annie Walton' on the deed; strongly supports forgery/uttering by Emily."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "If there had been authorization, a truthful agent would not impersonate the principal; this testimony undermines the authorization defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_carpenter_loan",
+          "reasoning": "His witnessing and disbursements caused/preceded Carpenter's loan advance.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5_annie_confrontation",
+          "reasoning": "Annie's later identification of handwriting relates to the signature Taylor saw made.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1_carpenter_loan"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3_annie_theft",
+      "description": "Annie Walton, the victim, testified that she was the rightful owner of the property. She stated she gave the title deeds to her sister-in-law, Emily, at her request for her brother John to look at, but never authorized either of them to raise money on the property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "States ownership, transfer of deeds for limited purpose, and explicit non-authorization. Strongly negates defense claim of consent/agency."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Minimal support; only shows that deeds were voluntarily given (opportunity), but her denial of authorization harms the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6_farrell_deeds",
+          "reasoning": "Her earlier handover of deeds explains later requests to retrieve them.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1_carpenter_loan",
+          "reasoning": "Lack of authorization makes Carpenter's loan advance a product of fraud rather than agency.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2_taylor_corroboration",
+          "reasoning": "Undercuts any notion that Taylor witnessed an authorized agency signing.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1_carpenter_loan",
+          "ev2_taylor_corroboration",
+          "ev6_farrell_deeds"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4_annie_discovery",
+      "description": "Annie Walton testified she first learned something was wrong in July 1887 upon receiving a letter from a tenant. The tenant stated that Mr. Carpenter had demanded the rent be paid to him. When she showed the letter to Emily, Emily dismissed it as a 'mistake'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Fits the timeline of concealed fraud and suggests Emily's minimization of the issue when confronted, consistent with consciousness of wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Emily calling it a 'mistake' could imply misunderstanding, but offers little affirmative proof of authorization."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_carpenter_loan",
+          "reasoning": "Annie's discovery led to legal steps that revealed the forgery to Carpenter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5_annie_confrontation",
+          "reasoning": "Discovery precipitated subsequent confrontations with John and Emily.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1_carpenter_loan",
+          "ev5_annie_confrontation"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5_annie_confrontation",
+      "description": "Annie Walton testified that when she later confronted her brother John about the forgeries, he claimed he knew nothing about it and 'seemed greatly grieved about it'. She also identified the forged signatures on the mortgage deed as the handwriting of her sister-in-law, Emily.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Supports Emily as the forger via handwriting identification. John's denial is neutral to slightly exculpatory for him but does not weaken Emily's implication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "John's denial and apparent distress provide some support that he was not involved; however, Emily's alleged handwriting identification undermines the defense overall."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4_annie_discovery",
+          "reasoning": "Confrontation follows Annie's discovery of irregularities.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2_taylor_corroboration",
+          "reasoning": "Her handwriting identification pertains to the deed Taylor saw signed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7_scandreth_arrest",
+          "reasoning": "Precedes John's later arrest and statement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2_taylor_corroboration",
+          "ev7_scandreth_arrest"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6_farrell_deeds",
+      "description": "Mary Farrell, Annie Walton's servant, testified that between 1885 and 1887, she was frequently sent to the prisoners' house to ask for the deeds and papers back. She was always given excuses by both John and Emily Walton, who said they would send them over.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Suggests ongoing retention and possible concealment of deeds by both prisoners, consistent with intent to misuse them and impede recovery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Delays and excuses can be innocent; does not prove authorization but may reduce inference of unlawful intent somewhat weakly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3_annie_theft",
+          "reasoning": "Follows from Annie having earlier entrusted the deeds to Emily/John.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1_carpenter_loan",
+          "reasoning": "Retention of deeds provided opportunity ahead of the fraudulent mortgage.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2_taylor_corroboration",
+          "reasoning": "Opportunity to present deeds at solicitor's office was facilitated by their continued possession.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1_carpenter_loan",
+          "ev2_taylor_corroboration"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7_scandreth_arrest",
+      "description": "Police Sergeant James Scandreth testified that when he arrested John Walton, the prisoner said, 'Yes; all right. I know all about it, but I had nothing to do with it'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Admits knowledge of the forgery scheme, which can support accessory liability, though it includes a denial of participation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Contains an explicit denial of involvement; helpful to John to negate participation notwithstanding knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_carpenter_loan",
+          "reasoning": "Arrest and statement occur after the fraud was uncovered.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5_annie_confrontation",
+          "reasoning": "Follows earlier confrontations that surfaced the forgeries.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8_guillaume_prior_forgery",
+      "description": "Thomas Gillaume, a solicitor, testified that Emily Walton had previously come to him, using the name 'Miss Walton', and forged a mortgage on another of Annie Walton's properties (Overstein Road). He discovered the forgery and communicated with the real Annie Walton, who then executed a genuine deed to pay off the debt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong prior-act evidence of similar forgery by Emily using 'Miss Walton'; supports identity, intent, and absence of mistake in the charged offense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly prejudicial; defense may argue dissimilarity or later rectification by Annie, but it still evidences Emily's propensity and method."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9_annie_coverup",
+          "reasoning": "Annie's later genuine mortgage was executed to remedy this prior forgery.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10_inwood_sign_request",
+          "reasoning": "The signing event described occurred during the remedying of the Guillaume matter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11_potter_corroboration",
+          "reasoning": "Same remedial signing context as corroborated by Potter.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev9_annie_coverup",
+          "ev10_inwood_sign_request",
+          "ev11_potter_corroboration"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9_annie_coverup",
+      "description": "Under cross-examination, Annie Walton admitted that when she discovered Emily's prior forgery regarding the Overstein Road property, Emily 'begged me to forgive her, and I did, and made myself responsible for the debt' by executing a new mortgage. She stated she did this to save her sister-in-law from the consequences.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Confirms Emily's prior forgery (supporting pattern), but also shows Annie's willingness to shield Emily, which may affect credibility and suggests possible later authorization."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Shows Annie later assumed responsibility and acted to protect Emily, supporting a narrative that Emily might have believed she had or would receive Annie's authorization."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8_guillaume_prior_forgery",
+          "reasoning": "Her actions were a direct response to the earlier Guillaume forgery incident.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8_guillaume_prior_forgery"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10_inwood_sign_request",
+      "description": "Harriet Inwood, Emily's sister, testified that when Annie Walton was signing the new mortgage deed to pay off Mr. Gillaume, she turned to Mrs. Inwood and said, 'Mrs. Inwood, will you sign that paper for me?'. Mr. Potter, a friend, then intervened and said, 'No, Annie, you sign yourself,' which she did.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows that Annie ultimately understood she must sign herself, undercutting a claim that she would authorize others to impersonate her in formal deeds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Evidence that Annie asked another to sign for her indicates a practice of delegating signature, supporting the possibility she authorized Emily in other contexts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8_guillaume_prior_forgery",
+          "reasoning": "Occurred during the corrective mortgage process following the Guillaume incident.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11_potter_corroboration",
+          "reasoning": "Potter corroborates the same signing incident.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11_potter_corroboration"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11_potter_corroboration",
+      "description": "George Potter, a family friend, corroborated Harriet Inwood's testimony. He confirmed that when Annie Walton was asked to sign the mortgage deed, 'she asked Mrs. Inwood to sign for her' and he intervened, telling her she must sign for herself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Corroborates that Annie knew she must personally sign, which undermines a defense theory of authorized impersonation in formal deeds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Repetition that Annie sought another to sign bolsters the defense narrative that she contemplated delegation of signature authority."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10_inwood_sign_request",
+          "reasoning": "Corroboration of the same incident described by Inwood.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8_guillaume_prior_forgery",
+          "reasoning": "Context is the remedial mortgage following Guillaume's discovery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10_inwood_sign_request"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12_inwood_confrontation",
+      "description": "Harriet Inwood testified about a confrontation she arranged between John and Annie Walton. In Annie's presence, Inwood told John that Annie had called him 'a thief, a drunkard, and a liar' for having her deeds. When John asked Annie if he had cheated her, she replied, 'I never said so.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Annie's denial in the moment weakens an inference of John's complicity; little here directly advances the forgery case against Emily."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports John's non-involvement and undercuts accusations of his dishonesty regarding the deeds."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4_annie_discovery",
+          "reasoning": "Confrontation followed Annie's discovery of the rent demand.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5_annie_confrontation",
+          "reasoning": "Precedes or relates to Annie's later confrontation with John about the forgeries.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5_annie_confrontation"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13_smith_admission",
+      "description": "Alice Smith, sister of Emily Walton, testified that in August 1885, Annie Walton visited her in Liverpool. When asked how the Waltons were, Annie allegedly replied, 'They are all right now; Emily has been in some difficulty about money matters, but I have helped her out by getting money on the houses up the road.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "If credited, suggests Annie acknowledged helping raise money, which undermines lack-of-authorization; prosecution can question bias/hearsay but it remains adverse to their theory."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Directly supports defense theory that Annie authorized or participated in raising money on her properties for Emily's benefit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14_forbes_authorization",
+          "reasoning": "Precedes and is consistent with later written authorization in Jan 1886.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14_forbes_authorization"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14_forbes_authorization",
+      "description": "Hugh Forbes testified that in January 1886, at Annie Walton's request, he wrote out a document authorizing Emily Walton to raise \u0011300 on the New Brighton property. He stated that he then saw Annie Walton sign this document.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "If accepted, this directly contradicts the prosecution's lack-of-authorization claim. Prosecution must rely on impeaching credibility or distinguishing the property/occasion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Strong direct evidence of written authorization to raise money; corroborated by Catherine Forbes, it bolsters the defense's central theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15_annie_denial_auth_doc",
+          "reasoning": "Forbes's document is the one Annie later denied signing.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev16_forbes_corroboration",
+          "reasoning": "Catherine Forbes corroborates Hugh Forbes's account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1_carpenter_loan",
+          "reasoning": "An earlier authorization, if genuine, would frame later loans as potentially authorized.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16_forbes_corroboration",
+          "ev15_annie_denial_auth_doc"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15_annie_denial_auth_doc",
+      "description": "When presented with a letter dated July 14, 1887, authorizing Emily to raise money on the deeds and use her name, Annie Walton testified, 'I don't remember writing it... it looks like my writing.' Regarding another authorization document written by Mr. Forbes, she stated, 'it looks like my writing. I am sure I did not sign it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Annie denies signing alleged authorizations, supporting lack of consent; although she concedes similarity to her handwriting, her explicit denial favors the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Her uncertainty ('looks like my writing') provides some opening for defense to argue mistaken memory or prior authorization, but overall it damages the authorization claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14_forbes_authorization",
+          "reasoning": "Directly contests the authenticity of the Forbes authorization.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev16_forbes_corroboration",
+          "reasoning": "Precedes Catherine Forbes's corroboration that Annie signed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14_forbes_authorization",
+          "ev16_forbes_corroboration"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16_forbes_corroboration",
+      "description": "Catherine Forbes, wife of Hugh Forbes, testified that she was present and saw her husband write the body of the authorization document and saw Miss Annie Walton sign it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Undermines the prosecution's position on lack of authorization by corroborating that Annie signed an authorization; prosecution must attack credibility or relevance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Independent corroboration of the authorization document powerfully supports the defense's claim that Emily was authorized to raise money."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14_forbes_authorization",
+          "reasoning": "Corroborates Hugh Forbes's account of Annie signing the authorization.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15_annie_denial_auth_doc",
+          "reasoning": "Contradicts Annie's denial of signing the authorization.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14_forbes_authorization",
+          "ev15_annie_denial_auth_doc"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

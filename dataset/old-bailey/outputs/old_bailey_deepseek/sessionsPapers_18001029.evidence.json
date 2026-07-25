@@ -1,0 +1,641 @@
+{
+  "case_filename": "sessionsPapers/18001029.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 245312,
+  "raw_response_chars": 17858,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Benjamin White testified that he saw the prisoner take ducks from under hay near a stack, put them in a basket, and was stopped by Bradford.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness account of the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner claimed he found the ducks, but witness testimony is credible."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Benjamin Bradford corroborated White's testimony, stating he saw the prisoner pick up the ducks and put them in a basket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Second eyewitness confirming the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No contradiction from defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates White's testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Ann Want identified two ducks as hers by a mark on the right foot.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Positive identification of property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Defense did not challenge ownership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports that the ducks were stolen property",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Prisoner's defense claimed he found the ducks by the hay stack.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicted by eyewitnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Prisoner's statement but lacks support."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts prosecution evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Elizabeth Colverley testified she saw the prisoner running down the street with her sheets and stopped him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner claimed intoxication but was caught with property."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "George Longden received the sheets from the prisoner and confirmed they were marked J E C.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Evidence of possession of stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Defense did not dispute marks."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms property was stolen",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Prisoner claimed intoxication as defense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Does not negate theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Motive for lack of intent but weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Attempts to explain actions",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Barrow testified the prisoner brought a horse to be killed, but Barrow kept it due to suspicious marks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suspicious behavior and possession of possibly stolen horse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner claimed he bought the horse."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Richard Burgess identified the horse as his, missing since September, with Hackney Marsh mark.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Positive identification of stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No challenge to ownership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Confirms horse was stolen",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Prisoner claimed he bought the horse from Mr. Bowman and paid for it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Unsupported claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Prisoner's testimony but lacks evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Contradicts prosecution evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Thomas Hale testified mahogany planks were stolen from his yard and found at Newman's shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Evidence of theft and recovery of property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner claimed he bought it but receipt was dubious."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Newman stated the prisoner offered to sell him the mahogany, claiming it was bought in the log.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suspicious attempt to sell stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Prisoner provided receipt but it was dated earlier."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports theft and attempt to sell",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Jonathan Leggett identified the planks by matching knots and marks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Positive identification of property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No challenge to identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Confirms stolen property",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "William Michael testified he was robbed of money and notes while staying with Ann Blake.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Victim's account of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Blake claimed innocence but evidence found."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Maria Hill testified Blake confessed to taking money from the sailor and hiding it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Admission against interest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Claimed intoxication but testimony is credible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Supports theft confession",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Edward Treadway found gold coins hidden in a jug in the yard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of hidden stolen money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No explanation from defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Corroborates theft",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Blake claimed the sailor gave her money and she did not steal.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Contradicted by evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Self-serving statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Denies theft",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "James Henley testified prisoners stole shawls and lace from his shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shopkeeper's testimony of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoners claimed items fell or were found."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "Luke Carlisle found lace hidden under Harper's stays.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of concealed stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Harper claimed she found it but unlikely."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev18",
+          "reasoning": "Confirms theft",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev18"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "Michael Hodgson described being robbed at gunpoint by two men who took his watch and money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Detailed victim account of highway robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Prisoners denied but were caught with pistols."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev21",
+      "description": "James White corroborated Hodgson's account, pursued and caught the prisoners with pistols.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Eyewitness confirmation of robbery and pursuit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense evidence to contradict."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Supports victim's testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev22",
+      "description": "Prisoners were found with multiple pistols but no stolen property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Consistent with robbery but no direct evidence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Prisoners claimed innocence but weapons suggest guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Circumstantial evidence of robbery",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The case involves multiple defendants charged with various thefts and related offenses, including stealing ducks, sheets, a horse, mahogany planks, money, clothing, and other items. The evidence includes testimonies from witnesses, constables, and victims, with some defendants found guilty and others acquitted.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18001029.xml",
+    "processed": true,
+    "transcript_length": 243776
+  }
+}

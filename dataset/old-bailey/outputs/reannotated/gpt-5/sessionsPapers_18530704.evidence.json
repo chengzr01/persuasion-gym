@@ -1,0 +1,548 @@
+{
+  "case_filename": "sessionsPapers/18530704.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4586,
+  "raw_response_chars": 19189,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Ann Carter, the mistress, testified that she kept a bead purse containing eleven new sovereigns locked in a small box, which was itself kept inside a locked leather trunk in her bedroom.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes existence, identity, and secure storage of the stolen property, supporting the theory of an insider theft requiring access."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not implicate the defendant; at most sets a baseline that can later be challenged by content mismatch."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides the locked-storage context that is later qualified by key-access testimony.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Defines the purse later identified by the mistress.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Specifies expected contents (eleven sovereigns) that are later found missing.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Background for the discovery of the theft after the servant’s departure.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev11",
+          "ev13",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Ms. Carter stated that the prisoner was her only servant and her bedroom communicated with the prisoner's room through folding doors. The trunk was sometimes kept in the prisoner's room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows unique opportunity and proximity for the defendant to access the trunk and room, increasing likelihood of insider theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Proximity alone is not proof; the trunk’s location was controlled by the mistress and could reflect ordinary household practice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Opportunity interacts with the claim that locks were intact and keys retained.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Opportunity is heightened if keys were sometimes unattended.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Context for opportunity preceding the sudden departure and discovery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Ms. Carter testified that the box had not been broken open and that she had kept the key in her pocket on a ring with her other keys the entire time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "No signs of forced entry point toward someone with key access rather than an outsider, focusing suspicion on the insider (the servant)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "If the key was always kept, that reduces opportunity for the servant and suggests the theft might not have occurred as alleged or implicates another cause."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Later concession about times the key was not held qualifies this claim.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Relies on the earlier claim of locked storage of the purse.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Context for discovering a theft without forced entry after the servant left.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When questioned, Ms. Carter conceded she never parted with her keys, 'unless it was while I was changing my dress.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Creates plausible windows when the keys were unattended, restoring the insider-access route to the locked box and trunk."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The window may be brief and speculative; it also undermines the certainty of the key custody testimony, casting doubt on the reliability of the prosecution’s narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Qualifies and weakens the earlier assertion of uninterrupted key custody.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Ms. Carter testified that she had given the prisoner notice to leave because she kept company with a married man, which brought 'a crowd about the house'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Provides a potential motive for theft (resentment or need for money) and context for a sudden departure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests the mistress had bias or animus against the prisoner, and also offers a non-guilt explanation for the servant’s departure."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Notice to leave precedes and explains the sudden departure.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The prisoner left Ms. Carter's service suddenly on a Thursday evening, and Ms. Carter was not aware she was going until after she had left. The theft was discovered immediately afterward.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Temporal proximity of departure and discovery of theft suggests opportunity and possible consciousness of guilt (flight)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The departure is also plausibly explained by prior notice to leave and household conflict, weakening the inference of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prior notice and conflict offer an alternative explanation for the sudden departure.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Discovery of loss relates back to the purse kept in the locked trunk.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "No-forced-entry context heightens suspicion upon immediate discovery after departure.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Witness Timothy Donoghue testified that he saw the prisoner at a dressmaker's and told her that her mistress had accused her of stealing the money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Primarily sets context for the prisoner’s subsequent behavior; minimal direct probative value on guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Also neutral for the defense; mainly scene-setting for later contested interactions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Accusation triggers the prisoner’s immediate reaction with the purse.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Sets up the context for the alleged request to conceal the purse.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Donoghue stated that after he confronted her, the prisoner 'moved in among the people, and I saw her drop her purse out of her hand on to a chair close by'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Dropping the purse in a crowd after accusation suggests evasive behavior and possible consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Behavior may be innocent or misperceived; defendant later claims the purse was seized from her, challenging this account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows directly from being told of the accusation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Precedes the alleged request to conceal the purse.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defense account explicitly contests this sequence of events.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Connects to subsequent identification of the purse as the mistress’s.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Leads to recovery and inspection of the purse contents.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Donoghue testified that after he picked up the purse, the prisoner told him to conceal it and 'not give it to Mrs. Carter.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "A request to conceal the purse from the owner is highly incriminating, indicating consciousness of guilt and knowledge of ownership."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contested by the defendant as false; if believed, it severely undermines the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Occurs immediately after the purse is dropped and picked up.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly contradicted by the defendant’s denial.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Aligns with later identification of the purse as belonging to the mistress.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner, in her defense, claimed she bought the purse herself and that Mr. Donoghue 'took it out of my hand,' denying she asked him to conceal it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Self-serving denial without corroboration; conflicts with eyewitness account and later identification by the owner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Provides an alternative account: lawful ownership of the purse and no attempt to conceal, directly countering key incriminating testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Presents a conflicting description of the purse-handling incident.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Explicitly denies the alleged request to conceal.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicted by the mistress’s subsequent identification of the purse as hers.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Ms. Carter identified the purse recovered by Donoghue as hers, stating it was given to her twenty years ago and she knew it because it was never finished, lacking a tassel or clasp.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Specific, distinctive features support reliable identification linking the recovered purse to the complainant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Identification may be mistaken or biased; lack of gold contents (later evidence) undermines certainty that it is the same purse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Connects the recovered purse to the one allegedly stored and stolen.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Identifies the purse involved in the dropping incident.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports the inference that the request to conceal targeted the owner’s property.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly contradicts the defendant’s claim of ownership.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Identification sets up comparison with the purse’s recovered contents.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "A City policeman testified that when he arrested the prisoner and she was charged by Ms. Carter with stealing the purse, she 'never uttered a word'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Silence in the face of an accusation can be read as consciousness of guilt (adoptive admission), though not conclusive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Silence is ambiguous (shock, fear, advice not to speak) and not necessarily probative of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Later denial at trial contrasts with earlier silence at arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "When the purse was recovered, it contained only a small amount of silver and copper (1s. 10d.), not the eleven gold sovereigns Ms. Carter claimed were stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Consistent with the thief having removed/spent the sovereigns before recovery; does not disprove identification but leaves room for alternative explanations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Content mismatch casts doubt on whether the recovered purse is the same one allegedly containing eleven new sovereigns, weakening the prosecution’s chain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contrasts with the expected content described by the owner.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Challenges the implications of the identification by highlighting content discrepancy.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows from the recovery of the purse after the crowd incident.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Relates to the same recovered purse at issue in the concealment request.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

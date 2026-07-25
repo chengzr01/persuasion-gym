@@ -1,0 +1,437 @@
+{
+  "case_filename": "sessionsPapers/18350302.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4076,
+  "raw_response_chars": 15332,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Lavender's shop in Tooley-street has two doors. There is a lobby with an outer door, which was open, and an inner door which was closed on a latch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes a closed, latched inner door that had to be opened to enter, supporting the 'breaking and entering' element when combined with later observations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Outer door being open suggests the premises were partly accessible, slightly weakening the notion of a forcible break and potentially creating ambiguity about the setting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Physical setup (latched inner door) enables/necessitates the act of turning the knob to enter as later observed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Lavender testified that he saw the prisoner take hold of the brass knob on the inner door, turn it, and come in. He is certain that this door was shut before the prisoner entered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness testimony of opening a latched inner door and entering strongly supports breaking and entering by the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only weakly supports the defense; potential misperception or lighting conditions at night could be argued but without concrete contradiction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The inner door being latched explains the need to turn the knob and enter.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Entry enables the subsequent theft inside the shop.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Close-range observation during entry supports certainty of identification.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Lavender stated that once inside, the prisoner turned to the window, took a pair of trousers, looked at Lavender, then grabbed another pair and ran out with both.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct eyewitness account of taking property and fleeing establishes the theft and supports identification by noting the face-to-face moment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "At best allows an argument of misidentification; it does not independently exculpate the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Theft occurred after entry.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Close observation during the theft underpins the certainty of identification.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The shout and pursuit followed the theft.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Property was not recovered because the thief escaped with it.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Lavender testified he was standing about three yards from the prisoner and saw him plainly. He stated, 'I am certain of him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Very close viewing distance and high confidence support a reliable identification of the perpetrator."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Confidence is not accuracy; night-time conditions and stress could still generate a mistaken identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Opportunity to view arose during entry.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Opportunity to view also arose during the theft itself.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Initial strong ID likely facilitated later pick-out from among other prisoners.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Lavender testified that he called 'Stop thief' before the prisoner got out of the door. Two or three persons pursued the thief, but he got away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Corroborates that a theft occurred and that the perpetrator fled, consistent with the narrative of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Escape and lack of immediate capture leave room for mistaken identity and absence of direct apprehension."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The shout and pursuit were reactions to the theft.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Escape helps explain why the trousers were never recovered.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The two pairs of trousers, valued at £2, were never seen again by Mr. Lavender.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms loss and value, supporting the theft element and the seriousness of the offense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Non-recovery provides no direct link to the accused and reduces physical corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Non-recovery is a consequence of the theft and escape.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Escape following the 'Stop thief' call plausibly led to permanent loss.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Lavender testified that the prisoner had a different dress on when he was taken compared to when he committed the robbery, stating, 'you had a coat on'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Clothing changes are common over a week; minimal impact on guilt if identification relied on facial features rather than attire."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Differences in clothing between event and arrest can undermine identification reliability and suggest potential misidentification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Observation of different dress occurred upon or after arrest on Feb 7.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Introduces a factor (attire change) that could undermine the earlier certainty of identification.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Clothing difference could complicate the later pick-out from multiple prisoners.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In response to a question about the different dress, Lavender stated, 'Of course I should if I had seen you in the street afterwards in any dress—it was your face and person I noticed particularly.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Asserts that identification was based on facial features and physique, mitigating concerns about clothing changes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Self-serving justification may not overcome risks of mistaken identification, but provides limited support for reliability critique."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Direct rebuttal to the issue raised by the clothing difference.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Clarifies the basis of the earlier identification (face/person), potentially strengthening it.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Supports why Lavender could later pick out the prisoner in custody despite attire differences.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Police-constable Waters testified that he apprehended the prisoner on Saturday, February 7th, but it was not on this specific charge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Explains custody status enabling later identification; otherwise neutral to guilt on this charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Arrest on an unrelated matter suggests no immediate linkage to this offense and reduces probative value of custody-based identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Custody created the context for the pick-out from among other prisoners.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Arrest timing explains why clothing differed from the night of the offense.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Custody and identification preceded the defendant's formal assertion of innocence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev7",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Police-constable Waters re-examined, stated, 'The prosecutor picked him out from among a number of other prisoners in the cell.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Post-event identification from a group provides corroboration of Lavender's in-court identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Line-up procedures of the time could be suggestive; without procedural safeguards, the reliability may be challenged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Occurred after the arrest enabled the cell identification setting.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Reinforces earlier eyewitness identification made at close range.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Consistent with Lavender’s claim of recognizing face/person despite clothing changes.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, the prisoner stated that the prosecutor was brought to the station-house and identified him, and then asserted, 'I assure you I am quite innocent of the charge.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Bare assertion of innocence carries little probative value and does not rebut the eyewitness accounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Defendant’s denial is expected but still formally presents an alternative to the prosecution’s narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defendant’s denial follows and responds to the identification at the station-house.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

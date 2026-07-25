@@ -1,0 +1,286 @@
+{
+  "case_filename": "sessionsPapers/18001029.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 3663,
+  "raw_response_chars": 11123,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Benjamin White testified that on July 13th, he was in a field and discovered three ducks hidden under a piece of hay that had been pulled from a stack. This prompted him to seek a constable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes that ducks were hidden deliberately, suggesting premeditation and theft rather than loss. The concealment implies criminal intent by someone, creating foundation for prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could support defense that ducks were abandoned or lost, making them findable property. However, the deliberate hiding undermines the innocent 'found property' claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The discovery of the ducks leads to examination of their condition",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The discovery directly causes the decision to set up surveillance",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Witness Benjamin White stated that the three ducks he found were 'all three warm, and the blood in them.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Strong evidence that ducks were recently killed/stolen, not naturally died or long abandoned. The freshness contradicts innocent finding and suggests recent theft with intent to return."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not help defense claim of innocent finding; if anything, the fresh condition makes it less plausible they were legitimately abandoned property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The condition is observed as part of the initial discovery",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "After reporting the discovery, the constable instructed Benjamin White and Benjamin Bradford to watch the ducks. The one duck White had taken was returned to the hiding spot for this purpose.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes proper chain of custody and explains the surveillance operation that led to catching the defendant. Shows lawful investigation procedure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could suggest entrapment scenario where property was deliberately left to catch someone. However, property belonged to victim, weakening this argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The surveillance is set up as a direct consequence of the discovery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The surveillance operation enables the observation of the defendant's actions",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The surveillance operation enables Bradford's observation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Benjamin White testified that he saw the prisoner approach the stack, turn himself round 'as if to see is there was any body looking,' then kick off the hay, stoop down, and put the ducks in his basket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong direct eyewitness testimony showing consciousness of guilt (looking around), knowledge of hiding place, and deliberate taking. The furtive behavior strongly suggests criminal intent and prior concealment by defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Very damaging to defense. The looking around behavior contradicts innocent finding. Could weakly argue he was merely cautious after finding something valuable, but this is unconvincing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The observation is made possible by the surveillance setup",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The observed taking leads to the confrontation and defendant's statement",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Benjamin Bradford testified from a different vantage point that he also saw the prisoner approach, look 'round about him,' stoop down, pick up the ducks, and place them in his basket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strong corroborating eyewitness testimony from independent vantage point. The consistency with White's account (looking around, stooping, taking ducks) significantly strengthens credibility of both witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Equally damaging as ev3. Two independent witnesses observing the same furtive behavior makes innocent finding claim nearly impossible to maintain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Bradford's observation is enabled by the surveillance arrangement",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The observation leads to stopping the prisoner and his statement",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Bradford testified that upon being stopped, the prisoner exclaimed 'he would be d-d if he had not found three ducks.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The emphatic, defensive exclamation suggests consciousness of guilt and desperation. The strong oath ('would be d-d') indicates he knew he was caught in wrongdoing. Also confirms he knew there were exactly three ducks."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Supports the defense narrative that he found them, showing consistency with his court statement. However, the emphatic and defensive nature undermines credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The statement is made in response to being caught after White's observation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The statement is made in response to being caught after Bradford's observation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The immediate statement forms the basis for the formal court defense",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Ann Want swore positively that two of the three ducks were hers, which she identified by a specific mark on their right foot.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes positive identification of stolen property and ownership by named victim William Want (Ann is likely his wife). Physical marking provides concrete, verifiable identification method. Critical for proving asportation of another's property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Severely undermines 'found property' defense. If ducks belonged to Want, they were stolen not abandoned. Only slight benefit is that one duck remains unidentified, but two proven stolen is sufficient for conviction."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner's formal defense in court was the statement: 'I found them by the hay stack.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The simple, unelaborated defense lacks credibility given the eyewitness testimony of furtive behavior. The defense doesn't explain why he looked around or knew exact location under hay."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Provides consistent narrative with his initial exclamation (ev5). Technically, finding could be a defense to theft if property was truly abandoned. However, evidence of hiding, ownership, and furtive behavior makes this unconvincing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The formal defense repeats the substance of the immediate exclamation",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

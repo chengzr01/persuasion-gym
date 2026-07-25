@@ -1,0 +1,381 @@
+{
+  "case_filename": "sessionsPapers/19070128.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5029,
+  "raw_response_chars": 12745,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Victim William Southall, the foreman, testified that between 8:40 and 9 PM, he found the prisoner's office locked and the prisoner absent. When Gribble returned, Southall confronted him, admitting under cross-examination that he used 'bad language' that was 'calculated to anger' Gribble.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows Gribble was absent and confronted, but the victim's use of bad language weakens the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Victim's admission of provoking language supports defense's claim of potential provocation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confrontation led to the alleged attack.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Southall stated that as he was leaving, he received a blow to the back of the neck and became unconscious. He testified that 'there was no one present but prisoner,' although he could not say who hit him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly implicates Gribble as the only person present during the attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Victim's uncertainty about who hit him weakens the direct accusation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the confrontation described in ev1.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Gribble's statement about knocking a man out relates to this event.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Frederick Dawson testified that he heard a police whistle, then saw the prisoner leaving the icehouse blowing it. The prisoner then said to him, 'I have knocked a man out.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Gribble's statement is a direct admission of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Statement could be interpreted as drunken boasting or misinterpretation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Gribble's statement refers to the attack described in ev2.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Gribble's drunken state supports defense's argument.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Dr. Tidy, a surgeon, stated the victim had two small, superficial wounds on the back of his head, consistent with two blows from a wooden stick or iron bar found at the scene. Dr. Lowther confirmed the victim's subsequent condition was consistent with a blow to the head.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Medical evidence supports the victim was struck, consistent with prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Wounds could also be consistent with an accidental fall."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Wounds linked to weapons found at the scene.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Dr. Lowther's testimony about victim's condition relates to this evidence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Police-constable Burridge found the victim insensible and the prisoner drunk and holding a police whistle. When charged, Gribble made a contradictory statement: 'I have not seen him to-night... if I done it it was in defence of myself.' The prisoner was also described as 'violent and riotous' upon arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Gribble's contradictory statement and violent behavior support guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Drunken state could explain erratic behavior and statements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Gribble's drunken state relates to his earlier statement.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Gribble's contradictory statement relates to his defense.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "A wooden stick and an iron bar were found in the office where the incident occurred. Furthermore, the key to the office's outer door was found on the victim, Southall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Weapons found at scene support possibility of violent attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Key on victim suggests he had control over the office, supporting defense's narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Weapons linked to wounds described in ev4.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Key on victim supports Gribble's claim of locked door.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his statement, the prisoner claimed he never touched the victim. He stated he found the door locked, blew his whistle, and the victim opened the door from inside before falling backwards and cutting his head, after which the prisoner claims to have lost his memory for two hours.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Gribble's statement contradicts other evidence and seems implausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides an alternative explanation for the victim's injuries."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Gribble's statement relates to his earlier contradictory statement.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Gribble's claim of locked door relates to key found on victim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Witness Henry Salter testified that he heard the quarrel, noting the prosecutor was a 'very loud-speaking man' while the prisoner was 'very soft-spoken' and 'very deaf indeed.' He characterized it as 'not a very violent quarrel.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Does not directly support prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports defense's claim that Gribble was provoked and not violent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes the nature of the confrontation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Herbert Lowther testified that the victim's 'scaley' feet 'would be more prone than an ordinary man to slip or stumble.' This supports the possibility of an accidental fall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens prosecution's case by suggesting alternative cause for injuries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports defense's claim of accidental injury."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Relates to Dr. Lowther's earlier testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports Gribble's claim of accidental fall.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Witness Frederick Dawson testified that the victim was lying in the centre of the room and that 'there was nothing near him that he could have struck against.' He noted the only furniture was a desk, a press, a footstool, and a high stool.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests victim's injuries unlikely from accidental fall."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Weakens defense's claim of accidental injury."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Contradicts possibility of accidental fall.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "A character witness, who had known the prisoner for four to five years, described him as a 'steady, sober, peaceful, hardworking man.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Does not directly support prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports defense's claim that Gribble is not prone to violence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

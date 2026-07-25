@@ -1,0 +1,341 @@
+{
+  "case_filename": "sessionsPapers/18230219.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4834,
+  "raw_response_chars": 11182,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Charles Kenaley, the prosecutor's errand boy, testified that the prisoner, John Strong, met with him on the Friday and Saturday before the robbery. Kenaley claimed Strong planned the theft, arranging for Kenaley to let him and an associate named Bob into the house on Sunday evening while their master was at chapel.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct testimony from an accomplice implicating Strong in planning the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Relies on Kenaley's credibility, which is challenged by other evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Continuation of Kenaley's testimony about the robbery execution.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Kenaley's credibility is questioned in cross-examination.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Kenaley testified that on Sunday night, he let Strong and Bob into the house. He stated they used a chisel, but it wasn't sufficient, so Bob left to get another one. Kenaley claimed to have seen them opening the drawer and that they told him they had stolen about 300 pounds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Detailed testimony about the robbery execution, corroborated by chisel marks (ev3)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Depends on Kenaley's credibility, which is undermined by other evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows Kenaley's testimony about planning.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Chisel marks corroborate part of Kenaley's testimony.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Thomas Cook, a carpenter, examined the drawers from which the money was stolen. He testified that there were marks of two different chisels on the drawer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Corroborates Kenaley's testimony about two chisels being used."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not directly implicate Strong, only supports Kenaley's account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports Kenaley's testimony about chisels.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "William Donovan testified that the prisoner, Strong, was a former employee who might have known where he kept his money. Donovan also stated it was his constant habit to attend chapel on Sunday evenings, a fact known to Strong.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows Strong had knowledge of the house and habits."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Does not prove Strong committed the robbery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports Kenaley's testimony about chapel attendance.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "During cross-examination, Kenaley admitted that he had been examined twice before accusing the prisoner. In his first examination, he claimed he did not know how the robbery was committed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens Kenaley's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Undermines Kenaley's reliability as a witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Challenges Kenaley's initial testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Challenges Kenaley's detailed account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Jane Evenden, the publican's wife, testified that she saw Strong at her pub on the Saturday evening in question, but she did not see Kenaley there at all, despite there being 20-30 people present.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens Kenaley's account of meeting Strong."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Contradicts Kenaley's testimony about meeting Strong."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts Kenaley's testimony about meeting Strong.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Jane Evenden also testified that the man named Chandler, whom Kenaley claimed was a lookout for the robbery, was not at her public house on the Sunday evening of the crime.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens Kenaley's account of Chandler's involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Contradicts Kenaley's testimony about Chandler."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts Kenaley's testimony about Chandler.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Donovan, the prosecutor, testified that his suspicions first fell on Kenaley. Furthermore, Kenaley admitted on cross-examination that he has been held in the House of Correction ever since the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suggests Kenaley may have motive to lie."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Undermines Kenaley's credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Supports Kenaley's credibility issues.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Thomas Griffiths testified that during the evening, Kenaley left him alone in the house for about twenty minutes while he went out to deliver some oysters.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Supports Kenaley's opportunity to commit the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Shows Kenaley had opportunity to act alone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports Kenaley's opportunity to let others in.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William Donovan testified that he had a 'very sharp dog' in the house that would bark at any stranger. He stated the dog knew Strong and would 'run at him now'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suggests Strong could enter without alarming the dog."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Does not prove Strong entered the house."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner John Strong made a simple declaration to the court, stating: 'I am entirely innocent.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving statement with no evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Direct assertion of innocence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

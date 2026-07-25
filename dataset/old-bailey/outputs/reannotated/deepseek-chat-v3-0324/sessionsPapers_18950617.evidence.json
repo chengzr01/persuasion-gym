@@ -1,0 +1,466 @@
+{
+  "case_filename": "sessionsPapers/18950617.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 6219,
+  "raw_response_chars": 16790,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alfred Saville testified that after leaving a club, the prisoner, Frank Tarbeaux (Taylor), asked for a lift and then invited him and Arthur Cockburn into his home for a drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows initial friendly interaction, but does not directly support the prosecution's claim of unprovoked assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Supports the defense's narrative of a social gathering turning violent, possibly due to alcohol."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets the context for the subsequent conversation about the prior card game.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Both victims, Saville and Cockburn, testified that a conversation arose about a prior card game in Margate. Saville stated the prisoner said he was 'very sorry' and they shook hands, while Cockburn stated the prisoner said it 'was not his fault'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows potential tension or unresolved conflict, but does not directly indicate assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Suggests a possible misunderstanding or argument, supporting the defense's claim of a drunken argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial invitation and sets the stage for potential conflict.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Leads to the prisoner leaving the room and returning with Woodward.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Saville testified the prisoner left the room and returned with a friend named Woodward, who was dressed in pajamas. After another brief departure by the prisoner, Saville noticed both the prisoner and Woodward 'were looking very fierce at Cockburn.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests premeditation or escalation of hostility, supporting the prosecution's claim of an unprovoked assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could imply self-defense or reaction to perceived threat, but less directly supportive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the conversation about the card game.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Leads to the physical assault on Cockburn.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Arthur Cockburn testified that while he was sitting down, the prisoner struck him on the left cheek without provocation, knocking him off his chair. He believes he was then kicked while on the ground, which broke his jaw, and he remembers nothing further until waking up in the hospital.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly supports the prosecution's claim of an unprovoked and brutal assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contradicts the defense's narrative unless Cockburn was the aggressor, which is not indicated here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows the hostile behavior observed by Saville.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Leads to Saville's intervention and subsequent assault.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Alfred Saville testified that he got up and said, 'Surely you are not going to two him,' at which point he was struck on the head and knocked 'almost insensible.' He stated the blow was from something more than a fist.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports the claim of a brutal assault with a weapon, consistent with the prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could imply self-defense if Saville was perceived as a threat, but less likely given the context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows the assault on Cockburn.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to Saville being ejected from the house.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "William Sutton, the cab driver, testified that the prisoner came out of the house, paid him 4s. 6d. (which was not the full fare), and said, 'my friend is going to stop the night.' Sutton became suspicious and waited nearby.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suggests the prisoner was trying to conceal the situation, but not directly related to the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not strongly support the defense's narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to Sutton witnessing Saville being ejected.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Under cross-examination, Arthur Cockburn admitted to having been convicted of assaults 'about five times' in fourteen years. He is also known to be a strong man who had a 'trial of strength' with a famous boxer, Charley Mitchell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Weakens the prosecution's case by suggesting Cockburn may have been the aggressor."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's claim that Cockburn had a violent history and could have provoked the incident."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Constable Roderick Matherson and cabman William Sutton saw Alfred Saville being thrown out of the house onto his hands and knees. The door was immediately closed and locked behind him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports the claim of a violent altercation and attempts to conceal evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could imply self-defense, but less directly supportive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows the assault on Saville.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Leads to the sounds of further violence inside the house.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "After Saville was ejected, Constable Matherson and cabman Sutton heard Cockburn's voice from inside the house saying, 'Let me get up; don't kick me.' Constable Hawkins also heard a man's voice inside say, 'Get me my pistol; I will shoot him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strongly supports the claim of ongoing violence and threats."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not support the defense's narrative unless the threats were defensive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows Saville's ejection.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Leads to the constable's entry and discovery of Cockburn.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Dr. Coram James and Mr. Lock, a hospital surgeon, testified that Cockburn suffered from a fractured and splintered jaw, consistent with a kick or 'considerable violence,' and an incised wound on his cheek from a sharp instrument.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly supports the claim of severe and brutal assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not support the defense unless the injuries were defensive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates Cockburn's testimony about the assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Dr. Coram James and Dr. Smith Davison testified that Saville had a severe, clean-cut wound on his scalp, extending to the bone, which could not have been caused by a fist. It was likely caused by a blow from a sharp instrument like a bottle or glass.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports the claim of a weapon being used in the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not support the defense unless the weapon was used defensively."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates Saville's testimony about the assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Constable Matherson found two cutlasses on the dining-room floor. A woman in the house stated, 'Those are the swords they were fighting with,' though Woodward later denied this, and Dr. James testified the victims' wounds were not consistent with the cutlasses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suggests the presence of weapons, but the wounds do not match."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the defense's claim that the cutlasses were not used, undermining the prosecution's weapon claim."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Constable Matherson testified that upon entering the house, the prisoner's only explanation was, 'I want you, constable, to get this man out of my house,' referring to the severely injured Cockburn lying in a pool of blood.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests the prisoner was trying to distance himself from the victim, indicating guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could imply the prisoner was trying to handle the situation, but less supportive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows the sounds of violence heard by the constable.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Constable Matherson noted that all parties, including the prisoner and victims, 'seemed to have been drinking heavily.' The room showed signs of a struggle, with broken glasses and a broken vase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests a chaotic environment, but does not directly support the prosecution's claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's claim of a drunken argument leading to violence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Inspector Michael Crawford testified that the prisoner, Frank Tarbeaux, was admitted to bail and subsequently failed to surrender for his trial. He was eventually arrested on a warrant at the Cape of Good Hope. His accomplice, Woodward, also absconded.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests consciousness of guilt by fleeing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not support the defense's narrative."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

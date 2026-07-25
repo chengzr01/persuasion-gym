@@ -1,0 +1,356 @@
+{
+  "case_filename": "sessionsPapers/19080204.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4799,
+  "raw_response_chars": 11533,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Fox, the shop owner, testified that he closed and secured his shop at 9:45 p.m. on January 15. The next morning at 7:45 a.m., he discovered the shop had been forced open from the back and was in disorder.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that a crime occurred and the shop was forcibly entered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate the defendants."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Fox stated that about three dozen umbrellas and a number of sticks, valued at £5 or £6, were missing from his shop window. He later identified a bundle of umbrellas shown to him at the police station as his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Identifies stolen goods, directly linking the defendants to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no counter to the identification of stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the report of the break-in.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Detective James Butt testified that at 7:15 a.m. on January 16, he saw the three prisoners together in Cannon Street and followed them to a room at 29, Albert Street, Islington.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places the defendants together near the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not prove involvement in the crime."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Leads to the discovery of the room where evidence was found.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Upon entering the room, Detective Butt found John Gray fully dressed with his hat on. Gray claimed, \"I do not know anything at all about it; I do not live here.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Gray's presence and suspicious behavior in the room with stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Gray's statement could indicate he was not involved."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows from the detective's testimony about following the defendants.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Leads to the discovery of the stolen goods.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Detective Butt searched the room and found a bundle of umbrellas in the corner. These were later identified by the victim, Mr. Fox.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence linking the defendants to the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no explanation for the presence of stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows from the discovery of the room.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Sergeant Tom Tanner testified that he saw John Gray walk across the room and drop a jemmy from his right hand into a coal cupboard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of Gray handling an instrument linked to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Gray's testimony contradicts this claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Leads to the matching of the jemmy to the crime scene.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Sergeant Tanner testified that he later examined the forced doors at Mr. Fox's shop and found marks that corresponded exactly with the jemmy he saw Gray drop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence linking the jemmy to the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no counter to the physical evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Follows from the observation of Gray with the jemmy.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Charles Frisby stated that two men he was 'slightly acquainted with' handed him a large parcel at 2 a.m., asking him to 'mind these for us'. He claimed he did not know what was in it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Frisby's statement could indicate an attempt to distance himself from the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports Frisby's claim of not knowing the contents of the parcel."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Charles Frisby claimed he found the jemmy inside the parcel of umbrellas while taking the paper off to light a fire. He then used it to break some coal, leaving it where the police found it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Frisby's story seems implausible and self-serving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides an alternative explanation for the presence of the jemmy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows from Frisby's initial statement about the parcel.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his testimony, John Gray claimed he had only just arrived at the Frisbys' room to borrow money when the detectives appeared. He denied any involvement with the stolen goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Gray's testimony contradicts the prosecution's evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports Gray's claim of innocence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Gray directly contradicted the police testimony about the jemmy. He stated, 'They searched the room; one of them found the jemmy in the cupboard and handed it to Sergeant Tanner before they had anything to do with me whatever.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Gray's statement contradicts the officer's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports Gray's claim of innocence and challenges police credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Follows from Gray's initial testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The Recorder acquitted Ada Frisby before the defense began, stating, 'It was not clear that she was not Frisby's wife; if she were the doctrine of coercion would apply.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Ada's acquittal weakens the prosecution's case against her."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Ada's acquittal supports the defense's position."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

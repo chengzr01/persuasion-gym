@@ -1,0 +1,679 @@
+{
+  "case_filename": "sessionsPapers/19021215.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 282228,
+  "raw_response_chars": 20329,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Davis, Edward Hetty, Albert Jones, and Isaac Zuckerman pleaded guilty to breaking and entering the warehouse of Arthur and Cook, Limited, and stealing fifteen blouses, three pieces of silk, and £1 16s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Defendants pleaded guilty, confirming the charges."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No defense presented due to guilty plea."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Bevan pleaded guilty to forging an endorsement on an order for £30 15s. and stealing related documents.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Defendant pleaded guilty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No defense presented."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Charles Hoffmann and Jean Consauve were charged with forging and uttering an endorsement on an order for £92 4s. 6d. Consauve pleaded guilty.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Consauve's guilty plea supports the prosecution's case against both."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Hoffmann denied involvement, claiming he only accompanied Consauve."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Jean Menez testified that he did not authorize the sale of his Panama Bonds and that his signature was forged on letters instructing the sale.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct testimony that bonds were sold without authority, supporting forgery charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defendants claimed a stranger instructed them to forge the signature."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "George Guyon, the banker, received forged letters instructing the sale of bonds and sent a cheque to the address provided by the forgers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Confirms the fraudulent transaction was initiated by forged letters."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct defense against this evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Guyon acted based on the forged letters from Menez.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Roland Merry, bank clerk, testified that the prisoners presented the forged cheque and received payment in gold after telegraphing Paris for instructions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of defendants cashing the forged cheque."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defendants claimed a stranger instructed them to do it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The cheque cashed was the one sent by Guyon.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Detective Sergeant Draper arrested the prisoners and recorded Consauve's confession that he forged the endorsement under instruction from a stranger.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Confession details the forgery process."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Confession implicates a third party, suggesting defendants were pawns."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Confession explains how the cheque was cashed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "George Knee pleaded guilty to wounding his wife Elizabeth Knee with intent to murder her, citing provocation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Guilty plea to the charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Claimed provocation due to wife's accusations."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Elizabeth Knee testified that Knee cut her throat with a knife during a struggle after she refused to reconcile.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Victim's direct account of the attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defendant claimed provocation but did not deny the act."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Testimony provides details supporting the guilty plea.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Dr. Harry Brown confirmed the injuries were consistent with the knife produced and required considerable force.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Medical evidence supports the violence of the attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No challenge to medical evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Medical evidence corroborates victim's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Emma Byron (Kitty Byron) was found guilty of the murder of Arthur Reginald Baker with a recommendation to mercy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Jury verdict of guilty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Recommendation to mercy suggests mitigating circumstances."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Byron purchased a knife shortly before the murder, asking for a long, strong, sharp knife.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Premeditation indicated by purchasing the weapon."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense did not challenge this evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Purchase of the knife used in the murder.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Byron sent an express message to Baker luring him to the post office, where she attacked him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows planning and intent to confront the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense against this evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Message set up the meeting where the murder occurred.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Witnesses saw Byron stab Baker multiple times in Post Office Court, leading to his death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Multiple eyewitnesses to the murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No evidence contradicting the eyewitnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Attack followed the meeting arranged by the message.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Byron confessed to Inspector Fox, saying 'I killed him willingly, and he deserved it'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Direct confession to the murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Confession admitted without challenge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Confession confirms the eyewitness accounts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Alfred Bransby Walter pleaded guilty to forging and uttering an order for £25, but was found not responsible due to insanity.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Guilty plea to the act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Insanity defense accepted, leading to detention rather than punishment."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Medical experts testified to Walter's history of insanity and moral imbecility, leading to his discharge from asylums and repeated offenses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Confirms the actions but questions culpability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Supports the insanity defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Medical evidence forms the basis for the insanity verdict.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "Henry Dodd and Harry Birtwistle were found not guilty of committing an act of gross indecency.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Not guilty verdict."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Acquitted of the charges."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "Mary Kingston, William Walker, Sarah Ann Wright, and George Webb were convicted of robbery with violence after drugging and robbing George Walker.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Convicted based on victim and witness testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Defendants claimed innocence but were convicted."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "George Walker testified he was drugged with a mixture of stout and snuff, then robbed while unconscious.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Victim's account of the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defendants denied involvement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev19",
+          "reasoning": "Testimony led to the conviction.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev19"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev21",
+      "description": "Richard Kingston, son of Mary Kingston, testified that he was asked to fetch snuff and stout, which was mixed and given to Walker.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates the method of drugging the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense did not effectively challenge this."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Supports the victim's account of being drugged.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev22",
+      "description": "William Coombe pleaded guilty to wounding Marie Laing with intent to murder her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Guilty plea."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Claimed provocation due to victim's actions."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev23",
+      "description": "Marie Laing testified that Coombe attacked her with a poker and razor after she refused to continue supporting him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct account of the attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Coombe claimed she provoked him."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev22",
+          "reasoning": "Testimony supports the guilty plea.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev22"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev24",
+      "description": "Landlord Charles Hoffman intervened and stopped the attack, corroborating Laing's testimony.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Eyewitness to the attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No challenge to this evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev23",
+          "reasoning": "Corroborates the victim's account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev23"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The case involves multiple defendants across various charges including theft, forgery, assault, and murder. The primary focus is on extracting evidence for and against the guilt of the accused parties based on the provided transcript.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19021215.xml",
+    "processed": true,
+    "transcript_length": 280692
+  }
+}

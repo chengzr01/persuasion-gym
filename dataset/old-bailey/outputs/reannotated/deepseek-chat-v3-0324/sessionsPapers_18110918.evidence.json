@@ -1,0 +1,349 @@
+{
+  "case_filename": "sessionsPapers/18110918.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4930,
+  "raw_response_chars": 12026,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Daniel Green testified that two men accosted him near the watch-house in Wellclose-square. One man held his right arm fast while the prisoner, Thomas Burnham, held his arm around Green's neck and 'whipped my watch out'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony from the victim identifying the prisoner as one of the assailants and describing the assault and robbery in detail."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct counter-evidence, but potential for misidentification or exaggeration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports the identification of the prisoner",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Leads to the subsequent chase and capture",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "When asked if he could be sure of the prisoner's identity having never seen him before, Daniel Green stated, 'Yes, I would swear to him out of a thousand.' He also testified that he never lost sight of the prisoner during the subsequent chase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strong affirmation of the prisoner's identity and continuous observation supports reliability of identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential for overconfidence in identification despite lack of prior acquaintance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the initial identification",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports the continuity of observation during the chase",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Daniel Green stated that after the robbery, he picked up the watch case which had flown off and immediately ran after the two men, calling 'watch, stop thief.' He claims he never lost sight of the prisoner until he ran into an unfinished warehouse in Pennington-street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports the narrative of pursuit and continuous observation, though less direct than the initial identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Potential for loss of sight or confusion during the chase."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the initial robbery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to the watchman's observation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When questioned if he was in liquor, Daniel Green stated, 'No. I drank a little drop of beer, nothing to hurt me else I could not have catched the prisoner.' He explained he was at the public house for about three hours on business for his benefit society.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Addresses potential impairment, but the explanation is somewhat self-serving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Raises questions about the reliability of the witness due to alcohol consumption."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Context for the witness's state during the event",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "John Martin, a watchman, testified that he heard the cry of 'stop thief,' saw two men running down Brazier's hill, and saw one man (the prisoner) go into a building in Pennington-street. He stated, 'I never lost sight of him from Braziers-hill till I saw him go into that building.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent witness corroborates the pursuit and identification of the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct counter-evidence, but potential for misidentification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows from the victim's pursuit",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Leads to the capture of the prisoner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "John Martin, the watchman, testified that he went into the unfinished warehouse after the prisoner and 'found him there, and took him to the watchhouse.' He confirmed there was no other man in the building besides one who entered with him to assist.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony of the prisoner's capture and presence in the building, refuting the prisoner's claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts the prisoner's defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows from the observation of the prisoner entering the building",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Directly refutes the prisoner's claim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner claimed in his defense, 'There was another man taken away with me in the building.' John Martin, the watchman, directly refuted this, stating, 'There was no other man in the building, except a man that went in with me to take the prisoner.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Watchman's testimony directly contradicts the prisoner's claim, undermining the defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Prisoner's claim introduces doubt, but is directly refuted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Directly refutes the prisoner's claim",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Sarah Lane testified that after midnight on September 2nd, she picked up a watch with no case in Ratcliffe Highway. She later gave it to her husband, who delivered it to the magistrate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Supports the occurrence of the robbery, but does not directly implicate the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Does not directly contradict the defense, but also does not support it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Leads to the location of the found watch",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Robert Brown, an officer, testified that Sarah Lane pointed out the place where she found the watch. He stated this location 'was about a quarter of a mile from where the prosecutor had been robbed, and about a quarter of a mile from the watchhouse... and not in the way to the watchhouse.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the narrative of the robbery but does not directly link to the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The distance and location could suggest alternative explanations for the watch's presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Follows from the discovery of the watch",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "William Dunbar, another watchman, testified that he heard the rattle spring and went to assist. He confirmed that Martin went into the building while the prosecutor stood at another entrance, and that Martin brought the prisoner out.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the watchman's testimony and the prisoner's capture."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct counter-evidence, but does not directly implicate the prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates the watchman's actions",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports the prisoner's capture",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

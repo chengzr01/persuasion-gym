@@ -1,0 +1,502 @@
+{
+  "case_filename": "sessionsPapers/19040418.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 6470,
+  "raw_response_chars": 23529,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Lowman, a relieving officer, testified that the prisoner had complained of her husband's cruelty and neglect for years. He stated she was afraid to seek a separation because her husband threatened to kill her. Mr. Lowman found her to be in the 'greatest distress through the neglect and ill-treatment of her husband.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This evidence provides motive for the crime but does not directly establish guilt. It shows distress but not necessarily diminished responsibility at the time of the act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong evidence establishing prolonged abuse and distress from a credible official witness. This supports the defense theory of temporary insanity caused by spousal abuse and creates foundation for diminished responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Prolonged abuse and distress causally contributed to her deteriorated mental and physical state",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The distress from abuse and threats led to suicidal ideation",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The prolonged ill-treatment documented here is specifically cited by Dr. Frazer as weakening her mind",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Multiple witnesses described the prisoner's poor physical and mental state. William Lowman found her 'feeble in mind and body' and considered lunacy proceedings. Dr. Simon Frazer, who knew her for four years, called her a 'delicate woman' and 'feeble minded.' Her sister, Florence Harding, stated she suffered from 'bad health, low spirits, and melancholia.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While establishing poor mental state, it does not definitively prove lack of criminal responsibility at the time of the act. Feeble-mindedness alone may not meet the legal standard for insanity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Multiple credible witnesses including medical professionals and officials corroborate severe mental and physical deterioration. This strongly supports the insanity defense by establishing her compromised mental state over an extended period."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The documented feeble-mindedness observed by multiple witnesses is the basis for Dr. Frazer's expert opinion",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This pre-existing mental state is what Dr. Griffiths identifies as being further unhinged by stress and starvation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The prisoner expressed suicidal thoughts to multiple people. She told William Lowman that she was 'tired of everything, and wished she was dead.' She told her friend Edith Sibley that she 'did not know what she would do, and felt as if she could make away with herself.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suicidal ideation could suggest premeditation or planning. The statement about 'not knowing what she would do' might indicate consciousness of potential harmful actions, suggesting some degree of awareness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Strong evidence of severe mental distress and suicidal ideation. This supports the defense claim of temporary insanity and demonstrates her mental state was severely compromised, particularly when combined with ev4 suggesting murder-suicide intention."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Suicidal thoughts evolved into an extended suicide plan that included taking her child with her",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Her statement about returning to drown herself confirms the suicidal intent expressed earlier",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Edith Sibley testified that the prisoner said, 'Wherever I go, I will take my baby with me: he can look after the rest.' This statement was made on the morning of the drowning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This statement demonstrates premeditation and intent to kill the child. Made on the morning of the drowning, it shows she contemplated taking the child with her and suggests consciousness of her planned actions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "While showing intent, this can be interpreted as evidence of an extended suicide plan rather than murder alone. The statement suggests she believed death was imminent for herself and wanted to protect the child from being left behind, which could indicate disordered thinking characteristic of temporary insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The failed pawn transaction was the final trigger that moved her from contemplation to action",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This expressed intention was carried out as described in her confession",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "This morning statement preceded and predicted the actions she later confessed to",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Just before the drowning, the prisoner pawned a petticoat for 6d. In her confession, she stated she asked for 1s. and when the man 'only lent me sixpence on it... I was distracted and broken-hearted.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows rational behavior (attempting to obtain money) immediately before the act, which could suggest she retained some capacity for logical thought and planning."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong evidence of the immediate precipitating factor. Her use of 'distracted' and 'broken-hearted' describes an acute mental crisis. The extreme reaction to receiving 6d instead of 1s suggests severely impaired judgment and emotional regulation consistent with temporary insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This was the immediate precipitating event that triggered the drowning, which occurred shortly after at 12 o'clock",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "She identifies this event in her written confession as the moment she became 'distracted and broken-hearted' leading directly to the drowning",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This incident exemplifies the 'want of food' and desperate poverty that Dr. Griffiths identifies as unhininging her mind",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The prisoner confessed the act to her sister, Florence Harding. Harding testified that the prisoner 'started to scream and cry' and said, 'I have drowned him... in the Lea about 12 o'clock.' She explained that her husband had been abusing her and that she was going back to drown herself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct confession to the act from a family member witness. Establishes the actus reus clearly - she admitted to drowning the child. The timing and location details add credibility and specificity to the confession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "While establishing the act, the confession also reveals her mental state: screaming, crying, and stating intent to drown herself. This supports the murder-suicide theory and shows extreme emotional distress. Her explanation about abuse provides context for diminished responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The confession to her sister preceded and is corroborated by her written statement to police",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Her verbal confession to her sister is followed by similar admissions to police",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "At the police station, the prisoner provided a written statement confessing to the crime. Inspector Scarfe read the statement, in which she wrote, 'I came out broken-hearted, and drowned my little pet in the River Lea at 12 o'clock... he told me he would smash my brains out for me this morning.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Formal written confession to police establishing actus reus beyond doubt. Provides specific details (time, location, method) and shows she understood what she had done. This is highly probative evidence of the criminal act itself."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "While confessing to the act, the statement reveals her mental state ('broken-hearted') and immediate provocation (husband's death threat that morning). The affectionate term 'little pet' combined with the act suggests cognitive dissonance consistent with temporary insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The confession provided details that enabled identification and recovery of the body",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The confession's details about drowning are confirmed by the post-mortem findings",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Inspector Martin testified that when he informed the prisoner she would be charged with murder, she replied, 'It is quite right; I was driven to desperation; my husband this morning said he would smash my b---- brains out... Then I went to the Angel Road bridge and threw my little dear into the water.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Another clear confession with additional specific details (Angel Road bridge, 'threw into the water'). Her acknowledgment that the charge is 'quite right' suggests understanding of the wrongfulness of her actions, potentially undermining an insanity defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "While confessing, she explicitly states she was 'driven to desperation' and provides context of immediate provocation (death threat that morning). The affectionate term 'little dear' again suggests internal conflict. Her acceptance of the charge could indicate remorse rather than legal understanding at the time of the act."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "This confession corroborates the location and method, supporting identification of the recovered body",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The described method (throwing into water) is consistent with drowning as cause of death",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The body of a child was found in the River Lea by a lock keeper on March 21st. It was taken to the mortuary, where it was formally identified by Mrs. Sibley and Mrs. Harding as being the prisoner's child, William George Coleman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Essential corpus delicti evidence. Establishes that the victim died and was found in the location consistent with the confessions. Formal identification by two witnesses confirms the victim's identity, linking the death to the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This evidence is largely neutral to the defense theory. It confirms the death occurred but does not address the mental state or responsibility of the defendant at the time of the act."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "The body's recovery enabled the post-mortem examination to be conducted",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Dr. A. S. R. Wainwright, a divisional surgeon of police, conducted a post-mortem examination on the child's body. He testified that he 'came to the conclusion that death was caused by drowning.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical evidence establishing cause of death as drowning, corroborating the confessions. This links the defendant's admitted actions directly to the child's death and establishes the manner of death required for murder charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This evidence is largely neutral to the defense theory. It confirms drowning as cause of death but does not address the defendant's mental state or criminal responsibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Dr. Simon Frazer, the parish medical officer who knew the prisoner for four years, testified that she was 'feeble minded' and that 'prolonged ill-health and ill-treatment would still further weaken her mind' and 'tend to weaken and unhinge her mind.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Expert testimony acknowledges mental weakness but uses conditional language ('would tend to') rather than definitively stating she was insane at the time of the act. The prosecution could argue this shows predisposition but not actual insanity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong expert medical testimony from a doctor with long-term knowledge of the defendant. Establishes both pre-existing mental weakness and a causal mechanism by which abuse and ill-health would further impair her mental capacity, directly supporting the temporary insanity defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Dr. Frazer's assessment of feeble-mindedness and vulnerability provides foundation for Dr. Griffiths' conclusion about temporary insanity",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Dr. George Griffiths, the medical officer at Holloway Prison, had the prisoner under special observation. He concluded that she was an 'unstable and feeble minded person' and that 'the condition and general stress of her condition and the want of food unhinged her mind for the time being, and that she was not responsible at the time she did the act.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is the strongest evidence against the prosecution. However, they could argue that post-incident observation may not accurately reflect her state at the time of the act, and that temporary stress does not meet the legal standard for insanity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.95,
+        "reasoning": "Critical expert testimony directly addressing the ultimate issue of criminal responsibility. A medical officer with extended observation explicitly concludes she was 'not responsible at the time she did the act' due to temporary insanity caused by stress and starvation. This is the strongest evidence for the defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Both William Lowman and the prisoner's sister, Florence Harding, testified that the prisoner was very fond of her children. Mr. Lowman stated she appeared 'to be very fond of her children, and desirous to do the best she could for them,' and was especially fond of the deceased, her youngest child.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This evidence is largely adverse to the prosecution as it undermines any theory of malice or callousness. However, it could minimally support an argument that she was capable of rational thought about her children's welfare."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Very strong evidence for the defense. The fact that she was devoted to the child she killed strongly suggests her actions were not the result of rational choice but rather a product of temporary insanity. No rational, sane person who loved their child would kill them, supporting the claim of mental derangement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Her maternal devotion explains why she would want to take the child with her in death rather than leave him to suffer",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "William Lowman was present in court on February 11th when the prisoner's husband was prosecuted for neglect. The husband said in open court and in her presence that she was a 'worthless woman,' a 'dirty h---,' and that 'all she was fit for was to go with other men.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Provides context for marital discord but does not directly establish guilt or undermine the actus reus. Could minimally show ongoing conflict that might support motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Strong evidence of severe emotional abuse and public humiliation occurring shortly before the crime (approximately one month). The husband's degrading statements in open court, in her presence, would contribute significantly to mental distress and support the claim that prolonged abuse led to temporary insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This public humiliation contributed to her deteriorating mental state and low spirits",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The severe emotional abuse and public humiliation contributed to her suicidal ideation",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This incident is part of the 'general stress of her condition' that Dr. Griffiths identifies as unhininging her mind",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "case_filename": "sessionsPapers/18390408.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 768119,
+  "raw_response_chars": 12541,
+  "evidence": [
+    {
+      "id": "ev1_clamp_observation_drop",
+      "description": "Clamp testified that after feeling a tug and being alerted by a witness, he turned and saw Pew in custody and immediately saw his handkerchief drop from under Pew’s coat, with Pew’s hand up at his coat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Direct victim observation, temporally immediate to the theft, supports possession and concealment by Pew."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Victim had been drinking at the fair, potentially affecting perception."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_dyke_sees_take_arrest",
+          "reasoning": "Clamp’s viewing occurs moments after Dyke seizes Pew, situationally downstream of the arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2_dyke_sees_take_arrest",
+          "ev6_pew_claims_found"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2_dyke_sees_take_arrest",
+      "description": "PC Dyke stated he watched Pew and Jones behind Clamp for ~10 minutes; he saw Pew put his hand into Clamp’s pocket, remove the handkerchief, and later drop it from under his coat as Dyke seized him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Trained officer’s direct observation of the act of taking and immediate possession is strong evidence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Crowded fair could complicate observation, but Dyke claims close, sustained watch and immediate recovery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_brightman_corrob",
+          "reasoning": "Independent bystander observation corroborates Dyke’s account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3_handkerchief_recovery",
+          "reasoning": "Dyke’s seizure leads to immediate recovery of the handkerchief.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1_clamp_observation_drop",
+          "ev5_brightman_corrob",
+          "ev3_handkerchief_recovery"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3_handkerchief_recovery",
+      "description": "Upon Dyke seizing Pew, the handkerchief immediately fell from under Pew’s coat; Dyke picked it up and returned it to Clamp.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Possession and concealment of the exact item moments after removal, followed by dropping it when stopped, is strongly indicative of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense theory is that Pew found it; proximity in time and concealment under coat undermines that."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6_pew_claims_found",
+          "reasoning": "Recovery contradicts Pew’s subsequent claim he merely found it.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6_pew_claims_found"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4_dyke_prior_tip_watch",
+      "description": "Dyke testified a young man alerted him, after which he watched the suspects for ~10 minutes before the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Explains officer’s attentiveness and proximity; increases credibility of seeing the act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The tipster is unnamed; does not by itself prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_dyke_sees_take_arrest",
+          "reasoning": "The tip led to sustained observation and the direct witnessing of the theft.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2_dyke_sees_take_arrest"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5_brightman_corrob",
+      "description": "Bystander Brightman saw Jones wink at Pew; Jones felt at Clamp’s pocket; Brightman then saw Pew draw the handkerchief and shove it up under his coat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Independent corroboration that Pew executed the taking and concealed the property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Fairground crowd could cause misperception; however, the witness described close proximity and actions distinctly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_dyke_sees_take_arrest",
+          "reasoning": "Independent account aligns with officer’s description of the act and concealment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2_dyke_sees_take_arrest",
+          "ev3_handkerchief_recovery"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6_pew_claims_found",
+      "description": "Pew stated he picked the handkerchief off the ground when confronted.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving statement at odds with eyewitness accounts and with concealment under his coat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides an innocent explanation; however, timing and concealment severely weaken it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3_handkerchief_recovery",
+          "reasoning": "Claim appears to be a response to being found with the item hidden; inconsistent with observed drop from coat.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1_clamp_observation_drop",
+          "ev2_dyke_sees_take_arrest",
+          "ev5_brightman_corrob"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7_crowd_context",
+      "description": "Incident occurred at Greenwich Fair in front of Richardson’s show; crowd present.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Busy fair provides opportunity and modus operandi context for pickpockets; but context alone is weak."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Crowd could hinder accurate observation or allow someone else to be responsible."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2_dyke_sees_take_arrest",
+          "ev5_brightman_corrob"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8_clamp_prior_drinking",
+      "description": "Clamp acknowledged having rum-and-milk and beer earlier at the fair but denied being tipsy at the time of the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "His denial of being tipsy slightly supports reliability, but minimal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Alcohol consumption could impair perception or memory, potentially undermining his observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_clamp_observation_drop",
+          "reasoning": "His condition could affect the weight assigned to his observation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1_clamp_observation_drop"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9_immediacy_seizure",
+      "description": "Dyke seized Pew immediately after the act, without losing sight of him, according to the officer and Clamp.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Closes the opportunity for substitution or misidentification between the act and recovery of the handkerchief."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Limited room to argue mistaken identity given immediacy and continuity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3_handkerchief_recovery",
+          "reasoning": "Explains why the handkerchief was recovered from Pew’s person.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3_handkerchief_recovery",
+          "ev6_pew_claims_found"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10_multiple_witness_alignment",
+      "description": "Three independent witnesses (Clamp, Dyke, Brightman) independently described Pew’s concealment of the handkerchief under his coat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Convergent independent testimony increases reliability and reduces chance of error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Difficult to overcome consistent, mutually corroborative eyewitness accounts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_clamp_observation_drop",
+          "reasoning": "Summarizes the alignment among individual observations and strengthens each.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2_dyke_sees_take_arrest",
+          "reasoning": "Reinforces officer’s account by independent testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5_brightman_corrob",
+          "reasoning": "Shows consistency across witnesses.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1_clamp_observation_drop",
+          "ev2_dyke_sees_take_arrest",
+          "ev5_brightman_corrob"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "At Greenwich Fair on 2 April, James Pew was charged with stealing a handkerchief from the person of James Clamp while Clamp stood watching Richardson’s show. Police-constable Dyke and bystander Brightman stated they saw Pew remove the handkerchief from Clamp’s pocket and conceal it under his coat; Dyke arrested Pew and the handkerchief fell from under Pew’s coat. Clamp had been drinking but said he clearly saw the handkerchief fall and Pew’s hand at his coat. Pew claimed he had picked the handkerchief up from the ground.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18390408.xml",
+    "processed": true,
+    "transcript_length": 766583
+  }
+}

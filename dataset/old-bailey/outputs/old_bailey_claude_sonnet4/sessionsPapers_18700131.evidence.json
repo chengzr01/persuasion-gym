@@ -1,0 +1,347 @@
+{
+  "case_filename": "sessionsPapers/18700131.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 257947,
+  "raw_response_chars": 12104,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Feldman's purchases in June 1869 exceeded his purchases in the same months of 1868 by over 4000l, with total purchases from April-June 1869 being 6055l compared to 1517l in 1868.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows significant increase in purchases before bankruptcy, suggesting intent to defraud creditors"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could indicate legitimate business expansion rather than fraudulent activity"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Excess of purchases over sales amounted to over 3000l, with about 1500l of stock unaccounted for despite total stock realized being only about 1700l.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Clear evidence of missing stock/property that should have been available to creditors"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be explained by legitimate trading losses or poor record keeping"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The unaccounted stock relates to the excess purchases made in previous months",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Multiple witnesses observed Feldman's van delivering large quantities of goods (kid skins, patent calf, Australian sides) to David Davis's premises in June-July 1869, worth hundreds of pounds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct evidence of concealing property by transferring goods to co-conspirator Davis"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could represent legitimate business transactions or sales on credit"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The missing stock was likely transferred to Davis as witnessed by neighbors",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Invoices for purchases from July 1868 onwards were missing from Feldman's books, severely impeding investigation into the state of his affairs.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests deliberate concealment of records to hide fraudulent transactions"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Could indicate poor record keeping or legitimate loss of documents"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Stargardter and other neighbors provided detailed testimony about specific dates and quantities of goods delivered from Feldman's van to Davis's premises, with memoranda made at the time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Contemporary records and multiple corroborating witnesses provide strong evidence of the transfers"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Witnesses had animosity toward Davis and may have been biased or mistaken"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides specific corroboration and documentation of the goods transfers",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Davis has absconded from the country and could not be found despite police efforts, after warrants were issued for both him and Feldman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Flight of co-conspirator suggests consciousness of guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Davis's flight doesn't necessarily implicate Feldman in wrongdoing"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Feldman's own employees (Ward the carman, Harrison the weigher, Sullivan the shopman) denied knowledge of large quantities of goods being taken to Davis in June 1869.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Could suggest employees were unaware of secret transfers"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Direct contradiction of prosecution witnesses by people who would know about such transfers"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly contradicts the neighbor testimony about large goods transfers",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Davis's employees also denied that large quantities of goods were delivered to their premises in June 1869, stating the warehouse could not have held such quantities.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Could suggest employees were instructed to deny knowledge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Physical impossibility and multiple employee testimony contradicts prosecution case"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates employee testimony denying the alleged transfers",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Feldman's business showed trading losses of about 1200l from bad debts and losses during the remaining trading period before stoppage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows legitimate business difficulties but doesn't fully account for all missing assets"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides legitimate explanation for part of the deficiency in the estate"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Feldman stated he made a 7.5% profit on his trading and denied selling goods at a loss, yet accountant could not verify actual profit margins due to missing records.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Inability to verify claims due to missing records suggests concealment"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Defendant's own statement suggests legitimate profitable business operation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Missing invoices prevented verification of the claimed profit margins",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Day-book entries show only small deliveries to Davis (17s 8d on 29th June, 15l 18s 11d on 30th June) contradicting witness testimony of large quantities.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Could represent false entries to conceal actual large transfers"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Contemporary business records directly contradict prosecution witnesses"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Business records contradict the alleged large deliveries witnessed by neighbors",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Feldman had made an assignment to creditors in 1860-1861 but continued trading afterward, suggesting knowledge of insolvency procedures.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows prior experience with insolvency that could inform fraudulent conduct"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Shows he previously dealt honestly with creditors through proper legal channels"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Simon Ferdinand Feldman (30) was indicted for unlawfully removing, concealing, and embezzling part of his property within sixty days of being adjudicated a bankrupt on 6th September 1869, with intent to defraud his creditors. Additional count for conspiring with David Davis with like intent.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18700131.xml",
+    "processed": true,
+    "transcript_length": 256411
+  }
+}

@@ -1,0 +1,509 @@
+{
+  "case_filename": "sessionsPapers/19021215.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5090,
+  "raw_response_chars": 18568,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Jean Menez, the victim, testified that his 100 Panama Bonds were held for him by a banker in Paris, M. Guyon, against a loan of 1,500 francs. Menez stated he never gave anyone authority to sell these bonds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes lack of authorization; any instruction to sell must be forged. This is foundational to proving the crime of forgery/uttering."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Offers little for the defense; at most shows the bonds were with a third party in Paris, not implicating Hoffmann directly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Lack of authority makes the instruction letter to sell inherently suspicious/forged.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Unauthorized sale precipitates Menez's later confrontation with Hoffmann and Consauve.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Menez testified that while he was in London, he gave his valise, which contained personal documents and elector's tickets with his signature, to the co-defendant Consauve for safekeeping. Menez paid him 6d. for the trouble.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Provides the means to forge Menez's signature (access to genuine exemplars), fitting the story that the forged letters/endorsement could be produced by the offenders' circle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Points to Consauve as the one with direct access to signature samples, supporting an alternative that Hoffmann did not execute the forgery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Access to signature samples explains the later handwriting similarity finding.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Enables creation of the forged instruction letters to Guyon.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Explains why Consauve could practice and imitate the 'Menez' signature as claimed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev11",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "When Menez confronted both Hoffmann and Consauve about the unauthorized sale of his bonds, Hoffmann denied involvement, claimed to be an honest man, and suggested that Menez should return to France, offering to find the money for his passage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Denial combined with urging the victim to leave and offering travel money can be read as consciousness of guilt or an attempt to impede investigation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Hoffmann's denial is exculpatory, but the offer of passage appears suspicious and undercuts its credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confrontation follows discovery of the forged instruction and sale.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Confrontation occurs after the bank visit to cash the cheque.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Occurs after the cashing and payout sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "George Guyon, the Paris banker, testified he received a letter dated September 11th, purportedly from Menez, instructing him to sell the bonds. Acting on this, he sold the bonds and sent a crossed cheque for £92 4s. 6d. to Menez at 76, Whitfield Street, London.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Shows the core fraudulent acts (forged instruction, sale proceeds sent to a London address later linked to Hoffmann). Establishes the crime and the target address."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not by itself identify Hoffmann as the forger; could have been authored by someone else."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The forged instruction led to the issuance of the cheque subsequently presented at the bank.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Sets up the payout event the next day when cash was requested.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Precedes the chief cashier’s cashing of the cheque.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Provides the letters whose signatures were later compared with the endorsement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Arthur David, an engineer, testified that he saw Hoffmann at 76, Whitfield Street around September 12th. This was the address used in the fraudulent letters to which the cheque was sent.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Links Hoffmann to the specific address used to receive the fraud proceeds, supporting participation or control over the destination of the cheque."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Presence at the address is circumstantial; does not prove authorship of the forged documents or knowledge of the fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sighted at the address shortly after the letter directed funds there.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Precedes the in-person bank presentation of the cheque; ties location to later conduct.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Roland Merry, a clerk at Parr's Bank, testified that both Hoffmann and Consauve came to the bank together on September 16th to cash the cheque. He spoke to both of them in French about the transaction.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly places Hoffmann jointly presenting the cheque, indicating active participation in uttering the forged instrument."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense can argue mere accompaniment or acting for another, but the joint engagement with the clerk undermines that."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Presentation of the cheque follows its issuance from the forged instruction.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Visit on the 16th set up the cashing and payout on the 17th.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Chief cashier’s observation corroborates the same visit/cashing sequence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Clerk Roland Merry further testified that after being told the cheque could not be cashed, the prisoners returned the next day. Upon payment, they requested the entire sum in gold, and 'they both helped themselves from the pile of money on the counter.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows affirmative participation by both in taking the proceeds and a request for gold, suggesting concealment intent and joint control over the funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Undercuts claims of passive presence; difficult to reconcile with innocent assistance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Follows the initial attempt to cash the cheque.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Is part of the same payout event observed by the chief cashier.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "George Parkinson Jarrett, the chief cashier at Parr's Bank, corroborated that both prisoners came in on September 16th. He testified, 'to the best of my recollection Hoffmann took up the money' when the cheque was cashed on the 17th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Corroborates joint presence and indicates Hoffmann personally took the money, reinforcing active uttering/benefit from the fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Slightly tempered by memory qualifier, but still strongly adverse to Hoffmann."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Confirms the same sequence of events described by the clerk.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Observes the same payout event where gold was requested and taken.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows from the cheque issued due to the forged instruction.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Upon his arrest, Detective Sergeant Albert Draper testified that Hoffmann said, 'I did not take anything, I accompanied my friend Consauve to the bank; he obtained the money and signed for it. I did nothing, nor signed for it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Self-exculpatory statement that conflicts with bank witnesses (who say both took money), suggesting minimization and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "If believed, supports lack of actus reus and intent; however, contradicted by independent witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Denial attempts to reinterpret the joint bank visit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Denial contradicts the claim that both took money.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Denial conflicts with the chief cashier's recollection that Hoffmann took the money.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Continues the pattern of denial begun at the confrontation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Detective Draper testified that Consauve, in Hoffmann's hearing, claimed that a 'young man' had asked them to cash the cheque for him. Consauve stated this man had him practice the 'Menez' signature, directed them to get gold, and paid them £1 for their service.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Admits practice of forging 'Menez' signature and intent to obtain gold; supports a planned forgery/uttering scheme involving the two accused regardless of a third party's role."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Suggests a third party mastermind and that Hoffmann/Consauve acted as paid intermediaries, potentially reducing Hoffmann’s culpability for forgery authorship."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Explains why gold was requested at payout.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Explains the handwriting similarity by admitted practice of the signature.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Roland Merry, the bank clerk, testified that he compared the endorsement on the cheque with the two letters sent to M. Guyon and stated, 'I should say decidedly that all three signatures are in the same writing.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongly links the forged instruction letters and the cheque endorsement to a single author, tying the sale and cashing together as one continuous forgery scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not identify the author; defense can argue the common author was Consauve or an unknown 'young man,' not Hoffmann."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Comparison uses the letters that predated the bank transactions.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Connects the endorsement used at the bank with the prior letters.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Relates back to the same cheque that was cashed for gold.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Signature samples in the valise would facilitate producing matching writings.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Hoffmann's statement before the Magistrate was, 'I am innocent; I am sorry I went into the bank.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Apology for going into the bank coupled with denial can be interpreted as acknowledgment of involvement, albeit framed as a mistake."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Express denial supports innocence but is self-serving and inconsistent with multiple bank witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Continues the same line of denial made at arrest.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Addresses the significance of entering the bank where the cheque was presented.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Attempts to mitigate the implications of being present when the cash was taken.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

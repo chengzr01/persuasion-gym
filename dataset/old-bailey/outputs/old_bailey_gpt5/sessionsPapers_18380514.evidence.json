@@ -1,0 +1,616 @@
+{
+  "case_filename": "sessionsPapers/18380514.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 779406,
+  "raw_response_chars": 24478,
+  "evidence": [
+    {
+      "id": "E1_GAL_TESTIMONY_CORE",
+      "description": "Gallimore, under oath before the Commons Committee, testified he stood at an ajar bedroom door at the Castle Hotel between 9–10 pm on nomination night and overheard Miller and Mason: that £900 had been expended, that £700 more was needed to buy seven-score burgesses, that Miller complained of being brow-beaten by poor voters, and that Mason offered him and companions half-a-crown when discovered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Establishes what statements are alleged to be perjury; by itself it does not prove falsity, but defines the target utterance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Provides a detailed, specific account consistent with an immediate post-event report (see E17), giving a coherent defense narrative."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E2_GAL_INCONSIST",
+          "E17_IMMEDIATE_REPORT"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E2_GAL_INCONSIST",
+      "description": "Under cross-examination, Gallimore contradicted himself about key details: whether he saw Miller and Mason come up the stairs; whether the first words were about £500 vs. £700; whether he was inside the room; and the precise order of statements.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Material inconsistencies in sworn testimony undermine credibility and support falsity beyond mere memory lapse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Some inconsistencies (amount £500/£700, door ajar) could arise from stress and time lapse; not all are necessarily material."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_GAL_TESTIMONY_CORE",
+          "reasoning": "Inconsistencies directly attack the reliability of Gallimore’s core sworn account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E13_DEF_WIT_SPEECHES",
+          "E17_IMMEDIATE_REPORT"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E3_MILLER_ALIBI",
+      "description": "Miller testified he left the Castle about 6:30 pm after dinner, canvassed until ~8:00–8:20 pm, then went to William Mason’s house, took tea, stayed in for the evening, and went to bed around 10–11 pm; he denied returning to the Castle, any speeches from the Castle that night, and all elements of the alleged conversation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct, categorical denial plus detailed timeline inconsistent with Gallimore’s claimed 9–10 pm Castle meeting."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Self-serving alibi; could be biased; election night confusion might affect recollection."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E4_MRS_MASON_ALIBI",
+          "E5_BAGULEY_ALIBI",
+          "E6_HARVEY_ALIBI",
+          "E7_THOMPSON_NO_SPEECH"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E4_MRS_MASON_ALIBI",
+      "description": "Mrs. Mason stated Miller arrived at their home not later than 8:30 pm, took tea with her, remained until about 10:30 pm, did not leave the house again, and she saw him go up to bed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent domestic corroboration of Miller’s alibi for the critical 9–10 pm window; precise actions observed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential bias as host; evening time estimates could be off; however, the specific observation of no departure is damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E3_MILLER_ALIBI",
+          "reasoning": "Consistent with Miller’s own timeline for the evening.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E5_BAGULEY_ALIBI",
+          "E6_HARVEY_ALIBI"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E5_BAGULEY_ALIBI",
+      "description": "Henry Baguley (Mason’s servant) testified he reached the house about 7:50–8:00 pm; Miller arrived 15–20 minutes later, took tea, and did not leave again; went to bed ~10:10 pm; he served the tea.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Servant corroboration of the alibi and presence at tea; places Miller at home during the disputed time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Minor uncertainties about exact times; could be aligned testimony from household staff."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4_MRS_MASON_ALIBI",
+          "reasoning": "Confirms tea and bedtime timeline described by Mrs. Mason.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E6_HARVEY_ALIBI"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E6_HARVEY_ALIBI",
+      "description": "Emma Harvey (Mason’s servant) stated Miller came home about 8:30 pm, took tea with Mrs. Mason, did not go out again, and went to bed around 11:00 pm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Further household corroboration of the alibi in the key time window; consistent with E3–E5."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Potential bias; received money for travel; minor time variance (bedtime) but still supports alibi."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4_MRS_MASON_ALIBI",
+          "reasoning": "Aligns with Mrs. Mason’s and Baguley’s accounts of the evening.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E7_THOMPSON_NO_SPEECH",
+      "description": "Edward Thompson (for Mr. De Horsey) testified dinner was ~5 pm; Miller left ~6:30 pm; Thompson was at the Castle from ~7–10:30 pm and heard no speeches; he did not see Miller return that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Independent observer at the Castle contradicting claim of speeches and castle presence between 9–10 pm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Witness was in and out briefly; uncertainty over his exact movements; acknowledges Mr. Mason in a bedroom at times."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E3_MILLER_ALIBI",
+          "reasoning": "Supports Miller's claim of not returning to the Castle and no speeches.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E8_BASTERFIELD_NO_SPEECH",
+          "E10_DITCHFIELD_NO_SPEECH"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E8_BASTERFIELD_NO_SPEECH",
+      "description": "Thomas Basterfield (servant to De Horsey) stated dinner was ~5 pm; Miller left ~6:30 pm; he remained at the Castle; no speeches from the Castle that night; he did not see Miller again that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Additional support that there were no evening speeches and Miller did not appear again at the Castle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Servant testimony; may not have observed all entrances/exits during the evening."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7_THOMPSON_NO_SPEECH",
+          "reasoning": "Confirms the same Castle context (no speeches; no return by Miller).",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E10_DITCHFIELD_NO_SPEECH"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E9_BADDELEY_STAIRS",
+      "description": "Thomas Baddeley (Mason's employee) stationed at the top of the Castle stairs stated he saw Miller and De Horsey leave 6–7 pm; saw Gallimore with Plant and Wall; told them Miller had left; a constable cleared the stairs; he says there were no speeches that evening and that neither Plant nor Wall entered the bedroom as claimed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Directly contradicts the claimed entry into the bedroom and presence of Miller; places Gallimore present and asking for Miller who was absent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Witness received payment; potential bias; but specific stationing and duties lend weight to observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_GAL_TESTIMONY_CORE",
+          "reasoning": "Refutes the setting (entry into room, timing, and presence of Miller).",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E19_STAIRS_WATCHMEN"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E10_DITCHFIELD_NO_SPEECH",
+      "description": "Watchman Ditchfield testified he was at the foot of the Castle stairs from 7 pm to after midnight; saw Miller leave ~6:30 pm and not return; and that no speeches were made that night from the Castle windows.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Neutral watchman with continuous observation; substantially undermines any 9–10 pm Castle scenario."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could have missed a fleeting return; but his stationing suggests continuous view."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7_THOMPSON_NO_SPEECH",
+          "reasoning": "Independent confirmation of 'no speeches' and 'no return by Miller'.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E11_STANYER_CASTLE_EVENING",
+      "description": "Francis Stanyer (solicitor) returned to the Castle a little before 8 pm, remained till after midnight, did not see Miller return, and heard no speeches from the Castle that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Another independent attendee refuting presence of Miller and speeches; supports perjury claim by environmental contradiction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Although present, may not have had eyes on every entrance; still consistent with 'no Miller at Castle' narrative."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E12_JOHN_MASON_CANVASS",
+      "description": "John Mason (elder) stated he canvassed with Miller after dinner until ~8:00–8:30 pm; then accompanied him to his son William Mason’s house; saw him into the lobby; did not see him return to the Castle; heard Mr. Badnall speaking at the Roebuck later; said there were no speeches from the Castle that evening.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms the alibi transition and contradicts the alleged Castle-room conversation; 'no speeches from Castle' again."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "As a central figure in the alleged conversation, could be biased; however, details align with multiple others."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E3_MILLER_ALIBI"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E13_DEF_WIT_SPEECHES",
+      "description": "Defense witnesses (Hedges, Jackson, Bartlett, Appleby) claimed seeing Miller in the streets near 8:45–9:30 pm and hearing him speak briefly from the Castle window between 9–10 pm; but several admitted drinking, had time-estimation issues, or political leanings toward Mr. Badnall; their accounts conflicted with multiple 'no speeches' witnesses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Although contrary, credibility is weakened by inconsistencies and potential bias; supports prosecution indirectly by undermining defense corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides some external confirmation of Castle speeches and Miller’s street presence near the time claimed by Gallimore."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7_THOMPSON_NO_SPEECH",
+          "reasoning": "Conflicts directly with 'no speeches' testimonies.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "E10_DITCHFIELD_NO_SPEECH",
+          "E8_BASTERFIELD_NO_SPEECH"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E14_PROC_WIT_PAYMENTS",
+      "description": "Some prosecution-side witnesses (e.g., Baddeley, Harvey) acknowledged receiving significant payments/expenses for coming to London to testify (Baddeley ~£8–£9; Harvey £5), potentially affecting neutrality.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Weakens weight of some supportive testimonies due to possible bias; does not negate factual corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Suggests incentives for pro-prosecution testimony; useful to challenge credibility of key alibi witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E9_BADDELEY_STAIRS",
+          "reasoning": "Targets credibility of the stairs-watch witness and household servant (E6).",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E5_BAGULEY_ALIBI",
+          "E6_HARVEY_ALIBI",
+          "E9_BADDELEY_STAIRS"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E15_IMPLIED_CASTLE_LAYOUT",
+      "description": "Multiple prosecution witnesses positioned at the front/back staircases (Baddeley top; Ditchfield bottom) reported continuous presence from ~7 pm to midnight, implying limited chance for unnoticed bedroom meeting between 9–10 pm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Physical control points monitored by staff render Gallimore's scenario unlikely without being observed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Staff could be momentarily distracted; however, both top and bottom stair coverages lessen this rebuttal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E9_BADDELEY_STAIRS",
+          "reasoning": "Synthesizes multiple observations into the physical impossibility argument.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E1_GAL_TESTIMONY_CORE"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E16_TIMELINE_DUSK",
+      "description": "Committee questioning probed dusk/light conditions (~9–10 pm on 22 July) and visibility through an ajar door; Gallimore relied on a lamp in the passage and candle in the room—many alibi witnesses anchor times by daylight/tea; creates tension with claimed observation method/time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Adds plausibility concerns to the bedroom-ajar observation; supports timeline alibi constraints."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Gallimore did articulate lamp/candle sources; light conditions not conclusive either way."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_GAL_TESTIMONY_CORE",
+          "reasoning": "Tests feasibility of his claimed vantage/time.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E17_IMMEDIATE_REPORT",
+      "description": "Hawkins and Brostock testified that on the night of the 21st Gallimore soon after 10 pm publicly reported at the Globe he had overheard a bribery conversation at the Castle between Miller and Mason.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Early report could be self-serving; does not verify the truth of the content, only that he said it."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports spontaneity and consistency of Gallimore’s account long before any perjury charge—enhances perceived sincerity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_GAL_TESTIMONY_CORE",
+          "reasoning": "Shows the core account was asserted immediately after the event, not later fabricated under pressure.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "E2_GAL_INCONSIST"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E18_CASTLE_SPEECH_CONFLICT",
+      "description": "Several defense witnesses (Jackson, Appleby, Bartlett) claimed to have heard Miller briefly address the crowd from the Castle between 9 and 10 pm, contradicting multiple witnesses who said there were no speeches from the Castle that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Defense accounts are conflicting and come with credibility issues; but raise some doubt about the 'no speeches' chorus."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "If accepted, makes Gallimore’s claimed Castle presence more plausible within the timeframe."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7_THOMPSON_NO_SPEECH",
+          "reasoning": "Directly contradicts 'no speeches' testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E7_THOMPSON_NO_SPEECH",
+          "E8_BASTERFIELD_NO_SPEECH",
+          "E10_DITCHFIELD_NO_SPEECH"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E19_STAIRS_WATCHMEN",
+      "description": "Converging testimony (Baddeley at top of stairs; Ditchfield at bottom; Stanyer in the Castle) indicates the stair approaches and lobby were staffed and crowded, with constable clearing at times, making a private 'bedroom door ajar' eavesdropping without interruption unlikely.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Physical access control evidence undermines feasibility of the perjury-accused event in the manner described."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Crowded conditions could allow brief unnoticed moments; but cumulative control witnesses reduce this probability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E9_BADDELEY_STAIRS",
+          "reasoning": "Aggregates environmental testimony into a feasibility assessment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E1_GAL_TESTIMONY_CORE"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E20_DEF_WITNESSES_BIAS",
+      "description": "Some defense witnesses had political alignment with Badnall or had been drinking, and Gallimore’s companion Plant was under custody; credibility concerns cast doubt on defense corroboration.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Credibility issues reduce weight of defense sightings and timing testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Bias accusations do not directly refute substance; however, they weaken defense corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E13_DEF_WIT_SPEECHES",
+          "reasoning": "Targets the reliability of defense eyewitness claims.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E13_DEF_WIT_SPEECHES",
+          "E18_CASTLE_SPEECH_CONFLICT"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Indictment for wilful and corrupt perjury by Robert Gallimore before a House of Commons Committee on the Newcastle-under-Lyme election petition: Gallimore swore he overheard William Henry Miller, M.P., and William Mason in a bedroom at the Castle Hotel on nomination night (Sat., 21 July 1837) discussing past expenditures of £900 and a plan to buy seven-score burgesses for £700; prosecution alleges the statement was false.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18380514.xml",
+    "processed": true,
+    "transcript_length": 777870
+  }
+}

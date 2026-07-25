@@ -1,0 +1,464 @@
+{
+  "case_filename": "sessionsPapers/18120115.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 433919,
+  "raw_response_chars": 15958,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Receiver John Baldwin explained the quarterly settlement process: the chief clerk sent a statement of salaries/expenses and brought ‘vouchers’ (receipts) to obtain a draft; Skene attended with vouchers for the October quarter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes context and Skene’s role in presenting receipts that enabled payment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Neutral process description; shows routine duties rather than wrongful intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Process led directly to the payment of the balance based on vouchers.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Baldwin testified the bodies of the four questioned receipts were in Skene’s handwriting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Links Skene personally to the documents uttered; supports knowledge and preparation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Body text authorship is not itself illegal; signatures are the critical forged parts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Arises during voucher presentation in the regular process.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Handwriting on bodies paired with false supplier signatures supports overall forgery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Baldwin paid Skene the balance for the quarter, including the four receipts, believing them valid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows the uttering/publication as true resulted in payment—completion of the offence actus reus."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Payment by a superior could be argued as reliance error, not proof of falsity by Skene."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Payment occurred via the routine after vouchers submitted.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Soulsby & Allison’s clerk Holmes stated the ‘Soulsby’ signature on the £36 8s coal receipt was not written by any partner or clerk; their bill to the office that quarter was only £17 9s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Directly proves one supplier receipt bore a forged signature and an inflated, false amount."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Little room to dispute authenticity when multiple firm representatives deny it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Both attest the same coal transaction was falsified and overstated.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Body in Skene’s hand plus forged supplier signature together show fabrication.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "William and John Allison confirmed no one at Soulsby & Allison signed that receipt; the quarter’s coal demand was £17 9s, not £36 8s, and bills were posted to Skene as chief clerk.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Corroborates forgery and overcharge; shows Skene received genuine bills, implying knowledge of falsity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Suggests administrative confusion at best, but signatures and amounts are decisive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Independent confirmation on same coal receipt details.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Printer Joseph Downes testified his quarter’s bill was £4 14s, not £11 10s, and the receipt signed ‘J. Downes’ was not his handwriting; his son also said the signature was not his father’s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.92,
+        "reasoning": "Shows the printing receipt bore a forged signature and false amount—another forged voucher Skene uttered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.08,
+        "reasoning": "Family identification of signature is strong; little exculpatory angle."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports that at least one of the paid vouchers was forged.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Stationers Sandys & Son’s apprentice John Thomas stated the ‘Sandys & Son’ receipt for £5 16s 9d was not in either master’s hand; Michael Sandys confirmed that exact amount was their true bill.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Signature on the receipt is forged even if the amount matches; still a false acquittance presented as genuine."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Amount corresponds to the real charge, softening inference of pecuniary gain from this item alone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Part of the set of vouchers used to obtain payment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "John Lee, law-stationer, stated the rent receipt purporting to be signed by Thomas Rider of Lincoln’s Inn was not Rider’s handwriting (on the £20 rent voucher).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct forgery of landlord’s signature on the rent receipt; further pattern of falsified acquittances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Signature identification by acquaintance is persuasive; no competing sample offered."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "One of the four receipts underlying the balance payment was forged.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Holmes testified the genuine coal bill for the quarter had been made out and (usually) sent by post, addressed to Skene as chief clerk, before 21 November.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Supports that Skene had the true figures and thus knew the voucher he presented overstated and bore a false signature."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "Clerk could argue mail uncertainty; not absolute proof of receipt by him personally."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Explains knowledge of the genuine amount/signature when a false one was used.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Baldwin said Skene had fees of £74 3s 8d and fines of £34 in hand, but ‘not sufficient to pay that amount,’ and sought a £200 balance—coinciding with the questioned receipts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides motive/benefit context: inflating office expenses increased the draw from the Treasury via Baldwin’s draft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Having office funds is neutral; administrative shortfalls can be routine and not probative of forgery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains why presenting forged vouchers would trigger a larger payment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Serjeant Best elicited that Skene often brought receipts before receiving Government funds and had some monies of fees/fines—suggesting routine practice rather than sudden scheme.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Minimally helpful; procedure does not excuse false signatures/amounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Frames conduct as administrative custom, blunting inferences of unusual fraudulent behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Offers alternative interpretation of the same settlement process.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Multiple witnesses (Holmes, John Allison, William Soulsby) independently denied the coal receipt signature and amount as genuine for that quarter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.93,
+        "reasoning": "Strong convergence from firm partners and clerk on falsity of one voucher’s signature and sum."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.07,
+        "reasoning": "Cumulative testimony hard to rebut without authentic counter-signature."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Aggregates corroboration on the coal voucher issue.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Apprentice John Thomas testified the stationers’ receipt signature wasn’t their handwriting; the stated amount matched the real account (£5 16s 9d).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Signature forgery proven even where the sum is correct—still a false acquittance uttered as true."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Matching amount suggests lack of pecuniary intent on this item, raising doubt on fraudulent purpose for this line."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Further supports same stationer receipt being forged.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Eight character witnesses testified to Skene’s prior good character; jury recommended mercy on that basis after finding him guilty.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character is not proof of innocence; at most mitigates sentence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Supports alternative narrative of an honest official, reducing perceived mens rea."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Both aimed at softening inference of criminal intent.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Regina v. George Skene (Old Bailey, Jan. 1812): Chief clerk of the Queen Square Police Office charged with uttering as true four forged receipts (coals £36 8s; printing £11 10s; stationery £5 16s 9d; rent £20) and related counts, intending to defraud the Crown and others.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18120115.xml",
+    "processed": true,
+    "transcript_length": 432383
+  }
+}

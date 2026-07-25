@@ -1,0 +1,436 @@
+{
+  "case_filename": "sessionsPapers/18440304.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4557,
+  "raw_response_chars": 17079,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Trichler, a clock-dealer, testified that in April 1842, he employed the defendant, William Christey, as a Custom-house agent to clear three cases of clocks that he was expecting as a consignment from the Continent.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Establishes the business relationship and Christey's duty as agent, creating the foundation for the fraud allegation, but does not itself prove wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Shows legitimate employment relationship but provides little defensive value; the relationship itself is not disputed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Employment of Christey as agent directly led to him signing the perfect entry document",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The employment relationship is prerequisite to Christey billing Trichler for duties",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The official 'perfect entry' document, which finalizes the goods for duty calculation, was signed by William Christey himself. It declared a total of 483 common clocks and some butter, valued at £117 13s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Strong evidence of Christey's direct responsibility for the declaration. His signature establishes accountability for the undercount when compared with actual quantities."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could argue the document was prepared based on information from others or that errors were not intentional, but signature undermines this defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Christey's employment as agent enabled him to sign the perfect entry",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The perfect entry declaration directly determined the duty amount paid",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The declared quantity of 483 clocks is compared against the actual 664 clocks to establish the discrepancy",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Based on the value in the 'perfect entry', a customs duty of £31 8s 2d was paid. The payment was recorded under the name 'W. Christey' on April 11th, 1842.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Critical evidence showing Christey paid reduced duty to customs (£31 8s 2d) while charging client £40 6s 6d (per ev7), demonstrating the alleged fraud of pocketing the difference."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Provides minimal defensive value; the discrepancy between duty paid and duty charged is difficult to explain innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The duty paid was calculated based on the perfect entry declaration",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The lower duty paid contrasts with the higher amount charged to client, establishing the financial fraud",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Ignatius Brunner, who received one of the cases (H S), testified that it contained 106 common wooden clocks and one musical clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Contributes to establishing the actual quantity of clocks imported, which is essential to proving the undercount in the declaration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue witness miscounted or that errors occurred during unpacking, but testimony appears straightforward."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This testimony provides part of the data used to calculate the total actual clock count",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thaddaus Gaunter, the consignee for another case (G and C), testified that it contained 253 clocks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides additional component of the actual clock count, supporting the undercount allegation. Also corroborates ev7 about the 253 clocks billed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Similar to ev4, could contest accuracy of count but testimony appears credible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This testimony provides part of the data used to calculate the total actual clock count",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The 253 clocks mentioned here match the number Christey billed to Trichler for this case",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The combined testimony of the consignees shows that the actual total number of common clocks imported was 664 (305 + 106 + 253), which is 181 more than the 483 clocks declared by Christey.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongest evidence proving the material undercount. The 181-clock discrepancy (37% undercount) is substantial and difficult to attribute to honest error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Large discrepancy is very damaging. Could only argue that others were responsible for the count or that this was systemic error rather than individual fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Synthesizes data from Brunner's testimony about case H S",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Synthesizes data from Gaunter's testimony about case G and C",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Compares actual count against Christey's declared count of 483",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Trichler testified that Christey provided him with bills accurately reflecting the real number of clocks (e.g., 253 in case G&C) and charged him a total of £40 6s 6d for duty, which Trichler paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Smoking gun evidence: Christey knew the actual quantities (billed correctly to client) but declared lower quantities to customs (ev2), paying only £31 8s 2d (ev3) while collecting £40 6s 6d. This proves both knowledge and intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Extremely damaging evidence. Defense would need to explain why bills to client showed correct quantities while customs declaration did not, which is nearly impossible without admitting fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The employment relationship enabled Christey to bill Trichler",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Christey charged £40 6s 6d to client while paying only £31 8s 2d to customs, establishing the fraud",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The 253 clocks Christey billed for matches the actual count, proving his knowledge",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The perfect entry was marked 'Correct: H. Jones' by the landing-waiter responsible for the examination of the goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows Jones may share blame but doesn't exculpate Christey, who signed the declaration. Could indicate collusion or negligent oversight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Strong defensive evidence suggesting Christey relied on official verification. Jones's approval could indicate systemic failure rather than individual fraud, or that Christey reasonably believed the entry was correct."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Jones's verification relates to the same perfect entry document signed by Christey",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Jones's role as landing-waiter is clarified by M'Vicar's testimony about duties",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The landing-surveyor, Neil M'Vicar, initialed the perfect entry with 'Value approved: N. M.', officially sanctioning the valuation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Shows M'Vicar approved value but not quantity (which was Jones's duty per ev10). Indicates customs process had multiple checkpoints that failed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Official sanction by supervisor provides some defense, suggesting Christey's declaration passed through proper channels. Could argue reasonable reliance on official approval."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "M'Vicar's approval relates to the valuation on the perfect entry",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "M'Vicar's own testimony clarifies the limited scope of his approval",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Surveyor M'Vicar testified that it is the landing-waiter's duty, not his, to ascertain the number of articles and that it is 'impossible' for a surveyor to supervise everything.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Clarifies that responsibility for counting fell to Jones (landing-waiter), not M'Vicar. Doesn't exculpate Christey but explains how the fraud could succeed despite multiple officials signing off."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Suggests systemic weaknesses in customs oversight. Defense could argue Christey relied on the landing-waiter's count and that fraud would be difficult given multiple official checkpoints."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains Jones's duty to verify quantities, making his 'Correct' marking more significant",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Clarifies why M'Vicar only approved value, not quantities",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "It was established that if the Crown suspects goods are undervalued, it can seize them by paying the declared value plus 10%. This option was not exercised.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Non-exercise of seizure option has minimal prosecutorial value. Could suggest officials didn't suspect undervaluation initially, but doesn't address the quantity discrepancy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Suggests customs officials found the valuation acceptable, supporting argument that declaration appeared reasonable at the time and wasn't obviously fraudulent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The seizure option relates to the valuation declared in the perfect entry",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Trichler testified that he believed it was Christey's custom to receive money from him before paying the duty, as he understood Christey was not in very good circumstances.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes financial motive for fraud. Christey's poor financial circumstances and practice of collecting money before paying duty created opportunity to pocket the difference."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could argue this was standard business practice for agents needing liquidity, not evidence of fraudulent intent. However, combined with other evidence, it supports motive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Christey's practice of collecting money first enabled him to pocket the difference between amounts collected and paid",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Financial circumstances provided motive to pay less duty than collected from client",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

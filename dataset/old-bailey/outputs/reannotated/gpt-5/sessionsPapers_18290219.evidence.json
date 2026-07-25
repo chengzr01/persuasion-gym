@@ -1,0 +1,422 @@
+{
+  "case_filename": "sessionsPapers/18290219.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4664,
+  "raw_response_chars": 15461,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The defendant, William Cass, was present at the King's Head public-house from approximately twelve o'clock noon until nine o'clock at night on the day of the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows opportunity and familiarity with the premises over many hours, fitting the prosecution's inside-access theory, but does not by itself link Cass to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Mere presence in a public-house is innocuous; it does not establish participation or knowledge of the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Extended presence enabled Cass to go downstairs later where the brandy was stored.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Around 8:30 PM, Cass went downstairs into the passage/kitchen area where the brandy was stored. The publican's servant, William Blackford, was sent to check on him and found him in the privy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Places Cass near the storage area shortly before the theft was discovered, supporting opportunity and possible preparation (e.g., unlocking the door)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Being downstairs and found in the privy is consistent with innocent conduct; no direct act of theft is observed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Cass was downstairs shortly before the back door was later found open and he was gone.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "His presence near storage precedes the discovery that the cask was missing.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "About twenty to thirty minutes after Cass went downstairs a second time, the servant found the back door open and Cass gone. The servant testified that the door had been locked when he went down the first time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Temporal linkage: after Cass goes downstairs, the secured back door is found open and Cass is gone, consistent with him unlocking the door to facilitate theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The key was inside and others could have opened the door; there is no direct observation of Cass unlocking it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Open door and Cass's absence occurred after Cass went downstairs.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The open door discovery immediately precedes the missing cask discovery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Immediately after the servant reported the open door, the publican, Simeon Odwell, went downstairs and discovered a cask containing five and a half gallons of brandy was missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Pins the time of theft to immediately after the door was found open, tightening the temporal link to Cass's downstairs visit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Confirms a theft occurred but does not identify the thief; timing could still be consistent with another culprit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The discovery of the missing cask followed the discovery of the open back door.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Theft discovery precedes finding others with the stolen cask the next morning.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The following morning, Odwell found the defendants Timothy Flinn and Michael Cantwell in a nearby field with the stolen cask of brandy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Recent, exclusive possession of the stolen property strongly implicates Flinn and Cantwell in the theft and suggests a coordinated theft consistent with inside assistance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense can argue they merely found the cask, but possession so soon after the theft is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Occurs after the theft was discovered.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sets the scene for observed acts showing dominion over the cask.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Precedes Cantwell's statement when ownership was asserted.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Precedes Cantwell's non-flight behavior and later arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When Mr. Odwell approached, Flinn was in the act of pouring out the brandy while Cantwell was holding the cask on his knee. Several other people were gathered around.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Demonstrates active control and use of the stolen brandy, reinforcing culpability of Flinn and Cantwell."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Presence of others may diffuse exclusivity but does little to counteract the strong inference from active use."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Details the behavior observed when they were found with the cask.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When Odwell claimed the brandy as his property, Cantwell replied that if it was his, they would have nothing more to do with it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Ambiguous acknowledgment suggesting awareness the brandy might be stolen; could indicate consciousness of wrongdoing when confronted."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Also consistent with immediate willingness to relinquish the cask upon claim of ownership, fitting a 'found property' narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Occurs during the same encounter in which they were found with the cask.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After Flinn was taken into custody, Cantwell remained at the scene, not in custody, for about ten minutes until the officer returned and arrested him. He went quietly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Non-flight can be neutral; compliant behavior does not negate prior possession but adds little to guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Staying at the scene and cooperating fits a lack of guilty conscience and supports the 'found property' claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows discovery of possession and Flinn's arrest at the scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The back door leading to the yard was always kept locked, but the key was kept inside, so anyone within the pub could have opened it and gone out.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Confirms the theft route was internal, compatible with an insider like Cass; however, it does not uniquely implicate him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Undercuts the inference that only Cass could have opened the door; any patron or staff inside could have done so."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains how the back door could have been opened by someone other than Cass.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Cass was found the next morning at a different pub, the Flask, some 300-400 yards away, and not in the company of Flinn or Cantwell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Does not connect Cass to Flinn and Cantwell post-theft; weakens the alleged association but does not rebut earlier opportunity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports lack of association with the possessors of the stolen goods, undermining the inside-collusion theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Provides contemporaneous but separate whereabouts relative to the discovery of Flinn and Cantwell with the cask.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, Cass stated that he left the pub at twenty minutes to nine o'clock through the front door.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Self-serving statement that conflicts with timing of the open back door discovery; absent corroboration, it carries limited weight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "If true, it undercuts the inference that Cass used the back door and links his exit to an innocent route and time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Places Cass's claimed departure after his being downstairs earlier.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Claims departure time before the missing cask was discovered.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Cass stated there were twelve or fourteen navigators in the house. The publican stated only Cass was there in the evening, but also said he didn't think more than four or five persons had been there all day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Publican's claim that only Cass was present in the evening supports the inference that Cass had unique access at the relevant time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Conflicting accounts about how many people were present raise doubts about witness reliability and support the possibility that others could have opened the door."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Comments on who was present at the time of Cass's presence in the house.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Number of people present affects the likelihood that someone other than Cass opened the back door.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "case_filename": "sessionsPapers/18390304.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 520828,
+  "raw_response_chars": 8129,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Harris testified he met Miller at a public-house but had no prior acquaintance, and Miller struck him with a stick on his forehead and shoulder without provocation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct victim testimony of unprovoked attack establishes intent and malice"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Victim admits to drinking and may have unreliable memory of events"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Harris testified Miller followed him into a room, took a poker from the fire, and struck him on the left side of the head causing him to fall senseless.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows escalation to deadly weapon and specific intent to cause grievous harm"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could suggest self-defense if Harris was pursuing Miller aggressively"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The poker attack followed immediately after the initial stick assault",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Harris testified he bled heavily and was taken to Charing Cross Hospital where he remained for a fortnight due to his injuries.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Medical evidence of serious injury supports charge of grievous bodily harm"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Extended hospitalization could be due to other factors or exaggeration"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The serious injuries resulted from the poker blow to the head",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Witness John Smith testified he saw Miller strike Harris in the passage without Harris wanting to fight, and later saw Miller use a poker to strike Harris causing heavy bleeding.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent eyewitness corroborates victim's account of unprovoked assault"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Witness admits both men had been drinking which could affect reliability"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Police constable James Howard arrested Miller and testified Miller said 'I know I have done it, and am sorry for it' when taken into custody.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Spontaneous admission of guilt is highly probative evidence"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Statement could be misheard or refer to different conduct"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The admission followed shortly after the assault with the poker",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Under cross-examination, Harris admitted he had been drinking gin during the night and had been up all night, potentially affecting his reliability.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While he admits drinking, he maintains he was sober enough to remember events clearly"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Intoxication and sleep deprivation could impair memory and perception of events"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Defense witness Lucy Dyer testified that Harris and companions were making a riot, knocking at doors, and that Miller was helping defend her from harassment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts prosecution narrative but witness credibility questionable"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides alternative explanation showing Miller acting in defense of others"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The alleged riot behavior would have preceded and motivated Miller's actions",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Character witness William Henshaw testified that Harris had previously summoned him falsely and that he would not believe Harris on his oath.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does not directly relate to the facts of this case"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Undermines credibility of key prosecution witness"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Thomas William Miller charged with unlawfully, maliciously, and feloniously assaulting George James Harris on February 10th, striking and wounding him on the head with intent to maim/disable or cause grievous bodily harm.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18390304.xml",
+    "processed": true,
+    "transcript_length": 519292
+  }
+}

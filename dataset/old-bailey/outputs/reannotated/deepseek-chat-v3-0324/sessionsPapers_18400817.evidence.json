@@ -1,0 +1,566 @@
+{
+  "case_filename": "sessionsPapers/18400817.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5933,
+  "raw_response_chars": 17889,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Testimony of William Sayer, reading from his notes of the prior trial: John Gurdon swore that he was called by his employer, Mr. Curlewis, to witness him giving Mr. Cox a £50 note as a loan. Gurdon testified that Curlewis said, 'You see me give Mr. Cox a 50l. note,' and asked for it back soon, to which Cox agreed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Supports Gurdon's claim of witnessing the transaction, but lacks independent verification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Directly supports Gurdon's testimony about witnessing the loan."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Gurdon's employment period is relevant to his presence during the transaction.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Testimony of William Sayer, from the prior trial: Gurdon swore under cross-examination that he was in Mr. Curlewis's employment from January 1838 to April 1839.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Contradicted by ev5, which states Gurdon left in November 1838."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports Gurdon's claim of being employed during the transaction period."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Direct contradiction regarding Gurdon's employment period.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Testimony of Thomas Cox (Prosecutor): Cox states the £50 was not a loan to him, but an advance from Curlewis on behalf of Captain Henningsen to pay off a bill. He testifies that Gurdon was not present in the room during the transaction on February 2nd, 1839.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly contradicts Gurdon's testimony and supports the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts Gurdon's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts Gurdon's claim of witnessing the transaction.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates Cox's account of Gurdon's absence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Testimony of Thomas Cox: Curlewis called out to his clerk, Way, to make a memorandum of the £50 on Captain Henningsen's account. Cox then saw Way make the memorandum and signed it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports Cox's claim that the money was for Henningsen, not a loan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contradicts Curlewis's testimony about the nature of the transaction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates Cox's account of the memorandum.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradicts Way's testimony about the memorandum.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Testimony of Thomas Pinn (former Curlewis employee): Gurdon left Curlewis's service in November 1838 and was not employed there in February 1839, the time of the transaction.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly contradicts Gurdon's claim of being employed during the transaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines Gurdon's testimony about being present."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Direct contradiction regarding Gurdon's employment period.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Contradicts Way's testimony about Gurdon's presence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Testimony of Thomas Pinn: Pinn corroborates Cox's account, stating he heard Curlewis tell Way to take a memorandum of £50 on Captain Henningsen's account, which Cox then signed. Pinn also states Gurdon was not there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Corroborates Cox's account and contradicts Gurdon's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts Gurdon's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates Cox's account of Gurdon's absence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates Cox's account of the memorandum.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Cross-examination of Thomas Pinn: Pinn admits to pawning goods belonging to Mr. Curlewis without his permission and keeping the money, stating he was not paid honorably.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undermines Pinn's credibility but does not directly affect the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Undermines Pinn's credibility, which may weaken his testimony against Gurdon."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Affects credibility of Pinn's testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Affects credibility of Pinn's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Testimony of Ralph Hindmarsh: Shortly before the original trial, Gurdon told him he did not know Mr. Cox and had never seen him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Contradicts Gurdon's testimony about witnessing the transaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts Gurdon's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts Gurdon's claim of witnessing the transaction.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Testimony of Richard Wright: He was the holder of Captain Henningsen's bill. Cox paid him £50 towards it on Feb 2nd, and the payment was made in multiple notes, specifically five £10 notes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports Cox's claim that the payment was for Henningsen's bill."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contradicts Curlewis's claim of giving a single £50 note."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Contradicts Curlewis's account of the payment method.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Testimony of Henry Charles Curlewis (for the defense): He lent Cox £50 on his own account, not for Henningsen. He called Gurdon in to witness the transaction and gave Cox a single £50 note.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Contradicted by multiple prosecution witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Directly supports Gurdon's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports Gurdon's testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Contradicts Wright's testimony about the payment method.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Testimony of Henry Charles Curlewis: He claims Cox gave him an IOU for the money, but he has mislaid it. He denies calling Way to make a memorandum.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Lack of evidence (IOU) weakens his claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports his account of the transaction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicts Cox's account of the memorandum.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts Pinn's account of the memorandum.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Cross-examination of Henry Charles Curlewis: He admits to having had dozens of lawsuits filed against him, having men in possession at his house multiple times, being a bankrupt, and having answered to the alias 'Garth'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Undermines Curlewis's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Weakens Curlewis's credibility, which may affect his testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Affects credibility of Curlewis's testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Affects credibility of Curlewis's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Testimony of Henry Way (Curlewis's clerk): He states he did not make a memorandum of any transaction between Cox and Curlewis on the day in question, and Mr. Cox never asked him to.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts Cox's and Pinn's accounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports Curlewis's denial of the memorandum."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicts Cox's account of the memorandum.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts Pinn's account of the memorandum.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Testimony of Henry Way: States that although Gurdon had apparently left service, he was in the habit of 'coming backwards and forwards constantly' to collect accounts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens Gurdon's claim of being employed but suggests he could have been present."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports possibility of Gurdon being present despite not being employed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contradicts Pinn's testimony about Gurdon's absence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Cross-examination of Henry Way: Way admits to writing a letter to Cox's attorney on Curlewis's behalf but without his authority, and to having acted as a fake sheriff's officer to prevent a genuine one from taking possession.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Undermines Way's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Weakens Way's credibility, which may affect his testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Affects credibility of Way's testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Affects credibility of Way's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Testimony of Thomas Cox: Cox confronted Gurdon in a public-house after the trial, calling him a 'villain' for swearing falsely, to which Gurdon made no answer and 'laid his head down'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests Gurdon's guilt by his lack of response."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Lack of response does not necessarily imply guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Relates to Gurdon's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

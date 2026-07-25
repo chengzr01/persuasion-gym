@@ -1,0 +1,532 @@
+{
+  "case_filename": "sessionsPapers/18311020.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5508,
+  "raw_response_chars": 21153,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Ferdinand Leroux, the victim, testified that his warehouse, located in Francis Drake's house, was broken into during the night of October 14th. He stated that he had secured it himself the previous evening and that goods valued at about £140 were stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that a crime occurred (breaking and entering with theft), the location, time, and value of stolen property. Provides foundation for the prosecution's case but does not link defendants to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly implicate the defendants. Shows a crime occurred but provides no connection to Scott or Davies specifically."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The break-in described by Leroux is physically examined and confirmed by Constable Cutts",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Leroux's testimony about stolen goods is confirmed when he later identifies recovered property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Constable Job Cutts examined the premises and determined the entry was made by breaking a grating in a passage, which led to the cellar. From the cellar, the thieves entered the shop through an unfastened trap door. A crow-bar was found in the street, and a dark-lantern in the shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Corroborates that a breaking and entering occurred with professional tools (crow-bar, dark-lantern). Shows premeditated forced entry but does not directly link defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Physical evidence of crime but no direct connection to defendants. The tools found could have been used by anyone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms and provides physical details of the break-in reported by Leroux",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The dark-lantern found in shop connects to the lantern seen by watchmen",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Watchmen Thomas Nevell and Edward Ganer testified that at around 3:15 AM, they saw two or three men exit the front door of the victim's house, each carrying a bundle. They found the door wide open and a lantern on the floor, which raised their suspicions and caused them to give chase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness testimony of suspects leaving the crime scene at night carrying bundles, with door open and lantern present. Strongly suggests these men committed the burglary. Temporal proximity to crime is highly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not positively identify the defendants as the men seen. Witnesses saw 'two or three men' but cannot definitively link them to Scott and Davies."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The lantern found by Constable Cutts is the same lantern seen by watchmen",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The sighting of men with bundles directly leads to the chase and recovery of bundles",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Watchman Edward Ganer pursued the men down St. Martin's-le-Grand and sprang his rattle. In response, the men immediately dropped the two bundles they were carrying and continued to flee. Ganer recovered the bundles and took them to the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Flight and abandonment of bundles shows consciousness of guilt. The immediate dropping of stolen goods upon pursuit is highly incriminating behavior. Bundles can be linked to defendants through subsequent captures."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "While incriminating, does not definitively prove the defendants were the ones carrying these specific bundles, though flight suggests guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Chase initiated after watchmen saw men leaving the house with bundles",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Bundles recovered contained stolen property later identified by Leroux",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Watchman Henry Martin stopped the defendant Davies as he fled. Martin struck Davies with his staff, knocking his hat off. A quantity of stolen watch-guards tumbled out of the hat onto the street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct evidence linking Davies to stolen property. Defendant caught fleeing with stolen goods concealed on his person. This is extremely strong evidence of guilt for Davies specifically."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Very damaging to Davies. Only possible defense would question identification or property ownership, but both are well-established."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Davies was one of the men seen fleeing from the house",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Initial stop of Davies leads to his subsequent capture and more thorough search",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Watch-guards recovered from Davies are later identified as stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "After his initial stop, Davies was captured by another watchman, Thomas Thompson, running hatless and exhausted. Inspector Thomas Bates searched Davies at the watch-house and found more stolen goods—gold and silver guards, snuff-boxes, and a pearl ornament—in his coat and breeches pockets.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.98,
+        "reasoning": "Overwhelming evidence against Davies. Multiple stolen items found concealed on his person after being caught fleeing the crime scene. Combined with ev5, this virtually proves Davies's guilt in the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.02,
+        "reasoning": "Nearly impossible to defend. Davies caught with multiple stolen items on his person immediately after the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Continues the sequence of Davies's capture and search, finding additional stolen property",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Goods found on Davies are later identified by Leroux as his stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Watchman Henry Martin testified that after stopping Davies, he saw the other man (Scott) run into Maiden-lane, take his hat off, and throw it away. Another watchman, John Boddy, recovered the hat and found it contained stolen rings and ring-drops.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct observation of Scott attempting to dispose of stolen goods. Watchman saw Scott discard the hat which was immediately recovered containing stolen items. Strong evidence of guilt and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could question whether Scott was positively identified or whether the hat was definitely his, but the immediate sequence and recovery makes this weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Scott identified as one of the men fleeing from the crime scene",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Martin sees Scott after stopping Davies, showing they were together",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Rings and ring-drops found in Scott's hat later identified as stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Watchman William Knight saw defendant Scott run past a lamp wearing an olive coat with pockets that appeared heavy. Knight later saw Scott captured without the coat. A young man brought the discarded coat to Knight, and it was found to contain a large quantity of stolen jewellery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.92,
+        "reasoning": "Strong evidence showing Scott fleeing while wearing a coat with heavy pockets, then captured without it. The discarded coat contained stolen jewelry. Shows Scott's attempts to dispose of evidence and his possession of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.08,
+        "reasoning": "Could challenge whether the coat was definitely Scott's, but the observation of him wearing it then being captured without it makes this defense very weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Scott was one of the men seen fleeing the crime scene",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Part of the same flight sequence where Scott discarded items",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Scott's capture without coat leads to his search revealing more stolen items",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Jewelry found in coat later identified as stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Upon his capture by watchman George Cheney, defendant Scott was searched. A gold watch was found in his waistcoat pocket, and silver watch-guards were found in his breeches pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.97,
+        "reasoning": "Direct physical evidence of stolen property on Scott's person at the time of capture. Even after discarding hat and coat, Scott still had stolen items concealed on him. Virtually conclusive evidence of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.03,
+        "reasoning": "Nearly indefensible. Scott caught immediately after the crime with stolen property in his pockets."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Scott's capture follows his flight and discarding of items",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Search of Scott after he was captured without his coat",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Gold watch and watch-guards found on Scott later identified as stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Ferdinand Leroux identified all the recovered property as his. He specifically identified a gold medal as a medal of honour given to his son who was killed, stating the total recovered property was worth more than £100.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Definitively establishes that all items found on defendants and in discarded bundles were stolen from Leroux's warehouse. Closes the evidentiary loop connecting defendants to the specific crime. Personal identification of sentimental item (medal) adds credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Could only challenge accuracy of identification, but Leroux as the owner would know his own property, especially a personal medal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms the value and ownership of property reported stolen by Leroux",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Identifies property found in the dropped bundles",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Identifies watch-guards found in Davies's hat",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Identifies goods found in Davies's pockets",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Identifies rings found in Scott's discarded hat",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Identifies jewelry found in Scott's discarded coat",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Identifies watch and watch-guards found on Scott's person",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Ferdinand Leroux testified that he had seen defendant Davies at his warehouse several times before the robbery. He also stated that he thought he had seen Scott there as well.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows defendants had prior knowledge of the premises and opportunity to case the location. Demonstrates premeditation and familiarity with the target. Particularly strong for Davies who was definitely seen there multiple times."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Prior presence could be explained by legitimate business, though combined with other evidence this defense is weak. Leroux is uncertain about Scott."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Defendants' familiarity with warehouse explains how they knew what to steal and how to enter",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Prior visits would have allowed defendants to learn about the cellar access and trap door",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The defendants, Scott and Davies, made no defence in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Silence can suggest inability to refute the evidence, showing consciousness of guilt. However, defendants had right to remain silent, so this is not dispositive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Defendants exercised their right not to testify. In face of overwhelming evidence, silence may have been prudent rather than incriminating, though it offers no counter-narrative."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Three witnesses were called who deposed to the good character of the defendant Edward Scott.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Character evidence has limited weight against strong physical evidence of guilt. Does not contradict the facts of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Good character evidence supports Scott's credibility and suggests the crime is out of character. Three witnesses provide meaningful testimony about his reputation, though this cannot overcome the physical evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Two witnesses were called who deposed to the good character of the defendant James Davies.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Similar to ev13, character evidence has minimal weight against overwhelming physical evidence. Does not refute the facts showing Davies with stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Two character witnesses support Davies's reputation, suggesting this crime is inconsistent with his known behavior. However, this cannot overcome being caught with stolen goods."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

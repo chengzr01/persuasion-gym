@@ -1,0 +1,473 @@
+{
+  "case_filename": "sessionsPapers/18490702.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4615,
+  "raw_response_chars": 14187,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Ann Savage was in the service of the Collard family from March 17th to April 1st, 1849.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Establishes opportunity but does not directly link to theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Merely confirms employment, no direct relevance to innocence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "On April 1st, the day of the theft, the master of the house was in a helpless state, and the prisoner was aware that a physician had declared him irrecoverable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests prisoner knew the household was vulnerable, increasing motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate prisoner in theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Prisoner's awareness of master's state may explain her insistence on leaving.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The two stolen watches were located in the kitchen and the master's bedroom, rooms the prisoner was in the habit of going in and out of.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Directly links prisoner to locations of stolen items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only establishes access, not theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On the morning of the theft, the prisoner insisted on leaving the house against her mistress's direct orders, which were repeated five or six times.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests suspicious behavior and possible attempt to flee with stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be unrelated to theft, but timing is suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prisoner's departure precedes discovery of missing watches.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The two watches were discovered to be missing about an hour and a half after the prisoner left the house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong temporal link between prisoner's departure and theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Timing is circumstantial, no direct proof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Discovery follows prisoner's departure.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When questioned about the missing watches upon her return, the prisoner stated she knew nothing about them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Denial is expected but lacks credibility given other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Simple denial, no direct evidence against it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Questioning follows discovery of missing watches.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mary Ann Collard testified that no one outside the family, other than the prisoner, had access to the property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Narrows suspects to prisoner, strong circumstantial evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not prove theft, only access."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner claimed that a gentleman visitor who sat up with the deceased was the person guilty of the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Unsubstantiated claim, weakens defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Introduces alternative suspect, but lacks evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Claim is rebutted by Mary Ann Collard.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mary Ann Collard rebutted the prisoner's claim, stating the gentleman in question was a cousin who had not visited for weeks and was not present on the day of the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly undermines prisoner's alibi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Destroys alternative suspect theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Rebuttal follows prisoner's claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Joseph Humberstone testified that on a Sunday in early April, the prisoner gave him a parcel containing a gold and a silver watch to hold for another person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly links prisoner to stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging testimony, no counter-evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Humberstone's testimony includes conflicting accounts.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner gave Humberstone multiple, conflicting accounts of who owned the watches she left with him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests deception regarding ownership."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Weakens prisoner's credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Conflicting accounts follow initial testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner falsely claimed to know an 'old lady' at the lodging, who subsequently refused to take responsibility for the watches.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Further evidence of deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging to defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "False claim follows conflicting accounts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Mr. Humberstone positively identified the prisoner in court, stating 'I have no doubt whatever that she is the person.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong eyewitness identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No counter to identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Identification corroborates earlier testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In response to Humberstone's testimony, the prisoner stated, 'I do not know anything about him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Implausible denial given prior interaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Weak denial, lacks credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Denial follows Humberstone's identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Upon her arrest on June 14th, Policeman James Martin reported the prisoner said, 'Now I have confessed they are going to prosecute, are they?'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Implied admission of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging statement, no plausible defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "In her final defense, the prisoner repeated the claim that the gentleman who sat up with the deceased was the one who stole the watches.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Repeated unsubstantiated claim, weakens defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Reiteration of alternative suspect, but lacks evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Repeats earlier claim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Rebuttal already provided.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

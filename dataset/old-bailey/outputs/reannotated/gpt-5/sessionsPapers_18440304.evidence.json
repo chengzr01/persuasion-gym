@@ -1,0 +1,497 @@
+{
+  "case_filename": "sessionsPapers/18440304.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4557,
+  "raw_response_chars": 18521,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Trichler, a clock-dealer, testified that in April 1842, he employed the defendant, William Christey, as a Custom-house agent to clear three cases of clocks that he was expecting as a consignment from the Continent.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Establishes agency and control over the customs process by the defendant, placing him in the position to make the false entry and handle payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Largely neutral background; shows only that he was the appointed agent, not that he acted dishonestly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Being retained as agent leads to him preparing and signing the perfect entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "As agent, he would make the duty payment recorded in his name.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "As agent, he would issue bills to the client for duty and charges.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The official 'perfect entry' document, which finalizes the goods for duty calculation, was signed by William Christey himself. It declared a total of 483 common clocks and some butter, valued at \u0000a3117 13s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly attributes the under-declared quantity to the defendant; he authored and signed the declaration used for duty calculation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Signature alone does not prove intent; agent may rely on officials' counts and approvals."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The duty paid was computed from the value in this entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Landing-waiter marks this entry as correct after examining goods.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Surveyor approves the valuation stated on this entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Forms the comparison baseline for the later-established actual quantities showing a discrepancy.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev8",
+          "ev9",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Based on the value in the 'perfect entry', a customs duty of \u0000a331 8s 2d was paid. The payment was recorded under the name 'W. Christey' on April 11th, 1842.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows defendant executed the lower duty payment resulting from the under-declared quantity, supporting the gain element when contrasted with what he charged the client."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Transparent payment in his own name and in accordance with the approved entry suggests routine conduct rather than concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Payment amount derived from the declared value/quantity in the perfect entry.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Creates the discrepancy when compared to the higher amount billed to the client.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Underpayment relative to actual imported quantities becomes apparent when compared to the actual totals.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Ignatius Brunner, who received one of the cases (H S), testified that it contained 106 common wooden clocks and one musical clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Contributes concrete count data for one case, which, when combined with others, exceeds the declared total, indicating under-declaration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "On its own, does not prove defendant's intent; also includes a musical clock that might be categorized differently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Forms part of the aggregated actual counts demonstrating the discrepancy.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thaddaus Gaunter, the consignee for another case (G and C), testified that it contained 253 clocks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides substantial count data for a second case; aligns with the billing details later attributed to the defendant, reinforcing knowledge of true quantities."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "By itself, does not connect the defendant to an intentional misdeclaration; could reflect a counting or classification issue at landing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Inputs into the combined actual total used to show discrepancy with the entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Matches the specific number the defendant billed for, indicating his awareness of the true quantity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The combined testimony of the consignees shows that the actual total number of common clocks imported was 664 (305 + 106 + 253), which is 181 more than the 483 clocks declared by Christey.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Directly establishes a large discrepancy between actual quantities and the defendant's declared count, central to proving false pretence and underpayment of duty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "May argue counting/classification uncertainties or reliance on officials; does not by itself prove the defendant knew or intended the under-declaration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Aggregates the case-specific count provided by Brunner.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Aggregates the case-specific count provided by Gaunter.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Used as the factual comparator against the quantity declared in the perfect entry.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains why the duty paid was too low relative to the actual import.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates that the defendant's bills matched real counts, implying knowledge of the higher totals.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Trichler testified that Christey provided him with bills accurately reflecting the real number of clocks (e.g., 253 in case G&C) and charged him a total of \u0000a340 6s 6d for duty, which Trichler paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Shows the defendant knew the true quantities and took money as if full duty would be paid, creating a credible inference he pocketed the difference after paying less to Customs."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Could be characterized as taking money in advance based on expected duty and fees, with an intention to reconcile later; not conclusive of fraud on its own."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Establishes the discrepancy between what was collected from the client and what was paid to Customs.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The billed number 253 aligns with Gaunter's count, indicating accurate knowledge of contents.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Prepayment custom provides an alternative explanation for collecting funds before paying duty.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The perfect entry was marked 'Correct: H. Jones' by the landing-waiter responsible for the examination of the goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Official endorsement does not negate under-declaration; at most indicates an opportunity to rely on others, but the entry still reflects the defendant's declared quantity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports reliance on official verification by the landing-waiter, suggesting absence of deceit by the agent in the customs process."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Certifies the content of the perfect entry after its preparation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Precedes and feeds into the surveyor's approval of the valuation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Is later contextualized by testimony about the landing-waiter's duty to count.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The landing-surveyor, Neil M'Vicar, initialed the perfect entry with 'Value approved: N. M.', officially sanctioning the valuation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Approval concerns valuation, not necessarily quantity; does not refute the discrepancy in counts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Indicates the customs process approved the entry, supporting an inference that the agent acted within ordinary procedures."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows the landing-waiter's correctness marking and builds on it.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Precedes the duty payment that was computed from the approved entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Is later qualified by the surveyor's statement about duties of counting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Surveyor M'Vicar testified that it is the landing-waiter's duty, not his, to ascertain the number of articles and that it is 'impossible' for a surveyor to supervise everything.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shifts responsibility for counting to the landing-waiter, but does not address the defendant's separate billing conduct toward his client."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports the argument that any miscount at Customs was an official responsibility, bolstering good-faith reliance by the agent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains why the landing-waiter's 'Correct' marking governs quantity verification.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Clarifies that the surveyor's approval concerned value, not count, tempering its exculpatory weight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "It was established that if the Crown suspects goods are undervalued, it can seize them by paying the declared value plus 10%. This option was not exercised.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Non-seizure does not imply no fraud; policy relates to undervaluation strategy and enforcement discretion, not necessarily under-quantity declarations to defraud a client."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Suggests authorities saw no cause to intervene despite the declaration, supporting a good-faith or non-suspicious inference."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Non-seizure occurred with reference to the declared entry and its valuation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contrasts with later-established higher quantities, implying lack of contemporaneous suspicion by authorities.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Trichler testified that he believed it was Christey's custom to receive money from him before paying the duty, as he understood Christey was not in very good circumstances.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows motive and opportunity: financial need and prepayment practice make it plausible he retained the difference after underpaying duty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides an innocent explanation for collecting money before paying duty (customary prepayment due to finances), reducing the inference of deceit from timing alone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Explains why the defendant collected money upfront and billed for expected duty.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Helps explain the temporal order: money received before the recorded duty payment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

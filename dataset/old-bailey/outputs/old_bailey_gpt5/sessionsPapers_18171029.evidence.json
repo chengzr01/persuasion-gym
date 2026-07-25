@@ -1,0 +1,467 @@
+{
+  "case_filename": "sessionsPapers/18171029.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 280569,
+  "raw_response_chars": 15842,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Proctor left for work early on 4 August, returned between five and six in the evening, and found both his and his brother’s silver watches missing from where they hung over the mantel.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes the fact of loss and ownership of the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Shows only that a theft occurred, not who committed it."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Proctor corroborated that he left his watch hanging beside his brother’s in the morning and that it was missing upon their return.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Reinforces that two distinct watches were stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Adds little beyond confirming the theft occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms the same theft and items",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Maria Proctor left the house empty between about twelve and one, placing the front-door key under a flower-pot in the front window (a usual practice known to her servant), returned within an hour to find the door fast, the window slightly open, and the watches missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Narrows the theft window to mid-day when the house was empty; suggests entry via window/key."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Key-hiding practice and openable window imply others could have accessed; does not identify defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Provides timeframe that matches the pawn time",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11",
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Proctor had known Nash for 7–8 years; Nash sometimes slept at Proctor’s house, worked with him the preceding Monday, and was thus well acquainted with the premises.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows opportunity and familiarity with access points and routines."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Familiarity alone does not prove commission; could explain later possession innocently if alleged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Familiarity increases plausibility of exploiting the hidden key/window practice",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Constable Snowsel found Nash on 17 August; after initial discharge, he recovered a silver watch from Morritt’s pawnbroker via shopman Johnson and later took Nash again into custody.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Connects the accused to stolen property through later recovery at pawnshops."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Delay and initial discharge may suggest evidentiary weakness; recovery alone requires link to accused’s act."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sets up Johnson’s identification tying the pawn to Nash",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Charles Johnson (Morritt’s shopman) testified Nash personally pledged a silver watch on 4 August about mid-day for 25s., in the name 'James Nash,' claiming it was his own and that his father was dead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Recent, exclusive possession of stolen property during the theft window, under his own name, strongly indicates guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue innocent receipt, but timing and identity declaration undermine that narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Pledge timing aligns with the hour the house was left empty",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Purdie (Bartrum’s shopman, Princes-street) testified Nash pledged another silver watch on 5 August around 7:30 a.m. for 10s., also giving the name 'James Nash.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Shows possession of the second stolen watch the very next morning, corroborating a pattern and identity by name."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Alternative explanation (e.g., asked to pledge for another) is speculative and uncorroborated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Nash’s later directions matched this pawn location",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The recovered watches were produced in court and sworn to by the Proctors as their property (the two silver watches taken from over the mantel).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Confirms the pawned items are the stolen goods from the Proctor home."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines innocent-ownership claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Matches the specific items reported missing",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Ties Johnson’s pawn transaction to the stolen goods",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Ties Purdie’s pawn transaction to the stolen goods",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Snowsel testified Nash told his mother, in Snowsel’s presence, that the duplicates of the two watches were under a tile in the garden and that one watch was pledged at the corner of a court in Princes-street, Soho; the mother later handed a duplicate to Snowsel.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Admission leading to recovery of pawn tickets and identifying the pawn location evidences consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense could question voluntariness or context, but officer said no inducement and it led to corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Confirms the Princes-street pawn as Nash’s act",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Using Nash’s directions and the duplicate, Snowsel recovered both watches from pawnshops (Morritt’s in York-street and Bartrum’s in Princes-street).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Corroborates that Nash’s statements were true and directly connected to the stolen items’ disposition."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Still consistent with possession via another, but cumulative with prior evidence implicates Nash."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Recovery was based on Nash’s guidance",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Constable’s follow-up after initial pawn discovery",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Timing alignment: Maria left the house empty between about 12–1 p.m. on 4 August; Johnson placed Nash’s pledge of one watch at 'about the middle of the day' on 4 August.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Near-immediate possession of stolen property within the theft window strongly supports inference of theft by possessor."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could hypothesize rapid transfer from unknown thief to Nash, but this is unlikely without corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Theft window established by Maria",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Pledge took place within that window",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Nash used his own name ('James Nash') on both pawn transactions and did so consistently on the duplicates produced.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Strengthens identity linkage between the accused and the pawns; reduces mistaken-identity defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Name use does not negate potential innocent explanation but compounds credibility issues."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Same name given to Johnson",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Same name given to Purdie",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Physical circumstances: the door was found fast, the entrance key left in the window as usual, and the window slightly open on Maria’s return; the house is in a garden with a gate that 'could easily be opened.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Supports that entry and exit were feasible during the hour’s absence without leaving obvious forced entry marks."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests broad opportunity for others; absence of forced entry may weaken burglary element and identity specificity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Further detail of the same scene upon return",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "No witness saw Nash near the Proctor house that day; Maria had told only Wedgwood about the key under the flower-pot, and stated she had not seen Nash about the house that day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Neutral-to-weak for identity at the scene; does not negate later possession evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Absence of direct placing at scene supports reasonable doubt on the breaking/entering allegation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Addresses who knew about the hidden key routine",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "James Nash was charged with feloniously breaking and entering the dwelling-house of John Proctor at about one o'clock in the afternoon on 4 August, no person being therein, and stealing two silver watches (property of John Proctor and his brother Thomas Proctor).",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18171029.xml",
+    "processed": true,
+    "transcript_length": 279033
+  }
+}

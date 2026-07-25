@@ -1,0 +1,511 @@
+{
+  "case_filename": "sessionsPapers/18720108.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 391333,
+  "raw_response_chars": 17983,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Eleanor Mary Pyne testified that on Sunday, October 8th, Mr. and Mrs. Watson went to church together and returned for dinner around 1.45 p.m., dining peacefully together before going to the library.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows normal behavior before the crime, establishing timeline but not directly proving guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Demonstrates normal marital relations and peaceful interaction before the alleged crime"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Pyne testified that when she returned at 9 p.m., Watson told her his wife had gone out of town and would not return until tomorrow, but the tea things were untouched.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "False statement about wife's whereabouts suggests consciousness of guilt and attempt to conceal crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could indicate mental confusion rather than deliberate deception"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows directly after the normal dinner interaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Watson pointed out a wine stain on the library floor and told Pyne not to go to the locked bedroom door, saying 'your mistress has locked it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Attempt to explain away blood evidence and prevent discovery of the body shows guilty knowledge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be confused explanation if mentally disturbed"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Part of the same conversation about concealing evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Watson told Pyne 'If you should find anything wrong with me in the morning, send for Dr. Rugg' and later 'If I should be ill before dinner, go for the doctor.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows premeditation of suicide attempt and advance planning of the aftermath"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could indicate depression and suicidal ideation associated with mental illness"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Part of Watson's preparation after committing the crime",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Pyne found Watson unconscious on Wednesday with three papers including a confession letter stating 'I have killed my wife in a fit of rage to which she provoked me' and a will disposing of his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Written confession directly admitting to the murder with clear details"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be the product of an insane delusion or false confession during mental breakdown"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The expected result of Watson's suicide attempt as predicted",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Dr. Rugg found Mrs. Watson's body in the locked bedroom, deceased for 1-2 days, with eight wounds to the scalp and a fractured skull from a blunt instrument, likely the horse pistol found in Watson's drawer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence confirming the murder with extreme violence and the murder weapon"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Extreme violence could suggest temporary insanity during the attack"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Discovery of the body confirms details in the confession letter",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Dr. Rugg found Watson had taken prussic acid in a suicide attempt, and Watson told him he had attempted suicide the previous night but had insufficient poison.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suicide attempt suggests consciousness of guilt and desire to escape consequences"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suicide attempt indicates mental disturbance and possible insanity"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Suicide attempt followed discovery of the murder",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Watson ordered a large wooden box from Charles Turner on Monday, October 9th, the day after the murder, specifying exact dimensions but then cancelled the order on Tuesday, paying for it anyway.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Clear evidence of premeditation to dispose of the body, showing calculated behavior after the crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Cancelling the order and Turner's observation of Watson's changed appearance could suggest mental confusion"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Box ordered after murder to dispose of body evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Watson purchased prussic acid on the morning of October 11th from John Fells, having previously purchased the same amount in September 1870, claiming it was for medicinal purposes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows premeditation for suicide, demonstrating awareness of wrongdoing"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Earlier purchase suggests long-standing suicidal ideation and mental disturbance"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Purchased more poison after failed suicide attempt",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mrs. Tulley testified that when she visited on October 8th around 5 p.m., Watson answered the door saying 'Oh, it is only Mrs. Tulley' and appeared cross, though his manner improved during conversation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Normal social interaction suggests capacity for rational behavior"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Unusual manner and mood changes could indicate developing mental disturbance"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Visit occurred on same day as the crime, providing timeline",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Rev. Collett Baugh testified that in September 1871, Watson appeared deeply depressed, listless, and showed extreme mental depression during a church service, appearing much older and worn out.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows Watson was capable of performing duties and functioning in society"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Clear evidence of severe mental depression and deterioration before the crime"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Henry Rogers testified that for 8-9 weeks before the murder, he observed Watson exhibiting strange behavior including staring eyes, moving lips, and on October 7th, making threatening gestures while staring.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Witness might be unreliable or biased, and threatening gestures could show violent tendencies"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Progressive mental deterioration and bizarre behavior indicating insanity"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Similar timeframe showing progressive mental deterioration",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Watson lost his position as head-master of Stockwell Grammar School in December 1870 due to declining enrollment, ending a career of 26 years, and his efforts to find new employment were unsuccessful.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Provides motive but doesn't directly prove guilt of murder"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Significant life stressor that could precipitate mental breakdown and melancholia"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Dr. Maudsley and Dr. Blandford, expert witnesses, testified that Watson was suffering from melancholia, a recognized form of insanity that could cause sudden violent outbursts followed by apparent recovery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Experts acknowledged Watson understood right from wrong and showed rational behavior"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Expert medical testimony supporting insanity defense with specific diagnosis"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Melancholia developed as result of job loss and life stressors",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Dr. Shepherd and Dr. Begley, Crown medical experts, testified that Watson showed no signs of insanity and was of sound mind during their examinations in November and December.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Expert medical testimony that Watson was sane and responsible for his actions"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Examinations occurred weeks after the crime when condition may have improved"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Conflicting medical opinions on same defendant's mental state",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Rev. Joseph Wallace testified that when he visited Watson in prison in November, Watson showed no remorse, spoke disconnectedly, and seemed unaware of his perilous situation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Lack of remorse could indicate callousness rather than insanity"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Inappropriate behavior and lack of awareness suggest continued mental disturbance"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Observation of Watson's mental state during same time period as medical examinations",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Watson paid his quarterly rent by cheque on October 10th, the morning after the murder, and the cheque was written in an unusually brief and uncharacteristic manner according to his landlord.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows rational business conduct after the crime, maintaining normal obligations"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Unusual manner of writing could indicate mental disturbance"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Another business transaction conducted day after murder",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "John Selby Watson (67) was charged with the wilful murder of Anne Watson, his wife, at Stockwell, Surrey. Watson was a clergyman and former head-master of Stockwell Grammar School who had been dismissed in 1870 due to declining enrollment. Evidence showed he killed his wife with a pistol after she provoked him, then attempted suicide by taking prussic acid. He also ordered a large wooden box and prepared detailed letters disposing of his property before attempting suicide.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18720108.xml",
+    "processed": true,
+    "transcript_length": 389797
+  }
+}

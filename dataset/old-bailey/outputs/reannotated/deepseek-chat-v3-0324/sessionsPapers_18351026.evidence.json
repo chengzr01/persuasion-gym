@@ -1,0 +1,265 @@
+{
+  "case_filename": "sessionsPapers/18351026.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4371,
+  "raw_response_chars": 9738,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Robert Hum, the prosecutor, testified that he found the prisoner, James Carter, asleep in the cork shavings under a workbench in his workshop at approximately 5:45 AM on October 8th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Places the defendant at the scene of the crime, which supports the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defendant being asleep could imply lack of intent or awareness, but this is weak without additional context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The defendant's state of sleep is further described by multiple witnesses.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Upon being taken to the watch-house, Officer William Arthur searched the prisoner and found a silver snuff-box with the prosecutor's initials, two of the prosecutor's keys, and a pair of nut-crackers in his pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence linking the defendant to stolen goods, strongly supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very difficult to explain away possession of stolen goods without a credible alternative narrative."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mary Lawrence, the housekeeper, testified that the house was securely fastened at 12:45 AM. In the morning, an entry point was discovered where squares of glass had been broken out of the counting-house window and door, allowing a hand to reach the fastenings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows that a burglary occurred, which is consistent with the prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly implicate the defendant, but the defense could argue lack of direct evidence linking the defendant to the break-in."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The break-in explains how stolen goods were removed from the house.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "A bag belonging to the prosecutor was found in the shop near the street door, filled with a large quantity of stolen property, including bed furniture, a silver cruet-stand, and four decanters, valued at over £14.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Further evidence of stolen goods, supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense could argue that the defendant was not directly linked to the bag."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The stolen goods in the bag are likely a result of the break-in.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Multiple witnesses, including the prosecutor and his workman John Bull, described the prisoner as appearing to be fast asleep from liquor or something similar when found. He appeared confused and barely awake on the way to the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The defendant's intoxicated state could imply he was trying to hide his actions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the defense's claim that the defendant was too intoxicated to have committed the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Further describes the defendant's state when found.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports the defense's narrative of intoxication.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The housekeeper testified that about half a pint of gin, which she knew was in a bottle in the parlour the night before, was gone in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Could imply the defendant was intoxicated, but does not directly link him to the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Supports the defense's claim of intoxication, but does not directly exonerate the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains the source of the defendant's intoxication.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When questioned by the watchman, the prisoner lied, stating he had only been there five minutes and was let in the front door by the workman, John Bull. This was proven false, as another officer saw Bull ringing the bell to be let in by the prosecutor at that very moment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The defendant's lie undermines his credibility and suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The lie is damaging to the defense's case, as it suggests the defendant was trying to cover up his actions."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In his formal defense, the prisoner claimed he became intoxicated while drinking, and that another man, whom he could not identify, offered to let him into the premises to sleep. He stated he was let in around 5 AM and was too intoxicated to have broken in.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The defense's narrative is weak due to lack of corroboration and the defendant's earlier lie."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative explanation for the defendant's presence and state, though it lacks supporting evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The defense's claim of intoxication is supported by witness descriptions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The housekeeper, Mary Lawrence, testified that she recognized the prisoner by sight, as he had frequently looked into the shop window on previous occasions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests the defendant had prior knowledge of the premises, which could support premeditation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The defense could argue that prior sightings do not prove guilt in this instance."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

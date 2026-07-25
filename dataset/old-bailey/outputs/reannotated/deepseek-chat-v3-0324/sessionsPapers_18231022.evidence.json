@@ -1,0 +1,521 @@
+{
+  "case_filename": "sessionsPapers/18231022.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5011,
+  "raw_response_chars": 15529,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On the day of the attack, the prisoner, James Scott, had been discharged from Clerkenwell prison upon his own recognizance to keep the peace towards the victim, his wife Elizabeth Scott.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows prior legal trouble related to the victim, implying potential for violence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Discharge suggests no prior conviction, but context may imply propensity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Elizabeth Scott testified that she had been separated from the prisoner for three years and that they had not been on good terms during their marriage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes motive and poor relationship, supporting potential for violence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Separation does not directly imply intent to harm."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Elizabeth Scott stated that upon meeting her, the prisoner seized her by the throat, pressed his thumb against it, and called her a 'wh--e.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of violent behavior and verbal abuse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No physical harm initially, could be argued as non-lethal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sequence of events leading to threat",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The victim testified the prisoner said, 'I have not got a knife you know, but I will murder you on the spot.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct threat of murder, implying intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No weapon initially mentioned, could be argued as empty threat."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows initial assault",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Precedes stabbing",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Elizabeth Scott stated that after the threat, the prisoner began stabbing towards her throat, and she received wounds on her hands when she raised them to protect herself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of violent act with intent to harm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No testimony on exact intent or weapon used."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows threat",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Prevents escape",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The victim recounted being caught again by the prisoner after trying to flee, whereupon he stabbed her over the left side of the temple.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows persistence and intent to cause serious harm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue self-defense or accidental harm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows initial stabbing",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Describes injuries",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Elizabeth Scott detailed her multiple injuries, including eight wounds on her left hand, two on her temple, and others on her forehead, ear, right hand, and breast.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Extent of injuries supports severe violent intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue injuries were defensive or accidental."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Follows stabbing",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Corroborated by surgeon",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Under cross-examination, Elizabeth Scott confirmed she had a child two years prior, after having been separated from the prisoner for three years, implying the child was not his.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "May suggest motive for violence, but indirect."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Could imply bias or unreliability in testimony."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Elizabeth Scott testified that she believed the wounds were made with scissors, as the prisoner is a tailor and uses them in his trade.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Connects prisoner to potential weapon."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Speculative without direct evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Corroborated by scissors found",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The defense counsel questioned the victim, suggesting the prisoner said, 'I have not got a knife, or I would murder you,' which she denied.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Victim denies defense's version, supporting prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Attempts to show alternative, less violent threat."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alternative version of threat",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Surgeon William Owen Lucas confirmed the victim had multiple incised wounds inflicted by a narrow, sharp-pointed instrument, with one on the forehead extending to the skull.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical evidence supports severity and intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct link to prisoner's intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates injuries",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Precedes description of fatal potential",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The surgeon testified that the wound on the victim's temple had divided an artery and 'might have produced death if it had not been stopped.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows potential for fatal harm, supporting intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No evidence of intent to kill."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Follows description of injuries",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Before cross-examination",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Under cross-examination, the surgeon agreed that a cut on the ear could have been extended by the victim turning away, if only a puncture was intended.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Introduces doubt about intent for some wounds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports possibility of accidental harm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Follows testimony on wounds",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Witness Thomas Oliver heard screams, saw the couple struggling, and when he intervened to stop the prisoner, he received a minor wound on his thumb from the prisoner's weapon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Third-party witness corroborates violence and weapon use."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No evidence of intent to harm witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Precedes retrieval of scissors",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Thomas Argust testified that he took a pair of bloody scissors from the prisoner at the request of his master, Thomas Oliver.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of weapon used by prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct link to injuries described."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Follows intervention by Oliver",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates victim's testimony on weapon",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Witness Elizabeth Selis saw the prisoner and prosecutrix quarrelling, heard him call her 'very bad names,' and saw him pull something from his waistcoat pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports hostile behavior and potential weapon use."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Unclear what was pulled, could be irrelevant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates verbal abuse",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

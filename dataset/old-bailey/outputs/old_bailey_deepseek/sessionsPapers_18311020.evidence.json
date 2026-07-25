@@ -1,0 +1,319 @@
+{
+  "case_filename": "sessionsPapers/18311020.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 491374,
+  "raw_response_chars": 7366,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Ferdinand Leroux testifies that his warehouse was broken into and goods worth £140 were stolen. He identifies the stolen property and notes the house was secured before the burglary.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony of the victim detailing the burglary and identification of stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct evidence against the defendants initially; relies on circumstantial evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Nevell, a watchman, sees two men exit the house with bundles and finds the door open with a dark lantern inside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Eyewitness account of suspicious activity at the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Cannot definitively identify the defendants as the men seen."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the burglary event and timeline.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Edward Ganer, another watchman, sees three men exit the shop, two with bundles, and finds a dark lantern. He pursues and retrieves the bundles.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Another eyewitness confirming the events and securing stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Still no direct identification of defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports and adds detail to the initial sighting.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Henry Martin, a watchman, stops Davies and finds watch-guards falling from his hat. Davies is secured and property is recovered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence linking Davies to stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Davies may have acquired property innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly connects Davies to the stolen goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thomas Thompson collars Davies running without a hat. Davies is taken to the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows Davies fleeing the scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Flight may be due to other reasons."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Further evidence of Davies' involvement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Thomas Bates, inspector, searches Davies and finds more stolen property on his person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Physical evidence directly linking Davies to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Incontrovertible evidence of possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms Davies' guilt with found property.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Barker, a watchman, meets Scott without coat or hat and sees him secured. Scott is searched and property is found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence linking Scott to stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Scott may have been framed or found property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Parallel evidence for Scott similar to Davies.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Job Cutts, constable, finds the point of entry broken open and tools left behind, indicating burglary.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Evidence of forced entry supporting burglary charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports the burglary aspect of the crime.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Francis Drake, homeowner, confirms the house was secure and alarms were raised.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the security of the premises before the event."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not provide direct evidence against defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Establishes the condition of the house prior to burglary.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Ferdinand Leroux identifies all recovered property as his, including a unique gold medal.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Positive identification of stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No challenge to ownership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Final confirmation that property is stolen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The trial involves multiple defendants accused of various crimes, including theft, burglary, forgery, assault, and receiving stolen goods. The evidence includes testimonies, stolen property, and confessions. The defendants range from young first-time offenders to repeat offenders, with some recommended for mercy due to youth or good character.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18311020.xml",
+    "processed": true,
+    "transcript_length": 489838
+  }
+}

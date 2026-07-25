@@ -1,0 +1,208 @@
+{
+  "case_filename": "sessionsPapers/19010722.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 300401,
+  "raw_response_chars": 6111,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Walter Shoebridge testified that Blake presented a forged letter requesting a typewriter on hire, signed 'Hector M'Kenzie'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shoebridge's testimony directly links Blake to presenting the forged order."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence Blake knew the order was forged; he claimed to believe it was genuine."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Arthur Gisbourne testified that Blake came to the factory with the order and waited for the machine, then left to get help.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Blake's actions are consistent with executing the fraudulent scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Blake's behavior could be interpreted as innocent assistance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the presentation of the forged order.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Joseph Lunel, the porter, met Blake outside and handed him the machine after Blake signed for it as 'C. Blake'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Blake signed for and took possession of the machine, indicating involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Signing his real name suggests no intent to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Direct continuation of the machine handover.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Dr. Hector Mackenzie testified the letter was not written by him or with his authority.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Definitive proof the order was forged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly implicate Blake in the forgery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms the order presented was forged.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Blake's statement: He believed the order was genuine and was paid half a crown to help; he gave his real name.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Self-serving statement with no corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Plausible explanation supported by using his real name."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Blake's defense: He met two men who asked him to get the machine; he handed it to them and they left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Uncorroborated story; no evidence of the two men."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative narrative consistent with innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Elaborates on his initial statement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Blake received a good character reference.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence is peripheral to the act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Supports his claim of being law-abiding and unlikely to commit fraud."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    }
+  ],
+  "case_summary": "Charles Blake was charged with forging and uttering a request for the delivery of a typewriting machine with intent to defraud. He was found not guilty.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19010722.xml",
+    "processed": true,
+    "transcript_length": 298865
+  }
+}

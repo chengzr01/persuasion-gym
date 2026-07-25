@@ -1,0 +1,342 @@
+{
+  "case_filename": "sessionsPapers/19120130.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4494,
+  "raw_response_chars": 10825,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William David Shepherd, a foreman for the firm, testified that at about 5 p.m. he saw the prisoner, John Sales, in the company of another man, carrying a box that he recognised as belonging to his firm just outside their premises.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of the defendant with stolen goods supports the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The presence of another man introduces doubt about who stole the box."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sequential observation of events",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Shepherd stated that he followed the two men to Ludgate Hill, where they separated. The prisoner then went on to Old Bailey by himself and put the box down.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Defendant's actions with the box suggest possession and control over stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Separation from the other man could imply shared responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follow-up observation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Leads to confrontation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Upon confronting the prisoner, Mr. Shepherd asked, \"Have you been to C. H. Hinton and Co.?\" The prisoner seemed flabbergasted and replied, \"No, no; no, no.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Defendant's nervous reaction suggests guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Denial could be consistent with innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Result of confrontation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Leads to physical confrontation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When Mr. Shepherd took him by the collar, the prisoner said, \"All right, governor, do not throttle me; I will come quiet.\" He then allowed himself to be taken back to the firm without a struggle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Compliance could imply acknowledgment of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Lack of resistance does not necessarily indicate guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows verbal confrontation",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Inspector James Dunning testified that when he told the prisoner he was being charged with stealing the box, the prisoner replied, \"I did not steal the box.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Denial is expected, but does not disprove guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Direct denial supports the defense's claim."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The day after his arrest, while being taken to the police court, the prisoner said, \"I may say I shall plead guilty to this charge and have it settled at the police court.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Initial willingness to plead guilty suggests acknowledgment of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Later retraction (ev7) undermines this statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Retracted statement",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his formal statement before the magistrate, the prisoner stated: \"I plead guilty to being in possession of this property, but not for stealing.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Admission of possession supports prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Denial of stealing aligns with defense's claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Retraction of earlier statement",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to explanation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner explained he met a man he knew who asked for help, saying \"perhaps I can get some goods for stock.\" He claimed he waited outside while this man went into the firm and came down with the box, asking him to help carry it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Explanation is self-serving and lacks corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Plausible explanation supports innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows formal statement",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports plausibility of another thief",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Shepherd testified that \"anybody could easily steal the box, as travellers and other people were continually coming in and out.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens prosecution's case by suggesting others could have stolen the box."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Strongly supports defense's claim that someone else could have stolen the box."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports defense's explanation",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his statement, the prisoner mentioned telling the other man that he was \"in very bad circumstances and my wife had been turned out of house and home.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Could imply motive for theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Context for why he might help someone else."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner confessed to a previous conviction at the County of London Sessions in 1908 for burglary, for which he received six months' hard labour. Several other convictions were also proven.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Prior convictions suggest propensity to commit theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Prior convictions are prejudicial but do not prove current guilt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "case_filename": "sessionsPapers/18561215.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5938,
+  "raw_response_chars": 14329,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Saunders, a director, testified that the prisoner, Daniel Ruffey, acted as the society's secretary. He confirmed Ruffey was authorized to draw money from the bank using blank cheques signed by two trustees, which he would then fill up for the use of the society.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows Ruffey had access to funds, but does not directly implicate wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports that Ruffey had legitimate authority to handle cheques."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Ev2 provides additional context on the scope of Ruffey's authority.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Director Thomas Saunders and trustee John Hodge both testified that Ruffey's authority to fill cheques was strictly for the legitimate purposes of the society, such as paying sick members. They stated he had no authority to apply the money for his personal use.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Sets boundaries of Ruffey's authority, implying personal use was unauthorized."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not directly refute potential misuse, just defines authority."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Ev4 alleges personal use, which contradicts this evidence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Under cross-examination, Thomas Saunders admitted Ruffey founded the society. Saunders also confirmed that Ruffey had complained about his (Saunders') conduct at a different, now insolvent, society, which Saunders initially tried to downplay.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Reveals a potential motive for Saunders to testify against Ruffey, undermining his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Saunders' credibility is weakened, which could affect the weight of his testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Saunders' credibility affects his earlier testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Trustee John Hodge identified multiple cheques countersigned by Ruffey and used for personal expenses, including payments for rent to his landlord Mr. Harrison, a grand pianoforte, and saddlery from Messrs. Banks and Johns. Hodge testified the society had nothing to do with these expenses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of unauthorized personal expenses, strongly supporting guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Unless refuted, this is damaging to the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Ev5 corroborates the personal expenses mentioned here.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Charles Johns (harness maker), Thomas Peel (pianoforte maker), and John Harrison (landlord) each testified that they received the specific cheques mentioned by Hodge directly from Ruffey in payment of his personal debts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Corroborates ev4 with independent testimony, strongly supporting guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Very difficult to refute independent witnesses confirming personal expenses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly corroborates ev4.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Under cross-examination, trustee John Hodge admitted Ruffey had authority to fill up cheques to pay himself his salary (£300-£400 a year) and extra services. Hodge stated, 'he had Authority to fill up cheques, and pay himself; that was the way in which he paid himself.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Acknowledges legitimate salary payments, but does not address personal expenses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports that Ruffey had legitimate authority for some payments."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Clarifies the extent of Ruffey's authority to pay himself.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Trustee John Hodge testified that Ruffey 'had the cheque book to do as he thought proper with it.' He also stated that auditors were present who would answer for whether the cheques passed through their hands.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests Ruffey had broad control over cheques, supporting potential misuse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Implies auditors were involved, which could suggest oversight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Ev11 shows auditors were denied access, contradicting this oversight claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "George Wheeler, Ruffey's clerk, testified that Ruffey explicitly told him 'that all cheques that were for his private purposes were not to be entered in the society's books.' Wheeler confirmed that from that time, such cheques were not entered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of intentional concealment of personal expenses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging testimony showing intent to hide transactions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Ev9 provides additional evidence of concealment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "George Wheeler testified that by Ruffey's direction, an entry was made for the auditors in December 1855 showing a bank balance of £520 13s. 2d. In reality, Wheeler stated, there was 'no balance' and Ruffey was indebted to the society.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Evidence of deliberate falsification of records to deceive auditors."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Highly damaging, showing intent to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Continues the pattern of concealment described in ev8.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Under cross-examination, George Wheeler stated that Ruffey's instructions about not entering private cheques were 'openly given.' He also asserted that he did 'not represent myself as being any party to a fraud, certainly not.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Ruffey openly instructed concealment, supporting intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Wheeler's denial of fraud is weak compared to the evidence of concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides additional context to ev8's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Auditor James Smith testified that he and other auditors had asked Ruffey for the banker's book and had been refused. On one occasion, Ruffey 'refused it altogether, and said that we had no authority to ask for it, that his solicitor said so.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Evidence of obstructing audits, suggesting intent to hide fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Difficult to justify refusal if transactions were legitimate."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts ev7's claim that auditors had oversight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The auditors, including James Smith, admitted they were 'working people' (a coach smith, two tailors, a pianoforte carver) and did not always give the accounts full consideration. Smith stated they 'did not give it all our minds, and perhaps did not give it that consideration which we ought to have done.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Auditors' incompetence may explain how fraud went undetected, but does not absolve Ruffey."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests lack of oversight could have led to misunderstandings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Explains why auditors might not have pressed harder for access.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "George Wheeler testified that Ruffey regularly claimed credit for his full quarterly salary in the society's books. This was done even when, through private cheques and cash withdrawals, he had already overdrawn his account by hundreds of pounds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows systematic overpayment and concealment, supporting intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging, showing fraudulent behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Further evidence of the pattern described in ev8.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

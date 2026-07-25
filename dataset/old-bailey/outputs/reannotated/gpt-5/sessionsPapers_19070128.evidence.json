@@ -1,0 +1,496 @@
+{
+  "case_filename": "sessionsPapers/19070128.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5029,
+  "raw_response_chars": 18298,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Victim William Southall, the foreman, testified that between 8:40 and 9 PM, he found the prisoner's office locked and the prisoner absent. When Gribble returned, Southall confronted him, admitting under cross-examination that he used 'bad language' that was 'calculated to anger' Gribble.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes presence, confrontation, and a motive/opportunity context immediately before the injury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Admits provocation ('bad language'), supporting loss of control/self-defense arguments and reducing specific intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Quarrel corroborated by Salter's account of the argument dynamics.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confrontation precedes and helps explain the ensuing blow/unconsciousness event.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Confrontation provides the context for the later admission by the prisoner.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confrontation sets the stage for police arrival and the prisoner's subsequent statements/condition.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Southall stated that as he was leaving, he received a blow to the back of the neck and became unconscious. He testified that 'there was no one present but prisoner,' although he could not say who hit him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places the defendant as the only other person present when the victim was struck, strongly suggesting opportunity for the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Victim cannot identify the assailant; leaves room for accidental fall or uncertainty despite exclusive presence claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alleged blow causally explains the medical findings of head wounds.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The blow and unconsciousness precede the prisoner's later admission.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Injury event precedes police response and defendant’s contradictory statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Victim’s collapse leads to his being found lying in the centre of the room.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev3",
+          "ev5",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Frederick Dawson testified that he heard a police whistle, then saw the prisoner leaving the icehouse blowing it. The prisoner then said to him, 'I have knocked a man out.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct admission by the defendant immediately after the event; strong confession evidence of assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Can argue intoxication/bravado or mishearing, but largely damaging and difficult to rebut."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Admission follows the blow/unconsciousness described by the victim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Occurs before arrest and is contrasted with later contradictory statements to police.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Conflicts with the later exculpatory account given by the defendant.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the confrontation that provides context for the statement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Dr. Tidy, a surgeon, stated the victim had two small, superficial wounds on the back of his head, consistent with two blows from a wooden stick or iron bar found at the scene. Dr. Lowther confirmed the victim's subsequent condition was consistent with a blow to the head.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Medical findings are consistent with blows from a stick/bar, supporting an inflicted assault over an accidental fall."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Wounds are superficial and not conclusively inconsistent with a fall; leaves some room for accidental mechanism."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Wounds are a medical consequence of the blow/unconsciousness event.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Injury pattern matches instruments found in the office.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Police-constable Burridge found the victim insensible and the prisoner drunk and holding a police whistle. When charged, Gribble made a contradictory statement: 'I have not seen him to-night... if I done it it was in defence of myself.' The prisoner was also described as 'violent and riotous' upon arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Places defendant at scene with victim, shows intoxication and consciousness of guilt via contradictory statements and implied admission of possible assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "References self-defense and intoxication potentially negating specific intent; however contradictions undermine credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the injury event; police find the aftermath.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Subsequent to the defendant’s earlier admission to Dawson.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Precedes and conflicts with the later formal exculpatory account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Drunken and riotous behavior contrasts with claimed peaceful character.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "A wooden stick and an iron bar were found in the office where the incident occurred. Furthermore, the key to the office's outer door was found on the victim, Southall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Presence of plausible weapons aligns with medical opinion of blows; supports an intentional assault with an implement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Key on victim supports the locked-door and accidental fall narrative; mere presence of objects does not prove their use."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Implements match wound characteristics reported by the surgeon.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Implements provide a mechanism for the alleged blow.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Key on victim is consistent with defendant’s claim that the door was locked and opened from inside.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defines the limited set of nearby objects/furniture in the room.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his statement, the prisoner claimed he never touched the victim. He stated he found the door locked, blew his whistle, and the victim opened the door from inside before falling backwards and cutting his head, after which the prisoner claims to have lost his memory for two hours.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Self-serving alternative account conflicts with prior admission and police statement; memory-loss claim may appear evasive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Offers a complete accidental-fall narrative consistent with key found on victim and with medical possibility of superficial head wounds."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Relies on the fact that the key was on the victim to support locked-door opening from inside.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Accidental fall scenario is bolstered by victim’s proneness to slip.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Constrained by the scene layout and lack of nearby objects to strike.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts the earlier statement 'I have knocked a man out.'",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Conflicts with his earlier contradictory police statement at arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Witness Henry Salter testified that he heard the quarrel, noting the prosecutor was a 'very loud-speaking man' while the prisoner was 'very soft-spoken' and 'very deaf indeed.' He characterized it as 'not a very violent quarrel.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Confirms a quarrel occurred, but characterizes it as not very violent, limiting its weight for motive/intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Depicts defendant as soft-spoken and very deaf, and the quarrel as mild—mitigating intent and supporting miscommunication over malice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates Southall’s account of the confrontation dynamics.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The quarrel precedes the alleged blow and provides context.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Herbert Lowther testified that the victim's 'scaley' feet 'would be more prone than an ordinary man to slip or stumble.' This supports the possibility of an accidental fall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Suggests an alternative accidental mechanism, undercutting the inference of intentional assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Expert opinion raises the plausibility of a slip-and-fall consistent with defendant’s account of an accident."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Physical predisposition supports the defendant’s accidental fall narrative.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Offers an alternative cause for the head wounds observed by the doctors.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Interacts with the scene layout in assessing plausibility of a slip in the centre of the room.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Witness Frederick Dawson testified that the victim was lying in the centre of the room and that 'there was nothing near him that he could have struck against.' He noted the only furniture was a desk, a press, a footstool, and a high stool.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Scene suggests no nearby object to cause lacerations by accidental impact, making deliberate blows with a tool more plausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not exclude a backward fall onto the floor causing head wounds, though it challenges striking against furniture."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Depicts the immediate aftermath of the reported blow/unconsciousness.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Describes the sparse room and available objects/weapons found there.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Constrains the plausibility of the defendant’s fall account (no proximate object to cut against).",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Informs assessment of whether the medical injuries fit an accidental mechanism in that room.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "A character witness, who had known the prisoner for four to five years, described him as a 'steady, sober, peaceful, hardworking man.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Limited probative value; contradicted by contemporaneous evidence of intoxication and riotous behavior at arrest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Provides prior good character evidence, reducing propensity for intentional violence and supporting lack of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contrasts with evidence of drunken and violent conduct at arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

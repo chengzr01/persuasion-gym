@@ -1,0 +1,277 @@
+{
+  "case_filename": "sessionsPapers/18200217.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4222,
+  "raw_response_chars": 12281,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Testimony of Martha Blakeman: On the 8th of February, around 11 in the morning, she was in her back parlour with the shop doors open when she saw a boy run out. She immediately checked the shop and discovered that five silk handkerchiefs and one cotton one were missing from a window display.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that a theft occurred and that a boy was seen fleeing the scene. Creates temporal and spatial connection between the running boy and the missing goods. However, does not definitively identify the prisoner as that boy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The witness was in the back parlour, not directly observing the shop at the moment of theft. Only saw a boy running out, without clear identification. Leaves room for mistaken identity or that another boy committed the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The discovery of missing handkerchiefs leads to examination of how they were accessed",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Seeing the boy run out caused the immediate pursuit and identification attempt",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Testimony of Martha Blakeman regarding the location of the goods: She stated that the handkerchiefs could not have been reached without creeping under the counter, implying a deliberate and sneaky action rather than a simple opportunistic grab.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Demonstrates premeditation and deliberate intent to steal rather than accidental taking. The difficulty of access suggests purposeful concealment and planning, strengthening the case for intentional theft as required for larceny conviction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Minimal defense value. However, the description of difficulty accessing goods might be used to question whether a 9-year-old child would have the sophistication to execute such a theft, though this is a weak argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the discovery that handkerchiefs were missing and describes the manner of taking",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Testimony of Martha Blakeman on the pursuit and identification: She immediately followed the boy into the street, crying 'Stop thief!' and maintained that she kept him in sight the entire time until he turned a corner. She expressed certainty that the prisoner was the boy who had run from her shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Provides positive identification of the prisoner as the boy who fled. The witness claims continuous observation and expresses certainty. However, loses sight when the boy turned a corner, creating a gap in the chain of custody of visual identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The witness admits losing direct sight when the boy turned a corner, which creates reasonable doubt about identification. The gap in observation could allow for mistaken identity or confusion between multiple boys in the street."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The pursuit was triggered by seeing the boy run from the shop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Her cry of 'Stop thief!' directly caused the constable to join the pursuit",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Testimony of Constable Timothy Rickman: From his shop 36 yards away, he heard the cry of 'Stop thief!', ran out, saw the prisoner running, pursued him, and secured him about six yards away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Provides independent corroboration from an officer of the law that the prisoner was running from the scene immediately after the theft cry. The very short distance (6 yards) and immediate response time make it highly likely this was the same boy, bridging the identification gap from ev3."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The constable's testimony does not establish why the prisoner was running. Consistent with defense narrative that prisoner was running because he heard 'Stop thief!' like others might. However, this is a weak argument given the immediate proximity and timing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The constable's intervention was caused by Martha Blakeman's cry",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Apprehending the prisoner enabled the search that discovered the goods",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Discovery of the stolen goods: Upon apprehending the prisoner, Constable Rickman testified that he found the six missing handkerchiefs concealed inside the prisoner's hat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Extremely strong physical evidence linking the prisoner directly to the stolen goods. The concealment in his hat demonstrates guilty knowledge and intent to hide the items. The immediate discovery after apprehension with no time gap strengthens the connection to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Very weak defense position. Only potentially supports the defense story that another boy gave him the handkerchiefs and told him to keep them in his hat, though this is highly implausible as an innocent explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Apprehension by the constable enabled the search and discovery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Discovery of handkerchiefs led to their formal identification",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The discovery event was witnessed by Thomas Blakeman",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Corroborating testimony from Thomas Blakeman: The son of the prosecutrix testified that he was present and witnessed the handkerchiefs being found in the prisoner's hat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Provides independent corroboration of the critical discovery of stolen goods on the prisoner's person. Multiple witnesses to the same event strengthen credibility and reduce possibility of fabrication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Can argue witness bias as he is the son of the prosecutrix and has interest in the outcome. However, this does not significantly undermine the core fact of possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates the same discovery event described by the constable",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Formal identification of property: The handkerchiefs found on the prisoner were produced in court, and Martha Blakeman formally swore that they were her property that had been stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Completes the chain of evidence by establishing that the goods found on the prisoner were definitively the same goods stolen from the shop. Essential element for proving larceny - that the specific property belonged to the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal defense value. Confirms possession of stolen property but does not address the defense narrative of innocent receipt from another boy. However, this is an extremely weak position."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The handkerchiefs must be discovered before they can be formally identified",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Links back to the original report of missing handkerchiefs, completing the evidentiary circle",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Prisoner's Defense Statement: The prisoner stated that he heard the cry of 'Stop thief,' saw another small boy drop the handkerchiefs, and when he pointed it out, the boy told him, 'Never mind, keep them,' which is why he put them in his hat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The defense story is highly implausible and self-serving. An innocent person would not conceal stolen goods in their hat after being told to keep them by a stranger. The story actually reinforces guilty knowledge by admitting possession and concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Provides an alternative explanation for possession, but it is highly incredible. The actions described (concealing goods in hat, running) are inconsistent with innocent behavior. The lack of any corroboration and inherent implausibility severely undermine this defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

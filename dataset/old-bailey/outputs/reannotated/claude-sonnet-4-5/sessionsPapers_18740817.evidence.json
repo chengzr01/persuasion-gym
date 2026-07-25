@@ -1,0 +1,492 @@
+{
+  "case_filename": "sessionsPapers/18740817.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5764,
+  "raw_response_chars": 21024,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Pyer, chief clerk at the Thames Police Court, read from his notes Browning's original testimony. Browning stated that on Whit Monday at 11:30 PM, he saw Sarah Cronin 'streaming with blood from a cut of the eye' and heard her vow vengeance against her husband for doing it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "This is the core alleged perjurious statement. It establishes what Browning testified to under oath, which the prosecution must prove false. The official court record provides strong documentary evidence of the exact testimony given."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This evidence establishes the testimony that must be defended. It only helps the defense if they can prove the statement was true or honestly believed, which becomes difficult given contradictory evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Cronin's testimony directly contradicts Browning's claim that she was bleeding on Whit Monday",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Browning's later defense statement attempts to walk back or clarify his original testimony",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Sarah Cronin testified that on Wednesday evening, May 27th, Sarah Legust struck her on the eyebrow with a street door key, causing a cut that bled very much. She stated it is not true that she was bleeding or cried for help on the preceding Whit Monday, though she did have a disturbance with her husband.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Cronin's direct testimony that she was not bleeding on Whit Monday directly contradicts Browning's sworn statement. She provides an alternative timeline placing the injury on Wednesday, which is corroborated by medical and witness evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Her admission of a disturbance on Whit Monday could support that Browning heard screaming, but her denial of bleeding undermines his specific claim of seeing her 'streaming with blood.'"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts Browning's testimony about Monday bleeding",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborated by eyewitness to Wednesday assault",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Supported by medical examination timing and findings",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Henry Nodding, an eyewitness, testified that on Wednesday, May 27th, he saw Sarah Legust deliberately strike Mrs. Cronin over the forehead with a key and saw the blood flow. He affirmed he did not see any prior injury on Mrs. Cronin's face.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Independent eyewitness testimony confirming the injury occurred on Wednesday, not Monday. His observation that there was no prior injury directly contradicts Browning's claim of seeing her bleeding on Monday."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "This evidence strongly undermines the defense by establishing the injury occurred on Wednesday and that no prior injury existed on Monday as Browning claimed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates Cronin's account of Wednesday assault",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Temporal sequence leading to medical examination",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mary Ann Nodding testified she saw Mrs. Cronin on Tuesday, May 26th, and again on Wednesday evening around 8 PM, and on both occasions, Cronin had no wound or cut on her forehead. Later that Wednesday evening, she saw Cronin again with her forehead strapped up.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Provides strong temporal evidence that no cut existed on Tuesday or Wednesday evening before the assault, contradicting any claim of a Monday injury. The observation of the wound appearing only after Wednesday evening supports the prosecution's timeline."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.08,
+        "reasoning": "This testimony is highly damaging to the defense as it establishes no cut existed prior to Wednesday evening, directly contradicting Browning's Monday testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Establishes pre-assault condition, then observes post-assault result",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates other witnesses about absence of Monday injury",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Catherine Keefe, Sarah Cronin's sister, stated that her sister came to her house on Whit Monday night around 12:30 AM with no cut on her face. She also testified she was present on Wednesday when Sarah Legust struck her sister with a key.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Family testimony that Cronin had no cut on Monday night (shortly after Browning claimed to see her bleeding) directly contradicts his testimony. Her presence at Wednesday assault corroborates prosecution timeline, though family bias may slightly reduce weight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "While family relationship might suggest bias, her specific observations still undermine Browning's claim. The defense might argue she is protecting her sister, but this is weak given corroboration from independent witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts Browning's testimony about Monday bleeding",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates husband's claim he didn't injure her on Monday",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Dr. Lawrence Mahoney, a surgeon, testified that he examined Sarah Cronin around 9:30 PM on May 27th (Wednesday) and found a 'quite recent' cut on her left eyebrow that was still bleeding. He stated the wound was consistent with being inflicted by a door key.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.92,
+        "reasoning": "Expert medical testimony that the wound was 'quite recent' on Wednesday evening is highly probative. If the injury occurred on Monday as Browning claimed, it would not be 'quite recent' or still bleeding fresh on Wednesday. Medical expertise carries significant weight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Medical evidence strongly contradicts the defense theory. A wound from Monday would not be characterized as 'quite recent' or actively bleeding on Wednesday evening."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Medical examination follows witnessed assault",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Medical findings corroborate Cronin's account of Wednesday injury",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Henry Cronin, the husband, testified that he quarreled with his wife on Whit Monday and turned her out, but he did not strike or injure her. He stated she had no wound on her face when she left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Cronin confirms a Monday quarrel occurred (supporting that Browning may have heard disturbance) but denies causing injury. His testimony that no wound existed on Monday supports the prosecution, though his obvious self-interest in denying assault reduces credibility somewhat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The defense could argue the husband has strong motive to lie about striking his wife. The confirmed Monday quarrel supports that Browning heard something. However, multiple witnesses corroborate no cut existed on Monday, weakening this defense angle."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The quarrel explains the screaming heard by witnesses",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "May explain the bruise witnesses saw, distinct from the cut",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In his defense, Browning stated that on Whit Monday, he heard Cronin cry 'Police!' and 'Murder!'. He then claimed he heard her say 'I am streaming with blood' but that he 'did not see her bleeding'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Browning's recantation of his original testimony is highly damaging. His admission that he 'did not see her bleeding' directly contradicts his sworn testimony (ev1) that he 'saw' her 'streaming with blood.' This suggests consciousness of guilt for perjury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The defense might argue Browning is attempting to clarify an honest mistake or misstatement. However, the contradiction between 'saw' and 'heard' regarding the same critical fact is damaging and suggests the original testimony was false."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts and attempts to modify original sworn testimony",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Partially corroborated by witnesses who heard screaming",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Matilda Watts, a neighbor living opposite the Cronins, testified that on Whit Monday around midnight, she heard a person she identified as Sarah Cronin screaming 'Murder and police'. She stated Cronin claimed her husband was beating her, but she did not see any blood on her face as it was too dark.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Confirms a Monday disturbance occurred, which partially supports Browning heard something. However, crucially, witness saw no blood, undermining Browning's claim of seeing Cronin 'streaming with blood.' The darkness explanation is somewhat mitigating but still significant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Corroborates that screaming occurred on Monday and that Browning could have heard cries. The darkness could explain why witness didn't see blood if it existed. However, her specific statement of seeing no blood still weakens defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The screaming resulted from the husband's quarrel with wife",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates that Browning could have heard screaming",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Phoebe Watts testified that she was with her daughter Matilda and also heard Cronin screaming 'Murder!' and 'Police!' on Whit Monday night. She added that the next morning Cronin had a bruise on her cheek underneath the eye, but no cut over the forehead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strong evidence that while Cronin was injured (bruise) on Monday, she specifically had no cut over the forehead at that time. This distinction between bruise and cut is critical, as Browning specifically testified to seeing a bleeding cut. The next-morning observation is timely and credible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The confirmed Monday disturbance and resulting bruise shows Cronin was injured, which could support confusion or honest mistake. However, the specific absence of a forehead cut contradicts Browning's testimony about the location and nature of bleeding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The bruise resulted from the Monday night quarrel",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Corroborates other witnesses about bruising vs. cutting distinction",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Another witness confirms Tuesday bruise without cut",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Caroline Willhouse, another neighbor, testified that on Whit Monday evening, after Cronin's husband had 'beat her,' her face was 'all swollen and bruised on the right side'. She explicitly stated, 'I did not see any blood.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Direct observation on Monday evening showing swelling and bruising but explicitly no blood. This temporal proximity to the alleged bleeding makes the absence of blood highly significant and contradicts Browning's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Confirms injury occurred on Monday, which could support defense claim of confusion. However, the explicit statement 'I did not see any blood' directly contradicts Browning's core claim of seeing her 'streaming with blood.'"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Observed injuries resulted from Monday quarrel",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Corroborates pattern of bruising without bleeding/cutting",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Jane Newman testified that she saw Sarah Cronin on the Tuesday morning after Whit Monday and that 'she had a bruise underneath the left eye'. She confirmed she 'did not see any cut or wound over the eye at all.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Critical temporal evidence from Tuesday morning showing bruise but explicitly no cut. If Browning's Monday night testimony were true, the cut would still be visible Tuesday morning. The explicit denial of any cut over the eye directly contradicts his testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "The confirmed bruise shows Monday injury occurred, but the absence of a cut the next day strongly undermines the claim that Browning saw bleeding from a cut on Monday night."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Corroborates other observations of bruise without cut",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Establishes continuity of no-cut observations through Tuesday",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "When recalled, Sarah Cronin admitted 'I had a swelled face, but I had no bruise'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This contradiction in Cronin's testimony about bruising vs. swelling creates some credibility issues. However, she remains consistent on the key point: no bleeding cut on Monday, which is what matters for the perjury charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "This admission shows Cronin contradicting herself and other witnesses about the extent of Monday injuries, potentially undermining her overall credibility. Defense could argue general confusion about events makes honest mistake more plausible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts aspects of her earlier testimony",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Contradicts multiple witnesses about bruising",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicts witness observations of bruising",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

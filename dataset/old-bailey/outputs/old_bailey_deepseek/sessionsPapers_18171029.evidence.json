@@ -1,0 +1,257 @@
+{
+  "case_filename": "sessionsPapers/18171029.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 280569,
+  "raw_response_chars": 6252,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Proctor testifies that he rented a house in Albion-street, left for work on the morning of 4th August, and returned in the evening to find two silver watches missing. He knew Nash for 7-8 years, who slept at his house sometimes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct testimony from the victim about the theft and his acquaintance with Nash."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence of Nash's presence at the time of the theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Proctor corroborates John Proctor's account, stating he also left in the morning and returned to find his watch missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the timeline and the fact that watches were left behind."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not place Nash at the scene."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports the same event of watches being left and then missing.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Maria Proctor testifies she left the house between 12-1 pm, locking the door and hiding the key under a flower-pot. She returned to find the window open and the watches missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes the window was accessible and the point of entry, and that watches were present when she left."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct evidence linking Nash to the entry."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains how the theft could have occurred in the absence of the occupants.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Snowsel, a constable, testifies he found Nash at Putney fair on 17th August. Nash told his mother in Snowsel's presence that duplicates for the watches were under a tile in the garden.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Admission by the defendant regarding the location of evidence linking him to the stolen watches."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "No contradiction provided."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly links Nash to the stolen property.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Charles Johnson, shopman to pawnbroker Morritt, testifies Nash pledged a silver watch for 25s on 4th August, giving the name James Nash.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct evidence of Nash pawning one of the stolen watches on the day of the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "No evidence the watch was stolen rather than owned."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates the pawn activity mentioned in the admission.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Purdie, shopman to another pawnbroker, Bartrum, testifies Nash pledged a second watch for 10s on 5th August, giving the name James Nash.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct evidence of Nash pawning the second stolen watch the day after the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Same as for ev5."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Shows a pattern of pawning watches immediately after the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The watches were produced in court and sworn to by the Proctors as their property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Positive identification of the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No challenge to the identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms the pawned watches were the stolen ones.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Confirms the pawned watches were the stolen ones.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner offered no defense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Lack of defense can imply guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Not offering a defense is not an admission of guilt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    }
+  ],
+  "case_summary": "James Nash is indicted for breaking and entering the dwelling-house of John Proctor and stealing two silver watches. The prosecution presents testimony from the Proctors, pawnbrokers, and a constable to establish Nash's entry and theft, while the defense offers no evidence.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18171029.xml",
+    "processed": true,
+    "transcript_length": 279033
+  }
+}

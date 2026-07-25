@@ -1,0 +1,403 @@
+{
+  "case_filename": "sessionsPapers/18390408.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4896,
+  "raw_response_chars": 15680,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Pedro, a licensed hawker, testified that on the night of March 19th, he left bundles containing shawls and silks worth £47 to £50 on a chair in the kitchen of the Coach and Horses public-house. He went to the bar-parlour and later discovered the goods were missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes the theft occurred and the value of stolen property, providing the foundation for the case. However, does not directly connect the defendant to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly implicate the defendant and shows the goods were left unattended in a public place, suggesting opportunity for others to take them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The theft of goods leads to their discovery on the defendant later",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The theft of goods leads to the discovery of another bundle",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "On cross-examination, William Pedro stated that he had not seen the prisoner at or about the room where the goods were left. He also mentioned that there were 'a lot of cab men all together' at the public-house that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens the prosecution's case by establishing no direct observation of the defendant near the stolen goods and suggesting multiple potential suspects."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strongly supports the defense by showing the victim did not see the defendant commit the theft and that many others had opportunity, creating reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context about the circumstances when goods were stolen",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates that multiple cabmen were present, not just the defendant",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "John Cook, a police constable, testified that around 1:30 AM on March 20th, he was on duty in Whitecross-street when he saw the prisoner carrying a bundle. He stopped Preedy to question him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strongly supports prosecution by establishing defendant was found in possession of a bundle shortly after the theft at an unusual hour, creating suspicious circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Merely carrying a bundle is not inherently criminal, though the timing and circumstances are unfavorable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Discovery of defendant with bundle follows the theft temporally",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The stop leads to the defendant's explanations",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Upon being stopped by Constable Cook, Preedy first claimed the bundle was his own. He then stated a piece of silk was a 'waistcoat piece' as he was a tailor, and that a shawl was a present from his mother to his wife.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Very strong for prosecution as changing explanations suggest consciousness of guilt and dishonesty, indicating defendant knew the goods were stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The changing story severely undermines credibility, though defense later explains this as fear-driven behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explanations given in response to being stopped",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Initial false explanations lead to further contradictions at station",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defense later attempts to explain the false statements",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "At the station-house, Preedy claimed the bundle only contained a shawl, a waistcoat-piece, and a gown-piece. When the sergeant untied the bundle and found several more items, Preedy said he knew nothing about them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong evidence of guilt showing defendant lied about bundle contents and claimed ignorance when caught in the lie, demonstrating consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very damaging to defense; the claim of ignorance about bundle contents is implausible if innocently holding it for someone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Continues pattern of false statements begun on the street",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defense narrative attempts to explain these false statements",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Police-sergeant John Witherford testified that around 1:45 AM, he found another bundle containing silks, handkerchiefs, and shawls in a doorway in Albemarle-street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Moderately supports prosecution by showing more stolen goods were recovered nearby, suggesting a coordinated theft or that thief abandoned goods while fleeing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could support defense by suggesting someone else was involved or that defendant was not the sole perpetrator, creating doubt about his direct involvement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Second bundle represents additional stolen goods from same theft",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Location of bundle becomes relevant to defendant's movements",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On cross-examination, Sergeant Witherford stated that Albemarle-street was 'quite in a different direction' from the route one would take going from Aldersgate-street (near the crime scene) to Whitecross-street (where Preedy was caught).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens prosecution by suggesting the second bundle may not be connected to the defendant's movements or that another party was involved."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports defense by showing defendant could not have deposited the second bundle given his route, suggesting either his innocence or involvement of others."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Provides geographical context for the second bundle's location",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Relates to defendant's known location and route",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Hussey, a licensed cabman, testified that George Preedy, also a cab driver, was present at the Coach and Horses on the night of the theft. He stated Preedy left between twelve and one o'clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Strongly supports prosecution by placing defendant at the scene during the relevant time period and establishing opportunity to commit the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Presence alone is not guilt, especially given multiple cabmen were there, but timing is suspicious given when goods were discovered missing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Places defendant at location where theft occurred during relevant time",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confirms defendant was among the 'lot of cab men' mentioned",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Establishes timeline between leaving pub and being found with bundle",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "When re-examined, Constable Cook claimed Preedy said he lived in and was going to Noble-street. However, when the witness's deposition was read, it contained no mention of Noble-street, and Cook then admitted he did not tell the Magistrate that.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Significantly weakens prosecution by showing the constable's testimony was inconsistent or fabricated, undermining his credibility as a key witness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strongly supports defense by exposing police witness unreliability, casting doubt on other aspects of prosecution testimony and suggesting bias or carelessness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Relates to and undermines the constable's testimony about the stop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Casts doubt on accuracy of constable's account of defendant's statements",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The defense argued that the bundle found on Preedy was given to him by a man in the street who asked him to take care of it. Preedy was turning back towards the Coach and Horses to deposit it when he was stopped, and he gave the false account because he was terrified.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Prosecution would argue this explanation is implausible and contradicted by defendant's multiple false statements, which suggest guilt rather than innocent fear."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides an alternative explanation for possession and false statements, though its persuasiveness depends on credibility; fear of police could explain inconsistent statements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Defense narrative attempts to explain the false statements made on street",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Defense narrative attempts to explain continued false statements at station",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Defense explains why defendant had bundle and his direction of travel",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Four witnesses—Thomas Jones, a carpenter; John Kent, a book-binder; James Kennedy, a tin-plate-worker; and Edward Goddard, a porter—gave the prisoner a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Character evidence has limited weight against direct evidence of possession and false statements, though it provides some context."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong support for defense by showing defendant had good reputation and was not known as a thief, making theft less likely and supporting claim of innocent possession."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

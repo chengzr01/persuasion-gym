@@ -1,0 +1,332 @@
+{
+  "case_filename": "sessionsPapers/18350302.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4076,
+  "raw_response_chars": 10920,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Lavender's shop in Tooley-street has two doors. There is a lobby with an outer door, which was open, and an inner door which was closed on a latch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Describes the layout of the shop, which is neutral but sets the scene for the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Neutral description of the shop layout, does not directly support or weaken the defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Lavender testified that he saw the prisoner take hold of the brass knob on the inner door, turn it, and come in. He is certain that this door was shut before the prisoner entered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness testimony of the prisoner entering the shop, which supports the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Challenges the defense's position by providing direct evidence of the prisoner's actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes the door mentioned in ev1 being opened by the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Lavender stated that once inside, the prisoner turned to the window, took a pair of trousers, looked at Lavender, then grabbed another pair and ran out with both.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Detailed eyewitness testimony of the prisoner stealing the trousers, strongly supporting the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts the defense's claim of innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the prisoner's actions after entering the shop.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Lavender testified he was standing about three yards from the prisoner and saw him plainly. He stated, 'I am certain of him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong eyewitness identification of the prisoner, supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines the defense by providing certainty in the identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows the prisoner's actions inside the shop.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Lavender testified that he called 'Stop thief' before the prisoner got out of the door. Two or three persons pursued the thief, but he got away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports the prosecution by showing the prisoner fled after being identified."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The prisoner's escape could be interpreted as suspicious, but does not directly prove guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows the identification of the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The two pairs of trousers, valued at £2, were never seen again by Mr. Lavender.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the prosecution by indicating the stolen goods were not recovered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Neutral; lack of recovery does not directly implicate the prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows the theft and escape of the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Lavender testified that the prisoner had a different dress on when he was taken compared to when he committed the robbery, stating, 'you had a coat on'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Weakens the prosecution's case slightly by introducing doubt about the identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the defense by suggesting the identification may be unreliable due to changed clothing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Relates to the identification of the prisoner.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In response to a question about the different dress, Lavender stated, 'Of course I should if I had seen you in the street afterwards in any dress—it was your face and person I noticed particularly.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Strengthens the prosecution by clarifying the identification was based on facial recognition, not clothing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Weakens the defense by reinforcing the reliability of the identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Clarifies the identification issue raised in ev7.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Police-constable Waters testified that he apprehended the prisoner on Saturday, February 7th, but it was not on this specific charge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens the prosecution by indicating the prisoner was not apprehended for this specific crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense by suggesting the prisoner was not initially suspected of this crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Police-constable Waters re-examined, stated, 'The prosecutor picked him out from among a number of other prisoners in the cell.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports the prosecution by showing the prisoner was identified in a lineup."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Weakens the defense by providing additional identification evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows the apprehension mentioned in ev9.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, the prisoner stated that the prosecutor was brought to the station-house and identified him, and then asserted, 'I assure you I am quite innocent of the charge.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens the prosecution by presenting the prisoner's claim of innocence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports the defense by providing the prisoner's direct denial of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Responds to the identification mentioned in ev10.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

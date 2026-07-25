@@ -1,0 +1,247 @@
+{
+  "case_filename": "sessionsPapers/19020602.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 240939,
+  "raw_response_chars": 7927,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Detective Sergeant Pryde observed Williams, Pitman, Bell, Morris and another man go into the Oxford Arms, Oxford Road, Islington. Saw Williams hand a packet to Pitman and another to Morris.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct observation of suspicious exchange between defendants"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be innocent exchange, observation from distance"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Morris took a shilling from his packet, examined it, and handed it to Bell, who also examined it and handed it back to Morris, who replaced it in his packet.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Examination behavior consistent with checking counterfeit quality"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be examining legitimate coin for other reasons"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the packet exchange observed",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Williams arrested and took packet from his pocket and pushed it down behind him between the back of the seat and the cushion. Packet contained ten counterfeit shillings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Attempt to conceal evidence plus physical counterfeit coins found"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Concealment could be explained by panic rather than guilt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Williams was the one distributing packets",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Pitman threw parcel containing twenty bad florins into the roadway when told he would be arrested for possessing counterfeit coin.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Disposal of evidence upon arrest indicates consciousness of guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could be panic response to unexpected arrest"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Pitman received packet from Williams",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Morris found with twenty counterfeit shillings in various pockets and legitimate money separate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Possession of multiple counterfeit coins in different pockets suggests intent to distribute"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could have received coins unknowingly"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Morris received packet from Williams",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Bell said 'I have got none' when told she would be arrested for possessing counterfeit coin, but was found with only legitimate money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "No counterfeit coins found on Bell despite being present"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "No physical evidence found, truthful denial, only present as observer"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Bell examined coin but may not have retained any",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Silver sand and whitening found at Bell's residence, which Inspector Webster testified could be used for polishing counterfeit coins but also for domestic purposes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Materials consistent with coin counterfeiting operation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Expert acknowledged legitimate domestic uses for these materials"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Materials found at Bell's residence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Inspector Webster confirmed all twenty florins and thirty shillings were counterfeit and fairly well made.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Expert testimony definitively establishing coins as counterfeit"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Cannot dispute expert determination of counterfeiting"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Frederick Williams, Charles Pitman, Emma Bell, and Frank Morris charged with being in possession of counterfeit florins and shillings with intent to utter the same",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19020602.xml",
+    "processed": true,
+    "transcript_length": 239403
+  }
+}

@@ -1,0 +1,489 @@
+{
+  "case_filename": "sessionsPapers/18500708.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4751,
+  "raw_response_chars": 16984,
+  "evidence": [
+    {
+      "id": "ev_cd_01",
+      "description": "George Cursley testified that he, the prisoner, and a boy named Finch were coming from Ickenham. Cursley put two trace chains around the prisoner's legs and his own arm. He and Finch then carried the prisoner for ten or twelve yards.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows initial horseplay/restraint by complainant, not hostile acts by the accused; offers context but does not establish malicious intent by the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Indicates complainant initiated restraint/assault, supporting provocation/self-defense and negating specific intent to maim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_02",
+          "reasoning": "Initial chaining caused the prisoner to remain restrained.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Restraint provoked the prisoner's reaction to use a knife to be released.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_02",
+          "ev_cd_03"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_02",
+      "description": "Cursley stated that after carrying the prisoner, they put him down at his request. However, the prisoner could not get away because the chain was still round his legs and Cursley's arm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Suggests the prisoner asked to be put down, but it mainly shows he remained restrained; weakly supports need to force release."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Demonstrates continuing physical restraint, bolstering claim of attempting to free himself rather than intending to maim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_01",
+          "reasoning": "Follows from the initial chaining and carrying.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Ongoing restraint set the stage for the knife use.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_03"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_03",
+      "description": "The prisoner said, \"I have got something in my pocket which will make you leave go, you b——r.\" He then pulled out a knife, opened it, and cut Cursley across the wrist where the chain was.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Explicit threat plus intentional knife use shows willing infliction of injury, probative of malicious wounding and intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Cut targeted the wrist where the chain was, consistent with an attempt to force release rather than to maim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_01",
+          "reasoning": "Knife use was a reaction to the earlier restraint.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_02",
+          "reasoning": "Ongoing restraint immediately preceded the knife use.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "First cut preceded further cutting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cd_05",
+          "reasoning": "Aggressive act set up subsequent threat.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_09"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cd_04",
+      "description": "Cursley testified that after the first cut, he saw the knife coming a second time and the prisoner cut him across the left knee.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "A second cut suggests escalation beyond mere necessity, supporting intent to wound."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Less consistent with a narrowly tailored act to free the chain; only weakly supports lack of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Follows the first cut as a second act.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_05",
+          "reasoning": "Precedes the verbal threat.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_09",
+          "ev_cd_10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_05",
+      "description": "After cutting Cursley's knee, the prisoner, while still on the ground, said, \"You b——r; and I will rip your b——y guts out when I get up.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Violent threat evidences malice and intent to cause serious harm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Can be framed as heat-of-passion bluster while restrained, not reflective of a settled intent to maim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "Threat followed the second cut in the same episode.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_07",
+          "reasoning": "Precedes the parties later walking together peacefully.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_09"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cd_06",
+      "description": "During cross-examination, Cursley confirmed that the prisoner was in a 'great passion' and 'very angry throughout the whole occurrence.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Anger can support malice, but it is ambiguous for specific intent to maim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports heat-of-passion/provocation, undermining the specific intent to maim or disable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Emotional state contextualizes the first cut.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "Emotional state contextualizes the second cut.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_03",
+          "ev_cd_04",
+          "ev_cd_05"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_07",
+      "description": "Cursley testified that after the incident, they 'walked on together some distance, and were good friends,' and Finch returned the prisoner's knife. They later went to a public-house and had some beer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Post-incident amicability reduces inference of malicious intent at the time; weak support at best for prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests lack of animus or serious purpose to maim; consistent with a transient scuffle and reconciliation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_05",
+          "reasoning": "Peaceable behavior followed the earlier threat.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_08",
+          "reasoning": "Occurred in the same post-incident sequence leading to the request for sticking-plaster.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_08"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_08",
+      "description": "When Cursley asked the prisoner for sticking-plaster and offered to 'say no more about it,' the prisoner refused, stating, 'No, I shan't; I done it, and I shall not give you any.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Express admission of the act and refusal to assist the victim show consciousness and indifference, consistent with culpability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Adds little on intent beyond admission (not contested); refusal can be attributed to continued anger, not to an intent to maim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_07",
+          "reasoning": "Part of the post-incident interactions while together.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Follows the cutting incident it references ('I done it').",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "Follows the second cut in the same episode.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_09",
+      "description": "Henry Finch, the other boy involved, corroborated Cursley's account of the events, including the cuts and the prisoner's threat to 'rip your b—y guts out.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent corroboration of the knife cuts and explicit threat significantly strengthens proof of malicious wounding."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "While it may also corroborate the context, the emphasis on cuts and threat chiefly supports prosecution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Corroborates the first cut.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "Corroborates the second cut.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_05",
+          "reasoning": "Corroborates the threat.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_03",
+          "ev_cd_04",
+          "ev_cd_05"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cd_10",
+      "description": "William Rayner, a surgeon, testified that the wounds were 'very slight wounds, merely skin deep.' He stated that if the cuts had been deeper, 'the arteries and tendons would have been severed.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Confirms wounding with a knife, but the slightness of the injuries undermines an inference of intent to maim/disable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Minimal injuries strongly support lack of intent to cause grievous harm or disable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Medical assessment follows the first cut.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "Medical assessment follows the second cut.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev_cd_11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_11",
+      "description": "Under cross-examination, the surgeon, Mr. Rayner, agreed with the statement that 'If he had intended to have done much injury, he might have done it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Negates strong intent by indicating capacity for greater harm that was not taken; weak for prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Directly supports absence of intent to inflict serious injury despite opportunity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_10",
+          "reasoning": "Interpretive inference based on the slightness of the wounds.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev_cd_10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cd_12",
+      "description": "Policeman George Gibson Lynn testified that upon arrest, the prisoner said, 'Cursley assaulted me first; I cut him first, and I cut him again for pushing me about.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Admission to two cuts corroborates the acts; partial justification does not erase the intentional wounding."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "States provocation/assault by complainant, supporting self-defense or lack of malicious intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cd_01",
+          "reasoning": "References initial assault/restraint by complainant.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_03",
+          "reasoning": "Confession refers to the first cut.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cd_04",
+          "reasoning": "Confession refers to the second cut.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev_cd_03",
+          "ev_cd_04"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cd_13",
+      "description": "The prisoner received a good character in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence generally weakens the prosecution case regarding intent or propensity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Good character supports inference against malicious intent and reduces likelihood of specific intent to maim."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

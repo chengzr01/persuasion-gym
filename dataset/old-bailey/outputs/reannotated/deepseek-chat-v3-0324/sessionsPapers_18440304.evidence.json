@@ -1,0 +1,355 @@
+{
+  "case_filename": "sessionsPapers/18440304.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4557,
+  "raw_response_chars": 12319,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Trichler, a clock-dealer, testified that in April 1842, he employed the defendant, William Christey, as a Custom-house agent to clear three cases of clocks that he was expecting as a consignment from the Continent.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes the relationship between Trichler and Christey, but does not directly implicate Christey in wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Shows Christey was employed as an agent, which is neutral evidence for the defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The official 'perfect entry' document, which finalizes the goods for duty calculation, was signed by William Christey himself. It declared a total of 483 common clocks and some butter, valued at £117 13s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Christey signed a document declaring a lower number of clocks, which is key to the prosecution's case of under-declaration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense would argue this is standard procedure, but it still implicates Christey directly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The declared number is later compared to the actual number.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Based on the value in the 'perfect entry', a customs duty of £31 8s 2d was paid. The payment was recorded under the name 'W. Christey' on April 11th, 1842.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows the duty paid was based on the under-declared value, supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The defense might argue the payment was made in good faith based on the declared value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The duty is calculated from the 'perfect entry'.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Ignatius Brunner, who received one of the cases (H S), testified that it contained 106 common wooden clocks and one musical clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides evidence of the actual number of clocks, which contradicts the declared number."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not directly implicate Christey, but contributes to the discrepancy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The count is used to calculate the total discrepancy.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thaddaus Gaunter, the consignee for another case (G and C), testified that it contained 253 clocks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides further evidence of the actual number of clocks, contributing to the discrepancy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not directly implicate Christey, but contributes to the discrepancy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The count is used to calculate the total discrepancy.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The combined testimony of the consignees shows that the actual total number of common clocks imported was 664 (305 + 106 + 253), which is 181 more than the 483 clocks declared by Christey.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly shows a significant discrepancy between the declared and actual number of clocks, strongly supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has little to counter this evidence of discrepancy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The discrepancy is calculated from the declared number in ev2.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Uses the count from ev4.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Uses the count from ev5.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Trichler testified that Christey provided him with bills accurately reflecting the real number of clocks (e.g., 253 in case G&C) and charged him a total of £40 6s 6d for duty, which Trichler paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Christey charged for the full duty while paying less, directly supporting the prosecution's case of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense might argue this was a misunderstanding, but it strongly implicates Christey."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Shows Christey charged more than the duty he paid.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The perfect entry was marked 'Correct: H. Jones' by the landing-waiter responsible for the examination of the goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests the entry was checked, but does not exonerate Christey."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's argument that the entry was verified by others."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The 'perfect entry' is the same document signed by Christey.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The landing-surveyor, Neil M'Vicar, initialed the perfect entry with 'Value approved: N. M.', officially sanctioning the valuation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests the valuation was approved, but does not exonerate Christey."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's argument that the valuation was verified by a surveyor."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The 'perfect entry' is the same document signed by Christey.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Surveyor M'Vicar testified that it is the landing-waiter's duty, not his, to ascertain the number of articles and that it is 'impossible' for a surveyor to supervise everything.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Undermines the defense's reliance on the surveyor's approval, shifting blame back to Christey."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Weakens the defense's argument that the surveyor's approval absolves Christey."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Clarifies the surveyor's role in relation to the 'perfect entry'.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "It was established that if the Crown suspects goods are undervalued, it can seize them by paying the declared value plus 10%. This option was not exercised.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Slightly weakens the prosecution's case by suggesting the Crown did not act on suspicion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports the defense's argument that the Crown did not find the valuation suspicious."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Trichler testified that he believed it was Christey's custom to receive money from him before paying the duty, as he understood Christey was not in very good circumstances.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suggests Christey had a motive to under-declare to pocket the difference, but is circumstantial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Does not directly implicate Christey in wrongdoing."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

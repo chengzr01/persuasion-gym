@@ -1,0 +1,437 @@
+{
+  "case_filename": "sessionsPapers/19080204.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4799,
+  "raw_response_chars": 16712,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Fox, the shop owner, testified that he closed and secured his shop at 9:45 p.m. on January 15. The next morning at 7:45 a.m., he discovered the shop had been forced open from the back and was in disorder.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that a break-in occurred and provides the timeframe (9:45 p.m. to 7:45 a.m.). Direct testimony from the victim about forced entry is strong foundational evidence for the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly implicate any specific defendant, only establishes that a crime occurred. However, provides no alternative explanation or exculpatory information."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The discovery of forced entry leads directly to the discovery of missing items",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The forced doors at the shop are later examined and matched to the jemmy",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Fox stated that about three dozen umbrellas and a number of sticks, valued at £5 or £6, were missing from his shop window. He later identified a bundle of umbrellas shown to him at the police station as his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly links the stolen property to the defendants through positive identification. The victim's identification of his own goods found in the defendants' possession is very strong evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While the identification is damaging, the defense could argue the defendants received the goods innocently without knowledge they were stolen."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The missing items were discovered as a result of the break-in",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The missing umbrellas were later found in the defendants' room",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Detective James Butt testified that at 7:15 a.m. on January 16, he saw the three prisoners together in Cannon Street and followed them to a room at 29, Albert Street, Islington.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes the defendants were together shortly after the crime and were followed to where stolen goods were found. Shows coordination among the defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Being together in public is not inherently criminal, though the timing is suspicious. Could support the defense claim of innocent association."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Following the defendants led to entering the room where Gray was found",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Following the defendants led to the discovery of stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Upon entering the room, Detective Butt found John Gray fully dressed with his hat on. Gray claimed, \"I do not know anything at all about it; I do not live here.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Gray's immediate denial and claim not to live there suggests consciousness of guilt and an attempt to distance himself from the location where stolen goods were found."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could support Gray's later testimony that he had just arrived to borrow money. Being fully dressed with hat on suggests he may have just arrived."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The police entry resulted from following the defendants",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Gray's spontaneous statement is consistent with his later defense testimony",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Detective Butt searched the room and found a bundle of umbrellas in the corner. These were later identified by the victim, Mr. Fox.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct physical evidence linking stolen property to the defendants' location. Combined with victim identification, this is extremely strong evidence of possession of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The defense argument that the umbrellas were received innocently is weak but possible. Charles Frisby's explanation about being asked to mind a parcel provides minimal support."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The umbrellas found are the same ones reported missing",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The discovery resulted from following the defendants",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Charles Frisby's explanation for how the umbrellas came to be in the room",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Sergeant Tom Tanner testified that he saw John Gray walk across the room and drop a jemmy from his right hand into a coal cupboard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct observation by police officer of Gray attempting to conceal the burglary tool. Shows consciousness of guilt and physical possession of instrumentality of crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Gray directly contradicts this testimony, claiming police found the jemmy in the cupboard without his involvement. Creates credibility contest."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The jemmy that Gray allegedly dropped was later matched to marks at the crime scene",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Gray's testimony directly contradicts Sergeant Tanner's account",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Sergeant Tanner testified that he later examined the forced doors at Mr. Fox's shop and found marks that corresponded exactly with the jemmy he saw Gray drop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Forensic evidence linking the tool found with Gray to the crime scene. The exact correspondence of tool marks is very strong physical evidence connecting defendants to the break-in."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Charles Frisby's explanation that the jemmy was found in the parcel provides weak alternative explanation. Tool mark evidence is difficult to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The forced doors examined are those from the break-in",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The jemmy examined was the one allegedly dropped by Gray",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Charles Frisby's explanation for presence of the jemmy",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Charles Frisby stated that two men he was 'slightly acquainted with' handed him a large parcel at 2 a.m., asking him to 'mind these for us'. He claimed he did not know what was in it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "This testimony actually helps prosecution by showing Frisby received goods at 2 a.m. (suspicious timing after the burglary). The claim of ignorance is implausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides an alternative explanation for possession that, if believed, could negate guilty knowledge. However, the timing and implausibility weaken this defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains how the umbrellas came to be in the room where they were found",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The parcel mentioned is the same one from which Frisby claims to have found the jemmy",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Charles Frisby claimed he found the jemmy inside the parcel of umbrellas while taking the paper off to light a fire. He then used it to break some coal, leaving it where the police found it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "This explanation appears contrived and implausible. It helps prosecution by demonstrating a weak, incredible defense story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Provides alternative explanation for jemmy possession that contradicts Sergeant Tanner's testimony about Gray dropping it. However, story is implausible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Finding the jemmy occurred after receiving the parcel",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Attempts to explain how the jemmy matching the crime scene came to be in the room",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Directly contradicts Sergeant Tanner's testimony about Gray dropping the jemmy",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his testimony, John Gray claimed he had only just arrived at the Frisbys' room to borrow money when the detectives appeared. He denied any involvement with the stolen goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving denial that is contradicted by other evidence, particularly Sergeant Tanner's testimony about Gray dropping the jemmy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides innocent explanation for Gray's presence. Consistent with being fully dressed with hat on (ev4). However, contradicted by police testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Gray's trial testimony is consistent with his spontaneous statement upon police entry",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempts to explain Gray's presence at the location where he was followed",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Gray directly contradicted the police testimony about the jemmy. He stated, 'They searched the room; one of them found the jemmy in the cupboard and handed it to Sergeant Tanner before they had anything to do with me whatever.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The direct contradiction of police testimony creates a credibility contest, but police testimony is generally given more weight. Suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "If believed, completely exonerates Gray from possession of the burglary tool. However, directly contradicts sworn police testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Directly contradicts Sergeant Tanner's testimony about Gray dropping the jemmy",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The Recorder acquitted Ada Frisby before the defense began, stating, 'It was not clear that she was not Frisby's wife; if she were the doctrine of coercion would apply.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Legal ruling that removes Ada Frisby from consideration. Does not affect the case against the other defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Favorable to Ada Frisby specifically through application of marital coercion doctrine, but provides no benefit to other defendants."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

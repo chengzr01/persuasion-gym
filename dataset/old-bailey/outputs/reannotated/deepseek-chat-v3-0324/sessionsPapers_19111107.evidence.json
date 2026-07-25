@@ -1,0 +1,465 @@
+{
+  "case_filename": "sessionsPapers/19111107.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5707,
+  "raw_response_chars": 16604,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Duncan Forbes and Co. distributed circulars and advertisements promising a 'handsome fortnightly dividend' on investments, with 'absolute safety' and capital 'guaranteed against loss'. These materials were the primary method of soliciting funds from the public.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The circulars and advertisements directly support the claim of false pretences, as they promised guaranteed returns which were not delivered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could argue that the promises were made in good faith, but the evidence strongly suggests otherwise."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The circulars led to investments by victims like James Farquharson.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The circulars led to investments by victims like Rev. James Francis Richman.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The circulars led to investments by victims like Edwin Beere.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Victim James Farquharson testified that he invested a total of £20 based on the firm's circulars. After receiving small payments totaling about £6, which he believed were profits, he never received his final £10 investment back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The testimony shows that the firm failed to return the investment, supporting the claim of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense might argue that the failure to return the investment was due to unforeseen circumstances, but this is weak given the pattern."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The investment was made based on the circulars.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Rev. James Francis Richman testified that he invested £2,650, relying on the firm's guarantee and verbal assurances from Forbes. He received £543 in what he believed were dividends but lost his entire capital investment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The large investment and loss strongly support the claim of fraud, especially given the verbal assurances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has little to counter this evidence, as the loss is substantial and the assurances were false."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The investment was made based on the circulars.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The verbal assurances from Forbes are directly related.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Edwin Beere testified that he invested £10 in a 'special deal' and instructed the firm to close his account when the stock reached a 5-point profit as per the contract. The firm failed to do so and never returned his capital or profit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The testimony shows a breach of contract and failure to return funds, supporting the claim of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense might argue administrative error, but this is unlikely given the pattern."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The investment was made based on the circulars.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Rev. Richman stated that defendant Forbes verbally told him that the firm had made profits of 'about 100 per cent' and had been operating successfully for five years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The verbal assurances are clearly false, given the firm's actual losses, supporting the claim of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no credible explanation for the false assurances."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The verbal assurances were given to Rev. Richman.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The actual financial state of the firm contradicts Forbes' claims.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Official records proved that both Forbes and Harrison were undischarged bankrupts at the time they were operating the firm and taking investments.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This directly supports the charge of unlawfully obtaining credit while bankrupt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no credible counter to this official record."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "The bankrupt status is consistent with their previous fraudulent behavior.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "William Cash, a chartered accountant who examined the firm's books, testified that the firm's actual stock market dealings with brokers resulted in a net loss of over £3,800.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The testimony directly contradicts the firm's claims of profitability, supporting the claim of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no credible counter to this expert testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The actual losses contradict Forbes' verbal assurances of profitability.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The losses undermine the defense's claim of legitimate reinvestment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The defense argued that clients' money was legitimately reinvested in other large-scale ventures, such as the 'French Palace Syndicate', which was expected to yield huge profits but failed due to external factors like negative press coverage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This is a weak argument given the evidence of false pretences and actual losses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This is the defense's primary counter-argument, but it is undermined by other evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The actual losses contradict the claim of legitimate reinvestment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Stockbroker Charles Wood testified that his firm closed its account with Harrison upon learning he was a partner in Duncan Forbes & Co., as their advertising methods suggested they were not conducting a 'fair business.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The testimony from a professional suggests the firm's practices were suspicious."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense has no credible counter to this professional opinion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The advertising methods were the basis for Wood's suspicion.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Testimony revealed that after the business began to fail, defendant Forbes rented new offices under the alias 'Rupert Scott' to start a new, similar business called 'The Prudential Exchange.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This shows a pattern of deceptive behavior, supporting the claim of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no credible explanation for this deceptive behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "The alias and new business are consistent with previous fraudulent behavior.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Defendant Isaacs claimed he was only a paid employee or manager, not a partner, and was following the instructions of Forbes and Harrison. This was supported by testimony from staff members like Cyril Gall and Minnie Harling.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The prosecution might argue Isaacs was complicit, but the testimony supports his claim of being just an employee."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "The testimony supports Isaacs' claim of non-involvement in the fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "The staff members' testimony supports Isaacs' claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Several staff members, including Minnie Harling and Constance Underwood, testified that they believed the business was legitimate, that office operations were open, and that capital was returned to clients who requested it, at least until press attacks began.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The testimony is weak for the prosecution, as it suggests the business appeared legitimate to insiders."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "The testimony supports the defense's claim that the business was initially legitimate."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The staff members' testimony supports Isaacs' claim of non-involvement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Previous convictions for fraud and false pretences were proven against both Forbes and Harrison. Harrison had a particularly bad record for 'bucket-shop' frauds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The previous convictions strongly support the claim of a pattern of fraudulent behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no credible counter to this evidence of prior convictions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The previous convictions are consistent with their bankrupt status.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The previous convictions are consistent with Forbes' deceptive behavior.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The firm's bookkeeper, Minnie Harling, confirmed that the account of 'M. D. H.' shown in a promotional circular, representing her own initials, was entirely fictitious and she never had an account with the firm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This directly supports the claim of false pretences, as the firm used fictitious accounts to deceive investors."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense has no credible counter to this evidence of deception."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The fictitious account was part of the promotional circulars.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "case_filename": "sessionsPapers/18791124.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4493,
+  "raw_response_chars": 13641,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alexander King, a barman, testified that the prisoner, Daniel Donovan, ordered a pot of ale and paid with a florin, which King put in the till.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows Donovan used a florin, which is relevant to the counterfeit charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly prove the florin was counterfeit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The florin was placed in the till, leading to its discovery as counterfeit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Supports that only the barman handled the till.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The barman then saw Donovan hand a florin to a female companion.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests Donovan had multiple florins, supporting the counterfeit charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "No proof the florin was counterfeit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The woman used a florin after receiving it from Donovan.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The female companion then ordered a pot of ale and paid with a florin, though the barman could not confirm it was the same coin Donovan had given her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suggests Donovan may be involved in multiple counterfeit transactions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "No confirmation the florin was counterfeit or connected to Donovan."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The woman told the barman, 'Don't let him see you give me the change, because I don't want him to know I have got so much money.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Could imply suspicious behavior, but not directly related to the charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Does not support the counterfeit charge."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The barman later checked the till and found two bad florins, which he gave to his master, the landlord.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of counterfeit coins being used by Donovan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct link to Donovan beyond the barman's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The florin was placed in the till, leading to its discovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Only the barman handled the till, implying Donovan's involvement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The barman stated he was the only person who had put money into the till for the preceding 10 minutes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strengthens the link between Donovan and the counterfeit florins."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not refute the counterfeit charge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Only the barman handled the till, supporting the discovery of counterfeit coins.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The landlord, Henry Styles, testified that he recognized Donovan from a visit two or three days earlier, where he paid with a shilling.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports Donovan's prior use of counterfeit money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence the shilling was counterfeit at that time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to the discovery of the counterfeit shilling.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After Donovan's previous visit, the landlord found that the only shilling in the till was counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of Donovan using counterfeit money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct proof Donovan used the counterfeit shilling."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows Donovan's visit where he used a shilling.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Connects to the fragment of the shilling being counterfeit.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Upon arrest by Policeman Robert Stannard, Donovan stated that he knew nothing about the florins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "His denial does not affect the evidence against him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Minimal support for his innocence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "A search of Donovan's person revealed two good shillings and 13 pence in copper, but no counterfeit coins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "No direct evidence linking him to counterfeit coins at the time of arrest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests he did not possess counterfeit coins."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Jeremiah Page, a witness for the defense, stated that he was in the pub and saw the prisoner, but did not see him call for any drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Does not support the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Contradicts the barman's testimony about Donovan ordering drinks."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "A second defense witness, Henry Nicholls, corroborated Page's testimony, stating he also saw the prisoner but did not see him call for anything to drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Does not support the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Strongly contradicts the barman's testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Corroborates the defense's claim about Donovan not ordering drinks.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Mint employee William Webster testified that the two florins were counterfeit and from the same mold, and that a fragment of a shilling was also bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Conclusive evidence of counterfeit coins linked to Donovan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No counter to the expert testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms the coins were counterfeit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Confirms the shilling was counterfeit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In his defense, Donovan argued that it was unlikely he would return to a place with bad money if he had been there only a few days before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Logical but not directly disproven."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Plausible argument against his guilt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Donovan also stated in his defense that the landlord's claim about the florins was made on the 13th of the month, but the charge related to the shilling was not made until the 27th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Minor inconsistency, not directly relevant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests potential inconsistency in the landlord's testimony."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

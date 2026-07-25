@@ -1,0 +1,254 @@
+{
+  "case_filename": "sessionsPapers/19060430.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 325462,
+  "raw_response_chars": 7257,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Clark pleaded guilty to stealing a post letter containing a postal order for 16s., the property of the Postmaster-General",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Guilty plea establishes complete admission of theft"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No defense possible with guilty plea"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Clark was employed under the Post Office, giving him access to postal items and trusted position",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Employment position demonstrates opportunity and breach of trust"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Employment shows legitimate access but doesn't justify theft"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Employment provided opportunity for theft",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "This was an isolated act according to Clark's statement to the court",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows acknowledgment of wrongdoing but minimal mitigation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Demonstrates this was aberrant behavior, not pattern of criminal conduct"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context for the criminal act",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Clark stated he did not know how he came to commit the theft",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows lack of clear motive but doesn't excuse the crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Indicates momentary lapse rather than premeditated criminal intent"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports claim this was isolated incident",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Clark had been many years in postal service with no evidence of previous dishonesty",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Prior good service doesn't negate current crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Demonstrates long history of trustworthy service and good character"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Shows trusted employment history",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Post Office counsel did not suggest any reason to suspect Clark of previous dishonesty",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Prosecution acknowledging no prior suspicious behavior"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Official confirmation of previously unblemished record"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates the good character evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Clark remained in custody when he could have been admitted to bail",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows acceptance of consequences but doesn't mitigate crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Demonstrates acceptance of responsibility and remorse"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Shows response to charges after guilty plea",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Recorder considered time in custody as equivalent to one month of sentence already served",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows judicial recognition of time served but maintains conviction"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Judicial mitigation recognizing remorse and time already served"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Court's response to defendant's voluntary custody",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "William John Clark, age 36, postman, pleaded guilty to stealing a post letter containing a postal order for 16s., property of the Postmaster-General, while employed under the Post Office.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19060430.xml",
+    "processed": true,
+    "transcript_length": 323926
+  }
+}

@@ -1,0 +1,444 @@
+{
+  "case_filename": "sessionsPapers/18230625.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4732,
+  "raw_response_chars": 17932,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On the morning of June 5th, Quarter Master Sergeant John Dyche found a hole in the roof of the regimental storeroom at Knightsbridge barracks. A quantity of great coats and other clothing items were discovered to be missing. The storeroom had been secure the previous evening.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that a burglary occurred and provides the crime scene. The hole in the roof demonstrates forced entry, satisfying the burglary element. However, it does not directly link the defendants to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not exculpate the defendants but leaves open the possibility that others committed the burglary. The evidence is neutral regarding defendant identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The discovery of missing items leads to identification of those items by their markings",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The burglary occurred before the prisoners were found wearing the stolen coats",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev6",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Sergeant Dyche testified that the stolen coats were marked with a regimental stamp. He later identified ten coats recovered by police as the property stolen from the storeroom.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes chain of custody and positive identification of the stolen property. The regimental stamp provides objective verification that the recovered coats are the same ones stolen from the barracks."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Minimal defensive value. While it confirms the coats were stolen, it does not address whether the defendants were the thieves or innocent possessors."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The missing coats are identified as the ones discovered missing from the burglary",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "General identification of stolen coats is supported by specific identification by regimental numbers",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Officer Thomas Harrison testified that he stopped the prisoners, Bassett and Moakes, between 1 and 2 AM on June 5th. Both men were wearing regimental great coats.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly links the defendants to possession of regimental coats shortly after the burglary, during early morning hours when suspicious activity is more probative. The timing and circumstances strongly suggest recent theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possession alone could theoretically be explained by lawful acquisition, though this is weak given the circumstances and timing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The burglary occurred before the prisoners were found with the coats",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The stop of the prisoners led to Moakes's flight attempt",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "During the stop, additional stolen items were discovered on Bassett",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "While being escorted to the watch-house, prisoner Moakes slipped off his great coat and attempted to flee. He was pursued and quickly recaptured.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Flight and abandonment of the incriminating coat constitute powerful consciousness-of-guilt evidence. This behavior is highly probative of guilty knowledge and culpability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Flight is inherently inculpatory and very difficult to explain innocently. Minimal defensive value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The stop and apprehension of Moakes led to his flight attempt",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Moakes's flight was witnessed and corroborated by Patrol Simmons",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Moakes's flight was also witnessed by Watchman Parker",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Patrol James Simmons, who was with Officer Harrison, corroborated the account of stopping the prisoners. He confirmed that Moakes threw off his coat, ran away, and was recaptured under a gas lamp, stating he was certain of Moakes's identity.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Provides independent corroboration of both the stop and the flight. Multiple witnesses strengthen the reliability of the testimony and confirm Moakes's identity and guilty conduct."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Corroboration strengthens the prosecution case. The positive identification under a gas lamp reduces any misidentification defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates the initial stop of the prisoners",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides independent witness to Moakes's flight",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Watchman John Bowman found a stash of eight more soldiers' great coats near some ruins in St. Catherine's-lane. This location was close to where the prisoners were apprehended.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "The proximity of the hidden coats to the apprehension site suggests the prisoners stashed them there, indicating premeditation and a larger theft operation. Combined with other evidence, it shows the defendants possessed more stolen goods than just what they wore."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The defendants were not found in actual possession of these coats, which could suggest others were involved or that proximity alone is insufficient to prove possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The hidden coats are additional items stolen during the same burglary",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The discovery of the stash near the prisoners' path supports the inference they came from that direction",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer Harrison, when re-examined, stated that the prisoners' path of travel was consistent with them having come from the direction of the ruins where the other coats were found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Circumstantial evidence linking the defendants to the hidden stash. Combined with ev6, it suggests they hid the coats and were wearing some while traveling away from the hiding spot."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Circumstantial and somewhat speculative. Many people could travel that path, and consistency with a direction is not proof of actual presence at the ruins."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The discovery of the stash enables inference about the prisoners' path",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The prisoners' location when stopped supports inference about their prior path",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Sergeant Dyche positively identified the two coats worn by the prisoners by their specific regimental numbers, 129 and 646. He confirmed they were new, unissued coats because they lacked the external markings applied upon issue.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Extremely strong evidence. Specific identification by number definitively proves the coats worn by defendants were the exact ones stolen. The unissued status eliminates any claim of lawful possession or prior issue to the defendants as soldiers."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Virtually impossible to overcome. The specific numbers and unissued status preclude any innocent explanation for possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides specific detail supporting the general identification of stolen coats",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The defendants' status as soldiers makes the unissued status particularly incriminating, as they could not claim legitimate issue",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Private William Cooper identified a pair of pantaloons found on prisoner Bassett as the property of Captain Thomas Powys. Cooper confirmed these specific pantaloons were kept in the storeroom on the night of the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Provides additional stolen item linked to Bassett specifically. Positive identification by a witness with knowledge of the storeroom contents strengthens the case against Bassett individually and confirms he participated in the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Difficult to explain possession of an officer's specific pantaloons innocently, especially when found concealed on person shortly after burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The pantaloons were among the items stolen from the storeroom",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Discovery of the concealed pantaloons led to their identification",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "When Officer Harrison stopped the prisoners, he discovered that Bassett had two pairs of pantaloons concealed under his great coat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Concealment of multiple items strongly suggests consciousness of guilt and theft. The deliberate hiding of items under clothing indicates Bassett knew the items were stolen and was attempting to transport them covertly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Concealment is highly suspicious behavior that is difficult to explain innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The stop of the prisoners led to discovery of the concealed items",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Discovery of concealed pantaloons enabled their later identification as stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Watchman William Parker also witnessed Moakes's flight and capture. He testified that he knew Moakes prior to this incident and was certain it was him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Provides additional independent corroboration of the flight and eliminates any misidentification defense. Prior acquaintance makes the identification particularly reliable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Prior acquaintance actually strengthens the identification against Moakes. Multiple witnesses with certain identification leave little room for reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides additional witness to Moakes's flight",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates Simmons's testimony about the flight and identity",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Sergeant Dyche testified that both prisoners, Bassett and Moakes, were members of the Coldstream Guards regiment stationed at the barracks where the burglary occurred.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes insider knowledge and opportunity. As members of the regiment stationed at the barracks, the defendants had detailed knowledge of the layout, security, and location of valuable items. This makes them more likely perpetrators and eliminates claims of innocent acquisition."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could theoretically argue that as soldiers they might have legitimate access to some items, but this is undermined by the unissued status of the coats and the burglarious entry through the roof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Their status as stationed soldiers gave them knowledge necessary to commit the burglary",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Their status as soldiers makes possession of unissued coats even more suspicious, as they would know these were not legitimately issued to them",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

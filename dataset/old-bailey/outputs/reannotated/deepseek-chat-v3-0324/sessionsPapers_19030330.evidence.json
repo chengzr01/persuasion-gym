@@ -1,0 +1,393 @@
+{
+  "case_filename": "sessionsPapers/19030330.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5251,
+  "raw_response_chars": 12451,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Paul Gustavus Friend testified that he answered an advertisement in the Daily Telegraph for a secretary position with a salary of £250. He met the prisoner, Lawrence Rodgers, who claimed to be the principal of the 'Anglo-American Syndicate' for producing stage plays.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes initial contact and Rodgers' claim about the syndicate, which is later contradicted."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Initial claim by Rodgers is not directly incriminating without further evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Initial claim leads to further financial representations.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Rodgers told Friend that his financial partner was the Duke of Rovigo, that the syndicate had about £3,000 at the bank, and that their last venture had yielded a net profit of over £3,600. Rodgers stated that a £250 cash security deposit was required.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly supports false pretences with specific financial misrepresentations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Claims are not independently verified here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from initial contact.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Leads to presentation of cash book.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Before paying any money, Friend was shown a cash book by Rodgers. Friend testified it appeared to be in proper order, supposedly audited in red ink and signed, which supported Rodgers' financial claims.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Supports false pretences with forged documentation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Appearance of legitimacy is later undermined."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows financial claims.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Leads to payment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On December 18th, believing the statements about the Duke, the bank balance, and the cash book, Friend paid Rodgers £150 (a negotiated reduction from the requested £250) as a security deposit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Friend acted based on false representations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Payment alone does not prove guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows presentation of cash book.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Leads to signing agreement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Friend signed an agreement that bore a signature of 'Rovigo.' Friend testified he believed it was the genuine signature of the Duke of Rovigo, partly because Rodgers had written a letter stating the Duke had signed it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Supports forgery and false pretences."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Belief in signature's authenticity is later contradicted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows payment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Leads to testimony about signature's authenticity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Howard Crunden Cleaver, a friend of the Duke of Rovigo, testified that the signature on the agreement was not the Duke's. He confirmed the Duke was never asked to be a partner and was not involved in the syndicate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Directly contradicts Rodgers' claims about the Duke's involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Undermines defense's claims about the Duke."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Addresses signature's authenticity.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "William Reginald Smell of the Mutual Depositors' Banking Company testified that Rodgers had only a personal account with them, not a syndicate account. On the day Friend paid his money, the account balance was 12s. 7d. before the deposit, and was reduced to 8s. 8d. within five days.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Directly contradicts Rodgers' financial claims."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Undermines defense's financial claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts financial claims.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Friend testified that after contacting the bank, he confronted Rodgers. Rodgers admitted the money went into his personal account, confessed that the Duke was not his partner, and begged Friend not to prosecute 'for the sake of his wife and mother.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Direct admission of guilt by Rodgers."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Directly undermines defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows bank testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "In his defense, Rodgers claimed Friend agreed to become a partner, denied the agreement produced was the one he drafted, and asserted the money was a genuine investment in the 'Sousa Girl' play. He claimed Friend was 'swearing falsely.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides alternative explanation for events."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Contradicted by cross-examination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "During cross-examination, Friend confirmed that a draft of the agreement in Rodgers' handwriting was sent to him by Rodgers. This directly contradicted Rodgers' sworn testimony that the draft produced was not in his writing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Directly contradicts defense's claims."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Undermines defense's credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Contradicts defense's claims.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The defendant, Rodgers, admitted that he had been convicted of obtaining goods by false pretences at Lewes on April 3rd, 1900, and three times previously.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Shows pattern of similar criminal behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Damages credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Defense witness William John Ridsdale testified that Rodgers had told him that Friend was his partner and that they were going to produce the 'Sousa Girl.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports defense's claim of partnership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports defense's narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

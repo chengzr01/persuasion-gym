@@ -1,0 +1,283 @@
+{
+  "case_filename": "sessionsPapers/19130107.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 447722,
+  "raw_response_chars": 10066,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "MICHAEL BURNS testified he noticed the two prisoners hanging about outside the wharf on November 22 around 3 o'clock and again at 5 o'clock. Cornish had a barrow with some sacks on it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places defendants at the scene with suspicious behavior and equipment before the theft"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Circumstantial evidence only - being in the area with a barrow could have innocent explanations"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "CHARLES LIVING saw prisoners loitering about the yard. The two went into an unoccupied warehouse. I informed Police-constable Hunt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness observation of defendants entering the warehouse where the theft occurred"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Witness admitted he was 25-30 yards away and failed to identify Hall at the station"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The loitering behavior preceded entry into warehouse",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Police-constable ARTHUR HUNT responded to Living's information. Having obtained assistance and surrounded the place, I entered and searched the warehouse. Eventually we heard noises on the roof. On gaining access to the roof we saw Hall standing by a quantity of lead which had been ripped off and was ready for removal.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Caught red-handed with the stolen lead that was prepared for removal"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Physical evidence is compelling with little room for alternative explanation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Police response followed from Living's report of defendants entering warehouse",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When I spoke to Hall he said, 'All right, governor; my mate is along there on the right.' On leaving the house I found Cornish detained by Police-constable Philby.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Hall's statement acknowledges Cornish as his 'mate' and directs police to him, showing joint enterprise"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Statement could be interpreted as merely identifying someone else present rather than admitting guilt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Hall's statement was made immediately after being discovered with the lead",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Police-constable ALFRED RAWLINGS corroborated and added: While waiting to be charged Cornish said, 'It is hard luck; I was outside with a barrow.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Cornish's admission places him at the scene with equipment suitable for removing stolen goods"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Being outside with a barrow doesn't necessarily prove involvement in the theft itself"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Cornish's statement was made after Hall directed police to him",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "After the identification by Burns and Living, Cornish said, 'My luck is right out; he did not see me go in.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Statement strongly implies Cornish did go inside the warehouse, contrary to his earlier claim of being outside"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be interpreted as relief that witness didn't see him rather than admission of guilt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Statement made after witnesses identified him following his earlier admission",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Police-sergeant WILLIAM HERRING proved that entrance had been effected by forcing a padlock to a side door of the warehouse. On the roof he found a jemmy and some sacks corresponding to sacks found in the barrow outside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Physical evidence linking the barrow outside to tools and materials found at the crime scene"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While circumstantially compelling, doesn't directly prove defendants used these tools"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "ARTHUR TRENTON, cashier Standard Life Assurance Company, testified the company were the owners of the warehouse. The value of the lead stolen was about £6.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes ownership and value of stolen property"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Administrative evidence that doesn't directly implicate defendants"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "EDWARD HALL (prisoner, not on oath) said that he was walking along Thames Street and saw the door of the warehouse open. He went in, with no intention of stealing. As he was going upstairs he heard the police, and thinking he might get into trouble he went on to the roof, where he was caught.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Admission of being in the warehouse, though denying intent to steal"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides innocent explanation for presence at scene - claimed door was open and he entered without criminal intent"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "WILLIAM CORNISH (prisoner, not on oath) denied that he had anything to do with the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Simple denial carries little weight against physical and testimonial evidence"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Direct denial of involvement in the crime"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "independent"
+      }
+    }
+  ],
+  "case_summary": "Hall and Cornish were charged with breaking and entering the warehouse of the Standard Life Assurance Company and stealing divers large quantities of lead fixed to the building. The incident occurred on November 22, 1912.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19130107.xml",
+    "processed": true,
+    "transcript_length": 446186
+  }
+}

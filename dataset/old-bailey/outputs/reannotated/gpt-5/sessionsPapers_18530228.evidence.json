@@ -1,0 +1,484 @@
+{
+  "case_filename": "sessionsPapers/18530228.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5356,
+  "raw_response_chars": 17807,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "An affidavit, signed by John Steadman and his attorney Thomas Cox, was submitted for the taxation of costs following the civil action 'Steadman V. Knight'. The affidavit claimed that five named witnesses from Emscote, Warwickshire, had attended the trial for two days and had been paid specific sums for their expenses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes the sworn statement and its specific claims (attendance and payments), satisfying the core element that a materially false statement under oath was made if disproven."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Formal element only; does not itself show knowledge or intent. Offers no direct exculpation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Affidavit’s claim is the target of Dickenson’s denial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Affidavit’s claim is the target of Sparks’s denial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Affidavit motivates subsequent attempt to fabricate a basis for later assertions.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Affidavit’s claim is the target of Miller and Williams’s denial/corroboration.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Affidavit followed earlier assurance that witnesses were present at trial.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Later discussion concerns Steadman’s belief when making this affidavit.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Benjamin Dickenson, a licensed victualler from Emscote and one of the individuals named in the affidavit, testified that he was in Warwickshire on the days of the trial (9th and 10th June), was never subpoenaed, and received no payment from Steadman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly contradicts the affidavit for one named witness on attendance, subpoena, and payment; supports falsity of sworn claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not address Steadman’s state of mind; only potential line is credibility, for which no specific impeachment here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the affidavit’s claim regarding his attendance and payment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Sparks, a working smith also named in the affidavit, testified he was in Emscote during the trial, was not subpoenaed, and was not paid. He stated that the other named workers, Miller and Williams, were also in Emscote.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Direct denial of attendance/subpoena/payment by a named witness and assertion that two others were also absent; corroborates falsity across multiple names."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potentially impeachable (see employment/bias in cross-exam), and does not alone establish Steadman’s knowledge at the time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts affidavit’s attendance/payment claims.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "His credibility is challenged on cross-examination.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "His account is later corroborated by Miller and Williams.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Sparks further testified that a month after the trial, Steadman told him he had charged for his attendance and instructed him to say 'yes' if asked if he was at the trial. Steadman then had his man, Yorston, take Sparks, Miller, and Williams to Westminster to see the court, so they could truthfully say they had been 'at the Court.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Evidence of coaching and a scheme to create a misleading truth strongly indicates consciousness of guilt and intentional falsity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Comes from a potentially biased witness (later impeached); defense could argue misunderstanding or fabrication, but little direct exculpation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Affidavit’s false claim motivates subsequent attempt to backfill an appearance.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Later corroborated by Miller and Williams about the Westminster visit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This account is subject to impeachment due to Sparks’s employment by Knight.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Robert Miller and John Williams, two other witnesses named in the affidavit, corroborated Sparks' account that they were in Emscote during the trial and were later taken to Westminster by Steadman's employee, Yorston.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Independent corroboration of non-attendance and the Westminster trip substantially strengthens falsity and consciousness-of-guilt narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undercuts defense; minor avenue is to question consistency or interest, but no stated impeachment here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates Sparks’s claims of non-attendance.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates the Westminster visit arranged by Steadman’s man.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the affidavit’s claims for multiple named witnesses.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Under cross-examination, William Sparks admitted that he is now employed by Mr. Knight, the prosecutor in this case and the defendant in the original civil suit, and is earning a higher wage (33s. per week, up from 24s.).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Undermines a key prosecution witness (Sparks) by showing potential bias and motive, reducing weight of his testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Credibility attack on Sparks supports the defense by weakening the most incriminating narrative pieces (ev3, ev4)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Impeaches Sparks’s denial of attendance/payment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Impeaches Sparks’s account of post-trial coaching and Westminster trip.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "William Shadrake, Steadman's foreman, testified that Steadman was too ill to manage his business affairs due to an accident. Shadrake was tasked with subpoenaing the witnesses but failed to travel to Emscote as he missed the train.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Confirms witnesses were not subpoenaed, supporting falsity of affidavit; however, shifts responsibility away from Steadman."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports lack of intent: Steadman was ill and relied on a delegate who failed to secure witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Foreman’s failure and role set up the later lie to Steadman about witness presence.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Explained by Steadman’s illness causing delegation of tasks.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Foreman’s assurances underpin Steadman’s confirmation to Cox that witnesses were present.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Shadrake admitted that when Steadman asked if the witnesses were all present on the morning of the trial, he lied and said 'yes'. Shadrake stated he did not tell Steadman the truth until about three weeks after the trial, because Steadman was so unwell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Undercuts proof of knowing falsity by showing Steadman was misled at the critical time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Strongly supports lack of mens rea: Steadman relied on a lie from his foreman while ill and uninformed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows from the foreman’s role and failure to subpoena.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Illness explains why the truth was withheld for weeks.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The lie directly informs Steadman’s assurance to Cox before trial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Explains Steadman’s later claim that he believed the witnesses attended when he swore the affidavit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Misbelief from this lie carries forward into the affidavit about attendance and payments.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11",
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Edward Digby, a surgeon, testified that he attended Steadman for serious injuries to his head and shoulders sustained in an accident. He stated that at the time of the trial, Steadman was in a 'very unfit state to attend to business.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Does not support intent; if anything, suggests a reason Steadman may have been unaware or mistaken."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Medical evidence corroborates illness, supporting lack of capacity and reliance on others, undermining willful perjury."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Illness led to delegation to the foreman.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Illness explains why Steadman was misled and not promptly corrected.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Illness context for Steadman seeking assurance and relying on others before trial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Illness context supports his asserted belief at the time of swearing.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Thomas Cox, Steadman's solicitor, testified that before the trial, he asked Steadman if his witnesses were all present. Steadman left the court for a moment, returned, and confirmed that they were. Cox proceeded with the trial on that assurance.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows Steadman affirmed presence, but also indicates he checked—consistent with mistaken belief rather than deliberate falsehood."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Corroborates that Steadman sought confirmation and likely relied on others, supporting lack of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "His confirmation likely relied on the foreman’s false assurance.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Preceded the later affidavit and explains Steadman’s belief about attendance.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mr. Cox also testified that months later, after the falsity was discovered, he read affidavits from the absent witnesses to Steadman. When asked if he would now swear they were there, Steadman refused, but maintained, 'at the time I made my affidavit, I believed they were in attendance.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Acknowledges that the witnesses were not there and that Steadman would not now swear otherwise; supports falsity, but not necessarily knowledge at the time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Express statement of contemporaneous belief negates willful element if credited."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly concerns Steadman’s belief at the time of making the affidavit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Consistent with having been misled by the foreman until weeks after trial.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Illness context explains reliance and mistaken belief.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "case_filename": "sessionsPapers/18380514.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5147,
+  "raw_response_chars": 17940,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The prosecutor, John Starkey, testified that after detecting his servant, Elizabeth Starkie, stealing, he watched her and eventually traced her to an area where the prisoner, John Bell, lived. He observed Bell assemble a truck, bring two large boxes from a nearby house (No. 5, Anthony-street), and transport them towards St. Katharine's Docks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct observation of Bell assembling a truck and transporting two large boxes from the address tied to the thief supports active involvement in concealing/removing stolen goods, though it does not alone prove knowledge they were stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Conduct is facially consistent with being a hired porter; does not, by itself, negate knowledge or intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Movement of the same boxes occurred after Bell had earlier brought them to No. 5 and discussed going to Hull.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The quarrel about costs occurred as/just before taking the boxes away; transport followed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Bell’s explanation at the wharf followed the transport event.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Links the movement to the residence at No. 5 where Chason identified Starkie and her relationship to Bell.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Keys found later opened the same boxes Bell had been transporting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Ownership/possession of the boxes was discussed after the transport during custody.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev7",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "When confronted at the wharf by Mr. Starkey and a policeman, Bell claimed the boxes belonged to a woman named 'Ann Cook.' He stated they were not directed because the woman was following him to put directions on them for transport to Hull, and that he was merely a porter who did not know her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Potentially false exculpatory statement (invented name 'Ann Cook') suggests consciousness of guilt, especially given links to Starkie and No. 5 and the Hull plan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides an innocent explanation (mere porter hired to take boxes to be directed to Hull), albeit later contradicted by other testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explanation given at the wharf followed the act of transport.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Claim of 'Ann Cook' conflicts with Chason’s testimony that no such person was at No. 5 and that the woman was Starkie passing as Bell’s sister.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Claim is inconsistent with prior plan to go to Hull together, indicating possible fabrication.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "His claim that the woman owned the boxes is partly echoed by Starkie treating the boxes as hers after arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Elizabeth Chason, who resides at No. 5, Anthony-street, testified that the woman staying with her was Elizabeth Starkie, who passed as Bell's sister. She stated that Starkie went by her own name and that she knew of no person there by the name of 'Cook'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Undercuts Bell’s 'Ann Cook' story and ties Starkie closely to Bell (passing as his sister), supporting knowledge and joint involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal help; it contradicts Bell’s claimed ignorance and invented name."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Identifies the address and woman connected to the boxes Bell transported.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly contradicts the 'Ann Cook' explanation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Same witness and location context for the earlier placement of boxes and plans to go to Hull.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Elizabeth Chason also testified that Bell himself had brought the boxes to her house on the preceding Sunday, four days before he came to take them away. She overheard conversations between Bell and Starkie about going to Hull to get out of the country.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows prior handling of the same boxes and planning with Starkie to flee to Hull, strongly supporting knowledge and joint concealment/transport."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines the 'mere porter' claim; suggests prearranged plan and earlier custody by Bell."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Earlier placement precedes the later removal/transport to the docks.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Plan to go to Hull predates and contradicts the claim of ignorance at the wharf.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sets context for the later quarrel about costs when removing the boxes.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Earlier possession makes it more likely Bell had or obtained the keys later found in his room.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When Bell came to take the boxes away, Elizabeth Chason heard him in a passion with Starkie, stating that she 'had cost him many pounds, and was likely to cost him many more.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Statement implies prior financial involvement and stakes in the scheme, supporting knowledge and complicity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Ambiguous; anger and expense could be unrelated to the theft or consistent with being inconvenienced as a porter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Occurs after earlier placement of boxes and the planning discussion.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Quarrel occurred as he came to remove the boxes; transport followed.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets context for the later self-exculpatory claim at the wharf.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Police-sergeant William Sawyer testified that at the station-house, he heard Starkie say to Bell, 'These things that are marked 'J. B.' are your property.' Bell replied, 'Oh, you d\u0014—soft one\u0014—if I am asked the question I will tell the truth... you have no right to bring any more into It than are really guilty,' and cautioned her against talking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Reference to items marked 'J.B.' as Bell’s property plus his attempt to silence Starkie are indicative of consciousness of guilt and link him to the goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Bell’s response could be read as denying wider involvement and urging that only the truly guilty (potentially Starkie) be implicated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Station-house exchange occurred after the wharf confrontation and arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer James Lea testified that he found two keys hanging over the chimney-piece in the room where Bell slept at No. 2, Lower Chapman-street. These keys opened both of the boxes that Bell was transporting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical control: keys in Bell’s sleeping room opened the very boxes he was moving, strongly supporting knowledge and possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue he was entrusted with keys as a porter, though storage in his room weakens this."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms control over the same boxes transported from No. 5 to the docks.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Tension with Starkie treating boxes as hers; suggests multiple keys or shared control.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Henry Fowler, a pawnbroker's shopman, testified that he had a pair of shoes pawned with him by 'Ann Bell' on the 19th of February. These shoes were among the articles stolen from one of Mr. Starkey's guests.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Connects stolen property to someone using Bell’s surname, suggesting association with Bell’s household or accomplices in disposing of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Identity ambiguity: 'Ann Bell' may not be linked to John Bell; does not by itself prove his knowledge or control."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Pawn duplicates found at Bell’s premises may correspond to or corroborate pawning activity like the 'Ann Bell' pledge.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "James Gill, who took possession of the prisoner's premises, found fourteen pawn duplicates hidden in the oven, which he gave to Officer Lea.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Concealed pawn tickets at Bell’s premises support involvement in pawning/disposing stolen property and awareness of illicit goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Duplicates may not relate to the specific stolen items or could belong to another occupant; indirect link to the charged conduct."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports the narrative of pawning stolen goods tied to the Bell name.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Both findings arose from searches of Bell’s premises, reinforcing control/possession context.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner's defense was that he knew nothing about the matter and was simply hired for 18 pence to transport the truck.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving denial contradicted by prior custody, keys in his room, and planning to go to Hull; weak against the weight of other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an innocent alternative explanation consistent with mere transportation observed by Starkey."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Offers an alternative account for the observed transport.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Aligns with his wharf statement that he was just a porter for a woman.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Conflicts with evidence of prior placement of boxes and planning.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Attempts to explain away possession of keys as consistent with a porter’s role.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev4",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Nicholas, a policeman, testified that after Elizabeth Starkie was apprehended, she was asked for the keys to the boxes and 'treated them as hers'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows Starkie’s possession/claim over the boxes, which does not itself prove Bell’s knowledge, though it is compatible with shared involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the defense that the boxes belonged to Starkie (the thief), consistent with Bell being a hired porter without knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Partly consistent with Bell’s claim that the boxes were a woman’s (though the name differed).",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contrasts with keys found in Bell’s room; suggests multiple keys or shared control.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

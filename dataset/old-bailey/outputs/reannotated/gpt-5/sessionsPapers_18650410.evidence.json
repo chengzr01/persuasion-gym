@@ -1,0 +1,815 @@
+{
+  "case_filename": "sessionsPapers/18650410.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 7424,
+  "raw_response_chars": 29081,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "A certificate of the conviction of Police Constable William Brown for the assault on Elizabeth Barber was produced in court. This established the context of the trial where the alleged perjury occurred.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Shows Brown was convicted of the assault at issue, increasing the likelihood Clares’s exculpatory testimony was false; materiality context rather than direct proof of Clares’s mens rea."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Largely prejudicial against police; offers little to rebut perjury other than to argue different proceedings and standards."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Patrick Smith testified that on the night of December 3rd, he, Mr. Barber, and Mrs. Barber were peacefully shaking hands near a pillar post. He stated there had been no noise or disturbance to justify police interference.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Depicts a peaceful scene, undermining any police-necessity narrative and supporting that later police actions and Clares’s contrary account were wrongful/false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Can be attacked as biased or mistaken about disturbance level; does not directly prove Clares knowingly lied."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Sets peaceful context immediately before Clares’s alleged accosting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Peaceful context precedes alleged baton strike on Mrs. Barber.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev8",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Patrick Smith testified that the defendant, Aaron Clares, crossed the road alone, looked him in the face, gave him a 'chuck in the neck,' and aggressively questioned his presence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly implicates Clares in initiating aggression; if Clares previously denied this, it strongly supports knowing falsity (perjury)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "May be challenged as biased or exaggerated; no independent physical corroboration of the 'chuck.'"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Initial accost precipitates Brown’s involvement and alleged strike.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Clares allegedly strikes first; Barber’s response follows.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Patrick Smith testified that after Clares accosted him, Mr. Barber intervened verbally, stating that Clares was not doing his duty. Smith then saw the other policeman, William Brown, cross the street and strike Mrs. Barber on the temple with his baton, causing her to bleed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent eyewitness attributes Mrs. Barber’s injury to Brown, contradicting any police account that denies such a strike and bolstering the claim Clares’s prior testimony was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Can be disputed as mistaken identification or bias; does not alone prove Clares knowingly lied."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains the injury Elizabeth later displays.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Explains bleeding observed at the lodging.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Wooden baton blow explains the heard 'dry piece of wood' blow and scream.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "James Barber testified that he is a teetotaller and had no intoxicating liquor that night. He corroborated Smith's account, adding that after Clares struck him on the mouth, he 'struck him back again, and gave it him very hot too.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Corroborates police initiated force (Clares struck first) and sobriety; however, admission of striking back softens the narrative and may explain Brown’s injuries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Admission that he assaulted Clares supports police injury narrative and chaos consistent with defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Response to being struck by Clares comes after Clares’s initial contact.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev19",
+          "reasoning": "Barber’s admitted counterattack can account for Brown’s scalp wounds later found.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev19"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "James Barber testified that his watch was broken in the second encounter with the police outside his house, and that it had stopped at four minutes to one o'clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Anchors the timeline around 12:56, which coheres with neighbor’s blow/scream and landlord’s 1:00 observation, bolstering the prosecution sequence of events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Timing alone is neutral on who started the confrontation; could fit defense sequence as well."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Broken-watch time precedes landlord’s 1:00 admission and bleeding observation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Places events before Chalk’s 1:15–1:20 observation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "James Barber vehemently denied that he had quarreled with or struck his wife that night, stating, 'that is a fabrication these gentlemen have made up themselves.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Directly rejects the police claim of a domestic fight as source of injury; supports that contrary police testimony was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Self-serving denial; vulnerable to contradiction by three officers’ accounts of what Reid allegedly said."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Contradicts the inspector’s report that the Barbers had been fighting.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev17",
+          "reasoning": "Contradicts Somers’s report.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev18",
+          "reasoning": "Contradicts Cleaves’s report.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev17",
+          "ev18"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Elizabeth Barber corroborated her husband's and Smith's accounts of the police initiating the confrontation. She testified that Brown struck her on the temple with his truncheon, adding 'here is the mark of it now.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct victim identification of Brown as assailant with contemporaneous physical mark; strong contradiction of police denials and Clares’s supportive testimony of Brown."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could argue injury came from husband or during melee; still adverse overall."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Her account follows and corroborates the baton strike Smith described.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Explains the bleeding seen shortly after by the landlord.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Elizabeth Barber testified that as she followed the policemen, she heard one say to the other, 'Here she is coming, and we will watch where she goes and we will kill the Irish—'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suggests animus and malicious intent by police, consistent with unprovoked assault and potential motive for false testimony later."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Inflammatory and possibly embellished; little direct probative value for defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alleged threat occurs after the strike and during pursuit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Sarah Reid, a lodger in the same house as the Barbers, testified that she saw them at half-past nine and they were 'both sober and on very good terms, I never saw them better.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Supports that earlier in the night there was no domestic discord; mildly undercuts the later police claim of a domestic fight as source of injury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Conditions can change; limited probative value against a later fight claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Background observation sets up her later denial that there was any fighting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev16",
+          "ev17",
+          "ev18"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Sarah Reid denied ever telling the police inspector or anybody else that Mr. and Mrs. Barber had been fighting or that Mr. Barber inflicted any injury on his wife. She stated, 'there had been no fighting at all... I deny it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Directly contradicts police officers’ claimed hearsay; undermines police version and supports perjury allegations against Clares’s side."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense may attack memory or bias, but the statement itself is adverse to them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Denies the statement Inspector Allison attributes to her.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev17",
+          "reasoning": "Denies the statement Somers attributes to her.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev18",
+          "reasoning": "Denies the statement Cleaves attributes to her.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev17",
+          "ev18"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Matthew Cannon, the landlord, testified that he was awoken at 1 o'clock by Mr. Barber and admitted him. He stated that Mrs. Barber arrived moments later, 'bleeding terribly from the temple.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Neutral witness confirms fresh, significant temple injury at about 1 a.m., matching the alleged baton strike and timing from other witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Injury’s source remains disputed; defense can attribute it to a domestic altercation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Observation follows and is explained by the alleged baton strike.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Henry Kihlet, a neighbor living near the pillar-post, testified that between 12 and 1 o'clock he heard 'a blow which, in my opinion, must have been done with a dry piece of wood; I then heard a female scream.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Independent sensory evidence consistent with a wooden truncheon blow followed by a woman’s scream; supports the assault-on-Elizabeth account."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not identify assailant; could be consistent with a domestic fight using some object."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Heard blow/scream follows and aligns with alleged baton strike on Mrs. Barber.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains Elizabeth’s injury and distress.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "William Brown, the constable convicted of the original assault, testified that he was called to Cahir-street after a man told him 'Policeman, you are required up there'. He claimed that upon arrival, a woman shouted 'Oh, you murdering brute,' and James Barber then swung something and knocked him down insensible.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Alternative narrative that minimizes police aggression; largely adverse to prosecution and Clares’s perjury charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the defense that the disturbance pre-existed and that Brown was assaulted; aligns with Brown’s observed injuries."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Brown claims to have been called/engaged before Chalk’s later encounter with him.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev19",
+          "reasoning": "Explains the scalp injuries later documented by the surgeon.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Overlaps with Barber’s admission of striking back during the melee.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev15",
+          "ev19"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "William Chalk testified that between 1:15 and 1:20 AM, he heard a female screaming 'Murder!' near Cahir-street. He found a policeman, whom he identified as William Brown, and informed him, after which Brown went towards Cahir-street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests Brown was not already at the scene and had to be informed, contradicting Brown’s account of being earlier engaged; undermines defense timeline."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Can argue misidentification or timing error; still adverse to Brown’s narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Occurs after Brown’s claimed earlier engagement and conflicts with it.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Happens after the 12:56 watch-stop event in the same sequence of disturbances.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Police Inspector George Allison testified that he went to the Barbers' lodging and saw blood in the passage. He stated that when he asked Mrs. Reid how it came there, she said that 'Barber and his wife had been fighting.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Hearsay attributed to Reid supports a domestic-violence explanation; adverse to prosecution unless impeached by Reid’s denial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Backs defense theory of a domestic fight as the source of blood/injury; corroborated by two other officers."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Follows observation of blood and offers an attributed explanation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Directly contradicted by Reid’s denial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev17",
+          "ev18"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Policeman John Somers testified that he accompanied Inspector Allison and also heard Mrs. Reid say that 'Barber and his wife had been fighting.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Reinforces the inspector’s hearsay claim; adverse to prosecution barring impeachment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Corroborates Allison’s account, strengthening the domestic-fight narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Conflicts with Reid’s direct denial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Explanation provided after blood was seen at the lodging.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev18"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "Policeman Edwin Cleaves testified that he also accompanied the inspector to 4, Cahir-street and heard Mrs. Reid say, in response to a question about blood in the passage, 'Barber and his wife have been fighting.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Third officer repeats the same hearsay; adverse to prosecution unless disbelieved."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Adds further corroboration to the domestic-fight explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Conflicts with Reid’s denial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Explanation follows the observation of blood.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev17"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "Divisional Surgeon Matthew Brownfield testified that he examined William Brown around 4 a.m. and found him suffering from two lacerated wounds on the scalp, which had caused him to lose a good deal of blood.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Confirms Brown was injured; consistent with Barber’s admission of striking back but does not show who initiated the violence or that Clares lied."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Supports Brown’s claim of being assaulted and the defense depiction of a violent melee not initiated by police."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Medical findings follow and are consistent with Brown’s account of being struck insensible.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Consistent with Barber’s admission that he struck back hard.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "John Flynn testified that he saw a policeman, K 257, in the Ironmongers' Arms pub at about half-past 11, where he 'called for a pint of ale, and drank it.' This contradicts the police narrative.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "If K 257 was Brown or Clares, this impeaches police credibility/sobriety that night; even if not, suggests K-division misconduct undermining the police narrative generally."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Adverse unless discredited by contrary pub staff testimony; identity uncertainty can reduce weight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev21",
+          "reasoning": "Corroborated by McAndre’s presence and account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev22",
+          "reasoning": "Contradicted by pub staff who deny any policeman drank there.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev21",
+          "ev22"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev21",
+      "description": "Charles McAndre testified that he was with John Flynn in the Ironmongers' Arms and corroborated his account of seeing a policeman drinking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Corroborates Flynn’s impeachment of police conduct that night; supports prosecution’s challenge to police credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Still adverse unless undermined by staff testimony; identity ambiguity persists."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Confirms Flynn’s observation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev22",
+          "reasoning": "In conflict with staff who deny any policeman drank there.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20",
+          "ev22"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev22",
+      "description": "Edward Milton, a chemist, and Samuel Henry Low, a barman at the Ironmongers' Arms, both testified that they were present in the pub on the night of December 3rd until closing time and saw no policeman come in for a drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Undercuts the impeachment of police by Flynn/McAndre; adverse to prosecution on that collateral credibility point."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Supports that no policeman drank there, preserving police credibility and sobriety that night."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Contradicts Flynn’s claim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev21",
+          "reasoning": "Contradicts McAndre’s corroboration.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev20",
+          "ev21"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

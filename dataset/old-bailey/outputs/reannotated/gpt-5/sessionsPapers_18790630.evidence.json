@@ -1,0 +1,420 @@
+{
+  "case_filename": "sessionsPapers/18790630.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4829,
+  "raw_response_chars": 16548,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The prosecutor, Harry Green, testified that the four prisoners rushed him as he left a pub, threw him to the ground, and went through his pockets. He stated he was then knocked unconscious by kicks to the head and later found his money, amounting to 3 shillings and 10 pence, was missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct victim testimony identifying all four defendants, describing a group assault, pocket search, and missing money. Core evidence of both violence and theft, though subject to credibility concerns due to unconsciousness and potential stress."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Primarily inculpatory; only indirect defense value lies in potential reliability issues (injury/unconsciousness) that can be argued later."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Cross-examination reveals a prior statement that money might have fallen out, undermining the theft assertion.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Police arrival finding the prosecutor insensible occurred shortly after the alleged assault.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Medical findings are a consequence of the alleged assault.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Observed flight of the prisoners occurred after the incident described.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Searches after arrest revealed no money, bearing on the alleged theft from his person.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defendants’ statements to the Magistrate post-date and contest the narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "On cross-examination, Harry Green admitted to stating before the Magistrate that his money 'might have dropped out, considering the open state of my pockets.' He also confirmed his companion, a soldier named Day, ran away during the fight.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undercuts the theft element by admitting an alternative innocent loss mechanism; notes third party (soldier) involvement that dilutes a targeted robbery narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong impeaching admission on theft (money could have dropped), plus evidence of a chaotic brawl involving a soldier provides an alternative explanation and third-party causation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Impeaches the prosecutor’s initial allegation of theft from his person.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "A bystander, John Smith, testified that he witnessed defendant Grimshaw knock the prosecutor down and that both Grimshaw and defendant Coombs kicked him. He added that defendant Campbell threatened him to make him leave.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent eyewitness corroboration of a violent group assault by Grimshaw and Coombs; Campbell’s threat suggests consciousness of wrongdoing and attempt to deter witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Slight aid as to Campbell not physically assaulting (only a threat), but overall it powerfully supports the violence element."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes the assault that the prosecutor claims; corroborates the violence preceding his injuries and alleged theft.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Assault observed explains the subsequent medical findings of head injuries and concussion.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Another bystander, Frederick Barry, testified that he saw defendant Campbell kick the prosecutor two or three times while he was on the ground. He also testified to seeing defendant Coombs kick him in the back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Eyewitness corroboration of multiple defendants kicking the prosecutor, broadening participation to Campbell as well. Supports the violence element."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Vulnerable to impeachment by Barry’s prior statement (ev5) claiming not to have seen Campbell do anything, weakening his reliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prior inconsistent statement by the same witness impeaches this testimony, especially regarding Campbell.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Mutual corroboration between eyewitnesses about kicks by multiple defendants.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Kicks described causally explain the later-diagnosed injuries.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "On cross-examination, Frederick Barry admitted he had previously sworn that he 'did not see Campbell do anything.' He also stated that he saw the prosecutor's soldier companion knock defendant Finch down in the gutter, characterizing the event as a 'general row.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Impeaches prosecution witness Barry on Campbell's involvement and reframes the incident as a general fight, weakening targeted robbery/assault by the defendants alone."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Strong impeachment of ev4 regarding Campbell; supports an alternative narrative of a chaotic brawl with a soldier attacking Finch, reducing the inference of coordinated robbery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly contradicts the same witness’s earlier claims about Campbell kicking, undermining reliability.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Recharacterizes the fight as a general row, diluting the probative value of eyewitness accounts of targeted assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Policeman John Greenacre testified that upon arriving at the scene, he found the prosecutor insensible. He later located and arrested all four prisoners together in a room at a nearby address.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms the severity of the assault (prosecutor insensible) and shows group association shortly after, consistent with joint participation and possible flight/association."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not establish theft or identify who inflicted injuries; mere post-incident association is ambiguous."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Police encounter occurred after the alleged assault and robbery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Observation of defendants entering No. 21 precedes their later arrest there.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Medical admission and diagnosis followed the police finding him insensible.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Policeman Greenacre stated under cross-examination that no money was found on any of the prisoners when they were searched after their arrest. He also mentioned that he knew nothing against them, and that defendant Grimshaw had been in steady employment for six or seven years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undercuts the theft element (no stolen money found) and adds positive character/employment for Grimshaw; provides little to support robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong exculpatory value against robbery (no proceeds recovered) and favorable character evidence reduces propensity inference."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Searches conducted after the alleged theft found no money; challenges the claim that it was stolen by the defendants.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Policeman William Butler testified that he observed the four prisoners run into a house at No. 21 St. Anne's Street shortly after the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Suggests flight and joint movement immediately after the event, supporting consciousness of guilt and group action."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Flight can be consistent with escaping a chaotic brawl rather than robbery; ambiguous as to theft or individual roles."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Observation of entry into No. 21 precedes and helps explain the later arrest there.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Occurred shortly after the alleged assault/robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Gamale Butler, the house physician, confirmed that the prosecutor was admitted to the hospital insensible, suffering from a concussion and multiple wounds to his head and face. He could not state whether the prosecutor had been drinking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Objective medical corroboration of severe head injuries consistent with a violent group assault as alleged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not identify assailants or prove theft; uncertainty about intoxication leaves room for impaired perception and alternative explanations."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Medical condition follows from the alleged kicks and assault.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates injuries consistent with the kicks witnessed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates injuries consistent with the kicks witnessed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Hospital admission occurred after police found the prosecutor insensible.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoners made statements before the Magistrate. Finch claimed he was knocked down by a soldier while leaving the pub, that it was a 'faction fight between soldiers and civilians,' and his companions were taking him home. Grimshaw and Campbell denied touching the man, and Coombes supported Finch's account.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Self-serving denials and alternative narrative; limited probative value for prosecution beyond potential inconsistencies if contradicted by other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Offers a cohesive alternative explanation (general faction fight, soldier involvement, caretaking), directly contesting intentional robbery and some assault participation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Post-incident statements offer an alternative to the prosecutor’s account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Denials and alternative narrative contest eyewitness claims of assault.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Denials and alternative narrative contest eyewitness claims of assault.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains group movement as caretaking rather than flight from robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev4",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

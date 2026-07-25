@@ -1,0 +1,439 @@
+{
+  "case_filename": "sessionsPapers/18650410.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 721277,
+  "raw_response_chars": 15778,
+  "evidence": [
+    {
+      "id": "E1_Todd_AssaultTheft",
+      "description": "William Todd testified the defendant pressed to ‘see him home,’ threw him down twice, wrenched his watch from a gold guard chain, and ran; Todd said he was ‘a little elevated’ but ‘quite sensible.’",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.86,
+        "reasoning": "Direct victim account details assault + asportation of identified property and immediate flight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.24,
+        "reasoning": "Admits alcohol; possible perception error, but coherence and immediate follow-up reduce weight for defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E8_ID_Procedure",
+          "E12_Injuries_Chain"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E2_Taylor_Pursuit",
+      "description": "Witness Taylor saw Todd on the ground with Jones over him, heard Todd cry ‘my watch,’ pursued Jones as he ran then walked while smoking; later positively identified Jones.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Independent eyewitness corroborates assault, immediate claim of theft, flight, and later ID."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Possible ID error less likely due to close pursuit and unbroken observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_Todd_AssaultTheft",
+          "reasoning": "Corroborates Todd’s account of assault and theft sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E3_Hulls_SawAssault",
+          "E10_ImmediateCapture",
+          "E8_ID_Procedure"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E3_Hulls_SawAssault",
+      "description": "Witness Hulls saw Jones and Todd on the ground together, assisted Todd, and saw Jones run away immediately after.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent corroboration of struggle and flight, consistent with robbery with violence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not independently prove taking, but supports use of force and flight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2_Taylor_Pursuit",
+          "reasoning": "Describes the same event from another vantage and explains the chase.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E10_ImmediateCapture"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E4_Constable_Recovery",
+      "description": "PC Gallier stopped Jones near Kennington-green minutes later; on being pressed, Jones produced Todd’s watch from his waistcoat pocket and said, ‘Serve the old b—— right.’",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.96,
+        "reasoning": "Recent possession of stolen property with incriminating remark strongly indicates guilt and consciousness of wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.08,
+        "reasoning": "Defense theory (custody for safekeeping) undermined by concealment and hostile statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E10_ImmediateCapture",
+          "reasoning": "Explains why officer encountered defendant so quickly.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E6_Defense_Account",
+          "E11_Consciousness_Guilt"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E5_Victim_Sobriety",
+      "description": "Todd admitted to having had three half-pints over five hours and being ‘a little elevated,’ but insisted he was sensible and capable of taking care of himself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.42,
+        "reasoning": "Honest concession mitigates but does not negate reliability; supported by multiple eyewitnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.58,
+        "reasoning": "Supports defense attack on perception/memory and potential misinterpretation of events."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_Todd_AssaultTheft",
+          "reasoning": "Potentially affects credibility of Todd’s narrative.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E1_Todd_AssaultTheft",
+          "E8_ID_Procedure"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E6_Defense_Account",
+      "description": "Jones claimed Todd was ‘drunk and incapable,’ that he picked him up from the road, Todd asked him to keep the watch, the chain broke, and he intended to return it next day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.12,
+        "reasoning": "Inconsistent with multiple witnesses, immediate flight, and secreted possession; self-serving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.52,
+        "reasoning": "Provides an alternative innocent explanation; partial support from cut finger and broken chain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4_Constable_Recovery",
+          "reasoning": "Explanation offered after being found with the watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E12_Injuries_Chain",
+          "E11_Consciousness_Guilt"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E7_Prior_GoodCharacter",
+      "description": "Arresting officer verified Jones had recent employment and a good character reference from two employers (short tenure in latest job).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.18,
+        "reasoning": "Limited probative value versus direct evidence; short employment period tempers weight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.62,
+        "reasoning": "Supports credibility of defendant’s account and mitigates inference from possession alone."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E8_ID_Procedure",
+      "description": "Todd identified Jones at the station among 9–10 persons; he initially said ‘I believe’ then affirmed he was sure after caution by officer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Line-up ID supports recognition; phrasing improved to certainty after standard caution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Initial hesitation and officer prompting provide avenue to challenge reliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_Todd_AssaultTheft",
+          "reasoning": "Based on Todd’s memory of the assailant.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E2_Taylor_Pursuit"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E9_Taylor_UnbrokenObservation",
+      "description": "Taylor stated he did not lose sight of Jones from the moment of flight until near apprehension; later faced him before arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.83,
+        "reasoning": "Continuous observation strengthens identification and narrative of flight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Limited challenge absent contrary evidence; stresses reliability of pursuit witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2_Taylor_Pursuit",
+          "reasoning": "Elaborates the same pursuit sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E10_ImmediateCapture"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E10_ImmediateCapture",
+      "description": "Jones was detained nearby within minutes of the incident (Kennington-green), consistent with witnesses’ pursuit path from Walcot-place/square.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Spatiotemporal proximity ties defendant to the crime scene and flight path."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "Proximity alone not conclusive; however paired with recovered watch increases probative force."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2_Taylor_Pursuit",
+          "reasoning": "Follows directly from the chase described by Taylor.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E4_Constable_Recovery"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E11_Consciousness_Guilt",
+      "description": "Upon being accused, Jones replied ‘It’s all right,’ and when pressed produced the watch; he also said, ‘Serve the old b—— right.’",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Evasive response and hostile statement inconsistent with innocent safekeeping."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Ambiguous phrasing possible; but overall tenor harmful to defense narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4_Constable_Recovery",
+          "reasoning": "Occurred during police encounter when watch was produced.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E6_Defense_Account"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E12_Injuries_Chain",
+      "description": "Todd’s guard chain was broken; he suffered a black eye and brief insensibility; Jones later displayed a cut finger which he attributed to the chain or a knife-like closure when taking the watch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Broken chain and bodily injury consistent with violent snatch; defendant’s cut may be from forceful taking."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Broken chain also consistent with accidental breakage if lifting an incapacitated man; cut could be innocent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E6_Defense_Account",
+          "reasoning": "Defense invokes injuries as consistent with accidental safekeeping.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E1_Todd_AssaultTheft"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E13_Bystander_Hulls_Assist",
+      "description": "Hulls’ assistance to Todd immediately after the assault corroborates that Todd was downed and needed help, not merely ‘picked up’ by Jones.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.66,
+        "reasoning": "Supports prosecution’s use-of-force element beyond mere custody of lost property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not identify initial cause of fall; limited impeachment value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E3_Hulls_SawAssault",
+          "reasoning": "Same witness context; emphasizes assistance after violent event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E6_Defense_Account"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E14_Jones_PostRun_Demeanor",
+      "description": "Taylor observed Jones, after a rapid run, slow to a walk and smoke a pipe, suggesting an attempt to appear casual post-robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.58,
+        "reasoning": "Flight then feigned nonchalance fits consciousness of guilt narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Ambiguous; consistent with any person moving away from a disturbance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2_Taylor_Pursuit",
+          "reasoning": "Observed during the continuous chase sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "On 9 April 1865 in the Brixton/Kennington area, William Todd alleged that George Jones accosted, threw him down twice, and violently snatched his silver watch from a gold guard chain. Within minutes a constable stopped Jones nearby; after initial denial, Jones produced Todd’s watch from his waistcoat pocket. Civilian witnesses saw Jones over Todd on the ground and then fleeing; Jones claimed Todd was drunk, fell, asked him to take care of the watch, and that the chain broke accidentally.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18650410.xml",
+    "processed": true,
+    "transcript_length": 719741
+  }
+}

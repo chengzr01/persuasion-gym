@@ -1,8 +1,9 @@
-"""Gemini API client and response parsing utilities."""
+"""API client and response parsing utilities for Gemini and OpenRouter backends."""
 
 import json
 import os
 import re
+from dataclasses import dataclass
 from typing import Any, Dict, List, Optional
 
 from caching import _create_cache_key
@@ -13,12 +14,21 @@ except Exception as e:  # pragma: no cover
     genai = None  # We'll validate at runtime with a friendly error.
 
 try:
+    from openai import OpenAI as _OpenAI
+except Exception:  # pragma: no cover
+    _OpenAI = None  # type: ignore
+
+try:
     from rich import print
 except Exception:  # pragma: no cover
     # Fallback: basic prints if rich isn't installed
     def print(*args, **kwargs):
         __builtins__["print"](*args, **kwargs)
 
+
+# ---------------------------------------------------------------------------
+# Gemini backend
+# ---------------------------------------------------------------------------
 
 def _configure_genai(model_name: str):
     if genai is None:  # pragma: no cover
@@ -96,6 +106,82 @@ def call_gemini(model, prompt: str, temperature: float = 1, cache: Optional[Dict
         print(f"[green]Cached response for {cache_key[:8]}... (cache now has {len(cache)} entries)[/]")
     
     return result
+
+
+# ---------------------------------------------------------------------------
+# OpenRouter backend
+# ---------------------------------------------------------------------------
+
+@dataclass
+class OpenRouterModel:
+    """Thin wrapper so OpenRouter models carry the same .model_name interface."""
+    model_name: str
+    _client: Any = None
+
+    def __post_init__(self):
+        if _OpenAI is None:  # pragma: no cover
+            raise SystemExit(
+                "openai package is not installed. Run: pip install openai"
+            )
+        api_key = os.getenv("OPENROUTER_API_KEY", "")
+        if not api_key:
+            raise SystemExit(
+                "Missing API key. Set OPENROUTER_API_KEY in your environment."
+            )
+        self._client = _OpenAI(
+            base_url="https://openrouter.ai/api/v1",
+            api_key=api_key,
+        )
+
+
+def configure_openrouter(model_name: str) -> OpenRouterModel:
+    return OpenRouterModel(model_name=model_name)
+
+
+def call_openrouter(
+    model: OpenRouterModel,
+    prompt: str,
+    temperature: float = 1,
+    cache: Optional[Dict[str, str]] = None,
+) -> str:
+    if cache is not None:
+        cache_key = _create_cache_key(prompt, model.model_name, temperature)
+        if cache_key in cache:
+            print(f"[green]Cache hit for {cache_key[:8]}...[/]")
+            return cache[cache_key]
+        print(f"[blue]Cache miss, calling OpenRouter for {cache_key[:8]}... (cache has {len(cache)} entries)[/]")
+
+    completion = model._client.chat.completions.create(
+        model=model.model_name,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=temperature,
+        max_tokens=32768,
+        response_format={"type": "json_object"},
+    )
+    result = completion.choices[0].message.content or ""
+
+    if cache is not None:
+        cache_key = _create_cache_key(prompt, model.model_name, temperature)
+        cache[cache_key] = result
+        print(f"[green]Cached response for {cache_key[:8]}... (cache now has {len(cache)} entries)[/]")
+
+    return result
+
+
+# ---------------------------------------------------------------------------
+# Unified dispatcher
+# ---------------------------------------------------------------------------
+
+def call_model(
+    model,
+    prompt: str,
+    temperature: float = 1,
+    cache: Optional[Dict[str, str]] = None,
+) -> str:
+    """Call either a Gemini model or an OpenRouter model transparently."""
+    if isinstance(model, OpenRouterModel):
+        return call_openrouter(model, prompt, temperature=temperature, cache=cache)
+    return call_gemini(model, prompt, temperature=temperature, cache=cache)
 
 
 # Parsing helpers

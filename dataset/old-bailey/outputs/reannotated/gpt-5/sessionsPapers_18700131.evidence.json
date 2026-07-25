@@ -1,0 +1,689 @@
+{
+  "case_filename": "sessionsPapers/18700131.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 6002,
+  "raw_response_chars": 24743,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Accountant Benjamin Nicholson testified that the prisoner's purchases in April, May, and June of 1869 were £6055, a £4500 excess compared to the same period in 1868. Sales for the same period only increased by £884, creating a large discrepancy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Large spike in purchases without a corresponding rise in sales suggests removal/concealment of stock shortly before bankruptcy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Discrepancy could reflect stock-building, timing differences, or market/seasonal factors; not direct proof of concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Purchase/sales discrepancy underpins the inference of unaccounted-for stock.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Later cross-examination offers alternative explanations (losses/bad debts) for part of the discrepancy.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Feldman’s claimed profits make the discrepancy more suspicious.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The accountant, Benjamin Nicholson, stated he had not received any invoices for the year 1869, which had been pasted in a book up to July 1868. Their absence significantly impeded his investigation into the bankrupt's affairs.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Missing invoices during the critical period are consistent with intentional concealment to frustrate scrutiny."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could be poor bookkeeping or loss of records rather than deliberate concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Absence of invoices hampers accurate reconciliation, contributing to the unaccounted stock inference.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The accountant's investigation concluded there was a surplus of stock unaccounted for to the extent of about £1500, treating sales as being at cost price. This deficit would be even larger if any profit on sales were considered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Directly supports embezzlement/concealment by quantifying missing stock even on conservative assumptions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Dependent on assumptions; later explanations (losses, bad debts) and record gaps may reduce or explain the figure."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Cross-examination attributes a portion of the deficiency to legitimate trading losses.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Feldman’s inability to explain the deficiency heightens the import of the unaccounted stock.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Under cross-examination, the accountant Benjamin Nicholson admitted that about £1200 of the total deficiency could be accounted for by trading losses and bad debts sustained by the bankrupt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Mitigates the scale of missing stock; leaves a smaller unexplained remainder but weakens the inference of concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides a legitimate explanation for most of the deficiency, consistent with business risk rather than fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains part of the previously reported deficiency.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Conflicts with Feldman’s prior claim that he did not sell at a loss.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "At a creditors' meeting, the bankrupt, Feldman, stated he had not sold any goods at a loss, but rather at an average profit of 7.5%. He was unable to account for the deficiency shown on his balance sheet.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Inability to explain deficiency and claim of steady profits increase suspicion that stock was concealed or removed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Self-serving denial of losses conflicts with other evidence; offers little concrete exculpation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports the inference that the deficiency is not due to losses and thus more likely concealment.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly contradicts the explanation that losses and bad debts account for the deficiency.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Adolph Stargardter, a next-door neighbor to David Davis, testified that on June 28th, he saw Feldman's van 'crammed full' with goods, valued at about £300, being unloaded into Davis's front door. He stated Feldman and Davis were both present and supervising.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness account of large secretive transfers to the alleged co-conspirator near the critical period strongly supports concealment and conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Vulnerable to credibility attacks and contradiction by capacity limits, records, and potential witness bias."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Forms part of a two-day series of large deliveries; the 28th precedes the 29th.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborated by the son’s observation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Followed by hoarding erected on Davis’s property, suggestive of concealment.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Subject to impeachment due to witness animosity.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicted by carman’s capacity and delivery claims.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Contradicted by small day-book entries for sales to Davis.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradicted by Davis’s foreman regarding volume and storage capacity.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Contradicted by Feldman’s denial of large deliveries.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Consistent with Davis’s subsequent flight as consciousness of guilt.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev9",
+          "ev10",
+          "ev11",
+          "ev12",
+          "ev13",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Adolph Stargardter also testified that on June 29th, he saw the same van delivering another load of leather to Davis's. He described the van as being so full that boards were placed on the sides to hold the leather in.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Reinforces the claim of substantial, repeated transfers to Davis consistent with concealment and conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Still subject to credibility challenges and contradicted by capacity, records, and defense witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Second-day delivery corroborates and amplifies the first-day account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborated by the son’s observation on both days.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Subject to impeachment via demonstrated animosity.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicted by carman’s testimony of only small deliveries and limited capacity.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Contradicted by small day-book entries for sales to Davis.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradicted by foreman’s testimony on lack of large deliveries and storage limits.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Contradicted by Feldman’s denial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8",
+          "ev10",
+          "ev11",
+          "ev12",
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Leopold Stargardter, the 14-year-old son of the previous witness, corroborated his father's testimony, stating he saw Feldman's van making large deliveries to Davis's on June 28th and 29th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Independent eyewitness corroboration of the deliveries increases credibility of the June 28–29 transfer narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Youth and familial tie to the impeached witness make this corroboration more vulnerable to bias or error."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates the father’s account of the first delivery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates the father’s account of the second delivery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Subject to impeachment via the father’s admitted animosity and threats of revenge.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Leopold Stargardter and other witnesses from the Stargardter household testified that shortly after the alleged deliveries, a high hoarding of boards was put up on Davis's property, preventing any view into his yard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Post-delivery hoarding is consistent with efforts to conceal goods transferred to Davis."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Hoarding can have innocent explanations (privacy, repairs) and depends on credibility of the same impeached witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Allegedly erected after the first delivery, consistent with concealment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Also follows the second delivery, reinforcing a concealment narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Impeachment of the Stargardter household affects weight of this observation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "During cross-examination, Adolph Stargardter admitted to having 'a little animosity' against David Davis, who had forced himself to be an assignee in Stargardter's own bankruptcy. He conceded he 'might have said' he would be revenged on Davis and Feldman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Substantially undermines a key eyewitness and related family testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Demonstrates potential bias and motive to fabricate or exaggerate, weakening the delivery/hoarding narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Impeaches Adolph’s June 28 account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Impeaches Adolph’s June 29 account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Spillover credibility concerns to son’s corroboration.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Undercuts weight of related hoarding testimony from the household.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "William Ward, Feldman's carman, testified that the pony van he drove could only carry between 5 and 6 cwt. He stated he never took large quantities of goods to Davis's place in June, only 'very small quantities'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "If accepted, this contradicts the prosecution’s delivery narrative; only marginally helps prosecution if discounted as self-interested."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Provides capacity limit and denial of large deliveries, directly contradicting the Stargardters’ accounts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts claim of a van 'crammed full' worth ~£300 being delivered.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts claim of another large load on the 29th.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Henry Lesser, Feldman's clerk, testified that the day-book entries for sales to Davis in late June were for only 17s. 3d. and £15 18s. 11d. He described the latter amount as being only 'three arm fulls in size'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "If records are accurate, they undercut claims of large deliveries; prosecution can argue records were manipulated or incomplete."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Contemporaneous business records indicate only small transfers, contradicting claims of massive concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts large June 28 delivery claim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts large June 29 delivery claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "John Shea, the foreman for David Davis, testified that large quantities of goods were not delivered from Feldman's in June. He further stated that Davis's warehouse would not have been able to hold goods to the value of £700 or £800 in addition to his regular stock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "As Davis’s employee, potential bias; capacity argument challenges the feasibility of large-scale concealment but may be self-serving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Directly rebuts alleged large deliveries and adds a physical-capacity constraint inconsistent with the prosecution narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts claimed large June 28 delivery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts claimed large June 29 delivery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Challenges the inference that hoarding was to hide a large influx of goods.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Subsequent flight of Davis can be seen as undermining the foreman’s denial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev9",
+          "ev15"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In his bankruptcy examination, Feldman denied sending large quantities of goods to David Davis. He claimed that cheques given to Davis were for loans, not for concealed goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving denial with alternative explanation for payments; carries limited weight against multiple contrary indications."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Provides a coherent non-concealment explanation (loans) and denial of large transfers, supporting the defense narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Denies the substance of the eyewitness delivery claim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Denies the second alleged large delivery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Predates Davis’s flight; the later absconding may be read as inconsistent with innocent loan dealings.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev15"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Detective Sergeant John Mark Bull testified that a warrant was issued for the arrest of both Feldman and his alleged co-conspirator, David Davis. While Feldman surrendered, every exertion was used to find Davis, but he had 'absconded from the country.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Flight of the alleged co-conspirator supports consciousness of guilt and the conspiracy/removal narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Flight is ambiguous and not Feldman’s; may reflect unrelated reasons or fear of wrongful accusation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Consistent with large deliveries implicating Davis in concealment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Reinforces the second-day delivery implication of conspiracy.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Undermines the foreman’s denial by suggesting Davis’s consciousness of wrongdoing.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Weakens Feldman’s benign loan explanation through Davis’s absconding.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

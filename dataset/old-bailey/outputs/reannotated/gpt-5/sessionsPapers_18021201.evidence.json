@@ -1,0 +1,359 @@
+{
+  "case_filename": "sessionsPapers/18021201.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4741,
+  "raw_response_chars": 13430,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Benjamin Holloway, clerk of the parish of St. Lawrence Jewry, testified that he witnessed the prisoner's marriage to Penelope Bender on July 15, 1792. He produced the parish register as proof and confirmed that Penelope, the first wife, is still alive and present in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.98,
+        "reasoning": "Official parish register plus eyewitness establishes first valid marriage and continued life of first wife, key elements for bigamy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.02,
+        "reasoning": "Little room to dispute; only theoretical clerical error or identity mistake, neither suggested."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "First marriage must precede second marriage for bigamy narrative.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Defendant’s admissions presuppose existence of first marriage.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The Reverend Joseph Pickering, Minister of Paddington, testified that he married the prisoner to Frances-Maria Drought on October 2, 1802. He produced the parish register for this second marriage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.97,
+        "reasoning": "Official record and officiant’s testimony firmly establish the second marriage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.03,
+        "reasoning": "Undercuts any denial that a second marriage ceremony occurred; only residual challenges (e.g., identity) remain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Completes the bigamy structure with first marriage already proven.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Mother’s identification pertains to the man who took part in this second ceremony.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Frances-Maria Drought, the mother of the second wife, confirmed the prisoner was the man who married her daughter. She added that the revelation of his prior marriage had a severe mental effect on her daughter, causing her to become deranged.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strengthens identity link between the accused and the second marriage; collateral harm detail bolsters credibility and motive to testify."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Potential bias as mother of second wife; does not negate legal elements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Her identification concerns the person in the second marriage established by the minister.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Her cross-examination elaborates and responds to defense coercion claims.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The prisoner stated in his defense that he was drawn into the crime against his will. He claimed he resisted the advances of the second wife, Frances-Maria, whom he met in prison, and told her it was impossible for him to marry her because he was already married and she had seen his marriage certificate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Contains inculpatory admissions of prior marriage and knowledge of it; voluntariness claim is legally weak against the actus reus."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Asserts coercion/pressure and that the second wife knew, aiming to mitigate intent and impeach opposing witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prompted cross-examination where Mrs. Drought denied pressure and relayed his affectionate statements.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Expanded in later statement about being pursued and reluctant compliance.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Foundation for claim that second wife and mother knew of the first marriage.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "During cross-examination, Mrs. Drought denied pressuring the prisoner. She testified that he told her his 'whole happiness depended upon having' her daughter as his wife.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Directly contradicts the defendant’s duress narrative and indicates voluntariness/desire to marry, supporting mens rea."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Undermines the defense’s coercion story; only weak impeachment via bias is possible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Rebuttal to the defendant’s claim of coercion.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts defendant’s assertion of reluctance.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "In tension with claim that the mother knowingly facilitated a bigamous marriage.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The prisoner claimed that he was pursued by Mrs. Drought and her associates, who pressured him into the marriage by discussing his finances and promising to 'make a fortune' for him. He stated he reluctantly agreed to have the banns published but deliberately missed the first wedding day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows planning steps (banns) and agency; missing the first date still consistent with eventual voluntary marriage proven elsewhere."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Supports coercion/undue influence narrative and reluctance; attempts to reduce culpability and impeach prosecution witnesses’ motives."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Narrative context for how the second marriage came about; banns precede ceremony.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sets up a claim later contradicted on cross-examination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The prisoner alleged that not only his second wife but also her mother knew he was already married. He claimed his second wife told him her mother 'knew it as well as herself.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving assertion; even if true, other party’s knowledge does not negate bigamy. If false, it harms defendant’s credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "If credited, suggests collusion/knowledge by the second family, attacking credibility and implying pressure rather than deceit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provokes the court’s inquiry and mother’s denial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When questioned by the Court, Mrs. Drought stated that her daughter never told her the prisoner was a married man.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Directly rebuts the defendant’s claim that the mother knew, restoring credibility to prosecution witnesses and undermining collusion theory."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Undercuts defense assertion of shared knowledge; only residual impeachment via bias remains."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Response to defendant’s allegation that she knew of the first marriage.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner attempted to discredit his second wife by claiming she was 'upon the town' (a prostitute). He also claimed she boasted of giving up the company of princes for him. The Court admonished him for asking such questions of the witness.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Irrelevant to elements of bigamy and may backfire by appearing to malign the absent witness; little probative value for guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Attempts to impeach second wife’s character/credibility, though admonition and lack of direct relevance limit weight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempts to undermine the credibility of the second wife’s side following identification by her mother.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William Stevens, a witness for the defense, provided character testimony. He stated that he had known the prisoner for two years and for a twelvemonth 'never saw a happier couple than he and his wife were,' and that the prisoner 'always bore a very good moral character.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "General character evidence does not counteract specific, documented elements of bigamy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Supports propensity/credibility and suggests non-criminal disposition; modest relevance to the charged act."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

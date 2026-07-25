@@ -1,0 +1,476 @@
+{
+  "case_filename": "sessionsPapers/18380917.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4358,
+  "raw_response_chars": 15670,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Henry Collins, a public-house keeper, testified that in June he employed the prisoner, John Hurren, to collect debts owed to him by a Mr. Perryman (4s. 4d.) and a Mr. Tweedale (8s. 9d.).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Establishes agency/entrustment and the specific debts, providing necessary context for the alleged false pretenses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Slightly neutral; shows a legitimate engagement to collect debts, which could be consistent with lawful intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Employment enabled the request for summons fees.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Employment enabled the later request for order fees.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Collins stated that Hurren requested and received 2s. 8d. from him for the specific purpose of taking out court summonses for the two debtors.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct evidence of obtaining money under a specific representation (to take out summonses), a key element of false pretenses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue intended to issue summonses but failed due to error or delay; relies on questioning witness accuracy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from Collins employing Hurren.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Precedes the later payment for orders.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contradicted by prior full payment by Perryman; suggests the pretense was false when money was requested.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicted by prior full payment by Tweedale; suggests pretense was false when money was requested.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Antecedent to debtor’s non-receipt of any summons.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Antecedent to second debtor’s non-receipt of any summons.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Antecedent to the court record check showing no summonses/orders issued.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6",
+          "ev8",
+          "ev9",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Collins testified that on the following Monday, Hurren returned, claimed the summonses were 'not attended to,' and requested and received an additional 4s. 4d. to obtain two court orders.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Further obtaining of money on a specific legal pretense, strengthening a pattern of deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue administrative delay necessitated orders; hinges on credibility and procedures."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial employment to collect debts.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the initial payment for summonses.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Happened after Perryman had already paid; undermines truth of the stated need.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Happened after Tweedale had already paid; undermines truth of the stated need.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Antecedent to debtor’s non-receipt of any order.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Antecedent to second debtor’s non-receipt of any order.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Antecedent to the court record check showing no orders issued.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8",
+          "ev9",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Collins stated that he ultimately received neither the money from the debts nor the funds he provided for the legal actions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows pecuniary loss and that defendant retained the funds without performing the promised actions, consistent with fraudulent obtaining."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue mere non-performance or delay rather than fraudulent intent; weak in face of other corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Loss followed the first payment for summonses.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Loss followed the second payment for orders.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "John Perryman, one of the debtors, testified that he had already paid his debt of 4s. 4d. in full to Hurren by January 29, 1838, months before Hurren took money to summon him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows the debt was already collected before the request for summons fees, indicating the pretense was false at the time made."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense may question date accuracy or recollection; otherwise highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Precedes and undermines the need for summons fees.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Precedes and undermines the need for order fees.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Perryman further testified that he never received any summons or court order from Hurren in relation to the debt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports that the represented legal steps were never taken, consistent with deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could suggest administrative failure outside Hurren’s control; weak absent records."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Occurs after the payment allegedly for summonses.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Occurs after the payment allegedly for orders.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborated by the absence of court records.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Robert Tweedale, the second debtor, testified that he had paid his debt of 8s. 9d. to Hurren in full by April 14, 1838, also well before Hurren took money to summon him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows the second debt was collected before the request for legal fees, reinforcing falsity of the pretense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Only helps defense if dates or identity of payer are mistaken; otherwise damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Precedes and undermines the need for summons fees.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Precedes and undermines the need for order fees.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Tweedale also testified that he never received a summons or a court order from the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports that no legal process was initiated as represented, aligning with fraudulent obtaining."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be due to administrative failure or misdelivery; weak absent records."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Occurs after payment for summonses.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Occurs after payment for orders.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborated by the court’s absence of records.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Frederick Brown, a clerk from the County Court in Kingsgate-street, stated that he searched the court's books and could find no record of any summons or order being issued in the names of Perryman and Tweedale.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Independent official check corroborates that no summonses or orders were issued, directly undermining the stated purpose of the payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could suggest record-keeping error or search limitations; modest counterweight at best."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Checks the outcome of the paid-for summonses.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Checks the outcome of the paid-for orders.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates debtor’s non-receipt account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates second debtor’s non-receipt account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Police-constable Thomas Pocock testified that upon arresting Hurren, the prisoner confessed he 'did it through distress' and offered to repay Mr. Collins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Admission of wrongful conduct and offer to repay indicate consciousness of guilt and retention of funds without authority."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Qualifies motive as distress and willingness to repay, which could suggest lack of fraudulent intent at the time of obtaining."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Original wording later clarified on cross-examination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "On cross-examination, Constable Pocock clarified Hurren's words were, 'I kept the money through distress' to support his family.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Still an admission of retention; however, the clarification weakens the inference of an initial fraudulent pretense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Narrows the admission to retention due to distress, supporting a narrative of non-fraudulent intent and mitigation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Clarifies and narrows the prior statement attributed to Hurren.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

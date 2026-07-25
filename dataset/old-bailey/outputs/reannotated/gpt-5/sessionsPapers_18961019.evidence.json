@@ -1,0 +1,518 @@
+{
+  "case_filename": "sessionsPapers/18961019.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4508,
+  "raw_response_chars": 18287,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Treadwyn, a shipping clerk at De La Rue, testified that a stock-take in late August revealed that twenty-four and a half dozen packs of 'Retres' cards were missing from the export department warehouse.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows a substantial shortfall of the exact card type from the restricted export warehouse, supporting that a theft occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Does not specifically implicate the defendant; the discovery post-dates the sale and could be due to others or inventory error."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sale of three dozen could be part of the stock later recorded as missing.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Identification links the missing stock to the cards sold and produced in court.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Multiple employees with access create alternative-perpetrator explanations for the missing stock.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Charles William Jackson, president of the North East Radical Club, stated that the club purchased three dozen packs of cards from the prisoner, Thomas Sharpe, on June 9th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of possession and sale by the defendant of the specific cards, strongly supporting theft/handling."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Possession/sale can be consistent with innocent receipt as perquisites; does not prove he stole them from the warehouse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Defendant first suggested a third party source before the sale was arranged.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Reassurances about liability were given in the context of the sale.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Cards sold were later identified in court as the same 'Retres' cards.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Prior dispute with the witness may bias his account of the sale.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Both John Treadwyn and Charles William Jackson identified the cards produced in court as the 'Retres' cards from De La Rue's export department and the same ones sold by Sharpe to the club.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Links the cards sold by the defendant directly to the restricted export stock, strengthening the inference of theft from employer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possible misidentification or confirmation bias, but two identifiers reduce that likelihood."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confirms that the items sold by the defendant are those produced in court.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Connects the missing stock to the specific items recovered.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Distinctive export wrappers aided recognition and linkage.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Potential bias in Jackson’s identification affects weight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Treadwyn testified that the prisoner worked in the pasting department and had no official duties or access to the export department where the 'Retres' cards were stored.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Limited access could imply any possession likely came via improper means, but primarily this undermines opportunity to steal directly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Strongly suggests the defendant lacked opportunity to steal from the export warehouse, supporting an innocent receipt explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Together with the number of employees in the export area, it supports alternative-perpetrator access.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Background access constraints predate the sale and affect its interpretation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Lack of access makes the perquisites/spoiled-cards explanation more plausible.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev1",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The cards sold by Sharpe were in paper wrappers printed with the words 'for exportation' and a warning of a £20 penalty if used in the country. The club president, Mr. Jackson, saw this warning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Distinct export-only wrappers tie the cards to the export department and suggest knowledge that domestic use was improper."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Warning could be seen yet believed inapplicable to spoiled perquisite cards, but it generally undermines an innocent-use belief."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The warning prompted the question about liability and the defendant’s reassurance.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Wrappers helped both witnesses identify the cards as export 'Retres'.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The visible warning is context for the defendant’s 'spoiled/perquisites' explanation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When a club committee member asked about potential liability from using the cards, the prisoner reassured them that they would not get into trouble.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Reassurance in face of an explicit legal warning suggests awareness of wrongdoing and an attempt to allay suspicions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could reflect a good-faith belief that spoiled/perquisite cards were exempt from penalties."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Response was triggered by the export-use warning on the wrappers.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Statement occurred in the context of negotiating/consummating the sale.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Complements the 'spoiled/perquisites' explanation to secure the sale.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The prisoner told the club committee that the cards were 'all spoiled cards'. The committee members thought they were given to him by his employers as perquisites.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Potentially a self-serving or false exculpatory statement if untrue; weakly consistent with consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Offers an innocent explanation for possession and sale consistent with workplace practices regarding spoiled goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This explanation helped induce the club’s decision to purchase from him.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Preceded or accompanied the reassurance about legal liability.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Lack of official access makes the perquisite account more salient.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explanation likely offered in response to the export-use warning on the wrappers.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Jackson testified that the prisoner initially said 'he knew a young fellow who could supply them cheaper' rather than admitting he was the seller himself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Evasive statement is consistent with consciousness of wrongdoing regarding the source of the cards."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Also consistent with acting as an intermediary for someone else, undermining direct theft by the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Preceded the final arrangement and sale to the club.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Witness bias from prior dispute may affect reliability of this account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Jackson revealed that before the charge about the cards, the club had charged the prisoner with 'forging and uttering a ticket', indicating a prior dispute.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Undercuts the credibility of a key prosecution witness; does not advance the theft theory."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Suggests potential bias/motive to misrepresent by Jackson, weakening his testimony on sale and related statements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Impacts the weight of Jackson’s testimony that a sale occurred and its terms.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Affects credibility of Jackson’s observation of the wrappers and warning.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Affects credibility of Jackson’s account of the defendant’s initial statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Affects credibility of Jackson’s report of the defendant’s explanation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev5",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "John Treadwyn testified that the prisoner had been in the service of De La Rue and Co. for about ten years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Long tenure may imply familiarity with internal workings, but only weakly supports opportunity or motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests a stable employment history and trustworthiness, modestly reducing the likelihood of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Despite long service, he had no official access to the export department.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Background character/context influencing interpretation of the sale.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Under cross-examination, John Treadwyn admitted that about seven men are employed in the department where the 'Retres' cards are kept.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Multiple employees could also include the defendant acting with assistance, but generally dilutes exclusive access inference."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Supports alternative-perpetrator/access theories; weakens the inference that the defendant stole the cards himself."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Combines with lack of defendant’s access to highlight others’ access.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains how the missing stock could have been removed by someone else.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides an alternative source for the cards the defendant sold.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Police Sergeant Edwin Mott testified that when he charged the prisoner with stealing the cards, the prisoner replied, 'I am innocent.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "A bare denial carries minimal probative value for the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Consistent with innocence but weak as self-serving statement without corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Denial followed the investigation stemming from the sale and identification of the cards.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

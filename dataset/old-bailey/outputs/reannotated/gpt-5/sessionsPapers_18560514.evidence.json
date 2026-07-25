@@ -1,0 +1,684 @@
+{
+  "case_filename": "sessionsPapers/18560514.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 6008,
+  "raw_response_chars": 26182,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "At the Shrewsbury races on Wednesday, Nov 14th, John Parsons Cook drank a glass of brandy and water in the company of William Palmer. Immediately after, Cook complained of a burning sensation in his throat and became violently ill with vomiting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Temporal proximity of sudden illness to drinking with Palmer is suspicious and fits a poisoning narrative; burning throat and violent vomiting are consistent with irritant/toxic exposure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Illness could be due to alcohol, foodborne causes, or the general sickness reported at the races; presence with Palmer alone does not prove adulteration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Cook’s immediate illness and suspicion plausibly prompted his accusation and handing over of money.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Palmer’s denial is a response to this incident.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Medical observations were made because of this attack.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Background outbreak provides an alternative causal explanation for this illness.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "After becoming violently ill, Cook told witness Ishmael Fisher that he believed 'that d--d Palmer had dosed him.' He then entrusted over £700 in bank notes to Fisher for safekeeping.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Victim’s contemporaneous accusation and protective behavior indicate fear of Palmer and provide motive context (winnings at risk)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Statement reflects belief, not direct proof; could be influenced by intoxication/illness; entrusting money could be general prudence at races."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The accusation and precautionary act were triggered by the Shrewsbury illness.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Relates to Cook’s racing winnings and records, which later went missing, reinforcing theft motive.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The morning after Cook's illness at Shrewsbury, Palmer told Ishmael Fisher that Cook had simply been 'd--d drunk' and denied putting anything in his brandy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving denial; offers an alternative explanation but may suggest consciousness of suspicion needing deflection."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Presents an alternative cause (intoxication) consistent with defense narrative; directly rebuts allegation of dosing at Shrewsbury."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Denial responds to the illness incident.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alternative explanation aligns with general accounts of overindulgence/illness at races.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Several witnesses, including Ishmael Fisher, mentioned that many people attending the Shrewsbury races fell ill with sickness during that week. Fisher noted a friend was 'rather poorly there'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Suggests an alternative, non-poison cause for Cook’s initial illness; weakens the inference that Palmer caused the Shrewsbury sickness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports natural/epidemic explanation for illness at Shrewsbury, undercutting early poisoning claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Background outbreak could causally explain Cook’s symptoms without poisoning.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Dr. Gibson, who attended Cook at Shrewsbury, testified that Cook's tongue was 'perfectly clean.' He stated that in a bilious attack, the tongue would typically be discolored.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Medical sign contradicts the bilious/natural explanation for the Shrewsbury attack, indirectly supporting a toxic cause."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Single sign is not definitive; absence of tongue coating does not prove poisoning and can occur in various conditions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Observation made in response to the Shrewsbury illness.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Undermines the 'bilious attack' or general sickness explanation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "On Sunday, Nov 18th, chambermaid Elizabeth Mills tasted about two tablespoons of broth sent by Palmer for Cook. Within an hour, she became violently ill with vomiting that lasted all afternoon and confined her to bed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct temporal link between Palmer-sent broth and Mills’s acute illness suggests contaminated/poisoned food under Palmer’s control, consistent with an ongoing poisoning attempt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could be incidental food poisoning or unrelated gastric upset; quantity tasted was small; does not prove strychnine specifically."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Precedes Palmer’s strychnine purchase; may indicate earlier poisoning attempts escalating to acquisition of a more lethal agent.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Establishes a pattern of illness temporally linked to Palmer’s administrations prior to Monday’s attack.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Helps explain the fatal attack as culmination of repeated toxic exposures linked to Palmer’s interventions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On Monday, Nov 19th, Charles Newton, a surgeon's assistant, sold William Palmer three grains of strychnia at approximately 9 PM.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct acquisition of a lethal poison shortly before Cook’s convulsive episodes strongly supports planning and means."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Purchase could be for legitimate veterinary purposes; presence of poison alone does not prove administration to Cook."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides means immediately prior to the Monday night convulsions following pills from Palmer.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Precedes and is complemented by a further strychnine purchase on Tuesday, indicating continued access/intent.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supplies means prior to the fatal Tuesday night attack consistent with strychnine symptoms.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "On Monday night, a little before midnight, Cook suffered a violent attack. He was screaming, beating the bed, and his body was subject to jumping, jerking, and stiffness. This occurred shortly after he was given pills by Palmer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Classic convulsive symptoms closely following pills administered by Palmer strongly indicate administration of a convulsant poison such as strychnine by Palmer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be an idiosyncratic reaction or natural convulsive disorder; causation by the pills is inferred from timing rather than proven chemically."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows Palmer’s purchase of strychnine, connecting means to the onset of symptoms.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Cook’s attribution next morning refers to these pills and symptoms.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Precedes a further poison purchase, suggesting continuation/escalation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Acts as a precursor episode to the fatal convulsions with similar features.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On Tuesday morning, Cook told Elizabeth Mills the cause of his illness the previous night was 'Some pills Palmer gave me at half past 10 o'clock.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Victim directly attributes the attack to Palmer’s pills; aligns with timing and symptoms of the Monday episode."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Statement reflects perception; may be influenced by pain/fear; not corroborated by toxicology."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Describes and attributes the preceding night’s attack.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Sets expectation for a similar causal mechanism in the fatal attack.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Precedes Palmer’s further poison purchase later that day.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "On Tuesday, Nov 20th, Palmer bought six grains of strychnia and two drachms of opium solution from a druggist's apprentice, Charles Roberts. Roberts testified Palmer acted suspiciously, luring another person out of the shop before making the purchase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Large purchase of strychnine and suspicious behavior on the day of death show means, opportunity, and consciousness of wrongdoing; opium could mask strychnine effects."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Possible legitimate/veterinary use; suspicious demeanor is subjective; does not prove administration to Cook."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Provides means immediately prior to the fatal attack consistent with strychnine poisoning.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Anticipates post-death inquiries about strychnine lethality/detectability, suggesting ongoing concern about the poison.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Sets expectation of detectability that is later at issue in toxicology.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev15",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "On Tuesday night, a little before midnight, Cook had a second, fatal attack. Dr. Jones, who was present, described it as 'dreadfully convulsed,' with every muscle contracted, limbs rigid, and the body arched backward (opisthotonos) so it could rest on its head and heels. Cook remained conscious, asking to be raised or turned over to avoid suffocation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Symptoms (rapid onset, generalized tetanic convulsions, opisthotonos with preserved consciousness) are characteristic of strychnine poisoning and align with Palmer’s recent poison purchases and administrations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Some natural conditions (e.g., tetanus) can produce opisthotonos, and absence of detected strychnine raises doubt; symptoms alone are not conclusive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows access to strychnine obtained the prior evening.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Replicates the pattern of convulsions seen the previous night after Palmer’s pills.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Occurs after Cook attributed prior attack to Palmer’s pills, reinforcing causal theme.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Follows same-day purchase of strychnine/opium, consistent with administration.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Prompted the post-mortem and toxicology that sought an explanation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Death is followed by Palmer’s search through Cook’s effects, suggesting motive realization.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "After death, Cook’s betting book is missing, tying to possible financial motive.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Precedes Palmer’s inquiries about strychnine lethality/detectability.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev13",
+          "ev15",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Immediately after Cook's death, Elizabeth Mills saw Palmer searching the pockets of Cook's coat and looking under the pillow and bolster.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Post-death search suggests intent to locate and seize Cook’s valuables/records, aligning with a financial motive for murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Search could be for contact information, medicine, or to secure property; behavior is suspicious but not conclusive of theft or murder."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Occurred immediately after Cook’s death.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Search relates to the subsequent disappearance of the betting book documenting winnings.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Cook's betting book, which contained records of his winnings at Shrewsbury and was seen by Mills in his room on Monday night, was found to be missing after his death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Supports theft/financial motive and opportunity immediately after death; connects to Palmer’s post-death search and earlier concern over winnings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The book could have been misplaced or removed by someone else; absence does not prove Palmer took it or that he murdered Cook."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Disappearance discovered after Cook’s death.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Consistent with suspicious searching immediately post-death.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Relates back to Cook’s concern over his winnings and precautionary actions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "After Cook's death, Palmer asked surgeon's assistant Charles Newton about the lethal dose of strychnine to kill a dog and whether the poison would be found in the stomach.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong consciousness-of-guilt evidence: inquiries about lethality and detectability of strychnine immediately after Cook’s death suggest concern about discovery of poison administration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be idle curiosity or related to veterinary matters; does not directly tie to Cook without more."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Inquiry occurred after Cook’s death and is plausibly prompted by it.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Questions directly concern detectability relevant to the upcoming toxicological analysis.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The post-mortem examination of Cook's body revealed no natural cause of death. However, analysts Dr. Taylor and Dr. Rees failed to find any strychnine in the stomach, though they noted the stomach was delivered to them in a very unfavorable condition for analysis.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Absence of a natural cause supports homicide; failure to detect strychnine is tempered by poor specimen condition, consistent with possible degradation or distribution of strychnine outside the stomach."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Negative toxicology for strychnine directly undercuts the poisoning theory; despite caveats, lack of chemical confirmation supports reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Analysis performed because of the fatal attack.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Findings bear on whether Palmer’s purchases resulted in detectable administration.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Relates to Palmer’s inquiry about detectability.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Medical signs vs. toxicology must be reconciled in determining cause.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Witnesses for the defense, including George Myatt, testified that Cook was 'the worse for liquor' on the Wednesday night at Shrewsbury, contradicting Fisher's testimony. Myatt also testified that Palmer was never out of his sight that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Supports an alternative intoxication explanation and provides an alibi for Palmer at Shrewsbury; does little to explain later events at Rugeley leading to death."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Contradicts Fisher and reduces suspicion about dosing at Shrewsbury; alibi for that night supports the natural/innocent narrative for early illness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides a competing account of the Shrewsbury incident (intoxication, continuous observation).",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates Palmer’s claim that Cook was drunk.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Aligns with broader reports of illness/overindulgence at the races.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

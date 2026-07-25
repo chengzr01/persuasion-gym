@@ -1,0 +1,309 @@
+{
+  "case_filename": "sessionsPapers/18350105.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4678,
+  "raw_response_chars": 11351,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Eliza Pimm testified that the prisoner, an employee, was at their shop around 9:30 PM. She told him her sisters were going out for supper and would not be long, meaning the house would be empty. He then left, saying he was going home to finish his tea.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The testimony suggests the prisoner knew the house would be empty, providing motive and opportunity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The prisoner's statement about going home could be seen as innocent, lacking direct evidence of wrongdoing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Eliza's testimony about the house being empty sets the stage for the burglary reported by Emma.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Eliza Warman, a neighbor, testified that between nine and ten o'clock on the night of the robbery, she saw the prisoner standing at the door of Mr. Pimm's dwelling-house with his hands in his pockets.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Places the prisoner at the scene of the crime around the time it occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The prisoner's presence could be coincidental or innocent, with no direct link to the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The prisoner's presence at the house supports the possibility he was involved in pawning stolen goods.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Emma Pimm testified that she returned home at 10 PM to find the stable window broken open, the street door ajar, and clothes stolen from a bureau. She confirmed the house was secure when she left at 9:30 PM.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of a burglary occurring between 9:30 and 10 PM, matching the timeline of the prisoner's presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct evidence links the prisoner to the break-in, only circumstantial timing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Emma's testimony confirms the house was secure when left, supporting Eliza's account of the prisoner knowing it would be empty.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The stolen clothes reported by Emma were later identified at the pawnbroker's.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Henry William Russell, a pawnbroker, testified that the prisoner pawned two coats matching the description of the stolen items between 9 and 10 PM on the night of the robbery. The prisoner claimed one coat belonged to his father and the other to his brother.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong evidence linking the prisoner to the stolen goods shortly after the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The prisoner's claim about ownership is weak without corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The prisoner's presence at the house supports the possibility he was involved in pawning stolen goods.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The pawned coats were later identified as stolen by Emma Pimm.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Policeman William Driver testified that upon arrest, the prisoner denied the charge of housebreaking, stating, 'I do not know what you mean.' He then claimed he had not been near the premises and was on an errand for his mother.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The denial is weak evidence, but the inconsistency with other testimony could suggest guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "The prisoner's denial and alternative explanation could support his innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The initial denial contrasts with the later confession, suggesting possible coercion or inconsistency.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Policeman William Driver testified that while being taken to the station, the prisoner tore a fob of money from his trousers and attempted to give it to a boy. When questioned, he claimed a 'Mrs. Perry' gave him the money to hide from her husband, an explanation the officer's investigation did not substantiate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suspicious behavior and an unsubstantiated explanation suggest guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The behavior could be unrelated to the burglary, though the explanation is weak."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Policeman William Driver testified that while locked in a cell, the prisoner sent for his master and voluntarily confessed, stating, 'Henry, I will tell you where the clothes are.' He then gave the precise location of the pawnbroker's shop where the stolen items were found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "A voluntary confession with precise details strongly supports guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense might argue the confession was coerced or unreliable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The confession contrasts with the initial denial, suggesting possible coercion or inconsistency.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The confession led to the recovery of the stolen clothes at the pawnbroker's.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Emma Pimm was re-examined and identified the clothes recovered from the pawnbroker's as the property of her brother, confirming they were the items stolen from the bureau.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Direct evidence linking the stolen items to the pawnbroker's where the prisoner confessed to pawning them."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No defense against the direct identification of stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The stolen clothes reported by Emma were later identified at the pawnbroker's.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The pawned coats were identified as stolen by Emma Pimm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The confession led to the recovery of the stolen clothes at the pawnbroker's.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner, in court, contradicted witnesses. He claimed the stable window was not shut when the family left and questioned Officer Driver, suggesting his master had promised leniency in exchange for the confession.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The contradictions could be seen as desperate attempts to undermine credible testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "The prisoner's claims about the window and coercion could cast doubt on the prosecution's case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The prisoner's claim about the window contradicts Emma's testimony about the house being secure.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The prisoner's claim of promised leniency undermines the voluntariness of the confession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "case_filename": "sessionsPapers/18500708.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 358445,
+  "raw_response_chars": 14070,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Colonel Grey observed a well-dressed man step forward as the carriage passed and saw Renwick seize that man (the prisoner) by the collar. Upon Queen Victoria's return to Buckingham Palace, Sir James Clark was sent for and Grey later saw a bandage on Her Majesty's forehead with blood coming through.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Establishes the assault occurred and caused visible injury requiring medical attention"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Witness was behind and could not see exactly what happened during the incident"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Robert Renwick, sergeant-footman, testified he saw the defendant strike the Queen over the head with a small cane while sitting behind in the rumble. He leaned forward and caught the prisoner by the collar immediately after the blow.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness testimony from closest observer identifying the specific act of assault"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Witness admits uncertainty about which end of cane was used to strike"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Renwick's seizure of defendant explains Colonel Grey's observation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "James Silver, police sergeant, observed the prisoner with a stick in his hand after hearing exclamation. He took the stick from prisoner's right hand and arrested him. Prisoner said witnesses should be cautious as 'they did not know whether he hit at her bonnet or her head; that it was a slight blow with a light stick.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Prisoner's statement admits to striking but minimizes severity"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.4,
+        "reasoning": "Prisoner's statement suggests minimal intent to harm, describing it as slight blow"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Silver's observation follows immediately after the striking incident",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Samuel Cowling witnessed the prisoner make one step forward and strike Her Majesty with his right hand. The blow appeared to fall partly on the Queen's bonnet and partly on her face. He described it as 'as violent as a man might strike without using any extra exertion.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Independent witness testimony confirming deliberate striking motion with significant force"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Witness describes blow as not particularly violent, suggesting limited intent to cause serious harm"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Sir James Clark examined Her Majesty and found 'a considerable tumour on the outer angle of the right brow, and a small cut.' The bonnet was broken in and he concluded the stick 'must have been used with considerable force.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Medical evidence establishes significant physical injury requiring considerable force"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Doctor was 'surprised to find so much injury produced from so small a stick,' suggesting disproportionate result"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Medical examination confirms the physical consequences of the striking described by Renwick",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Colonel Vandelour testified that after an incident with the prisoner's horses and dog in 1844, he 'noticed a change in the prisoner's conduct and appearance.' The prisoner complained his 'stomach and bowels were full of bricks' and later absented himself without leave, going to England.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.2,
+        "reasoning": "Shows prior erratic behavior but also suggests mental instability"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.8,
+        "reasoning": "Strong evidence of delusions and mental illness affecting the prisoner's behavior and judgment"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Captain Frith testified the prisoner told him 'he was afraid the cook and messman of the regiment had conspired to poison him' and made this complaint 'seriously, as though he believed it.' The prisoner also stated 'he had stones and bricks in his stomach.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.1,
+        "reasoning": "Evidence of mental state may support insanity defense rather than prosecution"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.9,
+        "reasoning": "Clear evidence of paranoid delusions and false beliefs indicating severe mental illness"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Frith's observations provide specific details about the mental changes Vandelour noticed",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Robert Francis Pate (prisoner's father) testified his son came home without leave in 1844 saying 'he was hunted by persons in the Dublin streets' and had seen 'the same persons about the barracks' and 'about the hotel in London.' Father consulted Dr. Conolly about his son's condition last autumn.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.1,
+        "reasoning": "Shows family was aware of problems but may support insanity rather than criminal intent"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.8,
+        "reasoning": "Evidence of persecution delusions and family recognition of mental illness requiring medical consultation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Father's account corresponds with the unauthorized absence mentioned by Vandelour",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. John Conolly testified that in his opinion, the prisoner 'is a person of unsound mind' who presents 'an example of persons who are very devoid of mental power' and 'consequently persevere in no pursuit, have no object, and are unfit for all the ordinary duties of life.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.2,
+        "reasoning": "Doctor confirms prisoner can distinguish right from wrong, which may negate insanity defense"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.8,
+        "reasoning": "Expert medical testimony that prisoner is of unsound mind and acted under 'morbid impulse' without deliberation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Dr. Conolly was the physician consulted by the father about prisoner's condition",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Multiple witnesses testified to the prisoner's eccentric behavior, including Baker Lee (cab driver) who observed him for 15-18 months walking 'among the thickest of the furze and gorse bushes, never on the footpaths' and 'flourishing' his cane 'this way and that way' while in the cab.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.3,
+        "reasoning": "Shows eccentric behavior but eccentric behavior alone does not excuse criminal acts"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.7,
+        "reasoning": "Consistent pattern of bizarre behavior over extended period supporting mental illness"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Cab driver's observations provide concrete examples of the mental deterioration described by military witnesses",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Captain Frith testified that on the afternoon of the assault, he met the prisoner about three o'clock in Piccadilly and 'observed that his manner was more excited than usual' with him 'swinging his arms and his stick a little more than I had ever seen him do before.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.4,
+        "reasoning": "Shows prisoner was in excited state before the assault, potentially indicating premeditation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.6,
+        "reasoning": "Excited state supports defense theory of mental episode rather than calculated criminal act"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Frith's observation of the prisoner's excited state occurred a few hours before the assault",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Rev. Charles Driscoll witnessed the prisoner at about six o'clock near the Duke of Cambridge's house on the day of the assault, noting 'he threw his heels up in a much more extravagant manner than usual' and 'appeared more excited than usual.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.5,
+        "reasoning": "Places prisoner near scene shortly before assault in agitated state"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.5,
+        "reasoning": "Further evidence of mental agitation and excited state supporting mental illness defense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Driscoll's observation at six o'clock follows Frith's three o'clock sighting, showing escalating excitement",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "Robert Pate indicted for unlawfully assaulting Queen Victoria with intent to injure, alarm, or break public peace. Defendant struck the Queen with a walking stick while her carriage was passing through Cambridge House gates on June 27, 1850.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18500708.xml",
+    "processed": true,
+    "transcript_length": 356909
+  }
+}

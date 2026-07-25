@@ -1,0 +1,457 @@
+{
+  "case_filename": "sessionsPapers/18890916.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4498,
+  "raw_response_chars": 16294,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On Sunday, September 1st, Uzziah Sims, a public-house manager, testified that the prisoner, Annie Adams, gave him a bad shilling for a drink. His barman tested it, broke it into three pieces, and returned it to her, informing her it was bad money. She then paid with a good coin.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct testimony of an attempted uttering and immediate notice that the coin was bad supports knowledge and possession of counterfeit; she proceeded only after being told it was bad."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "She switched to good money once told the shilling was bad, consistent with an innocent mistake at that moment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Her Sunday explanation (source of coin) was elicited by this incident.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets up a pattern when followed by a second uttering the next day.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Explains why the broken shilling pieces were later found on her.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Expert later confirms the coin quality underlying this incident.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The following day, Monday, September 2nd, the prisoner returned to the same public-house and tendered a bad florin to the barman, Henry Hilton, for another drink. The manager, Uzziah Sims, recognized her and had her given into custody.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Repeat tendering of counterfeit the day after being told about a bad coin strongly supports knowledge and intent to utter; recognition and immediate custody add reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could still argue unawareness of quality, but repetition after prior warning makes this substantially less credible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Second attempt follows the first, strengthening an inference of pattern and knowledge.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Barman’s acceptance without testing is part of this same Monday transaction.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Arrest from this incident led to the search that discovered good money.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Arrest led to discovery of a stash of counterfeit coins on search.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Arrest/search also produced the broken shilling pieces linked to the Sunday event.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Her denial about the coins’ quality occurred when the stash was found after this arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "When questioned about the bad shilling on Sunday, Adams claimed, 'My governor paid it to me in Covent Garden Market on Saturday.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Self-serving statement; later conflicts with her Magistrate claim about a gentleman giving her money, which prosecution can argue shows shifting stories and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides an innocent provenance explanation (received in change), uttered contemporaneously with the event; some weight if credited."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explanation is a direct response to the Sunday bad shilling incident.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "In tension with later account about a gentleman’s gift; inconsistency is probative.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Henry Hilton, the barman on Monday, testified that he served the prisoner, accepted the florin, and put it in the till without testing it before she was given in charge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Corroborates that she tendered the florin which was later treated as counterfeit, but the lack of immediate detection somewhat tempers the inference of obviousness/knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "A professional barman accepted it without suspicion, supporting that the coin could fool an honest passer and that Adams might not have known."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Part of the same Monday transaction leading to custody.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Expert later verified the florin’s counterfeit nature.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Upon being searched at the police station by Annie Ellis, the prisoner was found to have a purse containing a significant amount of good money: a half-sovereign, 7s. 6d. in silver, and 1s. 6.5d. in bronze.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Prosecution may argue she used bad money despite having ample good money, suggesting intent, but the inference is indirect."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Possession of ample good money supports lack of motive to knowingly utter counterfeit and is consistent with an innocent recipient of mixed coins."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Found during the search following the Monday arrest.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Supports plausibility of receiving a gift of money as claimed later.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The searcher, Annie Ellis, also found a separate stash of counterfeit coins on the prisoner, wrapped in newspaper. This included six counterfeit florins and three bad shillings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Possession of multiple counterfeit coins segregated and wrapped suggests preparation and knowledge, strongly supporting intent to utter."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Very difficult to reconcile with innocent possession; defense can only maintain she unknowingly received them all together."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Discovered due to the arrest/search after the Monday incident.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Her immediate denial occurred when this stash was found.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Expert later confirms these were counterfeit and from different moulds.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Undercuts the plausibility of the later ‘gift’ explanation by indicating a prepared stock.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In addition to the other coins, the searcher found the three pieces of a broken shilling. The public-house manager, Uzziah Sims, identified these as the same pieces his barman had broken and returned to Adams the previous night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates the Sunday incident and continuity of possession of the bad shilling pieces, linking the episodes and bolstering witness credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Consistent with her having been handed back the broken pieces; neutral on intent and knowledge beyond corroborating the prior return."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms the Sunday breaking/return of the shilling.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Found because she was searched after the Monday arrest.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Expert later verifies counterfeit nature consistent with this identification.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When the stash of counterfeit coins was found on her, the searcher testified that the prisoner said 'the coins were not bad.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Self-serving denial; if deemed false in light of expert proof, it can be argued as a consciousness-of-guilt statement, but weak on its own."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Immediate denial supports a claim of lack of knowledge; however, it is uncorroborated and contradicted by the expert."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Statement was triggered by discovery of the stash.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Expert’s findings directly contradict this denial.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Consistent with her later claim of unawareness.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "An expert, Wm. John Webster, examined all the seized coins and testified that they were counterfeit and made from different moulds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Objective expert confirmation that all relevant coins were counterfeit, with multiple moulds suggestive of stock rather than a single accidental bad coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Leaves little room to argue the coins were genuine; only residual claim is lack of knowledge despite counterfeit status."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms the nature of the Sunday shilling at issue.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confirms the Monday florin was counterfeit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Verifies the stash as counterfeit and diversified by mould.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates that the broken shilling pieces were counterfeit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Directly contradicts the defendant’s denial about coin quality.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In her statement before the Magistrate, the prisoner claimed: 'I was not aware the money was bad. On Saturday, 31st August, I met a gentleman, and went for a walk with him. He gave me this money as a present.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Conflicts with her earlier account (ev3) attributing the coin to her 'governor'; shifting explanations can indicate fabrication and knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "If credited, provides an innocent, non-culpable source of the money and expressly denies knowledge; however, it is self-serving and later in time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Inconsistent with the earlier explanation of provenance (governor vs. gentleman).",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Plausibility enhanced by her possession of good money from the search.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Undermined by discovery of a wrapped stash of multiple counterfeits.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

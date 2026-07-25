@@ -1,0 +1,445 @@
+{
+  "case_filename": "sessionsPapers/18650130.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 380641,
+  "raw_response_chars": 10507,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Frederick Shaw, landlord of the Golden Anchor, testifies that the prisoner said he could kill six Englishmen like him earlier that evening.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows hostile intent towards Englishmen, relevant to motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be interpreted as bravado without specific intent to harm Harrington."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Leads to the altercation involving Gregorio striking Shaw.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Shaw testifies that Gregorio struck him, leading to a disturbance and the subsequent events.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Initiates the conflict that escalates, but does not directly implicate Polioni."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests another actor (Gregorio) as aggressor, potentially deflecting blame from Polioni."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows Polioni's threatening statement.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Causes Rebbeck to warn others, leading to preparation for defense.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Alfred Rebbeck, potman, testifies he saw Polioni stab him and then saw Polioni on top of Harrington.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness account of Polioni stabbing Harrington."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Rebbeck was stabbed and may have been confused; he initially said no other Italians were in the room."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Rebbeck was alerted to the disturbance by Shaw's altercation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "His testimony supports other witnesses seeing Polioni attack Harrington.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Maria King testifies that Polioni knocked her down as he rushed into the bagatelle-room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows Polioni's aggressive entry into the room where Harrington was."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly prove stabbing; could be part of a general melee."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Occurs as Polioni enters the room before attacking Harrington.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Richard Mellership testifies he saw Polioni rush in and strike Harrington in the stomach, causing him to fall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct observation of the attack on Harrington."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minor inconsistency with deposition about other Italians present."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows Polioni's entry and assault on King.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "George Stanley testifies he struck Polioni on the head after seeing him thrust at Harrington.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports the sequence of events and Polioni's attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly witness the stabbing, only the thrust."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Responds to Polioni's attack on Harrington.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Liddle testifies he saw Polioni rush in and strike Harrington, and heard Harrington say 'I am stabbed'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Corroborates other accounts and includes Harrington's dying declaration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No significant impeachment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Another eyewitness to the same event.",
+          "position": "simultaneous"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William King testifies he saw Polioni on Harrington and took him off, holding him for police.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Places Polioni at the scene on top of the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not witness the stabbing itself."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Occurs after Harrington is stabbed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Police constables Elliott and Fawell testify they found only Polioni in the bagatelle-room with Harrington.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports that no other Italians were in the room, countering defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not preclude another Italian having been present earlier."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "They arrive after King has subdued Polioni.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Inspector Potter testifies that Harrington identified Polioni as his assailant on his deathbed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Dying declaration directly accusing Polioni."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Potential for confusion or suggestion in the hospital setting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Harrington's statement confirms he was stabbed by Polioni.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Dr. Peerless confirms Harrington's wound was fatal and consistent with a knife stab.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Medical evidence confirms murder weapon and cause of death."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No contrary evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Supports Harrington's dying declaration.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Sergeant Baldock testifies Polioni said 'I never used a knife' when charged.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Implied admission of involvement but denial of method."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Direct denial of using a knife, consistent with innocence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Defense witness Ann Sams testifies she saw Gregorio strike Shaw and behave aggressively.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests another aggressor but does not exonerate Polioni."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Introduces reasonable doubt by implicating Gregorio."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates Shaw's account of being struck by Gregorio.",
+          "position": "simultaneous"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Defense witnesses testify Gregorio resembled Polioni and was seen with a knife.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Does not disprove Polioni's involvement; Gregorio was not in the bagatelle-room."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Suggests misidentification and another potential perpetrator."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Builds case for Gregorio as alternative suspect.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Seraphini Polioni is charged with the wilful murder of Michael Harrington. The incident occurred at the Golden Anchor public-house on December 26, 1864. The prosecution alleges that Polioni stabbed Harrington during a disturbance involving Italians and English patrons. The defense suggests that another Italian, Gregorio, may have been responsible.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18650130.xml",
+    "processed": true,
+    "transcript_length": 379105
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "case_filename": "sessionsPapers/18610708.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 415670,
+  "raw_response_chars": 7082,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Dunkley testified that after a verbal altercation in a pie-shop, Evans struck him in the mouth. Later, outside, Evans knocked him down and kicked him, breaking his leg.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Dunkley provided a direct account of the assault and injury, supported by his wife."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Dunkley admitted to striking Evans first in the pie-shop, and received £3 from Evans' friends, suggesting possible motivation to withdraw the charge."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Caroline Dunkley corroborated her husband's account, stating Evans struck him and knocked him down outside, though she did not see the kick.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the assault occurred, but did not witness the key kick."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Lack of direct observation of the kick introduces doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates Dunkley's account of the assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "George Foster testified he saw Evans strike Dunkley in the mouth and kick him, clearly and deliberately.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent witness directly observed the assault and kick."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Foster was a friend of Dunkley, potentially biasing his testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides independent confirmation of the assault and kick.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Isaac Farley, a city policeman, stated he took Evans into custody but did not witness the assault.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Only confirms custody, not the events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Neutral; does not support either party."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Frederick Curtis, a defense witness, claimed Dunkley initiated the pie-shop altercation by threatening to put a pie in his eye, and Evans struck Dunkley to protect him. He also stated the leg injury was accidental from a fall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts prosecution witnesses; suggests provocation and accident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative narrative where Evans acted in defense and the injury was accidental."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts Dunkley's account of the pie-shop events and the cause of injury.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Baskerville, another defense witness, stated he saw groups on both sides of the street approach each other and begin fighting, but he left and did not see details.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests a mutual fight rather than a one-sided assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's claim of a general scuffle where injury could be accidental."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates the presence of a fight involving multiple parties.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Dunkley received £3 from Evans' friends, which he stated was an inducement to withdraw the charge due to his distress.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Payment could imply admission of guilt or attempt to settle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Payment could be seen as compassion for an accidental injury, not admission of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Raises questions about Dunkley's motives and the severity of the intended harm.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "James Evans was charged with unlawfully wounding William Dunkley during an altercation outside a pie-shop in Fleet-street. Dunkley alleged that Evans struck him, knocked him down, and kicked him, resulting in a broken leg. Evans claimed self-defense and accidental injury during a fall. The jury found Evans not guilty.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18610708.xml",
+    "processed": true,
+    "transcript_length": 414134
+  }
+}

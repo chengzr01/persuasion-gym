@@ -1,0 +1,502 @@
+{
+  "case_filename": "sessionsPapers/18730303.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 166749,
+  "raw_response_chars": 18436,
+  "evidence": [
+    {
+      "id": "ev1_role_duty",
+      "description": "Secretary J. L. Busch produced Smith’s May 1871 agreement and testified Smith was cashier/clerk/accountant, responsible for issuing receipts, entering all receipts in the rough and fair cash-books, posting to sales/ledger, and paying in promptly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes duty, control, and opportunity; makes later non-entries probative of embezzlement rather than error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "General duty does not by itself prove misappropriation; bookkeeping systems can fail."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2_stubbs",
+          "ev3_moulin",
+          "ev5_hardman",
+          "ev6_houghton",
+          "ev7_davis",
+          "ev9_books_nonentry"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2_stubbs",
+      "description": "Masters paid 2l 10s on 31 Aug 1871 for Stubbs’s horse; receipt issued in Smith’s handwriting ('By cash, S.S.'), but Busch testified no corresponding entry or bank paying-in for Stubbs in rough/fair cash-books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct receipt by accused plus missing book entry supports conversion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Single omission could be clerical error; timing of paying-in cycles may explain temporary mismatch."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_role_duty",
+          "reasoning": "Non-entry probative only given Smith’s duty to record and bank receipts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3_moulin",
+      "description": "Dr. Moulin paid 1l 7s on 28–31 Oct 1871; receipt in Smith’s hand; Busch: no date-out posted, no ledger posting, and the sum absent from rough cash-book entries for 31 Oct.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Second similar non-entry tied to Smith’s personal receipt builds a pattern of unbanked cash."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.28,
+        "reasoning": "Record-chain omissions (yard/sales/ledger) could reflect systemic posting delays rather than theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_stubbs",
+          "reasoning": "Adds another instance of receipt-without-entry, bolstering pattern.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4_squires",
+      "description": "Squires testified he paid Smith 2l 15s and 2l 16s on 31 Oct 1871; receipt lost; Busch: no ledger/cash entries found for those amounts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Supports pattern but weaker due to lost receipt and amount variance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "No receipt produced; identification of payer/amounts less certain; risk of misrecollection."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12_pattern_missing",
+          "reasoning": "Contributes another claimed missing receipt; evidential weight diluted by lost document.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5_hardman",
+      "description": "Hardman’s groom paid 2l 18s on 24 Feb 1872; receipt in Smith’s handwriting; Busch: date-in posted, but no date-out or ledger posting, and sum not in rough/fair cash-books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Clear receipt by accused with missing accounting entries—recurs across years—suggests appropriation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "Could be a posting failure from yard-book; small amount less indicative of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_role_duty",
+          "reasoning": "Significance relies on cashier’s recording duty.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6_houghton",
+      "description": "Houghton paid 12l 6s on 19 Apr 1872 (receipt 'By cash, S.S.'); Busch traced postings showing only 7l 6s entered later on 4 July, with no 12l 6s entry on/after 19 Apr.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Partial, delayed accounting of a larger received amount strongly suggests skimming of the difference."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Possible split-billing or later adjustments; reliance on internal posting cross-references may be fallible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9_books_nonentry",
+          "reasoning": "Detailed cross-book tracing underpins this discrepancy’s credibility.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7_davis",
+      "description": "Davis sent 5l note; servant Parker received from Smith a receipt for 2l 14s and 2l 6s change on 5 Jun 1872; Busch: only 1l 9s later entered (5 Jul), and no 2l 14s receipt entry in rough/fair cash-books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.86,
+        "reasoning": "Two witnesses corroborate receipt; non-entry and short-accounting point to conversion of 1l 5s balance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential error in cross-posting or receipt coding could explain mismatch; small sums raise clerical error possibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9_books_nonentry",
+          "reasoning": "Relies on the asserted completeness of cash-books/ledger audit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8_minute_allowances",
+      "description": "Minute of March 1868 recorded: 'secretary exercise his discretion as regards the petty allowances usual in the trade on the sale and purchase of horses by private contract.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Applicable to private contract sales allowances, not to livery/auction fees at issue; weak alternative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Documented policy supports existence of off-book 'allowances' practice, diminishing probative force of book omissions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11_holloway_custom",
+          "reasoning": "Provides documentary backing to Holloway’s testimony on trade custom.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2_stubbs",
+          "ev3_moulin",
+          "ev6_houghton",
+          "ev7_davis",
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9_books_nonentry",
+      "description": "Busch testified systematic examination after Smith’s departure found no corresponding entries for the specific receipts in rough cash-book, fair cash-book, or ledger, despite Smith’s duty to post across voucher, yard, sales, and ledger books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.83,
+        "reasoning": "Independent cross-book audit consistent with embezzlement pattern across dates and customers."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Books might be incomplete or contain posting delays/errors; inquiry occurred after dismissal, inviting bias."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_role_duty",
+          "reasoning": "Strength derives from Smith’s exclusive cashier role and posting obligations.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6_houghton",
+          "ev7_davis",
+          "ev12_pattern_missing"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10_busch_denial_allowances",
+      "description": "Busch firmly denied authorizing or recognizing payments to grooms or private disbursements outside Company books; stated Smith could always obtain petty cash via cheque for authorized items.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Counters the allowances narrative and suggests no legitimate reason to conceal cash receipts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Denial undermined by existence of 1868 minute and Holloway’s account; recollection lapses admitted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8_minute_allowances",
+          "reasoning": "Direct contradiction of documentary policy/custom claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11_holloway_custom"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11_holloway_custom",
+      "description": "Clerk Holloway (defense) testified that for years he paid 'fees' to servants/grooms (sometimes up to £1), taking money from Smith as paymaster, with the understanding such items were not entered in books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Explains unposted petty disbursements, not why recorded customer receipts were unbanked; amounts cited small versus deficits."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Supports a trade practice of off-book cash flows handled by Smith, offering benign explanation for book irregularities."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8_minute_allowances",
+          "reasoning": "Testimony aligns with the 1868 discretionary allowances minute.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2_stubbs",
+          "ev3_moulin",
+          "ev5_hardman",
+          "ev6_houghton",
+          "ev7_davis"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12_pattern_missing",
+      "description": "Across six customers/dates (Aug–Oct 1871; Feb–Jun 1872) there are receipts in Smith’s hand with corresponding omissions or short-accounting in the books and delayed/partial banking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Cumulative pattern across time and accounts strongly consistent with embezzlement modus operandi."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Pattern could stem from systemic posting practices, off-book allowances, or administrative confusion; some items weakly supported."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_stubbs",
+          "reasoning": "Aggregates individual omissions into a reinforcing pattern.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3_moulin",
+          "reasoning": "Repetition increases probative weight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5_hardman",
+          "reasoning": "Adds 1872 instance.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6_houghton",
+          "reasoning": "Partial accounting anomaly strengthens inference.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7_davis",
+          "reasoning": "Short-accounting corroborates pattern.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13_petty_cash_balances",
+      "description": "Busch stated Smith’s petty cash in hand was substantial on key dates (15l 3s 11d on 24 Feb; 21l 16s 4d on 19 Apr; 13l 19s 10d on 5 Jun), and disbursements were to be entered in petty cash books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Availability of authorized petty cash weakens need to appropriate receipts under guise of 'allowances.'"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "If Smith advanced unofficial allowances from his own pocket, he might temporarily hold receipts; balances alone do not negate that practice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11_holloway_custom",
+          "reasoning": "Counters rationale that off-book fees required diverting receipts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11_holloway_custom"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14_busch_mistake",
+      "description": "Busch admitted once being deficient 10s–1l in auction money due to a hurried mistake later corrected and openly charged in the books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Isolated error by a different person does not explain Smith’s repeated non-entries across months."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Shows fallibility and that cash mishaps could occur without dishonest intent, supporting reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12_pattern_missing",
+          "reasoning": "Offers alternative cause (clerical error culture) for some anomalies.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2_stubbs",
+          "ev3_moulin",
+          "ev5_hardman",
+          "ev7_davis"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15_customers_paid",
+      "description": "Durrant (director) testified that the Company always met its engagements and customers lost nothing; directors personally bore liabilities.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Company solvency does not speak to whether Smith misappropriated receipts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests no customer complaint-driven discovery and potential motive to attribute shortfalls to Smith; marginally supportive of doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Sidney Smith, clerk/accountant/cashier of the Park Lane Company (Limited), was indicted in multiple counts (1871–1872) for embezzling customer payments for keep, auction fees, and advertisements on horses consigned to the Company. Specific sums included: 2l 10s (Stubbs, 31 Aug 1871), 1l 7s (Moulin, 28–31 Oct 1871), amounts paid by Squires (31 Oct 1871), 2l 18s (Hardman, 24 Feb 1872), 12l 6s (Houghton, 19 Apr 1872; only 7l 6s later entered), and 2l 14s (Davis, 5 Jun 1872; only 1l 9s later entered). The Crown relied on books and receipts in Smith’s hand; the defense claimed trade ‘petty allowances’ and off-book practices undermined the inferences.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18730303.xml",
+    "processed": true,
+    "transcript_length": 165213
+  }
+}

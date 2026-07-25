@@ -1,0 +1,456 @@
+{
+  "case_filename": "sessionsPapers/18740817.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 262439,
+  "raw_response_chars": 11331,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Pyer, chief clerk at Thames Police Court, testifies that Browning gave evidence in the case of Sarah Legust, claiming he saw Sarah Cronin bleeding and heard her vow vengeance on Whit Monday night. Pyer confirms his notes are correct and that Browning made no objection when the evidence was read back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Pyer's official role and detailed notes lend credibility to the testimony against Browning."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Browning's defense claims he witnessed the events, but Pyer's testimony undermines this with official records."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "null"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Sarah Cronin testifies that on Whit Monday, she had a disturbance with her husband but was not bleeding or calling for police. She confirms the assault by Sarah Legust occurred on Wednesday, causing her injury, and denies Browning's account.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct denial of Browning's claims with consistent timeline of events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Contradicted by defense witnesses but supported by medical evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts Browning's testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Henry and Mary Ann Nodding testify they saw Sarah Cronin without wounds on Tuesday and Wednesday before the assault, and witnessed Legust strike her with a key on Wednesday night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Corroborates Cronin's account and timing of injuries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense questions their presence and credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports Cronin's timeline",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Catherine Keefe, Cronin's sister, confirms she took Cronin home on Whit Monday night with no injuries, and the assault happened on Wednesday.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Family witness supporting prosecution timeline."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense claims bias, but testimony is consistent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates sister's account",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Defense witnesses (Matilda Watts, Jane Newman, etc.) testify they heard Cronin calling for police and saw her with bruises on Whit Monday, contradicting prosecution.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Inconsistent with medical evidence and prosecution witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Multiple witnesses support Browning's account of events on Whit Monday."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports Browning's testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Medical evidence from surgeon Lawrence Mahoney confirms Cronin's wound on Wednesday was recent and consistent with a key assault.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Expert testimony aligns with prosecution's case on timing and cause."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Defense cannot refute medical evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Validates injury account",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Susan Legon's testimony for defense in Legust case claimed she saw Cronin bleeding on Whit Monday, but she later admitted it was based on seeing Cronin's strapped eye later in the week.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows defense witness unreliability and retraction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Initial testimony supported defense but was recanted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Undermines defense witness credibility",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Robert Millar's libelous letter to Arthur Micklethwaite accused him and his wife of perjury and questioned her character, leading to a libel charge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of libelous intent and publication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense argued provocation but lacked evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "null"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Arthur Micklethwaite testifies about receiving the libelous letter and the ongoing disputes with Millar, including Millar's naked behavior and previous insults.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Victim's account with contextual background."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense claims Micklethwaite provoked the libel."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Context for libel charge",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Annie Constant, Micklethwaite's servant, found the libelous letter pinned on a stool in the hall, corroborating its delivery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Physical evidence of libel publication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense questions discovery details but doesn't refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Confirms letter's presence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Philip Newberry England's child died of starvation, with medical evidence showing emaciation and neglect, despite England's claims of providing care.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical evidence of starvation and neglect."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "England claimed religious reasons for no medical care."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "null"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Dr. Frederick Mullar testifies the child was a skeleton, weighed only 4 lbs 6 oz, and died from starvation, with no food in stomach.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Expert medical testimony on cause of death."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Defense cannot counter medical facts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Details neglect evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "England's daughters testify they had to pawn clothes for food, and England often came home drunk, providing insufficient money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct account of neglect and resource shortage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense claims children had enough food."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports neglect claim",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Defense witness Mary Brodie, England's step-sister, claims the child was always supplied with food and England was caring, contradicting prosecution.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Contradicted by medical and other witness evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Family support for England's character."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Counters neglect narrative",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The judge ruled no case for criminal negligence, citing England's honest belief in religious care, leading to acquittal.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Legal reasoning overrode evidence of neglect."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Court accepted defense of religious belief."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Legal outcome based on intent",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The case involves multiple defendants charged with various offenses, including embezzlement, forgery, perjury, libel, assault, burglary, and murder, as recorded in the Central Criminal Court Sessions for August 1874. Key cases include the perjury charge against William Browning and Susan Legon related to an assault case, the libel case against Robert Millar, and the murder case against Philip Newberry England for the death of his child due to neglect. The evidence spans testimonies, factual accounts, and arguments from both prosecution and defense.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18740817.xml",
+    "processed": true,
+    "transcript_length": 260903
+  }
+}

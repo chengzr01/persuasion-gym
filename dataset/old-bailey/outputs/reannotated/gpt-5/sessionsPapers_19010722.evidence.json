@@ -1,0 +1,373 @@
+{
+  "case_filename": "sessionsPapers/19010722.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4035,
+  "raw_response_chars": 13147,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On June 14th, the prisoner, Charles Blake, presented a letter at the Remington typewriter office. The letter was signed 'Hector M'Kenzie' and requested a typewriter on hire.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows the defendant uttered a document purporting to be from Dr. Mackenzie to obtain company property; supports the actus reus of uttering."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Presentation of a letter is also consistent with being a hired courier without fraudulent intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Presenting the letter prompted the salesman to create the order and send him to the factory.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Later testimony establishes this very letter was unauthorized/forged, diagnosing the nature of the document used in ev1.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Dr. Hector Mackenzie testified that the letter was not written by him or with his authority. He confirmed that the note-paper's heading and watermark were similar to his own.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Directly establishes the document was forged/unauthorized, satisfying a key element of the offense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Similarity of paper/markings supports the claim that the letter appeared genuine, bolstering lack of fraudulent intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Diagnoses the authorship of the letter presented in ev1 as unauthorized, undermining its legitimacy.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Believing the letter to be genuine, a salesman created an order for the company's factory. The prisoner was then instructed to take this order to the factory to collect the machine.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows the defendant used the forged request to set in motion the acquisition of company property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Demonstrates company staff themselves treated the letter as genuine and instructed him, consistent with an innocent courier."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The presented letter led the salesman to create the order.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The order and instruction led to the defendant presenting it and waiting at the factory.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The order enabled final delivery and signature for the machine.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "At the factory, the prisoner presented the order, waited for the machine, and mentioned he would get help to carry it as it weighed about 36lb. He made small talk about the weather and South Africa.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Confirms participation in the collection process but is largely neutral on intent; minor corroboration of possession sequence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Open, relaxed conduct and planning to get help are consistent with lack of guilty mind."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Following the order, he presented it at the factory.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Waiting and arranging help precede the actual handover and signature.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Preparation to get help leads to departing with others carrying the machine.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "A porter, Joseph Lunel, met the prisoner outside the factory with two other men. The prisoner identified himself as 'Mr. Blake' and signed the delivery book 'C. Blake' to receive the machine.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strongly corroborates that the defendant took possession of the machine by means of the forged request (identity recorded)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Using his real name and signing openly is consistent with absence of concealment and supports his argument about lack of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The order from the office enabled the delivery.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Presentation and waiting culminated in the handover and signature.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "After receiving the machine, he left with others carrying it.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "His recorded signature is later invoked to argue lack of intent.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The prisoner and the two other men then departed together, with the prisoner carrying the typewriter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Joint departure with others while carrying the property suggests coordinated action consistent with a fraudulent scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Matches the courier narrative that he had help and was acting at others' direction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows receipt and signature for the machine.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Precedes his claimed handover of the machine to the men who hired him.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his statement, the prisoner claimed he believed the order to be genuine. He stated he was unemployed and had been hired to collect the machine for half-a-crown by a man claiming to be Dr. Mackenzie's representative.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving explanation; while it admits key acts, the claimed belief and low payment aim to negate intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Direct evidence of lack of fraudulent intent and a plausible innocent motive (small fee, unemployment, apparent representative)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides an explanation for why he presented the letter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Explains why he left with others after collection.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Leads into the claim that he handed the machine to the hirers.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner argued in his defense, 'Had I had any intent to defraud I should not have given my own name, and written it in the book.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Argumentative inference; offenders can and do use real names. Weak to negate intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Reasonable inference from open conduct (recorded signature) to lack of concealment and intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Relies on the fact he signed 'C. Blake' in the delivery book.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner claimed that after obtaining the machine, he handed it over to the men who had hired him, who then 'departed westward in a hansom.' He did not know their whereabouts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving and unverifiable; if true it distances him from the ultimate disposition but does not refute his role in uttering."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the courier narrative and lack of intent to permanently deprive or defraud the company personally."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Expands upon the fact that he left with two men carrying the machine.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner received a good character reference in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence does little to rebut strong documentary and possession evidence of uttering a forged request."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Favors the inference of no fraudulent intent and credibility of the courier explanation."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

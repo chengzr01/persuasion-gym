@@ -1,0 +1,314 @@
+{
+  "case_filename": "sessionsPapers/19121201.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4628,
+  "raw_response_chars": 10405,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Arthur Grace, a barman at the 'Kentish Drovers' public-house, testified that on November 9, around 9 p.m., Hyde and Dempsey came in together. Hyde ordered drinks and tendered a counterfeit half-crown, which Grace rejected as bad. Both men then left together.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Hyde attempting to pass counterfeit coin, linking him directly to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Hyde's attempt was rejected, no immediate harm done."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Hyde's attempt leads to Dempsey's statement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Catharine Adams, a newsagent, testified that around 9 p.m. on the same night, Dempsey entered her shop, bought tobacco and cigarette papers, and paid with a counterfeit half-crown, receiving change. She later identified Dempsey as the man.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Dempsey successfully passed counterfeit coin, directly implicating him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct link to Hyde, only Dempsey's actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Dempsey's action leads to Adams' husband following them.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Edward Alexander Adams, husband of the previous witness, testified that after being shown the bad coin, he went outside and saw Dempsey joining Hyde across the road. He followed them and had them arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows both men together after the crime, supporting joint involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence of Hyde's involvement in passing the coin."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Adams' testimony follows Dempsey's action.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Sidney William Smith, an assistant assayer from H.M. Mint, examined the half-crown and testified that it was counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Conclusive evidence that the coin was counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No defense against the coin being counterfeit."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Upon being confronted in the shop by Mrs. Adams, Dempsey turned to Hyde and said, 'You gave me the half-crown.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Dempsey directly implicates Hyde in providing the counterfeit coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Dempsey's statement could be seen as shifting blame."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Dempsey's statement follows Hyde's attempt.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Detective Bissell and PC Burchell testified that when Dempsey repeated his claim that Hyde gave him the half-crown to buy tobacco, Hyde responded, 'That is right.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Hyde admits to giving Dempsey the counterfeit coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Hyde's admission is damaging to his defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Hyde's admission follows Dempsey's statement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Detective Bissell testified that Dempsey later said to him, 'It is an unlucky tangle for me; I am sorry I ever met him [Hyde].'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Dempsey's regret implies guilt and association with Hyde."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Statement is ambiguous and could imply regret over association rather than guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Dempsey's statement follows Hyde's admission.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Edward Alexander Adams added at trial that Hyde had said, 'I cannot say if I changed it or not; I have changed a lot of half-crowns to-day.' Mr. Adams admitted he had not mentioned this at the police court but had 'thought of it since.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Hyde's statement suggests he handled many coins, possibly counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Adams' delayed recollection weakens credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "During cross-examination, PC Burchell's trial testimony was shown to contradict his police court deposition regarding who had money on them at the time of arrest. The deposition stated Hyde had 1s. 9d., while at trial he said it was Dempsey.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Contradiction weakens prosecution's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Contradiction undermines prosecution's case."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his statement, Dempsey claimed that after the barman disputed the coin, he did not think it was bad and took it into the tobacconist's 'to see whether it was.' He argued that he would not have gone into a shop so close by if he knew it was bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Dempsey's claim is self-serving and lacks credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides plausible explanation for Dempsey's actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Dempsey's statement follows Hyde's attempt.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his statement, Hyde claimed he had earned the half-crown by carrying a bag and did not know it was bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Hyde's claim is self-serving and lacks evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides plausible explanation for Hyde's possession of the coin."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

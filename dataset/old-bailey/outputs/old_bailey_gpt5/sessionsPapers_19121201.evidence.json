@@ -1,0 +1,455 @@
+{
+  "case_filename": "sessionsPapers/19121201.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 295653,
+  "raw_response_chars": 16107,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "PC George Jameson testified that Rawlings fired into the air, then pointed the revolver at Jameson’s head and fired, blowing his helmet off, and then fired twice more at his lower body, one bullet passing through his great coat and striking his trousers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct, detailed eyewitness account from the victim officer describing multiple aimed shots at very close range, including physical interaction with uniform and helmet."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Only minor room to argue misperception under stress; otherwise strongly inculpatory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Heavy trigger pull makes repeated discharges more likely deliberate, supporting the officer’s account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Recovered cartridges corroborate multiple shots described by Jameson.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev9",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Sergeant Joseph Silver corroborated Jameson’s account that Rawlings discharged shots and resisted, and denied the defense suggestion that the gun went off because Silver forced Rawlings’s hand down.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent officer corroboration reduces likelihood that shots were accidental or misperceived."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense can argue potential bias or limited vantage, but corroboration remains strong."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports and repeats key elements of Jameson’s narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Directly rebuts the accidental-discharge claim raised on cross-examination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Sergeant James Oliver testified the revolver had an exceptionally heavy double-action trigger pull of about 25 lbs (normal 6–7 lbs).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "A very heavy trigger makes accidental discharge unlikely, especially multiple times, supporting intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Can argue officer interference or panic could still cause discharge once; does not exclude first two shots into air."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Undermines claim of accidental firing during a struggle.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "PCs James Mackintosh and Charles Ford found eight cartridges in Cambridge Road that fitted Rawlings’s revolver shortly after the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Physical evidence supports multiple discharges consistent with officers’ accounts of repeated firing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not by itself prove aim or intent; could include shots fired into the air."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates multiple shots described by Jameson.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Consistent with initial shots fired in the air before confrontation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Detective-Inspector Ernest Haigh stated Rawlings admitted, “It is my pistol. I got it where the other chaps got theirs,” and had no license.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms knowing possession of a loaded firearm in public without license, supporting recklessness/purposefulness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Possession does not establish intent to shoot at police; admission source may be challenged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Partly contradicts later minimization about intent and origin.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Rawlings (not on oath) claimed he had obtained the revolver for self-defense against dock strikers, had been drinking, and fired in the air out of bravado without intent to injure the constable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Offers an alternative narrative but is uncorroborated and conflicts with officers’ accounts of aimed shots and bullet damage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides motive for possession and reduces mens rea by alleging lack of intent and intoxication."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Silver denies accidental discharge due to police intervention.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Heavy trigger pull undermines accident claim for multiple shots.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Jameson noted the setting involved a crowd from the Foresters’ Music Hall, with people singing and shouting, and he was struck by a bottle thrown from the crowd during the arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Explains situational volatility but does not reduce Rawlings’s responsibility for aiming and firing at an officer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Supports claim of chaotic environment and potential impairment/overreaction affecting intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Context consistent with drunken bravado/chaos claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Jameson testified that the shot aimed at his head blew his helmet off at close range, and a later shot pierced his great coat and struck his trousers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical proximity and damage to police uniform are strong indicators of targeted firing and intent to disable/prevent apprehension."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal scope to argue deflection or ricochet given described aim and impact path."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Details specific consequences of shots described by Jameson.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On cross-examination, Jameson denied that the revolver discharged accidentally due to Sergeant Silver forcing Rawlings’s hand down, stating shots were fired before Silver arrived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Directly rebuts the key accidental-discharge theory, restoring intentional narrative for early shots."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Defense can argue memory fallibility, though corroborated by Silver."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Consistent with Silver’s corroboration and denial of causing discharge.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Undermines accident explanation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The crowd was throwing missiles at police during the arrest, and Rawlings was described as ‘very violent’ on the way to the station.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Post-incident conduct consistent with consciousness of guilt and resisting apprehension."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Violence amid crowd hostility may reflect confusion and self-preservation rather than culpable intent to disable earlier."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports the charge element of preventing lawful apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Jameson observed Rawlings fire at least one shot into the air before pointing the revolver at the officer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows readiness to use the firearm and escalating conduct culminating in aimed shots."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the claim of initial non-targeted bravado and lack of intent at the outset."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Explains multiple spent cartridges consistent with shots in air and later shots.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Partially consistent with defendant’s narrative for initial discharges.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Rawlings lacked a firearms license and admitted the pistol was his, indicating pre-event acquisition and control of a loaded weapon in a public disturbance.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Foreknowledge and unlawful possession increase culpability and reduce plausibility of inadvertent, one-off mishap."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Illegality of possession is collateral; intent to shoot at an officer must still be proved."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Reiterates knowing possession and lack of license.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Jameson’s clothing damage (helmet blown off; greatcoat pierced) constitutes physical corroboration of near-miss aimed shots at vital areas.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Objective physical effects align with testimony of targeted firing, indicating intent to disable/prevent apprehension."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Little basis to reinterpret except as unlucky near misses divorced from intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Materializes the consequences described in testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Heavy trigger plus specific garment damage undermines accident hypothesis.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Richard Rawlings (19) was charged with feloniously shooting at Police-Constable George Jameson with intent to murder or disable him, and to prevent his lawful apprehension, after discharging a revolver during a disturbance in Cambridge Road on November 9. The prosecution alleged purposeful firing at close range at a uniformed officer; the defense claimed drunken bravado, shots into the air, and accidental discharge while officers intervened.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19121201.xml",
+    "processed": true,
+    "transcript_length": 294117
+  }
+}

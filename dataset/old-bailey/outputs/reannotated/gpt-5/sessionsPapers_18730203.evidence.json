@@ -1,0 +1,638 @@
+{
+  "case_filename": "sessionsPapers/18730203.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 6715,
+  "raw_response_chars": 24763,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Henry Stephenson testified that he purchased 1170 yards of cloth from a Mr. Brayshaw through the prisoner, Alfred Richardson. Stephenson stated he paid Brayshaw directly and that Richardson was acting only as an intermediary in this initial purchase.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Positions Richardson as an intermediary rather than an owner, supporting the theory that he later misappropriated goods he did not own."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does little to support a later joint-venture purchase by Richardson; mainly background that undermines ownership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Establishes initial intermediary role that leads into the later commission arrangement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradicts the defense claim that Richardson was the purchaser in a joint venture.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Stephenson testified that around November 25th, the prisoner proposed to sell the cloth for him to a shipper. Stephenson agreed to give Richardson a commission of 1d. per yard, which would amount to about £5 on the lot. John Walters, Stephenson's clerk, corroborated this agreement.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strongly supports agency/commission arrangement (corroborated by clerk), undermining claim that Richardson was the purchaser."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts the defense's claim that he refused commission and was buyer."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sets terms and authority for the subsequent delivery and payment instructions.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Conflicts with Richardson’s claim he refused the commission and was buyer.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Stephenson stated that on November 29th, Richardson claimed a man named Davis had agreed to buy the cloth. Richardson wrote down the name 'J. Davis' on a piece of paper as the buyer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Later shown to be false by Davis (ev11), suggesting deceptive steps to obtain control over the goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Also consistent with a legitimate attempt to make a sale as agent or buyer; ambiguity remains until contradicted by Davis."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Claim of Davis’s purchase precipitated attempted delivery and subsequent cancellation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prompted preparation of an invoice for the Davis sale, which later went missing.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Davis later contradicts the alleged agreement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "As the goods were being transported to a packer for Davis, Stephenson followed. He testified that Richardson met him and suddenly claimed, 'I have been and seen Davis, and he won't take them.' The cloth was then returned to Stephenson's packer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Shows a failed sale pathway; by itself, not strongly inculpatory but part of a pattern of misrepresentation when contrasted with ev11."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Consistent with an honest sale attempt that fell through; goods were returned to the packer rather than stolen at this step."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows from the initial (false) claim of a Davis purchase.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Same day sequence around the Davis transaction and invoice preparation/loss.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Stephenson testified that an invoice he had started to prepare for the Davis sale, which had no name on it, disappeared from his desk after Richardson visited his office on November 29th. He later identified this invoice as one produced in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Disappearance of a blank invoice after Richardson’s visit implies appropriation of documentation to facilitate a deceitful transfer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Defense claims the invoice was given to him and later lost (ev14–ev16); if true, this is not wrongful taking."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Invoice related to the purported Davis sale discussed that day.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Defense explanation directly addresses this missing invoice.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Witness claims about seeing Richardson’s name on the torn invoice depend on this being the same document.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "Second defense witness also ties to this same invoice.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Invoice is later referenced when Richardson says he would fetch an invoice at Hillyer’s.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14",
+          "ev15",
+          "ev16",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "On December 3rd, Richardson told Stephenson he had sold the cloth to a Mr. Hillyer. Stephenson sent his foreman, Charles Graves, with the goods and the prisoner to Hillyer's shop with strict orders not to leave them without receiving the payment of £91.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows continued agency and explicit condition not to part with goods without payment, framing the later trick (ev7) as a breach consistent with theft by trick."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Also compatible with a legitimate buyer-seller transaction attempt; ambiguity remains until contradicted by Hillyer (ev9–ev10)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly precedes and enables the Hillyer shop events.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Hillyer’s denial relates to this claimed sale.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Explains the £5 situation in the context of the claimed sale to Hillyer.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Charles Graves, the foreman, testified that at Hillyer's shop, the prisoner tricked him into leaving the goods by saying they needed to go to Hillyer's other shop to get the money. Richardson then said he would fetch an invoice and disappeared, leaving Graves with a 'tall man'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Highly incriminating account of deceit to obtain possession and then abscond, characteristic of theft by trick."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense could argue misunderstanding about fetching an invoice, but the disappearance and leaving goods with a stranger is strongly adverse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Event occurs during the arranged delivery to Hillyer under conditions set by Stephenson.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Hillyer’s testimony describes the same episode and denies a sale, contradicting Richardson’s narrative.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Related to the alleged £5 deposit story tied to the Hillyer visit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains how the goods passed out of Stephenson’s control and later surfaced at the uncle’s shop.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "References to fetching an invoice connect back to the missing invoice episode.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Sixteen of the twenty-four missing pieces of cloth were found by police at a second-hand clothes shop in Cable Street belonging to a Mr. Rosenberg, who was identified as the prisoner's uncle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Very strong consciousness-of-guilt/possession evidence; placement at relative’s second-hand shop suggests concealment or fencing rather than a legitimate sale."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could argue temporary storage pending sale, but circumstances (uncle’s second-hand shop) are highly suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows from the goods being improperly left and removed from Hillyer’s shop.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Robert Hillyer testified that he never agreed to buy the cloth and never gave Richardson a £5 deposit. He stated that Richardson simply brought the goods to his shop and asked if he would buy them, which he refused. Richardson then took them away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly refutes the claimed sale to Hillyer and undermines any notion of authorized transfer; supports deceitful conduct."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Contradicts the defense deposit story and claimed sale; little support remains for a legitimate transaction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Addresses the alleged sale that prompted the delivery to Hillyer.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Describes the same episode from the putative buyer’s perspective, contradicting Richardson’s narrative of a sale and deposit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Leads into explanation about the £5 being a prior hat debt rather than a deposit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Undermines the defense’s broader claim that Richardson was the buyer in a joint venture.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Hillyer testified that Richardson owed him £5 for some hats he had previously purchased. He stated that on the day the cloth was brought, he asked for the £5, and Richardson said he would pay if Hillyer sent his man with him. This contradicts the prisoner's claim that the £5 was a deposit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Explains the £5 as a prior debt, not a deposit, directly undermining the defense’s deposit narrative and supporting deceit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Only weakly supports defense via possible confusion over what the £5 represented; otherwise adverse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows Hillyer’s denial of a purchase agreement to clarify the £5 context.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradicts Richardson’s claim of being the buyer and receiving a deposit.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Joseph Davis testified that he had not agreed to buy the cloth on November 29th. He stated that he had seen a sample but, upon inspecting the bulk goods at Pewtress's on December 3rd, he rejected them because they were not equal to the sample, not because they were 'too good' as Richardson had allegedly told Stephenson.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Contradicts Richardson’s claim of a prior agreement and misrepresents the reason for rejection, indicating dishonesty to gain control of the goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Shows there were real negotiations and quality-based rejection; could be consistent with legitimate selling efforts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly refutes the alleged Davis agreement from Nov 29.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Clarifies the cause for cancellation Richardson relayed when goods were being packed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Police Sergeant William Rogers testified that upon arrest, the prisoner first gave a false name. When correctly identified, Richardson said, 'It is quite right; I have been expecting it for some time, but I am quite prepared to meet it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "False name at arrest suggests consciousness of guilt; the remark about expecting arrest is also adverse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be explained by panic or expectation of a civil dispute rather than criminal liability."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "In his defense, Richardson claimed the prosecutor had agreed to sell the cloth to him personally, upon his paying him a percentage. He stated he refused the offer of a 1d. per yard commission.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving assertion contradicted by prosecution witnesses and circumstances; offers little credible support for innocence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "If accepted, reframes transaction as a purchase/joint venture rather than agency; however, lacks independent documentary support and is contradicted (ev2)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly contradicts the commission agreement corroborated by the clerk.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "In tension with Hillyer’s denial of any purchase, which undermines the defense’s purchase narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Conflicts with the explanation that the £5 was a prior debt, not a deposit toward a purchase.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Richardson claimed that the blank invoice was not stolen, but given to him, and that it was made out with his name on it. He claimed this document was his 'safeguard' but he later lost it after sending his coat to be mended.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving explanation that conflicts with Stephenson’s account of disappearance; requires corroboration to be persuasive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "If true (and supported by ev15–ev16), it legitimizes possession of the invoice and supports the joint-venture/ownership narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Direct response to the missing invoice allegation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Defense witness Brand purportedly corroborates this invoice having Richardson’s name.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "Defense witness Scheinberg also claims to have seen the name on the invoice.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev15",
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Defense witness Morris Brand, a tailor's son, testified that he saw the invoice in a coat the prisoner brought for mending. He stated that 'A. Richardson' was written on a corner that had since been torn off.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "If anything, suggests later alteration or selective presentation of the invoice; credibility and potential bias issues limit any help to the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Corroborates the defense claim that the invoice bore Richardson’s name and was in his possession for legitimate reasons."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Offered to corroborate Richardson’s account of receiving and losing an invoice with his name.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Relates to the same missing invoice identified by Stephenson.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Defense witness Matilda Scheinberg testified that she also saw the invoice before it was torn and read it aloud. She confirmed that the name 'Richardson' was written on the part that is now missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Second corroboration may be perceived as coordinated; provides little support to prosecution, though potential collusion could be argued."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Independent-seeming corroboration that the invoice bore Richardson’s name, supporting the defense explanation about lawful possession and loss."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Further corroborates Richardson’s account of the invoice with his name.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Pertains to the same missing invoice identified by Stephenson.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

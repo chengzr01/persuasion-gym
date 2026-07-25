@@ -1,0 +1,533 @@
+{
+  "case_filename": "sessionsPapers/18110918.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 399323,
+  "raw_response_chars": 16359,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Officer James Griffiths observed Thomas Tucker leaving London Docks with 42 pounds of lead hidden under his waistcoat and breeches.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct observation by law enforcement officer of defendant in possession of stolen goods"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No legitimate explanation for possession of company property"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Tucker claimed he worked for Mr. Spence when questioned about the lead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weak defense that doesn't explain unauthorized removal of materials"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Establishes legitimate presence at worksite"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Response to questioning about possession of lead",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Clark confirmed Tucker was employed by Mr. Spence as a labourer and was seen working at the docks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Confirms legitimate presence but doesn't authorize taking materials"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Corroborates employment status and legitimate workplace access"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates defendant's claim of employment",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Tucker's defense claimed he found the lead among old materials and took it, believing it was discarded.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Taking materials without permission remains theft regardless of belief about ownership"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Shows lack of criminal intent if materials appeared abandoned"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Alternative explanation for possession of lead",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "John Sampson received an order for goods worth £370 from William Newman, who was introduced by a man calling himself Newcastle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "High-value transaction with suspicious circumstances and false bill"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Legitimate business transaction with proper introduction"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Newman provided a bill payable at Smith's and Company, which turned out to be non-existent when Sampson investigated.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Clear evidence of fraud with false payment instrument"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No legitimate explanation for non-existent banking house"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Payment method for the goods order",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Henry Burne found the goods at Mr. Farron's shop exposed for sale within days of their disappearance.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Recovery of stolen goods in commercial sale demonstrates criminal disposal"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could suggest legitimate sale by authorized party"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Disposal of goods obtained through fraudulent order",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Benjamin Gower testified that ship captain John Smith pointed a loaded musket at him and pulled the trigger during a dispute over boats.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Clear testimony of threatening behavior with deadly weapon"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Gun misfired, showing possible lack of intent to harm"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The musket only flashed in the pan and did not discharge when Smith pulled the trigger.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Intent to harm still demonstrated despite weapon malfunction"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "No actual harm occurred due to weapon failure"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Immediate result of trigger being pulled",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William Randall confirmed the quarrel was initially between him and the captain, but Smith aimed at multiple dock workers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates threatening multiple workers with weapon"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Shows dispute originated with someone else"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides context for the threatening incident",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Daniel Green discovered his silver spoon was missing from a currant pie and the prisoner was found in custody at the same time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Temporal connection between theft and arrest suggests guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence linking defendant to the missing spoon"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Francis Hallett witnessed John Green drop a silver spoon from his pocket while climbing over area railings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness observation of defendant with stolen property"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Clear evidence of possession makes defense difficult"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Direct observation of theft described in previous evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Green was pursued and caught after eating most of the pie and taking the spoon, with currant residue found on his clothing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Physical evidence on clothing corroborates theft and consumption"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Circumstantial evidence could have alternative explanations"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Discovery of physical evidence following the pursuit",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Fire broke out in Edward Phillips's house with flames coming through the partition into neighbor Henry Cohen's property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Fire originated from defendant's side of shared wall"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Fire could have accidental causes"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Neighbors made loud noise for several minutes trying to wake Phillips before he appeared at his window, despite the house being on fire.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suspicious delay in responding to fire alarm suggests prior knowledge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could indicate heavy sleep or smoke inhalation effects"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Community response to the fire outbreak",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Phillips appeared fully dressed when the door was broken open, despite claiming he couldn't come down due to smoke.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Being fully dressed suggests foreknowledge and preparation for fire"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could have dressed quickly when awakened by commotion"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Discovery of defendant's state when finally accessed",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Turpentine chips were found between the skirting boards where the fire started, and Phillips denied putting them there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Accelerant materials found at fire origin point strongly suggest arson"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Denial of placing materials is weak defense against physical evidence"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Physical evidence explaining the cause of the fire",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "Phillips had insurance coverage of £400 on his property with minimal actual value, and inquired about claims after the fire.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Significant over-insurance provides strong motive for arson fraud"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Legal insurance coverage doesn't prove criminal intent"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Financial motive for setting the fire",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Multiple felony cases from the Old Bailey Sessions in September 1811, including theft, burglary, assault, highway robbery, forgery, and other criminal charges. Most cases involved theft of various goods including clothing, money, household items, and materials.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18110918.xml",
+    "processed": true,
+    "transcript_length": 397787
+  }
+}

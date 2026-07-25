@@ -1,0 +1,715 @@
+{
+  "case_filename": "sessionsPapers/18661022.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5859,
+  "raw_response_chars": 26562,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Gardner testified that on the night of the incident, James Mooney and Welch accosted him, with James Mooney accusing him of insulting some women before striking him. This initial confrontation occurred before the main assault on James Martin.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Shows prior aggression and hostility by Welch and James Mooney toward Gardner, establishing motive and a course-of-conduct immediately preceding the main assault on Martin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not implicate Walter and does not directly prove who injured Martin; limited exculpatory value beyond not mentioning Walter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Same first altercation; ev5 corroborates this account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Initial confrontation precedes events at the 'Crown' involving the same actors.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Sets context of hostility before Martin is assaulted outside the 'Crown.'",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides lead-up to James Mooney's later involvement against Martin.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Same first altercation in which Milroy reports not seeing Walter.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev2",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Gardner stated that he and Martin later went to the 'Crown' public-house, where Welch immediately struck him. He testified that both Mooneys then tried to throw him to the ground.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Places Welch and both Mooneys as aggressors at the 'Crown' immediately preceding the main assault; supports presence and violence by Walter, though later contradicted by the same witness (ev4)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Undermined by Gardner's later statement that he never saw Walter (ev4), weakening its reliability regarding Walter’s presence and actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial confrontation; continuation of the conflict.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Struggle with defendants precedes Martin being on the ground and kicked.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Same witness contradicts the presence of Walter later.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Leads into the altercation outside where Martin is attacked.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Thomas Gardner testified that after struggling with the defendants, he saw his companion James Martin lying in the gutter, at which point James Mooney went up and kicked him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness claim that James Mooney kicked Martin while he was down, strongly supporting guilt for causing ABH."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense can question Gardner’s reliability given inconsistencies elsewhere (ev4), but this is specific and aligns with the victim’s account (ev8)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the struggle described in ev2.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates Martin’s account that James Mooney kicked him.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Kicking contributes causally to the injuries diagnosed by the surgeon.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "In his testimony, Thomas Gardner stated, 'I never saw Walter Mooney.' This is significant as Gardner was a key prosecution witness present during both altercations.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Undercuts prosecution claims about Walter’s presence; offers minimal value to prosecution beyond creating internal inconsistency that could impeach the witness generally."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Directly supports Walter’s absence, contradicts ev2 and ev9, and comes from the prosecution’s own eyewitness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts Gardner’s earlier implication that both Mooneys tried to throw him down.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Challenges Martin’s identification of Walter as the jaw-kicker.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mary Ann Milroy corroborated Gardner's account of the first assault, testifying that James Mooney accused Gardner of insulting women and that both James Mooney and James Welch struck him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Independent corroboration of the initial aggression by Welch and James Mooney, supporting a continuous course of hostile conduct leading to the ABH on Martin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not implicate Walter and does not directly prove the ABH incident; limited utility for defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the initial confrontation described by Gardner.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Early assault sets the stage for the later attack on Martin.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Both speak to the first altercation; ev6 adds that Walter was not seen there.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mary Ann Milroy, who was present at the first altercation, testified, 'I did not see Walter Mooney there.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Only suggests Walter was absent from the first altercation; offers negligible support for prosecution on the main assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the claim that Walter was not involved earlier that evening, consistent with alibi theory and undermining a continuous presence narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Same first altercation context; indicates Walter’s absence when Gardner was first attacked.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Complements Milroy’s account of the first altercation by specifying who was not present.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The victim, James Martin, testified that during the altercation outside the 'Crown' pub, two men initially knocked him about, after which Welch 'punched my face two or three times with his fist.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct victim testimony that Welch assaulted him during the main incident, supporting Welch’s guilt and the occurrence of a serious attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Limited defense value; can only challenge reliability or identification under cross-examination."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the confrontation at the 'Crown' and escalates outside.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Precedes James Mooney’s further assault described by Martin.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Precedes the alleged decisive kick by Walter that broke the jaw.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Assault contributes to injuries later diagnosed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "James Martin stated that James Mooney then came and helped Welch to 'thump me,' and because he could not hit him hard enough, he 'kicked me on my head.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct identification of James Mooney striking and kicking Martin during the main assault, strongly supporting guilt for ABH."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense can challenge credibility or perception, but the account is detailed and aligns with Gardner (ev3) and medical findings (ev10)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows Welch’s blows in the attack sequence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborated by Gardner’s observation that James Mooney kicked Martin.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Explains mechanism for head/jaw injuries found by the surgeon.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "James Martin identified Walter Mooney as the man who, while he was on the ground, said 'I will show you how to kick the b—s—,' and then 'kicked me under my jaw, which broke the jaw.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct victim identification of Walter delivering the decisive kick that broke the jaw, strongly supporting Walter’s guilt for ABH."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Significantly challenged by multiple contrary testimonies: Gardner’s failure to see Walter (ev4), Milroy’s non-observation earlier (ev6), and alibi witnesses (ev11, ev15, ev16); reliability is contested."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows earlier blows in the attack sequence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Occurs after and in addition to James Mooney’s attack.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides causal mechanism for the broken jaw diagnosed by the surgeon.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicted by Gardner’s statement he never saw Walter.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicted by landlord’s initial alibi for Walter.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Partly supported by landlord’s later statement seeing all three about midnight.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Contradicted by Neal’s alibi that Walter was in bed around and after midnight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "Tension with Macdonald’s claim Walter was in bed from about 9:30 pm.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev11",
+          "ev12",
+          "ev15",
+          "ev16"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mr. George Hunt Allen, a house surgeon, testified that James Martin's jaw was broken, a tooth was knocked out, and he was severely bruised. He stated Martin was in a 'very precarious state' and his life was despaired of for some days.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongly corroborates that serious bodily harm occurred in a manner consistent with kicking/punching to the jaw and face, matching the victim and eyewitness accounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Does not identify the assailant; at best, the defense can argue causation uncertainty, but the injuries are clearly from a severe assault."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Medical findings follow the assault sequence described by the victim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Consistent with head/kicking described by Martin.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Broken jaw aligns with a forceful kick under the jaw as alleged.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports consequences of James Mooney’s alleged kick.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Henry Richardson, the landlord of the 'Crown,' provided an alibi for Walter Mooney, stating he was there from six till half-past nine, when he went away with his wife in a state of intoxication and was not seen again.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "As stated, this provides an alibi for Walter and does not help establish guilt; any value to prosecution would come only via later impeachment (ev12)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Supports an alibi that Walter left the area before the midnight assault, though later contradicted by the same witness (ev12)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Later cross-examination contradicts and weakens this alibi.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Conflicts with Martin’s identification of Walter at the scene of the assault.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "On cross-examination, the landlord admitted he was upstairs during the fight around 12:30 am. He also stated that 'the three prisoners came in together about half-past nine, and I saw them there about twelve,' directly contradicting his earlier testimony that Walter Mooney left at 9:30 pm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Undercuts the alibi and places Walter at or near the scene around midnight, consistent with the prosecution timeline of the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The landlord admits he was upstairs during the fight and thus did not witness the assault; however, his contradiction damages his overall credibility, which defense may argue taints any placement of Walter at midnight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicts the earlier alibi by the same witness.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Places defendants at the pub near the time of the assault outside.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports the possibility that Walter was present to deliver the alleged kick.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "Conflicts with Macdonald’s statement that Walter was in bed at 9:30 pm.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev9",
+          "ev16"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Defense witness William Reddington testified he saw the row and knew Walter Mooney well, swearing that 'he was not there.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Asserts Walter’s absence, which opposes the prosecution; offers minimal impeachment opportunity unless credibility is attacked (see ev14)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Direct exculpation of Walter, but later credibility is significantly undermined on cross-examination (ev14)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Credibility of this testimony is impeached when the witness admits not seeing key people.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Contradicts Martin’s identification of Walter at the scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "On cross-examination, Reddington admitted that despite having a 'clear view' of the mob of over 50 people, he did not see the victim (Martin), his companion (Gardner), or the other two defendants (Welch and James Mooney).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Substantially impeaches Reddington’s reliability and thus weakens his exculpation of Walter, aiding the prosecution by removing a defense alibi-style claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damages a defense witness’s credibility; little defensive value remains."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Direct impeachment of Reddington’s assertion that Walter was not there.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Sarah Brenan Neal, who lived in the same house as Walter Mooney, provided a detailed alibi. She testified that she saw him lying on his bed at 10:30 pm, again at 11:45 pm, and again after midnight, claiming he could not have left without her seeing him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "If credible, this undercuts the prosecution against Walter; prosecution can only challenge bias or opportunity to observe."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong alibi across the critical period around midnight, directly contradicting Martin’s identification (ev9) and the landlord’s presence claim (ev12)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Directly contradicts the claim that Walter kicked Martin at the scene.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Contradicts the landlord’s statement placing Walter at the pub about midnight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports the earlier alibi that Walter had left the pub and did not return.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Mary Ann Macdonald testified that she went to Walter Mooney's house around 9:30 pm and saw him in bed, undressed and 'rather drunk.' She also stated that she and his wife had just assisted him home from the 'Crown' public-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Provides an early-evening alibi for Walter; offers no direct support for prosecution and conflicts with the landlord’s timeline (ev12)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Corroborates Walter being in bed at 9:30 pm and too drunk, consistent with defense alibi narrative, though it does not exclude leaving later unless combined with ev15."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Supports the general alibi narrative by placing Walter at home earlier that night.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Contradicts the landlord’s claim that all three came in around 9:30 pm and were seen about midnight.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Its implication of Walter being in bed earlier indirectly challenges his alleged later presence at the assault.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev15",
+          "ev12",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

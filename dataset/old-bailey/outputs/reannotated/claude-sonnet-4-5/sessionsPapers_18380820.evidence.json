@@ -1,0 +1,591 @@
+{
+  "case_filename": "sessionsPapers/18380820.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5140,
+  "raw_response_chars": 23198,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "James Kerr, a chair-maker, testified that in March and April 1837, he purchased two unique flitches of 'plum-pudding' mahogany from Mr. Roberts, a local timber merchant. This type of wood has a distinctive speckled appearance.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes ownership of distinctive wood by the victim, creating a foundation for identifying stolen property. The unique appearance makes identification more reliable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Shows that the wood came from a merchant who also sold to the defendants, potentially supporting their claim of legitimate purchase from the same source."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The purchased wood was subsequently processed into chair-legs",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The same merchant later identifies this unique wood in the defendants' possession",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5",
+          "ev6",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Kerr stated that he employed a man named Warner to saw the wood into 72 back-legs for chairs. These pieces were then placed outside his shop for seasoning. Kerr never sold any of these unfinished pieces.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that the specific form of the wood (chair-legs) was created by Kerr's employee and never legitimately sold, strongly suggesting any such pieces found elsewhere were stolen. Also links Warner to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The placement outside for seasoning could suggest vulnerability to theft without the defendants' knowledge, but this is weak given their possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The wood from ev1 was transformed into chair-legs",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The outdoor placement made the theft possible",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Warner's involvement in cutting for Kerr contradicts defendants' claim that Warner cut for them",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "On May 30th, after noticing pieces were missing, Kerr's brother-in-law (Studley's brother) gave him some information. Based on this, Kerr went to the defendants' workshop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows Kerr was directed specifically to the defendants' location by a family informant, suggesting insider knowledge of the theft. The familial connection to Studley adds credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The informant's relationship to Studley could suggest bias or a family dispute, and his later unwillingness to testify (ev15) raises questions about reliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The theft of pieces placed outside led to the information being given",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The information prompted Kerr's visit and inquiry",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "The same informant later refused to testify",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Upon visiting the shop, Kerr asked Studley and Bird if they had or ever purchased such chair-legs. They denied having anything of the kind, stating they always cut their own from planks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "The defendants' initial false denial is highly incriminating consciousness of guilt evidence. Their claim to cut their own wood from planks contradicts the pre-cut legs found immediately after."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Could potentially be explained as misunderstanding the question or not recalling, but this is extremely weak given the immediate discovery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Kerr's visit prompted this inquiry and denial",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The denial was immediately contradicted by Kerr's discovery",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "This initial denial was later changed to a different story",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Despite their denial, Kerr immediately saw some legs behind a bench, picked one up, and identified it as his distinctive wood. He then obtained a search warrant.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct contradiction of the defendants' denial seconds earlier, showing they lied. The immediate visual identification of distinctive wood in plain sight demonstrates both possession and consciousness of guilt (attempting to hide it)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue the wood was legitimately purchased and similar in appearance, but the immediate denial makes this very weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Immediately contradicted the defendants' denial",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The discovery led to obtaining a warrant and fuller search",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "A search of the workshop revealed a total of 31 pieces identified by Kerr as his. They were found in various places: behind a bench, in a loft, and hidden away in a rack.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Strong physical evidence of possession of stolen property. The concealment in multiple hidden locations demonstrates knowledge of the illicit nature. The quantity (31 pieces) is substantial and matches the victim's missing inventory."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The defense could argue legitimate purchase, but the hidden locations undermine this. The multiple hiding spots suggest consciousness of guilt rather than normal inventory storage."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The warrant was obtained based on the initial discovery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Confrontation with the discovered wood prompted a change in story",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When confronted with the discovered wood, the prisoners changed their story, claiming they had bought it from Mr. Roberts, the same merchant who sold it to Kerr.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Changing story after confrontation is classic consciousness of guilt. The new claim conveniently names the same merchant, suggesting they knew the wood's origin and fabricated a plausible story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Could support defense if true, as it provides an alternative explanation. However, the timing of the changed story undermines credibility significantly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicts their earlier complete denial",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The story changed after the full extent of evidence was discovered",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "This claim led to Bird's attempt to produce a bill from Roberts",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Roberts' testimony would later contradict this new claim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev12",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Constable Morrison testified that when questioned separately, Studley claimed they bought the wood 6-7 months ago, while Bird claimed it was 5 months ago.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Inconsistent statements when questioned separately suggest fabrication rather than truthful recollection. If they truly purchased the wood together, their timelines should match more closely."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Minor discrepancy in memory could be expected, but the context of already changed stories makes this weak. A one-month difference might be honest mistake."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provides temporal details about the purchase claim made in ev7",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "These dates can be compared to Roberts' actual sale date of February 2nd",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Both prisoners told Constable Morrison that a man named Warner had cut the chair-legs for them 3-4 months ago, but they did not know where he lived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "This claim directly contradicts ev2, where Warner cut the legs for Kerr. The defendants' story appropriates the actual thief to support their false narrative. Their claimed ignorance of Warner's address is suspicious given the supposed recent business relationship."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could theoretically support defense if Warner did work for both parties, but given all other evidence, this appears to be borrowed detail from the true story to add false credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts the established fact that Warner cut legs for Kerr, not the defendants",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Warner's later apprehension relates to this claim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Bird claimed to have a bill from Mr. Roberts for the purchase and was allowed to go home and fetch it, which he later produced in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "While producing a bill appears to support defense, the context suggests possible manipulation. The timing (allowed to fetch it later) creates opportunity for obtaining a bill for a different transaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Documentary evidence supporting the purchase claim is significant. However, its value depends entirely on whether it relates to the wood in question, which subsequent evidence addresses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The bill is meant to support the claim made in ev7",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Roberts later explains how Bird obtained this bill",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Roberts testifies the bill doesn't relate to the discovered wood",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mr. Roberts, the timber merchant, testified that he positively identified the wood found in the prisoners' shop as the same unique 'plum-pudding' mahogany he sold to Mr. Kerr.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Expert witness testimony from the original seller positively identifying the wood as what he sold to Kerr, not the defendants. This is devastating to the defense claim and confirms the stolen nature of the property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Could attempt to challenge the certainty of wood identification, but Roberts is an expert merchant dealing with this unique type of wood and has direct knowledge of both transactions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Roberts identifies the wood he originally sold to Kerr",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly contradicts the defendants' claim to have purchased from Roberts",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Mr. Roberts confirmed that he did sell mahogany to the prisoners on February 2nd, but testified that it was 'quite a different kind of wood from this, and from a different cut.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Confirms the defendants did purchase wood from Roberts (adding credibility to Roberts' testimony), but definitively states it was different wood. This destroys their defense that they legitimately purchased the found wood from Roberts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Shows they were legitimate customers of Roberts, but this actually backfires by making clear the found wood was NOT from their legitimate purchase, proving they knowingly lied."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly addresses and refutes the defendants' claim about purchasing from Roberts",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The actual sale date (February 2nd) can be compared to defendants' varying timeline claims",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Complements Roberts' positive identification of the wood as Kerr's",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Mr. Roberts explained that Bird came to his house a few days before the hearing, mentioned 'some bother about some wood,' and asked for an invoice of what he had sold him. Roberts gave him the invoice produced in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Bird deliberately obtained an invoice after being caught, suggesting he was constructing a defense rather than simply producing existing documentation. The vague 'some bother' language suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue Bird was legitimately trying to prove his purchase, but the timing and manner of obtaining the invoice appears manipulative rather than straightforward."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Explains the origin and timing of the bill Bird produced",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Sets up Roberts' testimony about the invoice's irrelevance",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Roberts testified that the invoice he provided to Bird had 'no reference at all to the wood produced' from the search.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Completely undermines the documentary evidence the defense attempted to use. Shows the defendants tried to use a legitimate transaction to cover an illegitimate one, demonstrating sophisticated consciousness of guilt and deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "No reasonable defense argument can be made here. The merchant explicitly states the bill doesn't relate to the wood in question."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly addresses the relevance of the bill Bird produced",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Follows from Roberts' explanation of providing the invoice to Bird",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Reinforces that the actual purchase was of different wood",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The suspected thief, Warner, was apprehended but later discharged by the Magistrate because Studley's brother, the original informant, was not forthcoming to testify against him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Warner's apprehension confirms suspicion of his involvement in the theft, supporting the prosecution's theory. However, the inability to prosecute him and the informant's reluctance creates some ambiguity about the complete chain of events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The informant's unwillingness to testify could suggest unreliability or bias. Could argue this casts doubt on the entire case's foundation. However, this doesn't explain the defendants' possession and false statements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Warner was the employee who originally cut the legs for Kerr",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The informant who wouldn't testify is the same brother who provided initial information",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Relates to the defendants' claim that Warner worked for them",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

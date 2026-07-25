@@ -1,0 +1,428 @@
+{
+  "case_filename": "sessionsPapers/18490702.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 239465,
+  "raw_response_chars": 15774,
+  "evidence": [
+    {
+      "id": "ev1_abscond",
+      "description": "Martha Brock testified the female prisoner (then serving as 'Mary Parker') left the house on 9 Nov., saying she was going to get yeast, and never returned.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Abrupt flight during working hours strongly supports inference of theft coinciding with disappearance of valuable property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Leaving service does not by itself prove theft; defendant could have had unrelated reasons to depart."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_watch_placed",
+          "reasoning": "Flight closely follows the opportunity created by known placement of the watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13_flight_inference"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2_watch_placed",
+      "description": "Mrs. Elizabeth S. Gilbertson left her gold watch in its case on the bedroom mantel; on returning the same day, after the servant had left, it and some plate were missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony of property location and subsequent loss while defendant had access narrows the culprit pool."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "Absence of eyewitness to the taking leaves room for alternative intruder hypothesis, albeit unlikely in a private dwelling."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1_abscond",
+          "ev14_identification"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3_servant_access",
+      "description": "Brock confirmed the prisoner was the only servant on duty in the house that day and had normal access to the bedrooms.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Opportunity evidence narrows likely perpetrator to someone with insider access at the time of loss."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Opportunity is circumstantial; others (e.g., visitors) could theoretically access rooms."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_watch_placed",
+          "reasoning": "Explains how the watch could be taken without forced entry.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4_false_denial",
+      "description": "City policeman Badcock testified Mary Reardon denied knowing anyone named Gilbertson when first apprehended (24 Mar.), despite having served in their household.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "False exculpatory statement suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.38,
+        "reasoning": "Stress or confusion can cause inaccurate statements; denial alone does not prove theft months earlier."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_abscond",
+          "reasoning": "Post-offense behavior consistent with concealment after flight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5_pawn_bristol",
+      "description": "Pawnbroker Cox (Bristol) stated Edward Reardon pawned the Gilbertsons' gold watch on 12 Feb. 1848 in his own name, then altered tickets between names ('John M'Carthy' and 'Edward Reardon') on later visits.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Demonstrates the stolen watch in the possession of Mary's associate, supporting a theft-and-receiving chain linked to the accused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Possession by Edward could be independent of Mary; switching names may reflect his conduct, not hers."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14_identification",
+          "reasoning": "Ties the Bristol pledge to the identified stolen watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6_mary_claims",
+          "ev12_ticket_changes"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6_mary_claims",
+      "description": "Henry Williams testified the prisoners lodged with him in Bristol, and Mary repeatedly said the watch was her mother's and had long been in the family; he bought the duplicate and redeemed/re-pledged the watch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.76,
+        "reasoning": "Mary's assertions of family ownership, inconsistent with employer's ownership, indicate guilty knowledge and participation in disposal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.34,
+        "reasoning": "Statements could be bluster or repetition of hearsay; not direct proof of the original taking."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_pawn_bristol",
+          "reasoning": "Explains Mary's narrative as the watch changed hands locally.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7_duplicate_chain",
+      "description": "John Baker confirmed purchase of the duplicate from Williams months later and eventual redemption, showing continued movement of the same watch through Bristol pawnbrokers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Corroborates continuity of the stolen watch’s disposal trail linked to Mary’s circle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.48,
+        "reasoning": "Neutral transactional proof; does not implicate Mary in the original theft without more."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_pawn_bristol",
+          "reasoning": "Continues the provenance of the pawned watch originating from Edward.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8_mary_defence",
+      "description": "Mary Reardon claimed she had £3 10s given by a gentleman to buy a dress and pay passage to Greenwich, denying taking the money from the prosecutor.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving statement unrelated to the watch; does not address the core theft allegation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Offers an innocent explanation for funds found later; marginally weakens inferences from possession of money but not of the watch."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9_badcock_second_arrest",
+      "description": "Badcock later re-arrested both defendants after tracing the watch to Bristol; Edward became violent and intoxicated when confronted.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Resistance suggests consciousness of guilt within the pair involved in the watch’s disposal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.42,
+        "reasoning": "Edwards’s behavior is not Mary’s; intoxication may explain demeanor without proving theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_pawn_bristol",
+          "reasoning": "Arrest followed discovery of the pawning trail.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10_mary_alias",
+      "description": "At the time of service, the prisoner used the name 'Mary Parker,' then denied knowing the Gilbertsons when first questioned months later.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.62,
+        "reasoning": "Use of alias plus later denial supports intent to obscure identity and prior employment related to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Aliases among servants are not uncommon; does not alone prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4_false_denial",
+          "reasoning": "Alias use compounds probative value of false denial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11_mrs_g_ident",
+      "description": "Mrs. Gilbertson identified the watch produced as hers, with her name upon it, confirming its origin from her bedroom mantel on 9 Nov.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.93,
+        "reasoning": "Strong property identification anchors the Bristol pawning directly to the stolen item from the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Little room for doubt given named marking; attack must shift to identity of taker, not item."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_pawn_bristol",
+          "reasoning": "Links pawned watch unquestionably to the victim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5_pawn_bristol",
+          "ev6_mary_claims"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12_ticket_changes",
+      "description": "Cox noted Edward alternated the pawn ticket names ('Edward Reardon' ↔ 'John M'Carthy') across visits (Feb.–May 1848).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.68,
+        "reasoning": "Identity-shifting with a stolen watch suggests concealment by the household associate linked to Mary’s flight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Impugns Edward primarily; indirect against Mary as original taker."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_pawn_bristol",
+          "reasoning": "Detail elaborating the same pawning sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13_flight_inference",
+      "description": "Brock’s account and Mrs. Gilbertson’s show the servant left service the very day the watch and plate were discovered missing, without notice and never returned.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Temporal proximity of disappearance and desertion is classically probative of guilt in servant theft cases."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.28,
+        "reasoning": "Alternative explanations for sudden departure (e.g., personal distress) are conceivable but unsupported."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_abscond",
+          "reasoning": "Synthesizes fact of flight and missing property into the flight inference.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2_watch_placed",
+          "reasoning": "Relies on missing property established earlier.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14_identification",
+      "description": "The recovered watch bore the owner’s name; Mrs. Gilbertson confirmed it was the same watch left in her bedroom on 9 Nov.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.94,
+        "reasoning": "Conclusive identification eliminates disputes over the item’s provenance and supports downstream custody evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Leaves only the identity and intent of the taker as remaining issues."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_pawn_bristol",
+          "reasoning": "Establishes that the pawned item was indeed stolen from the Gilbertsons.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5_pawn_bristol",
+          "ev7_duplicate_chain"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Mary Reardon (alias Mary Parker), a domestic servant to Henry and Elizabeth Susannah Gilbertson of Finchley (Nov. 1847), is charged with stealing her mistress's gold watch and other plate when she absconded; her associate Edward Reardon is charged with receiving. The watch later surfaced in Bristol, pawned and re-pledged under varying names.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18490702.xml",
+    "processed": true,
+    "transcript_length": 237929
+  }
+}

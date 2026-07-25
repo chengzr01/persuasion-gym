@@ -1,0 +1,256 @@
+{
+  "case_filename": "sessionsPapers/19040418.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 279048,
+  "raw_response_chars": 8013,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Lowman testified that Lily Coleman complained of her husband's cruelty and neglect, was afraid to get legal separation, and seemed very feeble in mind and body.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows defendant was in distressed state but doesn't directly support murder charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong evidence of mental distress and abuse supporting insanity defense"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Lily Coleman's husband publicly called her worthless and unfit only for going with other men in open court when fined for neglecting to maintain her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Shows motive but supports mental distress more than premeditation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Public humiliation and abuse strongly supports temporary insanity defense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This public humiliation followed from the ongoing abuse and neglect",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Lily Coleman told her sister 'I have drowned him' referring to her baby, and said her husband had been carrying on with her all night and morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct confession to the killing"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Shows immediate provocation and distressed mental state at time of act"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The continuing abuse led directly to the desperate act",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Medical evidence showed the baby died by drowning, with the body found in the River Lea where Coleman said she had put it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Physical evidence corroborates confession"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Doesn't contradict insanity defense but confirms the act occurred"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Physical evidence confirms the confession",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Dr. Frazer testified Coleman was always delicate, feeble minded, and that prolonged ill-health and ill-treatment would further weaken her mind.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Medical testimony favors defense case"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Expert medical opinion supporting mental incapacity defense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Medical expert confirms lay witness observations of mental weakness",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Prison medical officer testified Coleman was feeble minded by nature, and stress and conditions had unhinged her mind temporarily, making her not responsible for the act.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Expert testimony directly contradicts prosecution case"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Direct expert opinion that defendant was not responsible due to temporary insanity"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Second medical expert confirming and expanding on first expert's opinion",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Coleman's written statement described desperate circumstances: pawning petticoat for bread money for children, husband's threats to smash her brains out, and being driven to desperation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows awareness and ability to write coherent account"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Shows extreme desperation and immediate provocation leading to temporary loss of reason"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The written statement details the immediate abuse that triggered the act",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Coleman had been suffering from bad health, low spirits and melancholia according to her sister's testimony.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Does not support prosecution case for intentional murder"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Additional evidence of poor mental state supporting insanity defense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Family testimony corroborating official observations of mental distress",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "Multiple criminal charges brought including murder, theft, fraud, bigamy, coin counterfeiting, and various other felonies tried at the Central Criminal Court in April 1904",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19040418.xml",
+    "processed": true,
+    "transcript_length": 277512
+  }
+}

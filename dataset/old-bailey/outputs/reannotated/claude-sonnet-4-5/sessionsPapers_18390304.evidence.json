@@ -1,0 +1,397 @@
+{
+  "case_filename": "sessionsPapers/18390304.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4285,
+  "raw_response_chars": 15384,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John King, a farmer, testified that nine trusses of hay were stolen from his field on the night of December 3rd. The hay had been cut from a rick and was ready for delivery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Establishes that a theft occurred and property loss, which is foundational to the receiving stolen goods charge. However, this alone does not connect the defendant to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not help the defense as it establishes the predicate crime necessary for a receiving stolen goods charge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The theft established here is what was tracked by the constable to the defendant's workplace",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The stolen hay described here was later identified by King",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Constable William Ham testified that he tracked the stolen hay via footmarks and dropped hay from Mr. King's field to a shed on the premises of the Old George Inn, where the defendant worked.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Strong circumstantial evidence linking the stolen hay to the defendant's workplace, establishing physical connection between the crime scene and defendant's location."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "While damaging, the evidence only shows hay arrived at the defendant's workplace, not that he personally received it or knew it was stolen. Multiple people work at an inn."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The tracking began at the theft location established in ev1",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The footmarks mentioned here are detailed further in ev10",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Constable Ham recovered a truss of hay from another location where it was allegedly taken and Mr. King identified it, to the best of his judgment, as part of the stolen hay.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Provides corroboration that the hay was indeed stolen, though King's qualification 'to the best of his judgment' suggests some uncertainty in identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The uncertainty in identification ('to the best of his judgment') and recovery from 'another location' rather than defendant's possession weakens the connection to the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "King's ability to identify stems from his knowledge of the original hay described in ev1",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "William Fenn, the defendant's employer, testified that when he first questioned Browne, Browne 'positively denied knowing any thing about it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Initial denial followed by later confession can suggest consciousness of guilt, though it could also be natural defensive behavior when accused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Initial denial is consistent with innocence, though weakened by the subsequent confession. Could suggest defendant was pressured into false confession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The initial denial preceded and contrasts with the subsequent confession",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mr. Fenn testified that upon being pressed further, Browne confessed that 'Hammond stole it, and brought it to him, and he received it.' Fenn stated he did not offer any inducement for the confession.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct confession to the crime of receiving stolen goods, with employer testimony that no inducement was offered. This is highly incriminating evidence of both the actus reus and mens rea."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The fact that confession came only after being 'pressed further' following initial denial raises questions about voluntariness. The complete denial at trial (ev12) contradicts this confession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This confession came after the initial denial described in ev4",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "This confession contains the same information about Hammond and others detailed in ev8",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The payment may have followed this confession as an attempt at restitution",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mr. King testified that Browne paid 25 shillings, the value of the hay, via Mrs. Fenn to settle the matter. King stated his motive for accepting was 'to find out who the thieves were.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Payment of the exact value of stolen goods strongly suggests consciousness of guilt and acknowledgment of responsibility for the loss."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Payment could be interpreted as attempt to avoid trouble even if innocent, or made under employer pressure. However, the specific amount matching the value is damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The payment likely followed the confession to Fenn as an act of restitution",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The apology in ev7 occurred in the same transaction as this payment",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mr. King also testified that after the payment, when Mrs. Fenn stated Browne was involved, Browne 'said he was very sorry.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Apology combined with payment suggests admission of wrongdoing and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Expressing sorrow could be polite response to accusation or regret about workplace incident without admission of personal guilt. Could indicate remorse for situation rather than personal culpability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "This apology occurred during the same payment transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In his confession to Fenn, Browne implicated two other men, stating that 'Hammond stole it' and 'Halsey took it to London.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Providing specific details about co-conspirators suggests insider knowledge and corroborates the confession of receiving stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Naming others could be attempt to deflect blame or provide information under pressure. The acquittal of Halsey (ev9) undermines credibility of this account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "These details are part of the same confession described in ev5",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The naming of Halsey here led to Halsey's trial and acquittal",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Constable Ham testified that Halsey, the man Browne named as taking the hay to London, had been tried for his role in the affair and was acquitted.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The acquittal of the named co-conspirator undermines the credibility of Browne's confession and the prosecution's theory of the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "The acquittal of a person Browne named suggests the confession may have been unreliable, false, or coerced. Casts doubt on the entire narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Halsey's trial resulted from being named in the confession",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Constable Ham found 'distinct footmarks of two persons' leading from the rick to the shed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Corroborates that two people were involved in moving the hay, consistent with the theory that Hammond and another person (possibly Browne) transported it."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Evidence of two persons does not identify the defendant as one of them. If Browne merely received the hay at the inn, his footprints would not necessarily be at the theft scene."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This provides detail about the footmarks mentioned in the tracking described in ev2",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "William Fenn stated that Browne worked as an ostler at a 'night-house,' meaning he was typically awake and working throughout the night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes opportunity - defendant was awake and present at the location where stolen hay was found during the night the theft occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "While establishing presence, it also shows defendant was working legitimately and may not have noticed or been involved in hay arriving at the premises."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The defendant's statement in court was a complete denial of any involvement. He stated, 'I never saw the hay in my life, and know nothing at all about it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The complete denial contradicts the earlier confession and payment, which could be seen as further evidence of guilt or consciousness thereof. However, defendants have the right to deny charges."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Maintains innocence and is consistent with the theory that any prior confession was coerced or false. Defendant's sworn testimony should carry significant weight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This denial directly contradicts the confession described in ev5",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This denial contradicts the payment and implied admission in ev6",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

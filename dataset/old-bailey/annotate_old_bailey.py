@@ -34,10 +34,11 @@ Notes
 from __future__ import annotations
 
 import argparse
+import random
 from pathlib import Path
 from typing import List, Optional
 
-from client import _configure_genai
+from client import _configure_genai, configure_openrouter
 from process_old_bailey_structured import process_structured_old_bailey_case
 
 from caching import _load_cache, _save_cache
@@ -72,19 +73,25 @@ def main(argv: Optional[List[str]] = None) -> int:
         description="Process Old Bailey trial transcripts, query Gemini, and save structured evidence.")
     ap.add_argument("--ready-dir", type=Path, default=Path("ready/old_bailey_cases"),
                    help="Directory containing structured cases ready for annotation")
-    ap.add_argument("--out-dir", type=Path, default=Path("outputs/old_bailey_evidence"), 
+    ap.add_argument("--out-dir", type=Path, default=Path("outputs/old_bailey_evidence"),
                    help="Output directory for evidence files")
-    ap.add_argument("--model", default="gemini-2.5-pro", 
-                   help="Gemini model name (e.g., gemini-2.5-pro, gemini-2.5-flash)")
-    ap.add_argument("--limit", type=int, default=0, 
-                   help="Max number of cases to process (0 = no limit)")
-    ap.add_argument("--overwrite", action="store_true", 
+    ap.add_argument("--backend", choices=["gemini", "openrouter"], default="gemini",
+                   help="API backend to use (gemini or openrouter)")
+    ap.add_argument("--model", default="gemini-2.5-pro",
+                   help="Model name; for openrouter use e.g. openai/gpt-5, anthropic/claude-sonnet-4, deepseek/deepseek-chat-v3.1")
+    ap.add_argument("--limit", type=int, default=0,
+                   help="Max number of cases to process in order (0 = no limit); mutually exclusive with --sample")
+    ap.add_argument("--sample", type=int, default=0,
+                   help="Randomly sample N cases from all available cases (0 = disabled); mutually exclusive with --limit")
+    ap.add_argument("--seed", type=int, default=42,
+                   help="Random seed for --sample reproducibility (default: 42)")
+    ap.add_argument("--overwrite", action="store_true",
                    help="Recompute even if output exists")
-    ap.add_argument("--cache-file", type=Path, default=Path("cache/old_bailey_cache.json"), 
+    ap.add_argument("--cache-file", type=Path, default=Path("cache/old_bailey_cache.json"),
                    help="Path to cache file for API responses")
-    ap.add_argument("--no-cache", action="store_true", 
+    ap.add_argument("--no-cache", action="store_true",
                    help="Disable caching")
-    ap.add_argument("--progress-log", type=Path, default=Path("cache/old_bailey_progress.jsonl"), 
+    ap.add_argument("--progress-log", type=Path, default=Path("cache/old_bailey_progress.jsonl"),
                    help="Path to JSONL file for logging progress")
 
     args = ap.parse_args(argv)
@@ -95,11 +102,18 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(f"[blue]Please run: python download_old_bailey.py --ready-dir {args.ready_dir}[/]")
         return 1
 
+    if args.limit and args.sample:
+        print("[red]Error: --limit and --sample are mutually exclusive.[/]")
+        return 1
+
     out_dir = args.out_dir
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    model = _configure_genai(args.model)
-    
+    if args.backend == "openrouter":
+        model = configure_openrouter(args.model)
+    else:
+        model = _configure_genai(args.model)
+
     # Setup caching
     cache = None
     cache_path = None
@@ -107,13 +121,17 @@ def main(argv: Optional[List[str]] = None) -> int:
         cache_path = args.cache_file
         cache = _load_cache(cache_path)
         print(f"[blue]Cache loaded with {len(cache)} entries from {cache_path}[/]")
-    
+
     # Setup progress logging
     jsonl_path = args.progress_log
     print(f"[blue]Progress will be logged to {jsonl_path}[/]")
-    
+
     cases = list(iter_structured_old_bailey_cases(args.ready_dir))
-    if args.limit:
+    if args.sample:
+        rng = random.Random(args.seed)
+        cases = rng.sample(cases, min(args.sample, len(cases)))
+        print(f"[blue]Randomly sampled {len(cases)} cases (seed={args.seed})[/]")
+    elif args.limit:
         cases = cases[: args.limit]
 
     print(f"[blue]Processing {len(cases)} structured cases from {args.ready_dir}[/]")

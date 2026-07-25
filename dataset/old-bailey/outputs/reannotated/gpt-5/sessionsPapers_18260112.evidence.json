@@ -1,0 +1,532 @@
+{
+  "case_filename": "sessionsPapers/18260112.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4991,
+  "raw_response_chars": 19618,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alfred Richard Cocker testified that on the night of December 11th, before 11 PM, he personally examined the street door and ensured it was bolted. His family and servants had already retired for the night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Establishes the house was secured and occupants asleep, making later open/forced doors strong evidence of a break-in rather than an innocent opening."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Does not implicate the defendant; at most leaves room for alternative explanations (e.g., someone else could have opened it later)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Baseline security state makes later damaged/open doors indicative of forced entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Cook’s later examination is interpreted against this baseline of a bolted door.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Cocker stated he was alarmed between 3 and 4 AM by ringing and knocking. Upon investigation, he found the kitchen area door open with two large holes in it, apparently made with a centre-bit, and the pieces of wood cut from the door were inside the kitchen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strong physical evidence of forced entry (centre-bit holes, splinters inside) consistent with burglary attempt during the relevant time window."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not link the defendant to the damage; only establishes that a break-in likely occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Damage/open door found after previously bolted door indicates forced entry occurred during the night.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Cook’s later observations corroborate and detail the same forced entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Open doorway from which men fled is the same locus as the observed flight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "James Stevens, a patrol, testified that at about 3:15 AM, he saw a man at the prosecutor's door. When questioned, this man fled. Immediately after, the prisoner John Jones ran out of the same open doorway.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Places the defendant at the crime scene at the critical time and fleeing from the premises, which is strongly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Suggests possible misidentification or innocent presence near an unfolding event; flight could be ambiguous."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The observed flight triggers the call of 'Stop thief!' and the ensuing pursuit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Same officer’s later identification at the watch-house ties back to this initial sighting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The chase and ultimate capture flow from this initial encounter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Cummins’s observation occurs during the pursuit that begins here.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Prisoner’s hiding attempt happens during the same pursuit initiated here.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "House examination by Cook occurs after the alarm and flight from the doorway.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The open doorway and disturbance are part of the same incident as Cocker’s discovery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Patrol James Stevens affirmed his identification of the prisoner, stating, 'I had a good view of his features by the gas-light, and am certain he is the man.' He later confirmed the identification at the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Positive identification under lighting and later confirmation bolster reliability that Jones was the man fleeing from the doorway."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Eyewitness identification can be fallible (lighting, stress), offering room to challenge certainty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This is the same officer’s follow-up identification of the man first seen fleeing.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Watch-house confirmation occurs after the capture.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Upon seeing the men flee, Patrol Stevens called 'Stop thief!' and watchman Silas Leach, who was nearby, immediately sprang his rattle and began pursuit of the two men.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows rapid, coordinated response to an unfolding crime, supporting continuity and reliability of the pursuit and later identifications."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Explains the presence of multiple watchmen and the general commotion, which could lead to confusion or misidentification in the chase."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Call to pursue arises from Stevens’s initial observation of flight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The chase initiated here leads to the eventual capture.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Leach’s later identification stems from this pursuit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Cummins observes the runners during the pursuit begun here.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The hiding attempt occurs during the ongoing pursuit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Tools are found along the route taken during the pursuit started by the call.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Watchman Silas Leach pursued the two men, and after they separated, he chased the prisoner through several streets. He cornered the prisoner in Greek-street and, when the prisoner tried to dart past him, struck him with his stick and knocked him down to secure him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Continuous pursuit culminating in capture of Jones supports he was one of the fleeing men, suggesting consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Flight can be ambiguous; a person may run due to confusion or fear after the cry of 'Stop thief!'."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Capture follows from the pursuit initiated by the alarm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Cummins’s sighting occurs earlier during the same chase.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The hiding attempt is part of the same sequence leading up to capture.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Watch-house identification by Stevens happens after the capture.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Leach’s identification is made upon or after securing the prisoner.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Defendant’s explanation is offered after apprehension.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Watchman Silas Leach testified, 'I am sure he is the man who ran from Nassau-street.' This confirms his identification of the man he pursued and captured.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent officer corroborates that Jones was the fleeing man from the vicinity of the crime, strengthening identity and flight evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Identification during a dynamic chase may be mistaken; statement focuses on running, not on the act of breaking in."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Identification is a product of the successful pursuit and capture.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Pursuit began with the alarm leading to this identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Watchman William Cummins, who was also on duty, testified that he saw the two men run past him in Gerrard-street. He stated, 'I saw the prisoner's face... and am certain he is the man,' noting a gas-light shone in their faces.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Additional, well-lit identification of Jones during the chase corroborates Stevens and Leach, reducing the chance of mistaken identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Still subject to potential misidentification in a fast-moving situation despite gas-lighting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Observation occurs during the pursuit triggered by the alarm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This sighting precedes the eventual capture.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Hiding behavior follows after this earlier sighting during the same chase.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Watchman Cummins also testified that during the pursuit, he saw the prisoner run past Litchfield-street and stop 'up against some shutter, to hide himself, as a watchman was coming by.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Hiding during a police pursuit is indicative of consciousness of guilt and continuous flight from the scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Behavior may be interpreted as fear or confusion amid a commotion triggered by the 'Stop thief!' call."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The hiding attempt occurs during the pursuit begun by the alarm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This behavior forms part of the sequence culminating in capture.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows Cummins’s earlier sighting in the same chase.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Watchman Henry Cook examined the house with Stevens after the alarm. He confirmed the street door was open and that two holes were cut in the kitchen door, both bolts were undone, and the bar was on the floor. He noted a centre-bit had been applied in seven places for one hole and six for the other.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent corroboration of forced entry with detailed tool marks (centre-bit), strengthening the corpus delicti of burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not connect Jones to the break-in; only confirms that a break-in likely occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Findings contrasted with the earlier bolted state of the door.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides detailed corroboration of Cocker’s initial discovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Examination takes place after the alarm and observed flight from the door.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Watchman Silas Leach testified that during his pursuit, he found a crow-bar and a lantern on the left-hand side of Grafton-street, which was part of the escape route.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Crow-bar and lantern along the escape path are tools consistent with burglary and flight, modestly linking the chase to burglary means."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct tie to Jones; items could have been unrelated or dropped by the other (unknown) man."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Items discovered during the pursuit initiated by the alarm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Discovery occurs before Jones’s capture during the same chase.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner's defense was that he was going home, heard a cry of 'Stop thief!', and as he went through Church-street, a watchman laid hold of him, but he knew nothing about the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Self-serving alternative explanation that conflicts with multiple identifications and observed flight/hiding; weakens prosecution minimally."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Offers an innocent explanation for presence and apprehension during the commotion; lacks corroboration but provides an alternative causal story."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Statement made after being apprehended.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Claims his presence and conduct were a reaction to the 'Stop thief!' alarm.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

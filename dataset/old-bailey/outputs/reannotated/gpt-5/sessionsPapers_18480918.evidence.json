@@ -1,0 +1,319 @@
+{
+  "case_filename": "sessionsPapers/18480918.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4054,
+  "raw_response_chars": 11976,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Durman, the victim's son, testified that on Saturday morning, August 19th, a little before eight o'clock, he saw the looking-glass safe in the front parlour. He noted that the bottom sash of the window was down but not fastened, and the top sash was slightly ajar.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Establishes the glass was present shortly before 8 a.m. and that the window was unsecured, supporting the opportunity and timing of the alleged entry consistent with the eyewitness account."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not identify the perpetrators and the unsecured window is consistent with intrusion by unknown persons; limited probative value against the defendants specifically."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Baseline state (glass present; window unsecured) enables the entry and removal described by the eyewitness.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides the last-seen baseline prior to the later report of missing.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Establishes existence and location of the glass before its later disappearance and return.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "During cross-examination, Thomas Durman stated that he did not miss the looking-glass until about half-past eight o'clock in the evening.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Confirms the glass was eventually noticed missing that day, but the long delay provides little support for identifying the culprits or fixing the time of the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "A late discovery creates a long window for alternative perpetrators, weakening the corroboration of the eyewitness timeline and identity claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Reports the item missing after its last confirmed presence in the morning.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Timeline tension: another witness places the return of the glass around eight, prior to this witness noticing it missing.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "John Bates, a neighbor, testified that around eight o'clock that morning, he saw the two prisoners, Atkins and King, approach Mrs. Durman's window, push it up, and enter. He claimed Atkins handed the looking-glass out to King, after which they ran off in opposite directions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness identification of both defendants committing entry and removal of the glass at the relevant time; primary inculpatory evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Vulnerable to challenges about observation conditions and identification reliability, but stands as strong direct testimony against the defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes actions that occur after the glass was last seen and window observed unsecured.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Cross-examination details about observation conditions qualify the credibility of this account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Identification and report plausibly lead to Atkins's arrest.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Identification and report plausibly lead to King's arrest.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Initial identification precedes later police-court viewing/identification.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On cross-examination, John Bates stated he viewed the events through his closed window. He did not know the prisoners previously but gave a detailed description of their clothing: King in a blue frock-coat and drab trousers, and Atkins dressed as a bricklayer in all drab with a cap.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Detailed clothing descriptions provide specificity that can bolster perceived reliability, though viewing through a closed window qualifies this support."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Observation through a closed window and lack of prior familiarity raise misidentification risk; cross-exam diminishes the weight of the eyewitness account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides conditions and limitations affecting the credibility and weight of the eyewitness account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "John Bates further testified on cross-examination that he saw the prisoners again at the Police-court after a policeman called and told him they were there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "A subsequent viewing could be seen as reinforcing identification, but it is weakened by possible police suggestion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Police-initiated exposure to the suspects suggests a non-blind, potentially suggestive identification procedure, undermining the independence and reliability of the eyewitness identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Police-court viewing occurs after and because of the arrests.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Police-court viewing occurs after and because of the arrests.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Subsequent identification event referring back to the same alleged actors as in the initial eyewitness account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Ebenezer Orris Durman, another son of the victim, testified that when he missed the glass around eight o'clock, he went out and saw a little boy bringing it back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Supports that the glass was removed and later recovered, consistent with a theft having occurred that day."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The return by an unidentified boy introduces alternative-perpetrator and chain-of-custody uncertainties, and its timing may conflict with other testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "A later recovery is consistent with a prior removal at around 8 a.m., though it does not identify who removed it.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Creates tension with the later report of first noticing the glass missing.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Police-sergeant William Foy testified that he arrested Atkins and told him it was for stealing a glass, to which Atkins replied he knew nothing about it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Arrest and denial add little; denial is expected and does not corroborate guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "A prompt denial is minimally supportive of innocence but of limited weight given its self-serving nature."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Arrest likely follows from the eyewitness accusation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Police-court viewing by the witness occurs post-arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Policeman James Wood testified that he arrested King for stealing a glass, and King also stated that he knew nothing about it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Arrest and denial are neutral-to-weak; denial does not corroborate the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The denial is minimally consistent with innocence but expected and thus of limited probative value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Arrest likely follows from the eyewitness accusation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Police-court viewing by the witness occurs after the arrests.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

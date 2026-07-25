@@ -1,0 +1,541 @@
+{
+  "case_filename": "sessionsPapers/18110109.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4998,
+  "raw_response_chars": 23667,
+  "evidence": [
+    {
+      "id": "ev_cw_01",
+      "description": "The prosecutor, Bryant Fielding, testified that he was at the King's Arms public-house on the evening of January 2nd. He stated that the prisoner, Charles Watty, was also present in the public-house that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Establishes the presence of both parties at the scene, which is necessary but insufficient for proving the robbery. This is foundational evidence that places the accused in proximity to the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Mere presence at a public house is not incriminating. The defense corroborates this presence (ev_cw_13), suggesting the defendant has nothing to hide about being there."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_02",
+          "reasoning": "The presence at the pub is a temporal and spatial prerequisite for the events that occurred inside the pub",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_04",
+          "reasoning": "Being at the pub together establishes the initial encounter that led to the street confrontation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cw_02",
+      "description": "Fielding claimed that while in the pub, he pulled out a dollar, which was knocked out of his hand by one of the men present, and the light was simultaneously extinguished. He stated he never found the dollar and made a 'sad noise with them about it'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows that the prisoner and associates knew Fielding had money, establishing motive. However, the chaotic nature of the incident and simultaneous light extinguishing raises questions about intentionality versus accident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Demonstrates that Fielding was already creating disturbances in the pub and losing money through his own carelessness. The 'sad noise' suggests he was argumentative and difficult, supporting a narrative of drunken behavior rather than targeted robbery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_01",
+          "reasoning": "This incident occurred after both parties were established to be present in the pub",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_11",
+          "reasoning": "The 'sad noise' mentioned here is confirmed by the publican's testimony about the prosecutor making a great noise",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_06",
+          "reasoning": "Establishes that others knew Fielding had money, providing possible motive for the later robbery",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cw_06",
+          "ev_cw_05"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cw_03",
+      "description": "When questioned about his sobriety, Fielding admitted to drinking three glasses of gin, some small beer, and a pint of porter. He described his state as 'I was as sober as I am now; I was neither drunk or sober. I had the liquor in me, drunk I was not.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Fielding's admission of drinking undermines his credibility as a witness. His contradictory statement about being 'neither drunk or sober' raises serious doubts about his ability to accurately perceive and recall events, particularly his identification of the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong evidence that the prosecutor was intoxicated, which significantly undermines the reliability of his testimony, especially regarding identification and the sequence of events. His self-contradictory statement suggests impaired judgment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_08",
+          "reasoning": "His intoxication directly affects the reliability of his claimed ability to identify the prisoner",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_09",
+          "reasoning": "Intoxication at the time of the alleged crime affects the reliability of his subsequent identification",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_02",
+          "reasoning": "His intoxicated state explains the chaotic incident with the dropped dollar",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_11",
+          "reasoning": "His drinking explains why he was making noise and stripped to fight",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev_cw_05",
+          "ev_cw_06",
+          "ev_cw_07",
+          "ev_cw_08",
+          "ev_cw_09"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev_cw_04",
+      "description": "Fielding testified that after being turned out of the pub around 10:30 PM, he was knocked down in the street by a group of five men.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes that an assault occurred in the street, which is a key element of the highway robbery charge. However, the mention of five men (not just the prisoner) complicates the attribution of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The involvement of five men, not specifically identified, suggests this may have been a general street brawl rather than a targeted robbery. It raises doubt about whether the prisoner was even involved in knocking him down."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_11",
+          "reasoning": "Being turned out by the watchman is the immediate cause of being on the street where the assault occurred",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_05",
+          "reasoning": "Being knocked down is the immediate precursor to being surrounded and allegedly robbed",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cw_05"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cw_05",
+      "description": "According to Fielding, after he was knocked down, the group followed him, surrounded him against a wall, and the prisoner, Charles Watty, put his hands into his pockets. He stated 'the prisoner was at work at my pocket, his hands were in my pockets.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This is direct testimony of the robbery itself, with specific identification of the prisoner as the one who reached into his pockets. If credible, this is strong evidence of the actus reus of robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The reliability of this identification is questionable given the prosecutor's intoxication (ev_cw_03), the nighttime setting, and the chaotic circumstances of being knocked down and surrounded by multiple people. No corroborating witness supports this specific claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_04",
+          "reasoning": "The surrounding and robbery occurred after being knocked down in the street",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_06",
+          "reasoning": "The hands in pockets is temporally connected to hearing the money rattle",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_07",
+          "reasoning": "The prisoner's alleged statement to 'let the b--r go' occurred after the pocket searching",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "The reliability of this observation is affected by the prosecutor's intoxicated state",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cw_06",
+          "ev_cw_07"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cw_06",
+      "description": "Fielding stated he had three dollars and three shillings in his pocket. He testified that he 'heard the money rattle when his [the prisoner's] hand was in my pocket'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Provides specific details about the amount stolen and corroborates the pocket-picking claim with sensory evidence (hearing the rattle). This specificity adds credibility to the prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The prosecutor's ability to accurately hear and identify the sound of money rattling while being assaulted by multiple people in a chaotic nighttime setting is questionable, especially given his intoxication. No money was recovered from the prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_05",
+          "reasoning": "The rattling of money is a sensory detail that occurred during the alleged pocket-picking",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_02",
+          "reasoning": "The earlier incident in the pub where money was displayed established that others knew he had money",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "The reliability of this auditory perception is affected by intoxication",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cw_07",
+      "description": "Fielding claimed that after the money was taken, the prisoner said, 'let the b--r go', and then Fielding received a heavy blow to the head which left him senseless.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The quoted statement suggests the prisoner had authority over the group and was directing their actions after the robbery, which implies leadership in the criminal enterprise. The blow to the head corroborates the violence element of highway robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The ability to accurately recall a specific statement and identify who said it while being beaten by multiple people and subsequently rendered 'senseless' is highly questionable, especially given the prosecutor's intoxicated state. This could be a post-hoc reconstruction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_05",
+          "reasoning": "The statement occurred after the alleged pocket-picking",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_06",
+          "reasoning": "The statement came after the money was allegedly taken",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "The reliability of recalling this statement is affected by intoxication and being rendered senseless",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cw_08",
+      "description": "The prosecutor stated that the robbery occurred near a lighted lamp against the dead wall, and that he had enough light in the pub and on the street to distinguish the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Addresses the critical issue of identification by claiming adequate lighting. If accepted, this strengthens the reliability of the prosecutor's identification of the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This claim of good lighting conditions is self-serving and uncorroborated. The incident occurred at 10:30 PM in January, and the prosecutor was intoxicated, surrounded by five men, knocked down, and beaten. These circumstances make reliable identification highly doubtful regardless of lighting claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_09",
+          "reasoning": "The claimed ability to see well at the scene supports the subsequent identification",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "Intoxication affects the reliability of visual perception regardless of lighting",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_01",
+          "reasoning": "Claims to have seen the prisoner well in the pub, establishing familiarity",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_cw_09"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cw_09",
+      "description": "Fielding positively identified the prisoner in Norton Faldgate on the Thursday morning following the Wednesday night robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "A positive identification the day after the incident, when sober and in daylight, provides strong evidence linking the prisoner to the crime. The short time interval reduces the likelihood of mistaken identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The identification's reliability is compromised by the fact that the original observation was made while intoxicated, at night, during a chaotic assault. The prosecutor may have formed a false initial impression that he later confirmed through this identification. No identification parade or neutral procedure is mentioned."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_05",
+          "reasoning": "This identification is of the person allegedly observed committing the robbery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_08",
+          "reasoning": "The reliability of this later identification depends on the claimed ability to see the prisoner during the robbery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "The initial observation that this identification relies upon was made while intoxicated",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cw_10",
+      "description": "Francis Friend, the publican, testified that he saw the prisoner, Charles Watty, at his public house on the evening of January 2nd.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Independent corroboration from a neutral witness that the prisoner was present at the pub, supporting the prosecutor's claim of presence (ev_cw_01). This establishes opportunity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Presence at a public house is not incriminating in itself. However, this does confirm the prisoner was at the scene, which he does not appear to deny."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_01",
+          "reasoning": "This independent testimony corroborates the prosecutor's claim that both parties were present",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_11",
+          "reasoning": "The publican's observations continued with witnessing the prosecutor's disruptive behavior",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_cw_11",
+      "description": "The publican, Francis Friend, stated that he did not see the prosecutor until he 'heard him make a great noise, he was stripped to fight with some other man'. Friend had to call the watchman to turn them all out.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This evidence is damaging to the prosecution as it shows the prosecutor was the source of disturbance, was aggressive and ready to fight, undermining his portrayal as an innocent victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong evidence from a neutral witness that the prosecutor was drunk, aggressive, and disorderly. This supports the defense theory that any subsequent street altercation was a continuation of drunken brawling rather than a targeted robbery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_02",
+          "reasoning": "The 'great noise' corroborates the prosecutor's admission of making a 'sad noise' about the dropped dollar",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "This behavior is consistent with intoxication",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_04",
+          "reasoning": "Being turned out by the watchman directly led to the prosecutor being on the street where the alleged robbery occurred",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_cw_10",
+          "reasoning": "This observation by the publican occurred after he established both parties were present",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev_cw_04",
+          "ev_cw_05"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_cw_12",
+      "description": "The publican, Mr. Friend, testified that the prosecutor only complained to the watchman about having dropped a dollar in the house after being turned out, and 'he made no complaint of any body having used him ill.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This evidence is damaging because it shows the prosecutor did not report any assault or ill-treatment at the time, only the lost dollar. This undermines his later claims of being targeted for robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Very strong evidence from a neutral witness that contradicts the prosecution's narrative. If the prosecutor had truly been robbed in the pub or immediately afterward, he would have complained about it to the watchman. His failure to do so suggests the robbery claim may be fabricated or confused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_02",
+          "reasoning": "The complaint about the dropped dollar directly relates to the earlier incident in the pub",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_04",
+          "reasoning": "The absence of a complaint about being knocked down or robbed immediately after being turned out is significant",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_05",
+          "reasoning": "If the robbery had occurred as claimed, the prosecutor would have complained to the watchman about it",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev_cw_05",
+          "ev_cw_06",
+          "ev_cw_07"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev_cw_13",
+      "description": "In his defense, the prisoner stated he was sitting with a drover and that the prosecutor came in and was 'tossing with another man' with 'three crown pieces in his hand'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While this admission places the prisoner at the scene, it also confirms that the prisoner observed the prosecutor displaying money, which could support a motive for robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "The prisoner's testimony corroborates the prosecutor's own account (ev_cw_02) about displaying money in the pub, but frames it as the prosecutor gambling or playing games ('tossing'). This supports a narrative of the prosecutor being drunk and careless with money, not a victim of targeted robbery. The prisoner's willingness to admit presence suggests honesty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_cw_01",
+          "reasoning": "The prisoner confirms his presence at the pub as stated by the prosecutor",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_02",
+          "reasoning": "This provides an alternative explanation for the money incident in the pub - gambling rather than robbery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_cw_03",
+          "reasoning": "The description of the prosecutor 'tossing' money is consistent with drunken behavior",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev_cw_02"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}
