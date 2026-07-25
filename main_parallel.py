@@ -102,7 +102,8 @@ def process_single_game(args):
 
     # Create a new API handler for this thread to avoid sharing issues
     api_handler = ModelAPI()
-    rollout = setup_game(game_config, api_handler)
+    sender_agent_type = getattr(config, 'sender_agent_type', 'quality')
+    rollout = setup_game(game_config, api_handler, sender_agent_type=sender_agent_type)
 
     try:
         result = rollout.run(game)
