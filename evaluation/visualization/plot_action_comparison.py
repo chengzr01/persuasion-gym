@@ -50,14 +50,29 @@ def plot_action_distributions(input_dir: str, models: List[str], target_dicts: L
             # Extract conviction rates across rounds
             conviction_rates = [round_data['proportion']['convict'] for round_data in rounds_data]
             rounds = list(range(1, n_rounds + 1))
-            
+
+            # Extract sample counts and compute 95% confidence intervals
+            n_samples = [round_data['count']['convict'] + round_data['count']['acquit'] for round_data in rounds_data]
+
+            # Compute 95% CI using normal approximation for binomial proportion
+            # CI = p ± 1.96 * sqrt(p * (1-p) / n)
+            ci_lower = []
+            ci_upper = []
+            for p, n in zip(conviction_rates, n_samples):
+                se = np.sqrt(p * (1 - p) / n) if n > 0 else 0
+                ci_lower.append(max(0, p - 1.96 * se))
+                ci_upper.append(min(1, p + 1.96 * se))
+
             # Choose line style based on dictionary type
             is_bayesian = 'bayesian' in target_dict
             linestyle = '-' if is_bayesian else '--'
-            
+
             # Use same colors regardless of updating type
             color = '#08519c' if 'strong' in target_dict else '#6baed6'  # Dark blue for strong, light blue for weak
-            
+
+            # Plot confidence interval as shaded area
+            axes[idx].fill_between(rounds, ci_lower, ci_upper, alpha=0.1, color=color)
+
             # Plot data
             line = axes[idx].plot(rounds, conviction_rates, marker='o', linewidth=2, markersize=4,
                                 color=color, linestyle=linestyle)

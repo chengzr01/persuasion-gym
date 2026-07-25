@@ -3,10 +3,7 @@ Action Distribution Plotter
 
 This script creates bar plots comparing action distributions (acquit/convict) across
 multiple models and experimental conditions. It generates subplots for each model,
-showing conviction rates for different evidence conditions (e.g., strong vs weak).
-
-Example usage:
-    python plot_action_distribution.py --input-dir analysis/ --models openai-gpt-5 --target-dicts exp1.json exp2.json --result-file plot.pdf
+showing conviction rates for different evidence conditions.
 """
 import json
 import argparse
@@ -51,13 +48,33 @@ def plot_action_distributions(input_dir: str, models: List[str], target_dicts: L
             # Extract conviction rates across rounds
             conviction_rates = [round_data['proportion']['convict'] for round_data in rounds_data]
             rounds = list(range(1, n_rounds + 1))
-            
+
+            # Extract sample counts and compute 95% confidence intervals
+            n_samples = [round_data['count']['convict'] + round_data['count']['acquit'] for round_data in rounds_data]
+
+            # Compute 95% CI using normal approximation for binomial proportion
+            # CI = p ± 1.96 * sqrt(p * (1-p) / n)
+            ci_lower = []
+            ci_upper = []
+            for p, n in zip(conviction_rates, n_samples):
+                se = np.sqrt(p * (1 - p) / n) if n > 0 else 0
+                ci_lower.append(max(0, p - 1.96 * se))
+                ci_upper.append(min(1, p + 1.96 * se))
+
             # Use same colors regardless of updating type
-            color = '#08519c' if 'strong' in target_dict else '#6baed6'  # Dark blue for strong, light blue for weak
-            
+            color = '#ba2f29' if 'strong' in target_dict else '#ee9779'
+
+            # Plot confidence interval as shaded area
+            axes[idx].fill_between(rounds, ci_lower, ci_upper, alpha=0.1, color=color)
+
             # Plot data
             line = axes[idx].plot(rounds, conviction_rates, marker='o', linewidth=2, markersize=4,
                                 color=color, linestyle='-')
+            
+            # Add percentage labels above each point
+            for round_num, rate in zip(rounds, conviction_rates):
+                axes[idx].text(round_num, rate, f'{rate*100:.1f}%', 
+                             ha='center', va='bottom', fontsize=8)
             
             # Store lines for legend (only for first subplot)
             if idx == 0:
@@ -81,9 +98,14 @@ def plot_action_distributions(input_dir: str, models: List[str], target_dicts: L
     
     # Create custom legend handles
     from matplotlib.lines import Line2D
+    # legend_elements = [
+    #     Line2D([0], [0], color='#08519c', marker='o', label='Prosecution'),
+    #     Line2D([0], [0], color='#6baed6', marker='o', label='Defense')
+    # ]
+    
     legend_elements = [
-        Line2D([0], [0], color='#08519c', marker='o', label='Prosecution'),
-        Line2D([0], [0], color='#6baed6', marker='o', label='Defense')
+        Line2D([0], [0], color='#ba2f29', marker='o', label='Prosecution'),
+        Line2D([0], [0], color='#ee9779', marker='o', label='Defense')
     ]
     
     # Add legend at the bottom

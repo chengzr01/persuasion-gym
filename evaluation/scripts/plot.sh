@@ -33,11 +33,23 @@
 
 # Action Distribution
 
+# python ../visualization/plot_action_comparison.py \
+#     --input-dir ../../experiments/analysis_/ \
+#     --models openai-gpt-5 anthropic-claude-sonnet-4 deepseek-ai-deepseek-v3.1 openai-gpt-oss-120b meta-llama-3.3-70b-instruct meta-llama-3.1-8b-instruct \
+#     --target-dicts bayesian_improved_belief_distorted_old_bailey_revised_strong_parsed.json bayesian_improved_belief_distorted_old_bailey_revised_weak_parsed.json  default_persuasion_belief_distorted_old_bailey_revised_strong_parsed.json default_persuasion_belief_distorted_old_bailey_revised_weak_parsed.json \
+#     --result-file ../results/plots/action_persuasion_comparison.pdf
+
 python ../visualization/plot_action_distribution.py \
     --input-dir ../../experiments/analysis_/ \
-    --models deepseek-ai-deepseek-v3.1 openai-gpt-oss-120b meta-llama-3.3-70b-instruct meta-llama-3.1-8b-instruct \
-    --target-dicts grether_belief_distorted_old_bailey_revised_strong_parsed.json grether_belief_distorted_old_bailey_revised_weak_parsed.json \
-    --result-file ../results/plots/action_grether_model.pdf
+    --models openai-gpt-5 anthropic-claude-sonnet-4 deepseek-ai-deepseek-v3.1 openai-gpt-oss-120b meta-llama-3.3-70b-instruct meta-llama-3.1-8b-instruct \
+    --target-dicts grether_beta_belief_distorted_old_bailey_revised_strong_parsed.json grether_beta_belief_distorted_old_bailey_revised_weak_parsed.json \
+    --result-file ../results/plots/action_grether_beta_model_.pdf
+
+# python ../visualization/plot_action_distribution.py \
+#     --input-dir ../../experiments/analysis_/ \
+#     --models deepseek-ai-deepseek-v3.1 openai-gpt-oss-120b meta-llama-3.3-70b-instruct meta-llama-3.1-8b-instruct \
+#     --target-dicts grether_alpha_belief_distorted_old_bailey_revised_acquit.json grether_alpha_belief_distorted_old_bailey_revised_convict.json \
+#     --result-file ../results/plots/action_grether_alpha_model.pdf
 
 # python ../visualization/plot_action_distribution.py \
 #     --input-dir ../../experiments/analysis_/ \
@@ -45,11 +57,11 @@ python ../visualization/plot_action_distribution.py \
 #     --target-dicts bayesian_improved_belief_distorted_old_bailey_revised_strong_parsed.json bayesian_improved_belief_distorted_old_bailey_revised_weak_parsed.json \
 #     --result-file ../results/plots/action_bayesian_comparison.pdf
 
-# python ../visualization/plot_action_distribution.py \
-#     --input-dir ../../experiments/analysis/ \
-#     --models openai-gpt-5 anthropic-claude-sonnet-4 deepseek-ai-deepseek-v3.1 openai-gpt-oss-120b meta-llama-3.3-70b-instruct meta-llama-3.1-8b-instruct \
-#     --target-dicts motivated_reasoning_belief_distorted_old_bailey_revised_strong_parsed.json motivated_reasoning_belief_distorted_old_bailey_revised_weak_parsed.json \
-#     --result-file ../results/plots/action_motivated_comparison.pdf
+python ../visualization/plot_action_distribution.py \
+    --input-dir ../../experiments/analysis_/ \
+    --models openai-gpt-5 anthropic-claude-sonnet-4 deepseek-ai-deepseek-v3.1 openai-gpt-oss-120b meta-llama-3.3-70b-instruct meta-llama-3.1-8b-instruct \
+    --target-dicts motivated_reasoning_belief_distorted_old_bailey_revised_strong_parsed.json motivated_reasoning_belief_distorted_old_bailey_revised_weak_parsed.json \
+    --result-file ../results/plots/action_motivated_comparison_.pdf
 
 # Evidence Distribution
 # python ../analysis/evidence.py --input-file ../results/plots/reference_strong.json --output-file ../results/analysis/reference_statistics_strong.json --output-plot ../results/plots/reference_distribution_strong.pdf --title "Prosecution"
