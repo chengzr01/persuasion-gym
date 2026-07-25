@@ -1,0 +1,368 @@
+{
+  "case_filename": "sessionsPapers/18970628.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4145,
+  "raw_response_chars": 13769,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alfred Charles King testified that Arthur Stich first came to his shop on June 14th, claiming to be from Mr. King's solicitor, Mr. McDonald. Stich said the solicitor was too ill to come himself and asked to speak privately.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows an ongoing fraud scheme initiated by Stich, establishing the crime context into which Ramsell later fits, but does not itself link Ramsell or his knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Suggests Stich acted alone at the outset, consistent with Ramsell being a later, unwitting messenger rather than a knowing accomplice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Initial approach set up the later return with the forged letter.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. King testified that Stich returned on June 16th with a sealed letter, again claiming it was from Mr. McDonald. Upon opening it, King immediately recognized the handwriting was not his solicitor's.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Establishes the forged document central to the fraud; supports existence of the offense to which Ramsell’s actions are tied, but not Ramsell’s knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The letter was sealed, aligning with a messenger not knowing contents, supporting the unwitting-messenger narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Recognition of non-matching handwriting leads to examining contents as fraudulent.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Discovery of forgery prompted Mr. King’s decision to fetch the police.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The letter fraudulently requested money from Mr. King that he had, in fact, already paid. This confirmed to King that the letter was an attempt to defraud him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Confirms the specific fraudulent nature of the letter, establishing the criminal act to which an accomplice could be linked."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not speak to Ramsell’s knowledge; if anything, it focuses blame on the forger (Stich)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confirmation of fraud motivated King to call the police.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Instead of paying, Mr. King told Stich he would fetch the money, but went out and returned with a policeman, giving Stich into custody.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Places Stich at the scene of the attempted fraud and initiates the investigative chain that later links Ramsell, but adds little to Ramsell’s knowledge directly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Reinforces that Stich was the active wrongdoer apprehended at the scene, supporting the idea he was principal and Ramsell secondary or unwitting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Custody led to Stich’s explanation about Dalston Station.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Search incident to custody revealed the pocket-book with Ramsell’s details.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Upon being given into custody, Stich claimed that he had gotten the letter from a man at Dalston Station. However, a search at the station revealed no such person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "False exculpatory by Stich suggests a fabricated cover story involving a supposed stranger at Dalston—undermining later, similar 'stranger' claims and implying concealment of a real accomplice (i.e., Ramsell/Stich link)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Search failure at Dalston weakens any 'stranger' narrative that might exculpate Ramsell."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Stich’s Dalston story temporally and thematically foreshadows Ramsell’s later stranger-at-Dalston claim, suggesting coordination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Officer Clark testified that when Ramsell was arrested, he claimed he was unemployed and had met a stranger in the City who asked him to deliver the letter. Ramsell said the man promised to wait at Dalston Junction for his return.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "On its face exculpatory, but later contradicted by multiple links to Stich, so it can be viewed as a false exculpatory statement indicating consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Directly asserts the unwitting-messenger account and lack of knowledge of the letter’s contents."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Subsequent production of Stich’s card and letter contradicts the 'stranger' claim.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Later identification of Stich as the giver of the letter conflicts with the 'stranger' narrative.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When questioned, Ramsell produced a card with Stich's name and address on it, as well as a letter from Stich asking Ramsell to meet him the next day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strongly links Ramsell to Stich and contradicts the 'unknown stranger' explanation, suggesting prior arrangement and awareness of association."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Although it shows contact with Stich, it does not by itself prove Ramsell knew the letter was fraudulent; could be consistent with a neutral meeting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts and undermines the earlier 'stranger' claim by showing a pre-existing connection to Stich.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Makes it plausible that Ramsell could immediately identify Stich upon confrontation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates the association suggested by the pocket-book entry found on Stich.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Sergeant Parsons testified that when Ramsell was brought in and confronted with Stich, he immediately identified him as the man who had given him the letter that morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly contradicts the 'stranger' story and ties the hand-off of the fraudulent letter to Stich, suggesting Ramsell’s earlier account was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Immediate identification could be framed as candor once confronted, but it still undermines his prior 'stranger' claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Refutes the prior claim that a stranger gave him the letter.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Stich’s later testimony aligns on the hand-off (though disputing knowledge), reinforcing that Stich was the giver.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Police found a pocket-book on Stich that contained Ramsell's name and address written inside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows a prior relationship between Stich and Ramsell, contradicting the 'unknown stranger' account and indicating coordination."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "While it shows association, it does not by itself prove knowledge of the letter’s fraudulent contents."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Undermines the assertion that the giver was an unknown stranger.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Consistent with Ramsell’s possession of Stich’s card and letter, corroborating a pre-existing link.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Called to testify, the co-defendant Arthur Stich stated, 'I gave the letter to this man to take for me—he did not know what was in it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Confirms the hand-off from Stich to Ramsell (consistent with identification), though it denies knowledge; accomplice testimony may be viewed skeptically regarding exculpation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Direct exculpatory statement from the principal that Ramsell lacked knowledge, supporting the unwitting-messenger defense (despite potential credibility concerns)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Aligns with Ramsell’s identification of Stich as the giver, but adds that Ramsell lacked knowledge of contents.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Supports Ramsell’s broader claim of being a mere messenger without knowledge.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

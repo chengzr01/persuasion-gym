@@ -1,0 +1,424 @@
+{
+  "case_filename": "sessionsPapers/18230219.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4834,
+  "raw_response_chars": 15825,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Charles Kenaley, the prosecutor's errand boy, testified that the prisoner, John Strong, met with him on the Friday and Saturday before the robbery. Kenaley claimed Strong planned the theft, arranging for Kenaley to let him and an associate named Bob into the house on Sunday evening while their master was at chapel.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct accomplice testimony alleging planning and specific modus operandi tied to Strong. High probative value if credible, though dependent on witness reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Only weakly helps defense insofar as it is uncorroborated accomplice testimony subject to impeachment and potential incentive to shift blame."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Alleged planning leads to the claimed execution of the theft on Sunday.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Opportunity/knowledge (money location and chapel habit) makes the planning plausible.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Witness says no sighting of Kenaley at the Saturday venue, undermining claimed Saturday meeting.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Later inconsistency in Kenaley’s examinations impeaches this planning account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Kenaley’s custody and initial suspicion create an incentive structure for his accusations.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Kenaley testified that on Sunday night, he let Strong and Bob into the house. He stated they used a chisel, but it wasn't sufficient, so Bob left to get another one. Kenaley claimed to have seen them opening the drawer and that they told him they had stolen about 300 pounds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Highly incriminating, detailed account of the act implicating Strong, including tool use and amount stolen; gains force if corroborated by physical evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Only minimally helpful to defense as it is the centerpiece accusation; defense relies on impeaching credibility and pointing to inconsistencies."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Execution allegedly follows the plan described earlier.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Claimed use of two chisels predicts physical marks consistent with two different chisels.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prior inconsistent statement by the same witness undermines this narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Witness’s claim about Chandler as lookout is contradicted.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Witness’s custody and initial suspicion may motivate shifting blame to Strong.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Twenty-minute absence provides opportunity context for letting accomplices in (or committing theft himself).",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Presence and behavior of the dog affect feasibility of undetected entry by Strong.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Thomas Cook, a carpenter, examined the drawers from which the money was stolen. He testified that there were marks of two different chisels on the drawer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Physical evidence is consistent with the accomplice’s account of two chisels, modestly corroborating the narrative of multiple perpetrators."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not identify Strong; consistent with unknown thieves or fabrication; only weakly helps defense as neutrality on identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates the two-chisel detail in the accomplice’s account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "William Donovan testified that the prisoner, Strong, was a former employee who might have known where he kept his money. Donovan also stated it was his constant habit to attend chapel on Sunday evenings, a fact known to Strong.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows motive/opportunity: knowledge of money location and predictable absence of the master; increases plausibility of the alleged plan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Only slightly helpful to defense because it is circumstantial and does not prove participation; many could know routines."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Background facts support plausibility of planning meetings.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Background facts support plausibility of Sunday entry and theft.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "During cross-examination, Kenaley admitted that he had been examined twice before accusing the prisoner. In his first examination, he claimed he did not know how the robbery was committed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Impeaches the key witness with a prior inconsistent statement, reducing weight of his accusations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong credibility attack on the sole direct accuser; supports an inference of fabrication or unreliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Undermines the planning testimony by showing inconsistency.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Undermines the execution testimony by showing inconsistency.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Jane Evenden, the publican's wife, testified that she saw Strong at her pub on the Saturday evening in question, but she did not see Kenaley there at all, despite there being 20-30 people present.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "At best neutral-to-weak for prosecution; does not place Kenaley with Strong as claimed and so does not corroborate planning."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Contradicts the accomplice’s account of a Saturday meeting, undermining the alleged planning link to Strong."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Absence of Kenaley at the alleged Saturday venue contradicts the planning claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Jane Evenden also testified that the man named Chandler, whom Kenaley claimed was a lookout for the robbery, was not at her public house on the Sunday evening of the crime.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Undercuts a detail in the accomplice’s narrative regarding the lookout; weakens but does not destroy the core allegation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Material inconsistency in the accomplice’s story, supporting an inference of fabrication or error."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts the claimed presence of Chandler as lookout during the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Donovan, the prosecutor, testified that his suspicions first fell on Kenaley. Furthermore, Kenaley admitted on cross-examination that he has been held in the House of Correction ever since the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Suggests the accomplice had motive to deflect blame; this harms rather than helps the prosecution’s reliance on him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strongly supports a bias/pressure theory: initial suspicion on the witness and his custody create incentives to accuse Strong."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Custody/pressure plausibly motivates the planning accusation against Strong.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Custody/pressure plausibly motivates the execution accusation against Strong.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Thomas Griffiths testified that during the evening, Kenaley left him alone in the house for about twenty minutes while he went out to deliver some oysters.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Partly consistent with the accomplice having opportunity to facilitate entry as he described (brief absences)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests independent opportunity for Kenaley to act without Strong, supporting an alternative-perpetrator theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides temporal opportunity context relevant to the claimed Sunday-night entry.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William Donovan testified that he had a 'very sharp dog' in the house that would bark at any stranger. He stated the dog knew Strong and would 'run at him now'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Ambiguous: dog’s familiarity could mean less chance of barking at Strong, but statement that it would now run at him suggests entry could have triggered alarm; overall weak for prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Presence of a vigilant dog and current hostility toward Strong undermines feasibility of his undetected entry, supporting doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Dog’s behavior affects plausibility of the alleged undetected Sunday entry by Strong.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner John Strong made a simple declaration to the court, stating: 'I am entirely innocent.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Self-serving denial with minimal probative value against the prosecution case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Bare denial offers little evidential weight without corroboration but states the defense position."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the accomplice’s planning allegation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly contradicts the accomplice’s execution allegation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

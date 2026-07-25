@@ -1,0 +1,662 @@
+{
+  "case_filename": "sessionsPapers/18730922.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4961,
+  "raw_response_chars": 23006,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Jane Giffard, recently acquitted while her husband was convicted for uttering counterfeit coin, made a communication to Detective Sergeant Urben, leading to her acting as an informant in a sting operation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Explains why the sting occurred and why police coordinated oversight, lending structure and procedural credibility to the operation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Raises potential bias and motive for Giffard to target Williams post-acquittal, supporting arguments about unreliability or entrapment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Informant setup prompted police to supply marked money.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Informant role led to arranging a purchase with Williams.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Operation planning enabled police surveillance during the meeting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Set the stage for the alleged transaction to occur under observation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Police surveillance posture originated from the informant-driven sting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5",
+          "ev13",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Detective Urben provided Jane Giffard with 3s. 6d. in marked money (a half-crown and a shilling) to be used for the purchase of the counterfeit coins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Marked money enables tracing the transaction and ties the later possession to the sting."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only weakly helpful; could be used to argue planting, but primarily strengthens chain-of-custody for the prosecution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Provided the specific funds allegedly exchanged.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Explains how marked coins could later be found on Williams.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Giffard testified that Williams, whom she knew through her husband, offered to sell her counterfeit coins and she arranged to buy ten half-crowns from him for 3s. 4d.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct testimony that Williams offered and arranged the sale supports the actus reus and intent, though credibility is a consideration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "From a potentially biased informant; defense can argue fabrication or inducement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Arrangement followed from her role as informant.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Led to the observed packet handover.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Culminated in the alleged exchange in the pub.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Detective Smith, watching from another bar compartment, testified that he saw Williams hand a blue packet to Giffard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent police observation corroborates the transaction, reducing reliance on the informant's credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Weak for defense; only angle is potential observational error or misinterpretation at a distance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Observation occurred during the arranged meeting.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Precedes and corroborates the detailed account of the exchange.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Observation led to intervention and arrest where money was found.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Same observer later testified about proximity, bearing on planting feasibility.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Giffard stated that in a pub, Williams gave her a packet containing ten counterfeit half-crowns in exchange for the marked 3s. 6d., and he gave her 2d. change.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Core description of the charged sale, including specific marked coins and change, consistent with the sting design and later discoveries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Challenged as self-serving informant testimony; defense theory requires fabrication or planting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Transaction used the previously supplied marked money.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Occurred following the arranged sale.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides the content of what the officer partially observed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Explains why Williams possessed the marked money at arrest.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Immediately preceded Williams's arrest outcry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Provided the set of coins that were later examined and matched.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon arrest, police found the marked half-crown and shilling in Williams' clenched hand, which he tried to conceal.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Highly incriminating physical evidence directly linking Williams to the marked money from the controlled buy, plus concealment behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only consistent with defense if coins were planted or temporarily held for Giffard; both require additional assumptions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Natural consequence of the exchange described by Giffard.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Occurred before the additional counterfeit was produced at the station.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Preceded expert examination linking items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Prompted an alternative explanation from Williams.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "At the moment of arrest, Williams shouted, \"Call a policeman! this woman has got half a load of bad money!\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Could be interpreted as a deflective outcry consistent with consciousness of guilt, but carries limited probative value for guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Spontaneous statement consistent with the claim that Giffard possessed counterfeit and was orchestrating the deal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Outcry occurred immediately after the alleged transaction during arrest.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Preceded station events where more coins were produced.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Aligns with the later formal statement blaming Giffard.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "At the police station, Williams voluntarily handed two additional packets of counterfeit coins (eight florins and eleven half-crowns) from his pocket, stating, \"Here is the other stuff because I know you will find it.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Possession of significant additional counterfeit strongly supports dealing and knowledge; his statement implies awareness of the contraband."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Can only be reconciled with defense by claiming he held Giffard's coins or was entrapped; both are speculative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Occurred after arrest and discovery of marked money.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Provided exemplars the expert matched to those sold.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Preceded (and provoked) Williams’s formal explanatory statement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "An expert from the Mint, William Webster, testified that the coins sold to Giffard and the coins found in Williams' pocket were not only counterfeit but were made from the same moulds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.97,
+        "reasoning": "Forensic linkage powerfully connects the sale to Williams’s broader possession, showing common origin and knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Undercuts planting and innocent possession theories; only minimal room to argue chain-of-custody or expert error."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Expert examined the coins from the sale.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Expert examined the coins found on Williams.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his formal statement, Williams claimed Giffard had asked him to sell some counterfeit coins for her, as she was 'hard-up'. He alleged she must have planted the coins and the marked money on him in the pub.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving and inconsistent with physical and expert evidence; prosecution can argue it is a post hoc fabrication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Provides an alternative causal story: Giffard as source/planter of coins and marked money, supporting reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Statement attempts to explain away possession of marked money found at arrest.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Statement attempts to explain possession of additional counterfeit at station.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Consistent with Wilson’s account of Giffard seeking someone to sell 'bad money'.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Consistent with Anne Smith’s corroboration of Wilson’s account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Later rebutted by observation that planting would have been seen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Detective Smith testified that while observing the pair, Giffard was not close enough to Williams to have dropped anything into his pocket without being seen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly undermines the defense planting theory, reinforcing integrity of the observed exchange."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging to defense narrative; only counter is to challenge observation conditions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Arises from the same surveillance episode and vantage point.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Pre-existing observation used to rebut the later planting claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Giffard testified that her husband had previously received counterfeit coin from Williams in her presence, establishing him as a known dealer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Background evidence of prior dealings supports identity, knowledge, and intent to deal counterfeit coins."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Can be challenged as prejudicial propensity evidence and as coming from a biased informant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains why Williams would offer to sell to Giffard based on prior dealings.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Supports plausibility of the charged transaction occurring.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Mary Ann Wilson, the prisoner's cousin and cohabitant, testified that she met Giffard, who told her Williams had lent her 3s. 6d. and asked if Williams could sell some bad money for her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undermines prosecution by suggesting Giffard was the initiator and in possession of bad money; potential bias of a relative weakens it for the state."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Supports the defense narrative that Giffard sourced the counterfeit and used Williams, or planted evidence; later corroborated by Anne Smith."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Is corroborated by Anne Smith’s testimony.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides antecedent facts consistent with Williams’s later formal statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Later directly denied by Giffard, creating a credibility contest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Anne Smith testified she was with Mary Ann Wilson and corroborated her account of meeting Giffard, who showed them 'bad money' in blue paper.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "If believed, this corroboration supports the defense story that Giffard had bad money and sought a seller."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Independent corroboration of Wilson’s account bolsters the alternative narrative and counters the informant's credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Corroborates Wilson’s earlier testimony about Giffard’s statements and possession.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides antecedent support for Williams's later statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Is later denied by Giffard, yielding a direct conflict.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "When recalled, Jane Giffard flatly denied the defense's claims, swearing she had never spoken to Mary Ann Wilson in her life and that their testimony was untrue.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Directly counters defense witnesses, preserving the integrity of the prosecution's narrative if her credibility is maintained."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Only helps the defense if the jury doubts her denial; otherwise it diminishes the defense corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradicts Wilson’s account and challenges her credibility.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Contradicts Anne Smith’s corroboration.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

@@ -1,0 +1,511 @@
+{
+  "case_filename": "sessionsPapers/18160403.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5188,
+  "raw_response_chars": 18923,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Joseph Fillison, the landlord, testified that he left the house at 3 PM, having locked the front door and bolted the back. Upon returning at 8 PM, the front door appeared as he had left it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Establishes the house was secured and sets a 3–8 PM window for the burglary, supporting that an unlawful entry/theft occurred in that interval."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Lack of visible disturbance to the front door suggests no forced entry and raises the possibility of mistake or lawful access, slightly weakening the burglary narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets earlier baseline security/timeframe for lodger’s later observation of missing property.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides the opportunity window within which the observed entry and removal could occur.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Frames the temporal context for later discovery of abandoned chests.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev8",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Sarah Colbey, a lodger, testified she left after the landlord, pulling the spring-lock door to ensure it was secure. Upon her return, she missed a chest from her bedroom but could not swear that the recovered chest was hers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms the house was secured and that a chest was taken, supporting occurrence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Inability to positively identify the recovered chest weakens the link between defendants and her specific property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Builds on landlord’s security/timeframe by adding lodger’s own securing of the door.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Her discovery of a missing chest temporally precedes the watchman’s later discovery of abandoned chests.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Her uncertainty about identity of the chest interacts with Jaggers’s later, stronger identification claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Rhoda Brown, a servant next door, testified that she saw three men, including Briant and Foreman, loitering opposite the house all afternoon. This drew her attention to them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Places Briant and Foreman at the scene for an extended period, consistent with casing the house before the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Loitering is ambiguous and not itself criminal; alternative innocent explanations remain plausible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Precedes and contextualizes the later observed entry and carrying of a chest.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Supports identity and presence that precede Jaggers’s later sighting with the box.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Rhoda Brown testified that around 7 PM, she saw two men, whom she identified as Briant and Foreman, enter Mr. Fillison's house and emerge almost immediately with a chest on their shoulders.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness testimony of entry and removal of property by Briant and Foreman constitutes strong evidence of the burglary and theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Reliability hinges on identification conditions (lighting, distance, brief observation), leaving room for misidentification arguments."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Same episode continues with another witness seeing them carrying the chest farther away.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains later discovery of abandoned chests after the removal from the house.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Sets up the chain for later identification of the very chest seen being carried.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "William Jaggers, a passerby, testified he saw Briant and Foreman carrying a box about 150 yards from the house. He was 'quite certain' of their identities and noted that Foreman had a large black patch on his chin.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent eyewitness corroboration of Briant and Foreman carrying a box shortly after the alleged entry; distinctive feature (black patch) enhances reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense may question observational conditions or suggest the box was not stolen; however, the black patch detail reduces mistaken identity risk."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows the entry-and-removal observed by Brown, extending the narrative beyond the house.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provided the descriptive basis (incl. black patch) for arrests and later corroboration.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Enables later matching of a recovered chest to the one carried.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "William Jaggers also testified that about 15-20 minutes before seeing Briant and Foreman, he saw Levi Abrahams with a bag on his shoulder in the same street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Places Abrahams near in time and space to the theft, suggesting possible involvement or coordination, though the act observed is ambiguous."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Carrying a bag is innocuous; temporal proximity alone does not establish criminal participation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Precedes Jaggers’s sighting of Briant and Foreman and may indicate staging or lookout activity.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Earlier presence of Abrahams near the scene precedes later discovery of him handling stolen goods.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer Samuel Miller testified that, based on Jaggers' description, he arrested Foreman and Briant. He confirmed Foreman had a black patch on his chin upon arrest but tore it off before he could be seen by the witness.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates Jaggers’s distinctive-identifier detail and suggests consciousness of guilt when Foreman removed the patch."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense may argue the patch was removable/costume or that removal is equivocal; still, it largely corroborates the eyewitness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Arrests and the patch corroboration follow from Jaggers’s description and reinforce his identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "John Tinney, a watchman, testified he found two chests abandoned at around 9 PM about half a mile from the robbed house. One was identified as Mr. Holme's, the other was similar to Mrs. Colbey's.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Discovery of abandoned chests near in time and place to the incident corroborates that a theft and transport occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "One chest only 'similar' to Colbey’s and abandonment does not directly tie defendants to possession at the time of discovery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Likely downstream result of the removal seen by Brown.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Aligns with Jaggers’s observation of transport shortly beforehand.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Provides the set of chests among which Jaggers identifies the exact one.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "William Jaggers testified that one of the chests found by the watchman was the exact one he had seen Briant carrying on his shoulder, which he could identify by its rope handles.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Links the recovered property to the item carried by Briant, tightening the chain between the act and the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense can question distinctiveness of rope handles and reliability of memory; still a coherent property link."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Identification applies to a chest already recovered by the watchman.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Connects directly back to Jaggers’s earlier sighting of Briant carrying that chest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Officers Miller and Dalton testified that they entered a house and found Levi Abrahams, Esther Jonas, and Sarah Levi 'employed in picking the marks out of this property.' They immediately dropped the items when the door was opened.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of recent possession and tampering with identifying marks strongly indicates knowing receipt/handling of stolen goods and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Claimed innocence narratives must overcome active tampering and sudden dropping of items; weak for defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The scene of handling stolen property leads to discovery of items in Sarah Levi’s pocket at arrest.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Prompts Abrahams’s explanatory statement minimizing involvement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Prompts Jonas’s explanatory statement about the goods appearing mysteriously.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Officer Miller found two pairs of stolen gloves and a neckerchief in the pocket of Sarah Levi at the time of her arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Personal possession of stolen items at arrest corroborates knowing receipt/handling and ties to the property in question."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense could argue lack of knowledge or recent, unexplained appearance, but this is hard to reconcile with possession at arrest."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Discovery of stolen items is a direct consequence of the officers’ entry and arrests during the tampering scene.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Levi Abrahams stated in his defense that he was merely visiting his sister-in-law, Esther Jonas, who asked him to look at some things she had just found in her house, and he was only there five minutes before the officers arrived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving statement conflicts with active tampering described by officers and with earlier proximity (ev6), thus not persuasive for guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Offers an innocent, brief-presence explanation consistent with a lack of guilty knowledge regarding the stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides an alternative explanation for Abrahams’s presence during the officers’ discovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Attempts to reconcile earlier sighting near the scene with innocent conduct.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Esther Jonas stated in her defense that she returned from market to find the stolen goods had mysteriously appeared in her home. She claimed her brother-in-law, Abrahams, came in and she asked him to look at them just as the officers arrived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts officers’ account of active removal of marks; appears contrived and does not explain dropping items when police entered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Provides an innocent explanation for presence of goods and Abrahams’s coincidental arrival, supporting lack of guilty knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly responds to and seeks to neutralize the officers’ observation of tampering.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Attempts to explain away possession of stolen items at arrest as recently and mysteriously acquired.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "case_filename": "sessionsPapers/18880917.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5154,
+  "raw_response_chars": 20329,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Frederick Rosevalt, a housekeeper, testified that in November, Charles Deacon rented offices at 107, Fenchurch Street and conducted business as 'Deacon and Company'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes that Deacon was operating a business at a specific location, providing foundation for the conspiracy charge by showing legitimate-appearing business operations that could be used for fraudulent purposes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Shows Deacon was conducting legitimate business operations under his own name, which could suggest lawful commercial activity rather than conspiracy to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The establishment of Deacon's office is a precondition for Harris's presence there",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Deacon's Fenchurch Street office becomes the reference address Harris uses",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev6",
+          "ev7",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Rosevalt stated he frequently saw Thomas Harris with Deacon at the Fenchurch Street office from November until April, and that he always saw them in and out of the office together.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Strong evidence of close association between Deacon and Harris over an extended period, supporting the conspiracy charge by demonstrating ongoing collaboration and joint activity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could suggest legitimate business partnership rather than conspiracy, though the continuous presence together is somewhat incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Harris's presence depends on Deacon having established the office",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The ongoing association at the office supports their joint appearance to Sellinger",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "According to Rosevalt, Deacon left the Fenchurch Street offices without giving notice after brokers were put in because they could not pay the rent or the housekeeper's bill.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows financial instability and evasion of obligations, suggesting fraudulent intent and supporting the narrative that defendants were operating dishonestly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could indicate business failure rather than fraud, though the manner of departure (without notice, after brokers came) is suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Financial difficulties parallel the dishonored bill and unpaid goods",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On cross-examination, Rosevalt stated he believed the rent for the Fenchurch Street office had been paid at Christmas.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Somewhat undermines the prosecution's narrative by showing some rent was paid, suggesting possible legitimate business intent initially."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Shows defendants made some payments, supporting claim of legitimate business that failed rather than intentional fraud from the outset."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides context that payment was initially made before later default",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "George Leman, a porter, testified that around March, Thomas Harris rented offices at 11, Cullum Street, trading under the name 'Harris and Company'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Harris establishing a separate business address while connected to Deacon suggests creation of multiple fronts for fraudulent activity, supporting conspiracy charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could indicate Harris was running his own independent business, though timing and connection to Deacon is problematic."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Harris renting the office necessitates giving a reference",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Leman stated that Harris gave C. Deacon of 107, Fenchurch Street as a reference for the new offices.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Demonstrates coordination between Deacon and Harris, with Harris using Deacon as a reference, strongly supporting conspiracy allegation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could suggest normal business relationship where associates provide references, though in context appears coordinated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The reference follows from Harris renting the office",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Providing the reference leads to Deacon vouching for Harris",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Leman testified that he went to Deacon, who vouched for Harris, saying 'he has always paid me' and recommended him as worthy of trust.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Very strong evidence of conspiracy - Deacon actively vouching for Harris establishes coordination and mutual support in obtaining credibility for fraudulent purposes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Difficult to defend as innocent - the vouching suggests coordination, though could argue it was truthful if Harris had actually paid Deacon."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Deacon's vouching is the response to Harris using him as reference",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The close association documented earlier enables this vouching",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Sidney Sellinger testified that on January 10th, Deacon and Harris called on him, and Deacon introduced Harris as his partner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of joint action and explicit partnership claim, central to establishing conspiracy to defraud by presenting united front to victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could argue they were genuinely partners in legitimate business, though context makes this difficult given subsequent events."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The established association enables them to present as partners",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Their joint approach leads to obtaining goods fraudulently",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Sellinger stated they obtained goods worth over £108 on the pretense that they were 'on approbation' for a wealthy customer from Toronto named Carter, who was a real person but not their customer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Core evidence of fraudulent misrepresentation - using real person's name falsely to obtain goods demonstrates intentional deception and conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very difficult to defend - the false claim about Carter being their customer is clear misrepresentation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The joint approach enables the fraudulent obtaining of goods",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Obtaining goods on false pretenses leads to non-payment",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The goods obtained on approbation were never returned or paid for, and a subsequent bill of exchange for 90 days given to Mr. Sellinger was dishonored.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strong evidence of fraud - non-return, non-payment, and dishonored bill demonstrate intent to defraud rather than legitimate business failure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue business failure rather than fraud, but dishonored bill combined with false pretenses in obtaining goods is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Non-payment follows from obtaining goods on false pretenses",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Non-payment leads to confrontation where liability is admitted",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mr. Sellinger testified that the defendants provided references to two or three firms which 'turned out very satisfactory'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows defendants created appearance of legitimacy through references, part of fraudulent scheme to gain trust."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Strong evidence that defendants had legitimate business connections and satisfactory references, suggesting genuine commercial activity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Satisfactory references enabled Sellinger to trust them with goods",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Mr. Sellinger produced letters from Deacon in which Deacon repeatedly referred to Harris as his partner (e.g., 'I have not heard this morning from my partner', 'I shall not return them until my partner returns').",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Documentary evidence of partnership claim in writing, repeatedly made, strongly supports conspiracy charge by proving coordinated relationship."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue genuine partnership, but repeated written references combined with fraudulent activity is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Written references to partnership corroborate oral introduction as partners",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Letters reflect the ongoing close association observed at office",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "A letter was produced, signed by Harris, written on paper with the lithographic address of Charles Deacon, 107, Fenchurch Street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Physical evidence of integration between Harris and Deacon's operations - Harris using Deacon's letterhead demonstrates close coordination supporting conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could suggest shared office space or legitimate business arrangement, though combined with other evidence appears coordinated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Harris using Deacon's letterhead requires Deacon to have established the office",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Use of shared letterhead reflects their close association at the office",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Samuel Bonnard, Mr. Sellinger's manager, testified that when he visited the office, Harris 'admitted his liability entirely; he and Deacon together'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Harris's admission of joint liability with Deacon strongly supports conspiracy charge by acknowledging shared responsibility for the debt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Admission of liability could show intent to pay and acknowledge legitimate debt, though it confirms joint responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Admission follows from non-payment of goods and dishonored bill",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Harris's admission precedes Deacon's statement to Bonnard",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Bonnard stated that Deacon then came in and said in Harris's hearing, 'Through the two of you kicking up a bother about these goods you have lost us a very good agency in cigarettes. If you had not done so we should have money... and could have paid you.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Deacon's use of 'us' confirms joint operation with Harris, and his excuse-making suggests evasion rather than legitimate inability to pay."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could argue statement shows they had legitimate business prospects (cigarette agency) that were disrupted, suggesting genuine business failure rather than fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Deacon's statement follows Harris's admission during same visit",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Statement attempts to explain non-payment",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Josiah Henny, the third defendant, was found NOT GUILTY.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Neutral to prosecution's case against other defendants - Henny's acquittal doesn't directly affect evidence against Deacon and Harris."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Shows jury was discriminating in evaluating evidence and willing to acquit where evidence was insufficient, potentially favorable precedent for other defendants."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

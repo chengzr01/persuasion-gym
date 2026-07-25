@@ -1,0 +1,403 @@
+{
+  "case_filename": "sessionsPapers/18060521.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4266,
+  "raw_response_chars": 14442,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Elizabeth Ibbett, wife of the property owner, testified that on Sunday, March 2nd, she and her husband left for a funeral, leaving the prisoner, Edward Basset, as the only person in the room. When they returned, they discovered three blankets and a sheet were missing from his bed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Establishes opportunity (allegedly alone in the room) and the fact of loss from the defendant’s bed; creates a strong circumstantial link to theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Can be challenged on the ‘only person’ point (ev10) and alternative access (ev6); does not directly observe a taking."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Discovery of missing items is consistent with the earlier sighting of defendant carrying a bundle; consequence of a prior removal.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Suspicious movements in the room could precede the later discovery of missing bedding.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "After discovering the loss, defendant’s failure to ask about blankets may indicate consciousness of guilt.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Missing blankets plausibly cause the later complaint of being cold.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Defendant’s claim that others were present directly contests the ‘only person’ assertion tied to the missing items.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Elizabeth Castletine, a neighbor who lived opposite the lodging house, testified that she saw Basset come down the stairs with a bundle on the afternoon of the incident. She stated, 'I saw something like a blanket, there were holes in the bag.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct observation of the defendant carrying an object resembling a blanket during the relevant time strongly supports a taking."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense can argue uncertainty in identification of contents and alternative explanations for the bundle; no direct proof of stolen origin."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Sighting of bundle plausibly precedes and explains later discovery of missing blankets.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The 5 p.m. absence creates an opportunity window that could align with the bundle sighting.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Occurs during the timeframe of the claimed alibi and thus potentially contradicts it.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Patrick Mackcaller, who lodged in the same room, testified that he saw Basset come into the room 'of a bustle and went to the cupboard, after that he went to his box, and took something out,' although he did not know what it was.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Depicts suspicious behavior proximate in time/place to the theft, consistent with preparation or concealment, but nonspecific about the item."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Ambiguity of the object and purpose allows innocent explanations; lacks direct linkage to blankets."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Room activity could precede leaving with a bundle.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Precedes the later discovery of missing items, potentially explaining their disappearance.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mrs. Ibbett testified that when the defendant returned to his lodgings on the night of the incident, 'he did not ask after the blankets.' He was arrested the following night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Failure to inquire may suggest consciousness of guilt or prior knowledge of the loss."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Non-inquiry is equivocal; defendant might not have known or considered it the landlord’s concern."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Occurs after discovery of loss; behavior interpreted in light of that discovery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "During cross-examination, Mrs. Ibbett confirmed that Basset had lodged with her for six to eight months and had always paid his rent regularly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Suggests reliability and lack of financial motive; offers little for the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Supports good standing and reduces inferred motive to steal; bolsters credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mrs. Ibbett stated that the room contained four beds and that seven people slept in it, although the prisoner 'mostly had a bed to himself' at that time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Confirms the missing items were from the defendant’s bed, implying his control over them."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Multiple occupants imply alternative access and potential alternative perpetrators."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Background context for where the missing items came from and who had access.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Sleeping arrangements and bedding availability relate to later complaint of cold.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mrs. Ibbett testified that the defendant 'complained in the middle of the night that he was cold.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Largely neutral; could be seen as feigned, but weakly probative of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests defendant suffered from the loss rather than benefited, consistent with not being the thief."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Complaint plausibly results from the earlier loss of blankets.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "James Murray testified that the prisoner came to his house for tea around 3 p.m. on the day of the incident and stayed with him until 10 p.m. that night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "If fully credited, this is an alibi; it harms the prosecution except for any gaps (see ev9)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Substantial alibi for most of the relevant window, subject to a brief absence (ev9)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "This broad alibi is qualified by the later detail of a short absence.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "If the bundle sighting occurred during this period, it conflicts with a continuous alibi.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Under questioning, James Murray testified that around 5 p.m., Basset went to fetch his tea things and 'was gone about ten minutes or a quarter of an hour.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Creates a window of opportunity compatible with the theft and the bundle sighting (ev2)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Alibi largely remains intact aside from a short gap; a brief absence may be insufficient to commit the theft depending on distances/details."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Refines and limits the scope of the earlier alibi testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The window could align with the observed descent carrying a bundle.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his defense, the prisoner stated that he left two other persons in the room when he went up, contradicting Mrs. Ibbett's claim that he was alone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "If believed, it undermines exclusivity of access; prosecution can challenge credibility as self-serving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Directly contests the key claim of sole presence (ev1), introducing alternative suspects and reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Direct rebuttal of the assertion that defendant was the only person present when the Ibbetts left.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner called two witnesses who gave him a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence generally weak against direct/circumstantial proof; offers little to prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports credibility and lowers perceived likelihood of theft; cumulative with prior good-tenant evidence (ev5)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Adds to the theme of good standing and reliability, complementing rent-regularity evidence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

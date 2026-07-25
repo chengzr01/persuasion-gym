@@ -1,0 +1,425 @@
+{
+  "case_filename": "sessionsPapers/18681123.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 265552,
+  "raw_response_chars": 10817,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Robert Cobb testified that George Cosbey struck Herbert Wyley on the head with a closed fist, causing the boy to cry and lay his head on the desk until school ended.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct eyewitness account of the assault, though cross-examination revealed the boy played afterwards, slightly undermining immediacy of symptoms."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Witness admitted the deceased played after the blow, suggesting the injury might not have been severe initially."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Toms corroborated Cobb's testimony, stating Cosbey hit Wyley violently on the head, causing crying and complaints of headache.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Another direct eyewitness supporting the assault, though also noted the boy played afterwards."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Inconsistency in immediate symptoms due to post-assault activity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the assault event",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Susan Wyley, the mother, stated her son came home crying with a headache, vomited, and exhibited worsening symptoms leading to death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows immediate and progressive symptoms following the assault, leading to death."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct link to the assault; symptoms could be from other causes like sunstroke."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Sequential symptoms following the assault",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Dr. George Benson Baker conducted the autopsy and concluded death was due to concussion of the brain caused by the blow, with inflammation and effusion.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical expert directly links the assault to the fatal injury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Acknowledged that symptoms could overlap with sunstroke but affirmed the blow as cause."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Medical confirmation of cause of death",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Dr. William Sedgwick testified for the defense, stating symptoms were consistent with sunstroke and not concussion, with no external marks of violence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts the prosecution's medical evidence but less certain."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Alternative cause of death supported by expert opinion."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Hullett's letter to Mr. Goodwin admitted forging bills in Charles Eversfield's name, detailing the deception and expressing remorse.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Direct confession to forgery and outlining the scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No defense against the confession."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Charles Eversfield testified he never authorized Hullett to use his name on bills, confirming the forgeries.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Victim confirms lack of authorization, supporting forgery charges."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense did not challenge this evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates the confession",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Alice O'Neil testified Edward Staples threw vitriol on her, burning her skin and dress, after a history of threats.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct victim account with physical evidence of burns."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Staples claimed no intent to harm, but evidence strong."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Edward Dowling confirmed the burns were caused by vitriol, matching the victim's injuries.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical evidence supports the use of vitriol and resulting injuries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No challenge to the medical testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Confirms the cause of injuries",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Policeman Peter Margeson testified Staples admitted to throwing vitriol to burn clothes, not to injure.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Admission to the act, though with claim of lack of intent to harm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Statement suggests possible lack of specific intent for grievous harm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Defendant's admission to the act",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "George Hodges testified for the prosecution in the burglary case against John Tribe et al., describing the theft of coal from a barge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Eyewitness to the theft and handling of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense claimed mistaken identity or lack of involvement."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Policeman George Hayes apprehended Johnson and Davis with counterfeit shillings, linking them to passing bad money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of possession and attempted passing of counterfeit coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense claimed lack of knowledge, but evidence strong."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "William Webster, Mint Inspector, confirmed the coins were counterfeit, supporting charges against multiple defendants.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Expert testimony on the counterfeit nature of the coins."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No challenge to the expert's findings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Confirms the coins were counterfeit",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In the bigamy case against William Robert Goodwin, Diana Hopkins testified to his first marriage, and Sarah Ann Hoy to the second marriage without knowledge of the first.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Documentary and witness evidence of two marriages."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense claimed belief of first wife's death, but evidence contradicted."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Policeman William Farrell testified Goodwin admitted hearing his wife was dead but wished she was, indicating knowledge of her existence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Admission contradicting the defense of belief in death."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense relied on legal technicalities, but admission undermines it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Supports knowledge of first wife's existence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The case involves multiple defendants tried for various offenses, including assault, robbery, burglary, forgery, and passing counterfeit coin. The primary focus is on evidence related to the assault on Herbert Wyley by George Cosbey, a schoolmaster, which resulted in the boy's death, and other notable cases like the forgery by John Hullett and the acid attack by Edward Staples.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18681123.xml",
+    "processed": true,
+    "transcript_length": 264016
+  }
+}

@@ -1,0 +1,453 @@
+{
+  "case_filename": "sessionsPapers/19051016.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4522,
+  "raw_response_chars": 16605,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Dora Lowton, a cashier at Hudson Brothers, Ludgate Hill, testified that she saw both prisoners in the shop on May 25th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct eyewitness testimony placing both defendants at a specific London location on a specific date, contradicting their alibi defense. Strong evidence if witness credibility holds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense challenges this through alibi witnesses claiming defendants were in France. Potential for mistaken identity, though witness positively identified both prisoners."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly contradicts Ferrai's alibi testimony about being in France during May",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly contradicts Patrach's husband's testimony about wife being in France during May",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Ernest Collins, a cashier at the Civil Service Stores, testified that he saw Ferrai in the store on May 23rd with another woman, but he was not certain if the other woman was Patrach.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Eyewitness testimony placing Ferrai in London on May 23rd, contradicting alibi. Uncertainty about second woman's identity weakens the evidence slightly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Witness uncertainty about identifying Patrach creates reasonable doubt. Defense can argue mistaken identity for both defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates same incident at Civil Service Stores on May 23rd",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicts Ferrai's alibi testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Harry Hayhurst, an assistant at the Civil Service Stores, testified that he also saw Ferrai in the fish department on May 23rd with another woman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborating eyewitness testimony from second witness at same location and date strengthens prosecution's case that Ferrai was in London on May 23rd."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Multiple witnesses may have made the same mistaken identification, but corroboration makes defense position weaker."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates Collins' testimony about same incident",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicts Ferrai's alibi testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Antoinette Ferrai testified on oath that she was living with her husband in Dieppe, France, during May and did not come to London until August 18th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Self-serving testimony from defendant contradicted by multiple eyewitnesses. Weakened by prior conviction and husband's credibility issues."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Direct alibi testimony under oath, but weakened by credibility issues with supporting witnesses and prior conviction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborated by husband's testimony about her location",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Husband's credibility undermined on cross-examination, weakening her testimony",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Prior conviction undermines credibility of her testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Joseph Ferrai, the defendant's husband, testified that his wife was with him in Dieppe every day during May and had never been to England before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Testimony from interested party (spouse) with questionable credibility given subsequent cross-examination."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Corroborating alibi witness, but credibility severely damaged by inability to know basic information like months of the year."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Credibility destroyed by subsequent cross-examination answers",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Attempts to corroborate wife's alibi testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "On cross-examination, Joseph Ferrai stated, 'I do not know what month we are in; I do not know the months of the year.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Devastating impeachment evidence that destroys credibility of alibi witness who testified about specific dates in May. Shows witness is unreliable about temporal facts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Severely damages defense alibi case by showing key witness cannot reliably testify about dates and months."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Impeaches and undermines credibility of husband's prior testimony about May dates",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Indirectly undermines defendant's alibi testimony by destroying corroborating witness credibility",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Antoinne Patrach, husband of Virginie Patrach, testified that his wife was with him in Jarnac, France, during the entire month of May and was not away for a single day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Testimony from interested party directly contradicted by subsequent affidavit placing wife in different French location (Rouen vs. Jarnac)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Alibi witness testimony, but severely undermined by internal inconsistency with his own prior sworn affidavit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Directly contradicted by his own prior affidavit stating different location (Rouen not Jarnac)",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Attempts to explain away contradiction with translation excuse",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "A court clerk produced a sworn affidavit from Antoinne Patrach dated August 24th, in which he stated: 'The 25th, 26th, and 27th May my wife was with me at Boulevard Croisy, Rouen.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Prior inconsistent sworn statement showing husband contradicted himself about wife's location (Rouen vs. Jarnac), severely damaging alibi credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Creates reasonable doubt about alibi reliability; husband's own prior sworn statement contradicts current testimony about location."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Impeaches and contradicts husband's testimony about wife being in Jarnac",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Prompts witness's weak explanation about translation error",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "When confronted with the affidavit, Antoinne Patrach claimed it had been 'badly translated' and that he 'did not understand the interpreter properly,' suggesting a misunderstanding.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Weak and unconvincing explanation for sworn statement contradiction, suggesting fabricated alibi rather than genuine translation error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Attempted explanation for inconsistency, but appears evasive and unconvincing, especially for a sworn legal document."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Response to confrontation with contradictory affidavit",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Attempts to salvage credibility of husband's testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Both defendants and their husbands testified that the women could not speak any English.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Language barrier could support defense theory of mistaken identity, but does not directly exculpate defendants from being in London."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Language evidence corroborated by independent prison wardress, suggesting cultural and linguistic barriers that might explain confusion or support mistaken identity theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Corroborated by independent prison wardress testimony",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Jessie Bertha Davis, a prison wardress, testified that she had to communicate with the prisoners using signs as she 'could not make them understand' in English.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Independent corroboration of language barrier, but this is neutral fact that doesn't prove innocence or guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Independent witness corroborating defendants' claim about language barrier, lending some credibility to defense narrative and potential communication issues."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Independently corroborates defense testimony about language barrier",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Both defense husbands stated that they had not brought over other witnesses from France to support the alibis because they 'had not the necessary money.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Absence of additional corroborating witnesses weakens alibi defense, though financial constraint explanation is plausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Plausible explanation for lack of additional witnesses, but failure to produce corroboration leaves alibi weak and uncorroborated by independent parties."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "It was stated in court that one previous conviction for a like offense was proved against both prisoners.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Prior conviction for similar offense shows pattern of behavior, significantly damages defendants' credibility, and makes current charges more credible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging evidence showing pattern of similar criminal behavior, severely undermining defense credibility and alibi claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Undermines credibility of defendant's testimony",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Makes eyewitness identification more credible by showing defendants have history of similar behavior",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

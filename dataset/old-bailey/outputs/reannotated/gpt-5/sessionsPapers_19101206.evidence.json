@@ -1,0 +1,539 @@
+{
+  "case_filename": "sessionsPapers/19101206.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4600,
+  "raw_response_chars": 19136,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Willis Gibbins, chief officer of the s.s. Inanda, testified that the prisoner, Daniel Daly, was employed as an Able Seaman (A.B.) on the voyage. He stated that Daly had no business being in any passenger's cabin.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Shows that any presence of Daly in a passenger cabin would be unauthorized, increasing the suspicion that if he possessed a passenger’s watch it was stolen rather than innocently obtained."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not place Daly in a passenger cabin and is consistent with his claim of finding items on deck; offers no direct link to theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Background rule about access contextualizes the theft from a passenger cabin.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Unauthorized-access rule heightens the incriminating inference from later possession of the passenger’s watch.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The Reverend Henry Grellier, a passenger, testified that his gold watch, chain, and seal were in his waistcoat pocket hanging in his cabin on the night of November 7. The next morning, after returning from a bath, he discovered the items were gone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes corpus delicti and a tight time window for the theft; supports inference that the gold watch found on Daly was stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Consistent with a third party committing the theft and Daly later finding/holding the items innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Stolen item later found on Daly; theft precedes discovery on his person.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Creates the need for Daly to explain his possession (purchase claim).",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Defense story (finding items on deck) is an alternative causal account for how stolen goods left the cabin.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev7",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Police-constable John Brewer testified that upon stopping Daly at the dock gates, he asked, 'Have you anything on you that does not belong to you?' Daly replied, 'No, all I have belongs to me.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "A false exculpatory statement (given later discovery of stolen watch) suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Denial could be a misunderstanding or fear of unrelated contraband, but it conflicts with later possession and explanations."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Denial immediately precedes discovery of stolen property.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Later corroboration by detective of this exchange.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Subsequent explanation that the denial related to perceived contraband search.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev10",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Police-constable Brewer searched Daly and found the stolen gold watch in his left waistcoat pocket. He also found two other watches and other articles.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Recent possession of the specifically identified stolen gold watch is powerful evidence of theft by Daly, especially absent a credible innocent explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possession can be explained by finding or temporary safekeeping; presence of other watches could reflect unrelated purchases or finds."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Discovery of the watch prompts Daly’s purchase explanation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Detective later corroborates the search and its results.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Defense story offered as a prior cause of possession.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Connects the discovered watch to the earlier theft from the cabin.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Shows Daly’s prior denial was false.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7",
+          "ev11",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When asked by Constable Brewer how he obtained the watch, Daly stated, 'I bought it from a passage worker who left the ship at Durban.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Self-serving explanation that appears implausible given the specific identification of the watch and is later modified, suggesting inconsistency."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Provides an innocent explanation for possession at the time of discovery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Later narrowed to apply only to the silver watches.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborated by detective as having been said.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Explanation given in response to discovery of the watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Detective Charles Munvill corroborated the testimony of Constable Brewer regarding the stop, search, and statements made by the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Independent corroboration increases the reliability of the stop, denial, discovery, and purchase-claim evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Confirms that Daly made an exculpatory purchase claim, but primarily strengthens the prosecution’s foundational facts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Confirms the denial exchange occurred.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confirms the discovery of the watches.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms Daly’s purchase explanation was made.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his defense, Daly testified that he found a coat lying on No. 1 hatch. When he picked it up, the watch, a knife, and a pencil case fell from the waistcoat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Late, self-serving account that competes with earlier purchase claim and denial; invites skepticism absent corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides a concrete innocent mechanism for possession (finding lost property on deck)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Further details about announcing and safeguarding the items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Explains prior cause of Daly’s later possession when searched.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Credibility of this new account is challenged on cross-examination.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Conflicts with the earlier purchase explanation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Daly claimed he thought the coat belonged to the quarter-master and that he called out to other men that he had the gear and would be back shortly. He stated he was taking care of the items.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Uncorroborated, self-serving claims about announcing and safekeeping may appear tailored and are weakened by lack of earlier reporting."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Strengthens the innocent possession story by adding intent-to-return and public announcement details."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Elaborates on the prior 'found property' account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides prior cause for why Daly had the watch when searched.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Later cross-examination undermines the timing and prior disclosure of this story.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Under cross-examination, Daly admitted, 'I have never told anybody this story before.' He confirmed he had a solicitor at the police court but did not suggest this defense then.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Late disclosure of the 'found property' story undermines credibility and suggests fabrication after-the-fact."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Offers minimal help; at best, indicates prior counsel strategy choices, but overall damages the defense account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly impeaches the newly offered 'found property' narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Undercuts claims about having publicly announced the find.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contributes to a pattern of post hoc modifications to earlier explanations.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Daly admitted he told an untruth to the police when he said he had nothing on him which did not belong to him. He explained this by stating, 'I thought the officer was searching me for contraband goods.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Admission of lying to police supports consciousness of guilt; the contraband explanation may mitigate but does not erase the false denial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Provides a benign reason for the false denial (fear of contraband search), partially reducing the inference of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains the earlier false denial as a misunderstanding about the purpose of the search.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Given the later discovery of stolen property, this admission is evaluated in light of possession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "When asked about his statement that he 'bought it from the passage worker,' Daly claimed he was referring to the two silver watches, not the gold one identified by Mr. Grellier.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Appears to be backtracking, highlighting inconsistency about how he obtained the gold watch and undermining credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "If accepted, it limits the purchase claim to unrelated items and reduces conflict with the 'found property' account for the gold watch."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Reframes the earlier purchase explanation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Attempts to decouple the purchase claim from the stolen gold watch found on Daly.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Part of the same sequence of late, modified explanations challenged on cross-examination.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "It was stated that Daly had a good character from his service in the Navy and Naval Reserve. He was also described as an excellent seaman who gave satisfaction on the Inanda.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Character evidence slightly weakens the prosecution’s narrative but does not directly rebut specific incriminating facts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Favorable character lowers prior probability of theft and bolsters credibility of the innocent possession account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Good character supports credibility of Daly’s found-property account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports asserted intent to safeguard and return items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Mitigates negative inferences from late disclosure of his story.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Temporarily reduces the sting of admitting a lie to police by appealing to otherwise good character.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports acceptance of his clarification about which watches were purchased.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,554 @@
+{
+  "case_filename": "sessionsPapers/19050626.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4710,
+  "raw_response_chars": 21052,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Louisa Wallace, a shopkeeper, testified that Harry Wilde entered her shop on the evening of June 8th, purchased a packet of Woodbine cigarettes, and paid with a half-crown. She provided him with two shillings and five pence in change.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes that Wilde tendered a coin to Wallace and received change, which is the actus reus of uttering. However, without knowledge that the coin was counterfeit, this alone is insufficient for conviction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The act of purchasing cigarettes appears innocent on its face and does not establish knowledge of the coin being counterfeit. Normal commercial transaction behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Wallace's discovery of the counterfeit coin follows directly from receiving it in the transaction",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The transaction prompts Wallace to later confront Wilde",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "After Wilde left, Wallace testified she suspected the coin, weighed it, and found it to be of very short weight. She then consulted her father, which prompted her to pursue Wilde.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that the coin was objectively suspicious and detectably counterfeit through simple testing, suggesting a reasonable person would have known it was bad."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The fact that Wallace had to weigh the coin suggests it was not obviously counterfeit to the naked eye, supporting a defense that Wilde may not have known."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The coin received in the transaction is what Wallace examined",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The discovery of the coin's suspicious nature causes Wallace to pursue and confront Wilde",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Wallace confronted Wilde in the street. Wilde took the coin from her and initially claimed it was not his, but belonged to a young man in a nearby crowd.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Wilde's denial and attempt to attribute the coin to someone else suggests consciousness of guilt and knowledge that the coin was counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Could be interpreted as confusion or panic when confronted, not necessarily indicating prior knowledge of the coin's counterfeit nature."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Wallace's discovery prompts the confrontation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Wilde's claim about the young man leads to his approach to Floyd",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Wilde then approached the crowd, taking the coin with him, and said to Floyd, 'Floyd, give me the change back; this is a bad half-crown.' Floyd refused to return the change.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Wilde's explicit acknowledgment that the coin was bad strongly suggests he knew it was counterfeit when he uttered it. His request for the change back indicates a prior transaction with Floyd involving this coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could argue Wilde only learned the coin was bad when Wallace confronted him, and his statement reflects newly acquired knowledge rather than prior knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The confrontation leads Wilde to approach Floyd",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "References the prior transaction where Floyd originally possessed the coin",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "References the moment when Wilde took the coin from the group",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thomas Martin, a coal hawker, testified that prior to the incident, Floyd showed him a half-crown and explicitly told him it was bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes Floyd's knowledge that the coin was counterfeit. Combined with subsequent events, suggests conspiracy between Floyd and Wilde to knowingly utter the counterfeit coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging evidence. Only weak defense is that Floyd's statement doesn't directly prove Wilde's knowledge, but context makes this unconvincing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Floyd showing the coin precedes Wilde snatching it",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborated by Codge's testimony about the same event",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Establishes the origin and knowledge about the coin before it was uttered",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Martin further testified that as the coin was being passed among the group, Wilde snatched it from between his and another man's hands and ran away with it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Wilde's snatching and running away with a coin just identified as bad suggests he intended to utter it despite knowing its counterfeit nature. The furtive behavior indicates guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The sudden snatching could be interpreted as impulsive behavior without necessarily proving knowledge of the coin's nature at that moment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The coin being passed around follows Floyd showing it and declaring it bad",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborated by Codge's account of the snatching",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Wilde's snatching of the coin leads to him using it at Wallace's shop",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "John Codge, a tailor, corroborated Martin's testimony, stating that Floyd showed the bad half-crown, and Wilde snatched it, explicitly saying he was 'going away to change it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Strongest evidence of guilty knowledge. Wilde's explicit statement that he was 'going away to change it' after Floyd showed it as bad demonstrates clear intent to knowingly utter a counterfeit coin. Corroboration strengthens credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Extremely damaging evidence that is nearly impossible to rebut. Only marginal doubt comes from reliance on witness interpretation of statements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates Martin's testimony about Floyd showing the coin",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates and adds detail to Martin's testimony about the snatching",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Codge's observation of Wilde leaving to change the coin precedes seeing him return",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Wilde's stated intention to change the coin leads to the transaction at Wallace's shop",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Codge also testified that he saw Wilde return after changing the coin and give the change to Floyd.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes the completion of the conspiracy between Floyd and Wilde. Wilde obtained the change by uttering the counterfeit coin and returned it to Floyd, demonstrating their joint criminal enterprise."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue this merely shows Wilde returning money to Floyd without necessarily proving Wilde's knowledge at the time of uttering, but this is very weak given ev7."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Wilde's return follows his departure to change the coin",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "The change given to Floyd was obtained from Wallace's shop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Corroborates the account of change being given to Floyd",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The transfer of change to Floyd explains the money found on Floyd at arrest",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Constable Hammant testified that upon arrest, Floyd stated, 'I knew it was bad, but he (meaning Wilde) snatched it out of Codge's hand and went and changed it. I had 2s. 5d. change and he had the cigarettes.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Floyd's admission confirms both his knowledge and Wilde's actions. While Floyd tries to minimize his role, the admission of receiving the change implicates both in the conspiracy to utter."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Floyd's statement suggests Wilde acted independently in snatching and uttering the coin. Could support defense that Wilde took initiative without Floyd's direction, though weak given context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Floyd's admission confirms his knowledge established by Martin's testimony",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates the snatching incident",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Confirms Floyd received the change, corroborating Codge's testimony",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Floyd's version contradicts or complements Wilde's statement",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Constable Hammant testified that Wilde, in Floyd's presence, stated that Floyd gave him the half-crown to get cigarettes, and that he returned to Floyd and gave him the cigarettes and change. Wilde claimed Floyd kept the change.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Wilde's statement admits the transactional relationship with Floyd and that he acted at Floyd's direction. Combined with other evidence, this establishes conspiracy and knowing uttering."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Wilde's version suggests he was merely doing an errand for Floyd and may not have independently known the coin was bad. However, this contradicts ev7 where he announced his intention to change it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Wilde's statement provides competing or complementary account to Floyd's",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Confirms the transfer of change and cigarettes",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Wilde's claim that Floyd kept the change is tested by the physical evidence found on each defendant",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Upon being searched, Floyd was found with 1s. 6d. in silver and 1s. in bronze. Wilde was found with only a halfpenny bronze and three Woodbine cigarettes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "The physical evidence supports the prosecution theory that Floyd retained most of the change (2s. 5d. was given as change, and Floyd had 2s. 6d. total). Wilde having only cigarettes and a halfpenny suggests he passed the proceeds to Floyd."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The money found on Floyd doesn't match exactly the change amount, creating some ambiguity. Wilde having the cigarettes could support his claim he was merely getting cigarettes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The money distribution found reflects the transfer testified to by Codge",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Physical evidence tests the competing claims about who kept the change",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "The cigarettes found on Wilde were purchased in the transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "William John Webster, an Inspector of Coin at His Majesty's Mint, testified that the half-crown was counterfeit and a very good imitation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Expert testimony establishes the essential element that the coin was indeed counterfeit. The quality of imitation is relevant to whether defendants could have known."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The fact it was a 'very good imitation' supports a defense that Wilde may not have known it was counterfeit, as it could pass casual inspection."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Expert testimony confirms Wallace's suspicion that the coin was counterfeit",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "In court, Wilde made the statement, 'I did not know it was bad.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "A bare denial without supporting evidence or explanation, easily contradicted by the strong prosecution evidence, particularly ev7."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Wilde's denial directly addresses the mens rea element. While contradicted by other evidence, it asserts lack of guilty knowledge, which prosecution must prove beyond reasonable doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The Court directed the Jury to find a verdict of NOT GUILTY against Floyd.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Court direction removes Floyd from the case, eliminating any evidential value for prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Complete exoneration of Floyd by judicial direction. For Wilde's defense, suggests the court found insufficient evidence of knowing uttering, which could extend to Wilde."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Despite evidence of Floyd's knowledge, the court directed acquittal, suggesting legal insufficiency",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Despite Floyd's admission, the court found the evidence insufficient",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "case_filename": "sessionsPapers/18601022.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4617,
+  "raw_response_chars": 15148,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Police-sergeant Sutherland testified that on the morning of August 30th, he found a hole bored through the shutters and two iron plates of Mr. Carpenter's shop. He also found sawdust on the pavement directly below the hole, and a pane of the plate-glass window was broken.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Strong physical evidence of burglary attempt with professional tools (boring through multiple layers). Sawdust placement indicates external perpetrator. However, does not directly link to specific defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Evidence confirms crime occurred but provides no connection to the accused defendants. Could have been committed by anyone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Physical evidence of the hole and broken glass corroborates the sounds heard by the employee inside",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The boring tool found nearby is consistent with the method used to create the hole through shutters and iron plates",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Appleby, an employee sleeping on the counter inside the shop, testified that he heard a rumbling noise, the shaking of chains hanging in the window, and the sound of broken glass falling inside. The hole was about the size of a halfpenny.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Eyewitness (earwitness) account corroborating the burglary attempt in progress. Timing and description of sounds consistent with physical evidence. However, witness did not see perpetrators."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "While confirming crime occurred, witness provides no identification of defendants and no visual confirmation of who committed the act."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The sounds heard correspond to the physical evidence of boring and glass breaking found by police",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The timing of sounds heard inside corresponds to when Franklin observed defendants at the shutters",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Policeman Franklin, watching from a doorway opposite, saw all three defendants arrive. He witnessed Homewood and two others at the shutters and heard glass fall, while stating Timothy and Kelly were positioned nearby as lookouts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness identification of all three defendants at the scene during the crime. Officer describes organized criminal activity with defined roles (active participants and lookouts). This is crucial evidence linking defendants to the burglary attempt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal defense value. Could only argue visibility/lighting conditions at night or officer's ability to positively identify individuals, but this is weak given officer's categorical testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Franklin's observation of activities at the shutters corresponds temporally with sounds heard inside by Appleby",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Franklin's position observing the crime directly leads to his attempt to arrest and subsequent assault",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When Policeman Franklin attempted an arrest, Homewood recognized him, exclaimed 'give it to him, Bill,' and struck him with a life-preserver. Franklin testified all five men then attacked him, kicking him and breaking his finger.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Extremely strong evidence showing consciousness of guilt, violent resistance to lawful arrest, and organized criminal behavior. Homewood's command and use of weapon demonstrates leadership and intent. Additional charge of assault on officer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Nearly impossible to defend. Violent resistance strongly indicates guilt and adds serious aggravating factors."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The assault occurs as a direct result of Franklin's observation and attempted arrest of the defendants",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The assault on Franklin prompts Walker's intervention",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The violent scuffle results in caps being dropped at the scene",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Policeman Walker, arriving from the back of the premises, saw Homewood about to strike Franklin with a life-preserver. Walker intervened, striking Homewood with his staff and causing the weapon to be dropped.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent corroboration of ev4 from second officer. Confirms Homewood's violent assault with weapon. Walker's testimony as second witness strengthens credibility of assault narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could argue self-defense or confusion in dark, but weak given Walker's clear observation and weapon use."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Walker's intervention is a direct response to the assault on Franklin",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Policeman Walker found two caps on the ground after the scuffle. He testified that he had repeatedly seen the prisoner Kelly wearing a cap like one of those found within the last six months.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Physical evidence linking Kelly to the scene. Walker's familiarity with Kelly's cap over six months provides some identification value, but cap similarity is not unique identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Caps are common items and similarity does not prove ownership. No unique identifying marks mentioned. Circumstantial at best."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Caps were dropped during the violent scuffle with police",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Cap evidence contradicts Kelly's alibi that he was elsewhere during the incident",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Upon his arrest the next day, Timothy asked Policeman Franklin if he had caught 'Spuddy.' 'Spuddy' was identified by Franklin as one of the accomplices who had escaped from the scene.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strong evidence of consciousness of guilt and knowledge of the crime. Timothy's question reveals inside knowledge of who was present and who escaped, indicating his participation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue Timothy heard about incident from others in neighborhood, but this is weak given specificity of question about a particular escaped accomplice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Timothy's knowledge of 'Spuddy' escaping indicates he was present during Franklin's observation and arrest attempt",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Timothy's demonstrated knowledge contradicts his mother's alibi testimony",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "A screw auger, identified by police as a type used by burglars, was found by a citizen, George Newcomb, hidden in a hole under the pavement about 50 yards from Mr. Carpenter's shop on the morning of the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Professional burglary tool found near scene, hidden in manner suggesting hasty concealment during flight. Consistent with method used to bore hole. Proximity and timing support prosecution narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Tool not found on defendants' persons. No direct link to accused. Could have been abandoned by anyone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The auger is consistent with the tool used to bore through shutters and iron plates",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Tool likely hidden during flight after the violent confrontation with police",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Sarah Ann Ryan testified that the prisoner Kelly was in her room from about 11:45 PM until 2:30 AM for a wake for her deceased child. She stated that when police arrived at 3 AM, they found Kelly in his bed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Alibi has gaps - doesn't cover full night. Wake scenario could allow brief absence. Witness may be biased friend/relative. Contradicted by Franklin's positive identification and cap evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides alibi for Kelly during critical time period. Independent witness (not family). Wake is verifiable event. Police finding him in bed at 3 AM supports his account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Alibi directly contradicts Franklin's testimony that Kelly was at the scene as lookout",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Alibi contradicts physical evidence of Kelly's cap being dropped at scene",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Timothy's mother, Susan Short, testified that her son went to bed at 9:45 PM and she was awake in a room below until 2 AM, and would have heard him if he left. Another lodger, Mary Ann Hartman, testified she saw him in bed at 11:15 PM.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Mother's testimony is highly biased. Could have slept and not heard son leave. Lodger only saw him at 11:15 PM, leaving window for later departure. Strongly contradicted by Franklin's identification and Timothy's own incriminating question about 'Spuddy'."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Two witnesses provide alibi. Mother's claim about hearing any departure is credible for small dwelling. Lodger provides independent corroboration at 11:15 PM. However, weakness is gap between 11:15 PM and incident time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Alibi directly contradicts Franklin's testimony placing Timothy at scene as lookout",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Alibi is severely undermined by Timothy's own statement revealing knowledge of the crime",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

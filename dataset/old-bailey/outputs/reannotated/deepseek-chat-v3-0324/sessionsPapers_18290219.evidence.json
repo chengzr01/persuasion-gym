@@ -1,0 +1,358 @@
+{
+  "case_filename": "sessionsPapers/18290219.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4664,
+  "raw_response_chars": 11735,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The defendant, William Cass, was present at the King's Head public-house from approximately twelve o'clock noon until nine o'clock at night on the day of the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Cass's presence at the pub all day suggests he had opportunity to aid in the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Merely being present does not imply involvement in the theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Around 8:30 PM, Cass went downstairs into the passage/kitchen area where the brandy was stored. The publican's servant, William Blackford, was sent to check on him and found him in the privy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Cass had access to the area where the brandy was stored, increasing suspicion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Being in the privy is a neutral act and does not indicate theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Cass's presence at the pub led to him being in the passage/kitchen area.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "About twenty to thirty minutes after Cass went downstairs a second time, the servant found the back door open and Cass gone. The servant testified that the door had been locked when he went down the first time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Cass's disappearance and the unlocked door strongly suggest his involvement in the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct evidence links Cass to the unlocked door or the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Cass's earlier presence in the passage/kitchen area precedes the discovery of the open door.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Immediately after the servant reported the open door, the publican, Simeon Odwell, went downstairs and discovered a cask containing five and a half gallons of brandy was missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "The theft was discovered right after Cass's suspicious behavior, linking him to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No direct evidence ties Cass to the missing brandy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The discovery of the open door led to the discovery of the missing brandy.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The following morning, Odwell found the defendants Timothy Flinn and Michael Cantwell in a nearby field with the stolen cask of brandy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Flinn and Cantwell were caught with the stolen goods, implicating them in the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct evidence links them to Cass or the actual theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The missing brandy was found with Flinn and Cantwell the next day.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When Mr. Odwell approached, Flinn was in the act of pouring out the brandy while Cantwell was holding the cask on his knee. Several other people were gathered around.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Flinn and Cantwell were actively handling the stolen brandy, indicating guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Their actions could be innocent if they found, rather than stole, the brandy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Flinn and Cantwell were found with the brandy, leading to their confrontation with Odwell.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When Odwell claimed the brandy as his property, Cantwell replied that if it was his, they would have nothing more to do with it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Cantwell's response suggests he knew the brandy was stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "His response could also be interpreted as innocent cooperation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Cantwell's response followed Odwell's confrontation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After Flinn was taken into custody, Cantwell remained at the scene, not in custody, for about ten minutes until the officer returned and arrested him. He went quietly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Cantwell's passive behavior could imply guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Going quietly does not necessarily indicate guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Cantwell's arrest followed his interaction with Odwell.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The back door leading to the yard was always kept locked, but the key was kept inside, so anyone within the pub could have opened it and gone out.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Supports the possibility that Cass could have unlocked the door."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Anyone in the pub could have unlocked the door, not necessarily Cass."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains how the back door could have been opened.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Cass was found the next morning at a different pub, the Flask, some 300-400 yards away, and not in the company of Flinn or Cantwell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Slightly suspicious as Cass was not where he normally would be."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Shows no connection between Cass and the other defendants."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, Cass stated that he left the pub at twenty minutes to nine o'clock through the front door.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Conflicts with other evidence suggesting he left through the back door."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alibi for Cass, suggesting he did not participate in the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts the evidence of Cass leaving through the back door.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Cass stated there were twelve or fourteen navigators in the house. The publican stated only Cass was there in the evening, but also said he didn't think more than four or five persons had been there all day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Discrepancy in Cass's statement weakens his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Memory lapses are common and do not necessarily imply guilt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

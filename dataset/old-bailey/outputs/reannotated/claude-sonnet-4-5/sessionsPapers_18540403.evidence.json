@@ -1,0 +1,509 @@
+{
+  "case_filename": "sessionsPapers/18540403.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5198,
+  "raw_response_chars": 19518,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "James Baggott testified that the prisoner first snatched at his watch guard, and then, about thirty yards later, jumped from a doorway, threw him down, knelt on him, broke his watch guard, and tore his pocket out with its contents.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct victim testimony providing detailed account of the robbery including specific actions and sequence of events. Strong evidence of the crime occurring and its violent nature."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Does not definitively identify the prisoner as perpetrator without corroborating identification evidence. Could potentially be an attack by someone else."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The robbery described in ev1 directly leads to Baggott's ability to observe and identify the perpetrator in ev2",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The tearing of the pocket described in ev1 is physically corroborated by the torn pocket observed in ev8",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "James Baggott identified the prisoner, stating, 'I am sure he is the man; I saw his cap and his coat by the public house lamp, as he ran away.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Positive identification by the victim with specific details about observing clothing under lamplight. Demonstrates confidence in identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Identification made under stress and potentially poor lighting conditions. Victim had been drinking and later contradicted himself about certainty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The robbery events in ev1 provided the opportunity for the identification in ev2",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "This positive identification is directly undermined by impeachment evidence in ev3",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "On cross-examination, James Baggott admitted, 'I had been drinking a little,' and confirmed he previously said he 'would not swear to' the prisoner. A policeman also noted Baggott was 'very much excited.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Severely undermines the victim's credibility and reliability of identification. Shows inconsistency in certainty and impaired state."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong impeachment evidence showing witness unreliability due to intoxication, excitement, and prior inconsistent statements about identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly impeaches and undermines the identification testimony given in ev2",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "George Pantry, a witness, testified he saw the prosecutor lying down with the prisoner on top of him. He stated, 'he is the man that I saw get off from the prosecutor, and pass me.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent eyewitness corroboration of the robbery in progress and identification of the prisoner as the perpetrator. Strong evidence from neutral third party."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Identification made in stressful circumstances and potentially poor lighting, which is addressed in ev5."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The identification in ev4 is qualified by lighting conditions revealed in ev5",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Pantry witnessed the same robbery event described by Baggott in ev1",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "George Pantry stated the area 'was not well lighted' and that when he next saw the prisoner, 'he was pointed out to me by the policeman.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Significantly undermines Pantry's identification reliability due to poor lighting and suggestive identification procedure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Strong impeachment evidence showing poor viewing conditions and tainted identification process through police suggestion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly undermines the reliability of the identification testimony in ev4",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Henry Agness testified he ran to a cry of 'Murder!' and found the prisoner 'kneeling on the prosecutor, with his hand in his pocket.' Agness also stated the prisoner looked him in the face and a large lamp shone on his face.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Powerful eyewitness testimony observing the crime in progress with specific details about positioning and actions. Good lighting conditions for identification. Describes active theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Direct observation under reportedly good lighting, but witness's certainty evolved over time as shown in ev7."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Agness witnessed the same robbery event described by the victim in ev1",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The identification in ev6 is qualified by the witness's evolving certainty in ev7",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On cross-examination, Henry Agness admitted that at his father's house he had initially said he 'believed he was the person,' but stated he was 'more positive now.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows evolution in witness certainty which could indicate growing confidence, but also raises questions about reliability of identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Demonstrates witness's initial uncertainty and evolution of testimony, suggesting potential for false certainty or influence over time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Qualifies and partially undermines the certainty of the identification in ev6",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Policeman James Clark testified that when he saw Mr. Baggott, his 'left pocket was torn away from his trowsers,' corroborating the victim's story of how the money and keys were stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strong physical corroboration of the victim's account of the robbery. Independent observation by law enforcement confirms key details of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Only confirms a robbery occurred, not the identity of the perpetrator. Could have been torn by any assailant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Physical evidence corroborates the victim's description of pocket being torn in ev1",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Policeman James Clark stated that when he arrested the prisoner, 'there were two other convicted thieves with him.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Character evidence suggesting criminal associations, but legally prejudicial and not direct evidence of this specific crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Highly prejudicial character evidence that should not be considered for guilt in this specific offense. Guilt by association is improper."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mary Burns, a defense witness, testified that on the night of the robbery, she was with the prisoner in his room from 8:30 PM until after 10:00 PM, and 'the prisoner was there the whole of that time.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Alibi testimony subject to impeachment due to witness relationship with defendant and subsequent evidence of collusion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Direct alibi testimony placing defendant away from crime scene during robbery. If credible, would exonerate defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "This alibi testimony is undermined by evidence of collusion and discussion among witnesses in ev13",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "The alibi's effectiveness depends on whether the distance in ev14 makes presence at both locations impossible",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mary Ann Barry corroborated the alibi, stating she was with the prisoner from 7:30 PM until after 10:15 PM, and that he 'remained there... the whole time' without his shoes or coat on.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Multiple alibi witnesses raise suspicion of coordination. Evidence of collusion in ev13 undermines credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Corroborating alibi testimony with additional detail (no shoes or coat). Multiple witnesses strengthen alibi if credible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Corroborates and reinforces the alibi testimony in ev10",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "This testimony is undermined by evidence of witness coordination in ev13",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Margaret Finnon, a third witness, also testified that she was in the prisoner's room from about 8:45 PM until 10:15 PM and he was there the entire time without a shoe or coat on.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Third alibi witness with similar testimony raises strong suspicion of fabrication, especially given evidence of collusion in ev13."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Third corroborating witness strengthens alibi defense. Multiple independent witnesses would be compelling if credible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Further corroborates the alibi established in ev10",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Corroborates the testimony in ev11",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "This witness's testimony is directly impeached by her own admission of discussion in ev13",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Under cross-examination, Margaret Finnon admitted, 'I have heard them all talking about his being there on the Sunday evening.' Mary Burns also stated that Mrs. Barry 'reminded me that I had been with her in the prisoner's room this evening.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Devastating impeachment evidence showing collusion and coordination among alibi witnesses. Suggests fabricated testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Severely undermines all alibi testimony by revealing witnesses discussed and coordinated their stories. Destroys credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Impeaches the alibi testimony in ev10 by showing collusion",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Impeaches the alibi testimony in ev11 by showing coordination",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Impeaches the alibi testimony in ev12 through witness's own admission",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "A policeman testified that the distance between Bell-street (crime scene) and Stephen-street (prisoner's residence) is 'about 150 yards.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Short distance undermines alibi defense by showing prisoner could easily travel between locations quickly, making alibi less compelling."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "While showing proximity, doesn't definitively disprove alibi, but makes it less convincing given the short distance involved."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Undermines the alibi defense by showing feasibility of traveling between locations",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Makes the alibi less compelling given ease of travel between locations",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Reduces effectiveness of alibi given short distance",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "After the guilty verdict, it was revealed that Thomas Rowe had a prior conviction in October 1852 for 'feloniously receiving stolen property' and was confined for twelve months.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Prior conviction shows criminal propensity but is legally improper to consider for guilt determination. Relevant only for sentencing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Should not be considered for guilt determination under proper legal standards. Highly prejudicial character evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

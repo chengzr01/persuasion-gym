@@ -1,0 +1,368 @@
+{
+  "case_filename": "sessionsPapers/18380514.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5147,
+  "raw_response_chars": 11771,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The prosecutor, John Starkey, testified that after detecting his servant, Elizabeth Starkie, stealing, he watched her and eventually traced her to an area where the prisoner, John Bell, lived. He observed Bell assemble a truck, bring two large boxes from a nearby house (No. 5, Anthony-street), and transport them towards St. Katharine's Docks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of Bell's actions linking him to the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence of Bell's knowledge of the stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Location of boxes linked to Elizabeth Starkie.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Bell's actions with the boxes.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "When confronted at the wharf by Mr. Starkey and a policeman, Bell claimed the boxes belonged to a woman named 'Ann Cook.' He stated they were not directed because the woman was following him to put directions on them for transport to Hull, and that he was merely a porter who did not know her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Bell's explanation is suspicious but not directly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides an alternative explanation for Bell's actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts Bell's claim about 'Ann Cook'.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Elizabeth Chason, who resides at No. 5, Anthony-street, testified that the woman staying with her was Elizabeth Starkie, who passed as Bell's sister. She stated that Starkie went by her own name and that she knew of no person there by the name of 'Cook'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly contradicts Bell's claim about 'Ann Cook' and links him to Starkie."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines Bell's defense by showing deception."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts Bell's claim about 'Ann Cook'.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Supports Starkie's presence and actions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Elizabeth Chason also testified that Bell himself had brought the boxes to her house on the preceding Sunday, four days before he came to take them away. She overheard conversations between Bell and Starkie about going to Hull to get out of the country.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows Bell's active involvement and intent to conceal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Strongly implicates Bell in the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports Bell's actions with the boxes.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Supports Bell's financial involvement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When Bell came to take the boxes away, Elizabeth Chason heard him in a passion with Starkie, stating that she 'had cost him many pounds, and was likely to cost him many more.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests financial involvement and frustration with Starkie."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could imply unrelated financial disputes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Supports Bell's financial involvement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Police-sergeant William Sawyer testified that at the station-house, he heard Starkie say to Bell, 'These things that are marked 'J. B.' are your property.' Bell replied, 'Oh, you d—soft one—if I am asked the question I will tell the truth... you have no right to bring any more into It than are really guilty,' and cautioned her against talking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly implicates Bell in the theft and shows his awareness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Strongly suggests Bell's guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports Bell's ownership of the boxes.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer James Lea testified that he found two keys hanging over the chimney-piece in the room where Bell slept at No. 2, Lower Chapman-street. These keys opened both of the boxes that Bell was transporting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence linking Bell to the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Strongly implicates Bell in the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Supports Bell's ownership of the boxes.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Henry Fowler, a pawnbroker's shopman, testified that he had a pair of shoes pawned with him by 'Ann Bell' on the 19th of February. These shoes were among the articles stolen from one of Mr. Starkey's guests.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Links Bell to stolen goods through pawned items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence Bell was involved in pawning."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports Bell's involvement in pawning stolen goods.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "James Gill, who took possession of the prisoner's premises, found fourteen pawn duplicates hidden in the oven, which he gave to Officer Lea.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests Bell was involved in pawning stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence Bell was involved in pawning."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports Bell's involvement in pawning stolen goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner's defense was that he knew nothing about the matter and was simply hired for 18 pence to transport the truck.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Contradicted by other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Provides an alternative explanation for Bell's actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Consistent with Bell's claim of being a porter.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Nicholas, a policeman, testified that after Elizabeth Starkie was apprehended, she was asked for the keys to the boxes and 'treated them as hers'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports Starkie's ownership of the boxes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not directly implicate Bell."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Supports Starkie's ownership of the boxes.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

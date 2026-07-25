@@ -1,0 +1,335 @@
+{
+  "case_filename": "sessionsPapers/18730303.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 166749,
+  "raw_response_chars": 8435,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "JOIN MASTERS testified that he paid £2 10s to the prisoner for a horse livery service, receiving a receipt signed by the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows prisoner received money and provided a receipt, but no direct evidence of embezzlement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Payment was for services rendered; receipt indicates transaction was legitimate."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "JAMES MOULIN testified he paid £1 7s to the prisoner for horse sale services, receiving a receipt signed by the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Another instance of money received by prisoner with a receipt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Similar to ev1; legitimate transaction."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "FRANK SQUIRES testified he paid £2 15s and £2 16s to the prisoner, receiving a receipt which he later lost.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Lost receipt weakens evidence, but testimony supports money received."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "No receipt produced; testimony alone is less reliable."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "JOSEPH BUSCH, secretary, testified the prisoner was responsible for entering transactions in books, but sums from ev1, ev2, ev3 were not entered in company books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of failure to account for received money in company records."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be oversight or error, not necessarily embezzlement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Money received not entered in books.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Money received not entered in books.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Money received not entered in books.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "BUSCH testified the company had a minute authorizing 'petty allowances' for grooms, suggesting unofficial payments were sanctioned.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Minute could imply company approved some off-book payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports defense that prisoner may have made authorized payments not recorded."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "JOHN HOLLOWAY testified he was instructed to give fees to grooms, paid from petty cash, and this was not recorded in books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Suggests company culture of unrecorded payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Directly supports defense that prisoner's unrecorded transactions were authorized."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates existence of authorized off-book payments.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "BUSCH denied knowledge of any authorized payments to grooms, contradicting Holloway.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Secretary's denial counters defense claim of authorized payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Holloway's testimony is more specific and credible on practice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts Holloway's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "HORACE DURRANT, director, testified the company always met its engagements, and customers lost nothing, implying prisoner's actions caused loss.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests missing money was embezzled, not used for company purposes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not directly prove prisoner stole; loss could be due to other reasons."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Supports that unentered sums were losses to company.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Prosecution offered no evidence on second indictment for embezzling £1 12s, £2, and £2 17s 6d, resulting in NOT GUILTY verdict.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "No evidence presented weakens prosecution case overall."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Acquittal on some charges suggests reasonable doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Prisoner had been in company service since 1868 with increased salary, suggesting trust and responsibility.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Trusted position makes embezzlement more plausible."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Long service without prior issues indicates reliability."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "BUSCH testified prisoner started a rival establishment after leaving, suggesting motive for embezzlement.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Provides a motive for stealing funds to start new business."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Starting a business is not proof of theft; could be coincidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Defense highlighted company's financial instability, including overdrafts and promissory notes, suggesting possible mismanagement.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Company problems do not excuse prisoner's actions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests company had financial issues, and prisoner may be scapegoat."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    }
+  ],
+  "case_summary": "Sidney Smith was accused of embezzling and stealing sums of money received on behalf of the Park Lane Company (Limited), his employer. The defense argued the company had a history of questionable financial practices, while the prosecution emphasized missing entries in company books.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18730303.xml",
+    "processed": true,
+    "transcript_length": 165213
+  }
+}

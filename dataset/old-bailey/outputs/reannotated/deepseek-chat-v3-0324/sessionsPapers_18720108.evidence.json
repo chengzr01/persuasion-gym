@@ -1,0 +1,421 @@
+{
+  "case_filename": "sessionsPapers/18720108.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 6851,
+  "raw_response_chars": 15454,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The prisoner and his wife were generally observed to live on very friendly and quiet terms. The house servant, Eleanor Pyne, who had been with them for nearly three years, testified that she never noticed any quarreling or angry feelings between them, and they always appeared to live happily together.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The evidence suggests a lack of prior conflict, which weakens the prosecution's argument of deliberate murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports the defense's claim of no prior animosity, suggesting the act was out of character and possibly due to mental illness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "In September 1870, Mr. Watson was dismissed from his long-held position as headmaster of the Stockwell Grammar School due to a decline in pupil numbers. A letter written by Watson at the time shows he felt this was a sudden and unfair action by the school's committee.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The dismissal could indicate a motive for stress or anger, but does not directly link to the murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's claim that Watson was suffering from melancholia due to career loss."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The dismissal likely contributed to his depression.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Reverend Collett Baugh testified that about a month before the murder, Mr. Watson took temporary duty at his church and appeared to be suffering from extreme depression. He was described as listless, gloomy, weak, and having a 'total want of interest in any subject whatever.' His wife added he seemed 'completely crushed.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "While it shows depression, it does not directly support premeditated murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strongly supports the claim of melancholia and mental instability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Depression likely caused by dismissal.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Depression could explain his erratic behavior.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On the day before the murder, a neighbor, Henry Rogers, encountered the prisoner in the street. He testified that Watson's eyes were staring, he made a 'groaning, or growling' noise in his throat, and made gestures with a clenched fist, convincing the neighbor that 'his mind was going.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Suggests possible anger, but does not directly link to murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Supports defense's argument of mental instability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Behavior likely caused by depression.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "After his suicide attempt, a sealed letter written by the prisoner was found, addressed 'For the surgeon.' The letter stated: 'I have killed my wife in a fit of rage to which she provoked me. Often, often has she provoked me before, but I never lost restraint over myself with her till the present occasion.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Admission of guilt and suggests prior provocation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Contradicts the claim of no prior conflict, but could be seen as a statement made under mental distress."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the claim of no prior quarrels.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The post-mortem examination revealed eight severe wounds on the victim's scalp, with a skull fracture extending from the top to the base. Dr. Rugg described the injuries as indicating 'extreme and unusual violence, almost the ferocity of violence.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests deliberate and extreme violence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue violence was due to mental illness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On the evening of the murder, the prisoner told his servant, Eleanor Pyne, that 'my mistress had gone out of town and would not be home till to-morrow.' He repeated this deception over the next few days, telling her his wife would not be home for two or three days.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests deliberate deception to conceal the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be seen as behavior of someone not in full control."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Part of the deception plan.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Part of the deception plan.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner pointed out a stain on the library floor to the servant, stating: 'This stain on the floor is port wine your mistress has spilt, in case you might wonder what it was I have told you.' Police later identified bloodstains in the library.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests deliberate deception to conceal the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be seen as behavior of someone not in full control."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Part of the deception plan.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On Monday, the day after the murder, the prisoner went to a trunk-maker and ordered a large custom packing case (2 ft. 9 in. long, 2 ft. 3 in. wide, 1 ft. 9 in. deep). A police surgeon later testified that the victim's body could have been stowed in such a box.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Suggests premeditation to dispose of the body."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue it was unrelated or under mental distress."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Part of the deception plan.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "On Tuesday, the prisoner returned to the trunk-maker and said, 'Do not send me that case in, but I will pay for it.' He paid the 25 shillings for the case, taking his change with 'very great indifference.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests awareness of his actions, as he changed his plan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Indifference could support mental instability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follow-up to the trunk order.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner made two attempts to commit suicide with prussic acid on the Tuesday night and Wednesday morning following the murder. He told Dr. Rugg the first dose, which he'd had for a year, was not strong enough, so he purchased more on Wednesday to complete the act.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Could be seen as an attempt to escape justice."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the claim of mental distress and instability."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "While being arrested and preparing to go to the police station, the prisoner's manner was described by Dr. Rugg as 'frivolous.' He was particular about his boots and brushing his hair, and drew the doctor's attention to a 'curious' oyster shell on his wash-stand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Could be seen as deliberate behavior to appear unstable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the claim of mental instability."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "A shirt belonging to the prisoner was found in a drawer with its wristbands cut off. An expert testified that the sleeves had been washed but still showed traces of blood.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests deliberate attempt to conceal evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue it was unrelated or under mental distress."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Dr. Maudsley and Dr. Blandford, medical experts for the defense, examined the prisoner and concluded he was of unsound mind and suffering from melancholia. They testified that this disease can lead to sudden, violent outbursts and that his indifference and suicide attempts were consistent with the condition.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Weakens the case for premeditation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Strongly supports the claim of mental instability."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Dr. Waterworth, the gaol surgeon, and Dr. Shepherd, superintendent of a lunatic asylum, examined the prisoner for the prosecution. They both concluded he was of sound mind, attributing his depression to his circumstances and noting that his actions showed no signs of delusion or incoherence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongly supports the claim of sound mind."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Contradicts the defense's claim of mental illness."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

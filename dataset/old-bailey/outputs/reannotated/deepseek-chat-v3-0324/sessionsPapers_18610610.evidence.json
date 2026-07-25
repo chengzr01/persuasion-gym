@@ -1,0 +1,277 @@
+{
+  "case_filename": "sessionsPapers/18610610.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4220,
+  "raw_response_chars": 9426,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Joseph Woden, a witness, testified that on the afternoon of May 3rd, he saw the two prisoners on the London and South Western Railway near a bridge. He watched them for seven to ten minutes, stating, 'I thought they were up to no good.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places the defendants at the scene with suspicious behavior, supporting the prosecution's narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The testimony is subjective ('up to no good') and lacks direct evidence of criminal intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets the scene for subsequent observation of the act.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Joseph Woden stated that as a train approached, he saw one of the prisoners throw a piece of wood onto the rail from behind the bridge. He testified, 'I believe it was the biggest one (Tilley) who threw it... I could tell by his size.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly implicates Tilley in the act of throwing wood onto the railway, supporting the intent to endanger."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The identification is based on size, which is less reliable than direct observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the initial observation of suspicious behavior.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Leads to the subsequent flight of the prisoners.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "James Wicks, who was with Woden, testified that he saw Tilley by the bridge. As the train approached, Tilley stepped behind the bridge, and then Wicks 'saw the piece of wood now produced thrown across the metals,' but did not see which boy threw it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the presence of Tilley at the scene and the act of throwing wood, though it doesn't directly identify him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The witness did not see who threw the wood, leaving room for doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates part of Woden's testimony but with less certainty.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Both Joseph Woden and James Wicks testified that after the train passed over the wood, the two prisoners ran away from the bridge together.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Flight suggests consciousness of guilt, supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Flight could be interpreted as fear rather than guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the act of throwing wood.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Leads to the pursuit and capture.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Joseph Woden testified that a young man with a horse and cart caught the prisoner Tilley after Woden pursued them and called for help.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the narrative of Tilley's involvement and attempt to escape."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Capture does not necessarily imply guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows the flight of the prisoners.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Leads to Tilley's statement blaming Peat.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon being caught, Woden testified that Tilley 'said it was the little one that did it,' referring to Peat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suggests Tilley's attempt to shift blame, but also implicates Peat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Could be seen as Tilley admitting his own guilt or trying to blame Peat without evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows Tilley's capture.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Police-sergeant John Allen searched Tilley at the station and found a knife with a saw on it. Allen testified that in his opinion, the wood placed on the railway had been cut from a nearby paling by that saw, and the cut 'appeared to be fresh done.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Provides physical evidence linking Tilley to the act of cutting the wood."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The opinion is subjective and not conclusive proof."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Nathaniel Dean, the train driver, testified that he saw the wood on the line after Woden signaled him. He stated that 'a thing like this placed across the rail is dangerous' and that he had 'known a piece, not larger, throw the engine off the line.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Expert testimony on the dangerous nature of the act supports the intent to endanger."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not address the defendants' intent directly."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The transcript notes that 'The prisoners received good characters.' This suggests witnesses testified to their previous good behavior.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Weakens the prosecution's case by suggesting the defendants are not typically prone to such behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Strongly supports the defense by indicating the defendants have a history of good behavior."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

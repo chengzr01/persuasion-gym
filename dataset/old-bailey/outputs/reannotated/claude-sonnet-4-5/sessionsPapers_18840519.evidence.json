@@ -1,0 +1,432 @@
+{
+  "case_filename": "sessionsPapers/18840519.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4574,
+  "raw_response_chars": 16484,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Louisa Hurley, a news-shop keeper, testified that on Wednesday, April 16th, around 7:30 p.m., the prisoner came in to buy a newspaper. The prisoner gave her a sixpence, which Ms. Hurley discovered was counterfeit after the prisoner had left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes the first instance of passing counterfeit coin, but weakened by the fact that discovery occurred after the prisoner left, raising questions about identification certainty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The delayed discovery and prisoner's departure before identification could support mistaken identity claims, and prisoner explicitly denies this instance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The counterfeit coin discovered in ev1 is the subject of chain-of-custody evidence in ev2",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The first incident (ev1) establishes pattern that becomes relevant when second incident (ev3) occurs",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Ms. Hurley stated she saw her husband mark the bad sixpence from April 16th and put it in a cash-box. She also bent it in her mouth and swore the coin produced in court was the same one.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes chain of custody for the first counterfeit coin, but reliance on witness memory and physical marking of already-compromised evidence may be questioned."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Chain of custody through husband introduces hearsay element, though witness personally bent the coin. Does not address whether prisoner actually passed it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides chain of custody for the coin discovered in ev1",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The preserved coin is later examined by the expert in ev11",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Ms. Hurley testified that on April 22nd, the prisoner came in again, asked for a one-penny publication, and tendered another sixpence, which was also counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strong evidence as this is the second incident where witness directly observed and immediately detected the counterfeit coin, establishing pattern of behavior and immediate confrontation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Difficult to refute direct observation, but prisoner's claim of ignorance about coin being counterfeit remains possible defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Second incident follows and mirrors the first, establishing pattern",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Immediate detection of second coin leads directly to confrontation",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Upon receiving the second sixpence, Ms. Hurley said, 'This sixpence is bad, and you gave me one last Wednesday night.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct accusation linking both incidents and establishing witness's recognition of the prisoner from the prior visit, supporting pattern of intentional passing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "This is the witness's statement, not an independent fact; prisoner's denial (ev5) directly challenges this claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The confrontation results from the immediate detection of the second counterfeit coin",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The accusation prompts the prisoner's denial",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "In response to the accusation, Ms. Hurley testified the prisoner said, 'No, I did not,' though the witness admitted she was not entirely certain of the exact words.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The denial could indicate consciousness of guilt through immediate response, but witness's uncertainty about exact words weakens reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Prisoner's denial of the first incident supports defense claim of mistaken identity, and witness's uncertainty about exact words undermines prosecution's narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Direct response to the accusation made in ev4",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Prisoner's verbal denial is consistent with formal statement",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Ms. Hurley testified that bad money had been found eight or nine times after the prisoner had been in the shop, and that the prisoner always brought sixpences.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "If credible, establishes strong pattern of repeated passing suggesting intentional criminal activity rather than innocent mistake."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Severely undermined by ev7 showing this testimony was not spontaneous but coached, raising serious credibility questions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The reliability of ev6 is directly challenged by the admission in ev7",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Claims to establish broader pattern of which ev1 is one instance",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Under cross-examination, Ms. Hurley admitted that she had not told the Magistrate about the prisoner's frequent visits and mentioned it in this court because 'I was told to do so.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Severely damages prosecution case by revealing coached testimony and prior inconsistency, suggesting unreliable witness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong impeachment evidence showing witness was coached and previously omitted this supposedly significant pattern, casting doubt on entire testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Directly impeaches the credibility of the pattern evidence in ev6",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Policeman Arthur May testified that Mr. Hurley accused the prisoner of passing bad coins on two occasions. The prisoner responded to the charge by saying, 'I did not know it was bad,' referring to the coin from that day.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Prisoner's statement acknowledges passing the second coin but claims ignorance, which could suggest guilty knowledge if deemed implausible given circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Immediate assertion of ignorance supports innocent mistake defense and shows prisoner only addressed the second coin, consistent with denying involvement in first incident."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Statement made in response to arrest following the second incident",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Initial statement about second coin precedes formal charge regarding first coin",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Policeman May further testified that when formally charged with the uttering on the 16th, the prisoner said she 'did not know anything about the one on the 16th.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Complete denial of first incident could suggest consciousness of guilt, but equally consistent with genuine mistaken identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Consistent denial of involvement in first incident supports mistaken identity defense, especially given weak identification circumstances in ev1."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows initial statement and provides prisoner's response to specific charge about first incident",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Oral statement to police consistent with formal statement before Magistrate",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner was searched upon arrest, and three half-crowns of good money were found on her person. No other counterfeit coins were discovered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Absence of additional counterfeit coins weakens theory of systematic counterfeiting operation, though not dispositive as coins could have been discarded or hidden."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong exculpatory evidence - if prisoner were knowingly passing counterfeit coins, finding no additional counterfeits suggests innocent possession rather than criminal enterprise."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Search conducted as part of arrest process following accusations",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "William Webster, an Inspector of Coin for Her Majesty's Mint, testified that both sixpences were counterfeit and made from different moulds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Expert testimony definitively establishes both coins were counterfeit. Different moulds suggests access to multiple sources, potentially indicating intentional criminal activity rather than single innocent mistake."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "While confirming coins were counterfeit, different moulds could also suggest prisoner received them innocently from different sources in normal commerce, supporting ignorance defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Expert examines coins that were preserved through chain of custody",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Expert examines both coins including the second one from ev3",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner's statement before the Magistrate was read: 'I was not sure of the coin. She is mistaken about the first coin; I did not give it to her.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Statement admits uncertainty about the coin (implying the second one), which could undermine claim of complete ignorance, though primarily reiterates denial of first incident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Formal statement consistently maintains denial of first incident and expresses uncertainty rather than guilty knowledge, supporting mistaken identity and innocent possession defenses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Formal statement consistent with initial verbal denial at scene",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Formal statement consistent with statements to police",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Formal statement reiterates denial of first incident made to police",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

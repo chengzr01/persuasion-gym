@@ -1,0 +1,378 @@
+{
+  "case_filename": "sessionsPapers/18560407.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4507,
+  "raw_response_chars": 14244,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Charles Smith, a carrier, testified that on the evening of March 15th, he left his horse and cart for about three minutes outside a public house. When he returned, the horse, cart, and various goods inside, including twenty bars of iron, a shoulder of mutton, and a tarpaulin, were gone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes the theft occurred and catalogs the stolen items, providing the foundation for the prosecution's case. Creates temporal baseline for the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly implicate the defendants in the theft itself, only establishes that a theft occurred. Could support defense that defendants received but did not steal the items."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The theft described here temporally precedes the discovery of stolen items by police",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The items stolen here are later identified by the victim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Officer Henry Finnis testified that around 11 p.m. on the same night, he entered a house at 13 Turville-street, Bethnal-green. Downstairs, he found twenty bars of iron, a nosebag, and other items later identified as stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly connects stolen property to the defendants' location on the same night. The specific matching of twenty bars of iron creates strong physical evidence linking the crime scene to the defendants' premises."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Does not prove defendants stole the items or even knew about them, but presence in their residence is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Discovery of stolen items follows the theft",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Part of same police search operation",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Items found here are later identified by victim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Officer George Watkins testified that he went upstairs in the house and found the defendant Diana Burman lying on a bed. When he instructed her to get up, he discovered a rope and a box of cigars that she had been lying on.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Demonstrates consciousness of guilt through Burman's concealment behavior. Physically lying on stolen items suggests intentional hiding and knowledge of their illicit nature."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue coincidental positioning on bed, though weak. Burman's later denial (ev9) attempts to counter this."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Part of same search, upstairs follows downstairs discovery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Same incident, additional details provided in re-examination",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Officer Watkins testified that he also found a shoulder of mutton in the room. When questioned, Burman first claimed she bought it in Brick-lane, but then immediately corrected herself, saying, 'No, I forgot myself, I bought it in Newgate-market.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "The inconsistent statement strongly suggests deception and consciousness of guilt. Immediate self-contradiction undermines credibility and implies knowledge the mutton was stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very damaging to defense. The contradiction is difficult to explain innocently and suggests guilty knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Same search and interrogation of Burman",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Shoulder of mutton was among items stolen",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "In a re-examination, Officer Watkins added that Burman's clothes were 'drawn out to hide' the items she was lying upon. Burman herself claimed she did not know how the items came to be there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Reinforces evidence of intentional concealment. The detail about clothes being arranged to hide items strengthens consciousness of guilt argument. Burman's denial is unconvincing given the circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Burman's denial is recorded but not credible given the physical evidence of concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides additional detail about the same incident",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Burman's denial here is elaborated in her defense statement",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Officer John Franks testified that he took defendant Samuel Higgins into custody, who was sitting by the fire. When asked about the stolen property, Higgins said, 'No,' he knew nothing about it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes Higgins' presence at the scene with stolen property and his denial, which can be interpreted as false given the circumstances. However, simple denial is less incriminating than Burman's contradictions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Higgins maintains consistent denial of knowledge. His claim of brief presence (in ev7/ev10) could support innocent explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Part of same police raid at the house",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Same interrogation continues with question about duration",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer Franks stated that when he asked Higgins how long he had been in the house, Higgins replied, 'Two hours.' Higgins then contradicted this in his defense, claiming he had not been there more than 'ten minutes.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Significant contradiction strongly suggests guilty knowledge and deception. If Higgins had been there two hours, he would have been present when stolen goods arrived. The contradiction undermines his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The contradiction is highly damaging. Even if the ten-minute claim were true, it's difficult to explain why he initially said two hours."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Continuation of same interrogation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Higgins attempts to explain the contradiction in his defense",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The victim, Charles Smith, identified a basket and a bar of iron found by the police at the premises as his property which was stolen from the cart.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Conclusively links the stolen property to the defendants' location. Victim identification of specific items completes the chain of evidence from theft to recovery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Provides no benefit to defense. Only possible argument is that defendants received rather than stole the items, but this still establishes guilt for receiving."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Identifies items that were stolen as described",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Identifies items that were found by police",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "In her defense, Diana Burman stated, 'I was not lying on the things, I was lying on the bed... I said I knew nothing about these things; I am innocent.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weak defense statement that contradicts officer testimony without explaining the earlier inconsistency about the mutton's origin. The bare denial is unconvincing given the physical evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Provides Burman's version but lacks credibility given the contradictions in ev4 and the officer's detailed testimony in ev3 and ev5. Does not explain incriminating circumstances."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempts to rebut officer's testimony about lying on items",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contradicts officer's description of concealment",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Does not address the contradictory statements about the mutton",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his defense, Samuel Higgins stated, 'I had not been in the place above ten minutes before the officers came and took me.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The contradiction with his earlier statement (ev7) undermines this defense. Even if true, ten minutes' presence with stolen goods requires explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "If believed, could suggest innocent presence, but the prior contradiction makes this claim suspect. Does not explain why he initially said two hours."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contradicts his earlier statement to police",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Provides context for his denial of knowledge",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

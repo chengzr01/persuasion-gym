@@ -1,0 +1,479 @@
+{
+  "case_filename": "sessionsPapers/18450512.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5127,
+  "raw_response_chars": 20937,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Edmund Hearne testified that the defendant Willis approached him, claiming to have a friend who could discount two promissory notes issued by John Mytton. After agreeing on terms, Hearne entrusted the notes to Willis, who failed to return with either the money or the notes, offering various excuses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This testimony directly establishes the core fraudulent conduct alleged: Willis obtained the notes under false pretenses and failed to return them or provide the promised money. It provides a clear narrative of deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The defense can argue that Hearne's credibility is questionable given his later-revealed financial problems and suspicious circumstances surrounding his possession of the notes. The testimony alone doesn't prove criminal intent versus a failed business transaction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Hearne's decision to entrust the notes to Willis occurred despite prior warnings about the suspicious nature of the bills, affecting the legitimacy of his claim to be a victim",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Hearne's claimed legitimate possession of the notes provides context for why he would entrust them to Willis",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Hearne claimed he held the notes as security for an £800 cash advance he made to a Mr. Coyle. He stated this money was not his own but was procured from his partner, Mr. Bartlett (£600), and other friends.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "This establishes Hearne's claimed legitimate interest in the notes, suggesting he was a bona fide holder attempting to recover value. However, the claim itself is undermined by later evidence of financial irregularities."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "This claim becomes highly suspicious when combined with evidence that Bartlett had execution against him and made no records of the transaction. It suggests Hearne may have obtained the notes improperly, weakening his victim status."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The claim about Bartlett's £600 advance is directly contradicted by evidence of Bartlett's financial distress and the suspicious execution withdrawal",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Bartlett's testimony about the advance provides attempted corroboration but raises more questions about recordkeeping",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Dr. John Ryan testified that the defendant Goldsmid confessed to him about a 'scheme' to get bills from Mr. Hearne. Goldsmid detailed how he had employed Willis to pretend he could discount the bills, receive them from Hearne, and then run off with them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is powerful direct evidence of a confession detailing the exact conspiracy charged: a premeditated scheme to defraud Hearne using false pretenses. It establishes both intent and coordination between the defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense could challenge the reliability or context of this alleged confession, or argue that given Hearne's questionable possession of the notes, taking them was not fraud but recovery of stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The confession explains the conduct described by Hearne, providing the criminal intent behind Willis's actions",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The confession contradicts the defense narrative that defendants were authorized to recover the bills for Mytton",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Mytton testified that he signed and delivered the promissory notes to a firm called 'Smith and Co.' based on their promise to provide him with a £1500 loan. Mytton stated he never received any money and that the firm disappeared, leading him to believe he had been robbed of the bills.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "This testimony suggests the notes were originally obtained fraudulently from Mytton, which could complicate the case against the defendants but doesn't directly relate to their alleged fraud against Hearne."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "This strongly supports the defense theory that the notes were stolen property. If the bills were stolen from Mytton, the defendants could argue they were acting to recover stolen property rather than committing fraud, especially when combined with Mytton's authorization."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Mytton's belief that the bills were stolen directly led to his authorization of the defendants to recover them",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Mytton's victimization explains why the bills were suspected of being stolen when Hearne tried to discount them",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mytton stated that after being robbed, he authorized the defendants, Willis and Goldsmid, through an intermediary named Sutton, to recover the stolen bills on his behalf.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This authorization is significantly undermined by Mytton's later admission that he was paying for the defendants' legal defense, suggesting bias. It also doesn't excuse obtaining the bills through false pretenses rather than legal means."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This provides a legitimate alternative explanation for the defendants' conduct: they were authorized agents recovering stolen property for the true owner, not fraudsters. This authorization, if genuine, would negate criminal intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The authorization was a direct result of Mytton believing his bills were stolen",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sutton's testimony corroborates this authorization claim",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The authorization's credibility is undermined by Mytton's financial relationship with defendants",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Samuel Sutton testified that he was requested by Mytton to retrieve the bills and subsequently contacted the defendants, showing them a letter from Mytton that authorized them to act in the matter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While this corroborates the authorization claim, it doesn't justify using fraudulent means to obtain the bills. The prosecution can argue that even with authorization, the method employed was criminal conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Independent corroboration from Sutton strengthens the defense narrative that defendants were legitimately authorized to recover Mytton's stolen property, suggesting they were acting as agents rather than conspirators."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sutton's testimony directly corroborates Mytton's claim of authorization",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "This authorization contradicts Goldsmid's alleged confession of a fraudulent scheme",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On cross-examination, Hearne admitted that before giving the notes to Willis, he had been warned by an associate that a discounter named Mr. Estudier refused the paper because it was suspected of being 'either a stolen bill, or a bill included in an injunction.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This admission significantly undermines Hearne's credibility and his claim to be an innocent victim. It suggests he knew or should have known the bills were problematic, yet proceeded to deal with them."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This is powerful impeachment evidence showing Hearne knew the bills were suspicious. It suggests he was not an innocent victim but someone knowingly dealing with potentially stolen property, which undermines the entire prosecution case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This warning preceded and contextualizes Hearne's decision to entrust the notes to Willis",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The warning about stolen bills connects to Mytton's testimony that the bills were indeed stolen from him",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This evidence contributed to the jury's belief that Hearne had not legitimately advanced money on the notes",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Evidence revealed that Hearne's partner, Mr. Bartlett, who supposedly provided £600 of the cash advance, had an execution out against him for a debt of around £400. Hearne admitted to requesting that the execution be withdrawn shortly before the trial.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "This evidence severely damages the prosecution's case by suggesting Hearne's claim about the cash advance was fabricated. The timing of the execution withdrawal is highly suspicious and suggests witness tampering or collusion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "This is devastating to Hearne's credibility. It strongly suggests the claimed £600 advance never occurred, that Bartlett was financially unable to make it, and that Hearne attempted to manipulate the legal process by having the execution withdrawn before trial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This evidence directly contradicts Hearne's claim about receiving £600 from Bartlett",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Bartlett's financial distress contradicts his testimony about advancing money to Hearne",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This evidence strongly influenced the jury's conclusion that no money was advanced",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Bartlett testified that he advanced £700 to Hearne but admitted he made no entry of the transaction at the time and only took Hearne's IOU as a record.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Bartlett's testimony attempts to corroborate Hearne's claim of receiving money, but the lack of proper records and the discrepancy in amount (£700 vs. £600) raises serious questions about its reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "The lack of any contemporaneous business records for such a large transaction is highly suspicious and consistent with fabricated testimony. Combined with evidence of Bartlett's debt, this suggests the advance never occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Bartlett's testimony attempts to corroborate Hearne's claim about the source of funds",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Bartlett's claimed ability to advance £700 is contradicted by the execution against him",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The suspicious nature of this testimony contributed to the jury's disbelief",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Hearne's financial credibility was further damaged by his admission that he owed money from a prior bill transaction to a Mr. Scanlan, which he was paying off in small weekly installments of 5 shillings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This evidence undermines the prosecution's case by showing Hearne was in financial difficulty and making small payments on debts, which contradicts his claim of being able to advance £800 on the notes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "This strongly impeaches Hearne's credibility and financial capacity. Someone paying off debts at 5 shillings per week is unlikely to have advanced £800 legitimately, suggesting Hearne's entire story was fabricated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Hearne's poor financial state contradicts his claim of advancing £800",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This evidence of financial distress contributed to the jury's conclusion about the fabricated advance",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "On cross-examination, Mytton admitted his acquaintance with both defendants, that he had previously employed Willis to discount bills, and that he was paying for their legal defense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "This evidence suggests possible collusion between Mytton and the defendants. The prior business relationship and payment for defense counsel raises questions about whether the authorization story was fabricated to provide cover for fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "While the prior relationship could explain why Mytton trusted defendants to recover his bills, paying for their defense creates an appearance of bias and suggests Mytton has a financial interest in their acquittal that goes beyond recovering stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The prior relationship and payment for defense casts doubt on the genuineness of Mytton's authorization",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The relationship context helps explain why Mytton would involve these specific defendants",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Following the testimony, the jury, in delivering their guilty verdict, explicitly stated their belief that 'no money had been advanced on the notes by Hearne.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The jury's explicit finding represents their conclusion after weighing all evidence. By finding no money was advanced, they rejected the defense theory and concluded Hearne was a genuine victim of fraud, not someone dealing in stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This is the ultimate adverse finding against the defendants. However, it could be challenged as inconsistent with the strong evidence of Hearne's lack of credibility and financial capacity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Evidence that Hearne knew the bills were suspicious contributed to the jury's disbelief",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Evidence of Bartlett's financial problems and the suspicious execution withdrawal influenced the jury's finding",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The lack of proper records for Bartlett's alleged advance contributed to the jury's conclusion",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Hearne's poor financial state influenced the jury's disbelief in his advance claim",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

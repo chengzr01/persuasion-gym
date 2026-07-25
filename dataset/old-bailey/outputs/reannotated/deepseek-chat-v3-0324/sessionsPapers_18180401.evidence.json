@@ -1,0 +1,349 @@
+{
+  "case_filename": "sessionsPapers/18180401.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 3819,
+  "raw_response_chars": 10827,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Between eight and nine o'clock at night, a lodger, Mary Gassine, informed the homeowner, John Hemmings, that there were thieves in the back yard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports the presence of suspicious activity around the time of the alleged burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate the prisoner and could be unrelated to his presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Leads Hemmings to investigate the back yard.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Hemmings went to the back yard, looked through a broken window into a ground-floor room, and saw the prisoner, Joseph Jones, walking backwards and forwards inside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly places the prisoner inside the property unlawfully."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The prisoner's presence could be explained by his claim of seeking shelter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the report of thieves in the yard.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Observes the broken window, supporting unlawful entry.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Hemmings observed that a piece of glass was broken from the back window and the window was half open.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Indicates forced entry, supporting the burglary charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could be consistent with accidental damage or prior damage."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Observed after seeing the prisoner inside.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contradicts Packer's testimony about the window being fastened.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Another resident, Thomas Packer, testified that he personally fastened the window with a cord about half an hour before the prisoner was discovered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Supports that the window was secured, implying forced entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Could imply the window was tampered with after being fastened, but not necessarily by the prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts the observation of the broken window.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Packer's opinion on how the window was entered.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thomas Packer stated his opinion that the window 'must have been entered by violence, and the glass afterwards broken.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports the theory of forced entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Packer's opinion is speculative and not direct evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows from Packer's testimony about fastening the window.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon being confronted, the prisoner told Mr. Hemmings he entered the property 'for a night's lodging.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Admits to entering the property, but does not explain the broken window."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides a plausible, non-criminal reason for being inside."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Consistent with the prisoner's later statement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his defense, the prisoner stated, 'I saw the door open, and went into the yard for a night's lodging, as I was taken ill.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Does not address the broken window or forced entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides a detailed, plausible explanation for his presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Elaborates on the prisoner's initial statement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Hemmings testified that he ordered the prisoner to exit the room and then 'collared him as he was coming out of the window.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports that the prisoner was attempting to flee."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could be interpreted as the prisoner complying with orders."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows from Hemmings' observation of the prisoner inside.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Multiple witnesses, Thomas Packer and William Coles, testified that when the prisoner was apprehended, nothing was found on him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Lack of stolen goods weakens the burglary charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the prisoner's claim of non-criminal intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The time of the incident was established as being 'between eight and nine o'clock at night' on March 17th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes the timeline of the alleged burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Neutral; does not directly support or contradict either party."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Sets the timeframe for the initial report.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Hemmings testified that the prisoner 'had got in at the window, it was shut before - He broke the window'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly accuses the prisoner of breaking and entering."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contradicts the prisoner's claim of entering through an open door."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Reiterates the observation of the broken window.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "case_filename": "sessionsPapers/18720108.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 391333,
+  "raw_response_chars": 10635,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Eleanor Pyne, the servant, testified that on the day of the murder, Mr. and Mrs. Watson had dinner and wine, then went to the library. She later found the tea untouched and was told by Mr. Watson that Mrs. Watson had gone out of town.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows normal behavior before the crime and initial attempt to conceal the murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence of premeditation; behavior could be consistent with shock or mental disturbance."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Watson told Pyne about a stain on the floor being port wine and warned her not to enter the locked room where the body was later found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct attempt to mislead and conceal the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be interpreted as confusion or irrational behavior due to mental state."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows immediately after the initial concealment attempt.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Dr. Rugg found Mrs. Watson's body with multiple scalp wounds and a fractured skull, indicating extreme violence. A horse-pistol was likely the weapon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Evidence of brutal force, inconsistent with accidental death."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Extreme violence could support insanity defense (homicidal mania)."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mr. Watson attempted suicide with prussic acid, purchasing it the morning after the murder. He was found unconscious but survived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests guilt and desire to avoid punishment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Suicide attempt is a recognized symptom of melancholia and insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Response to the murder act.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mr. Watson left notes apologizing, instructing on his property, and ensuring the servant was not suspected. He enclosed money for her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows premeditation and rationality in planning post-death affairs."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could be seen as final acts of a disturbed mind, not necessarily rational."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Part of the suicide preparation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Bloodstains were found in the library and on Mr. Watson's clothes, indicating the murder occurred there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence linking him to the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No dispute over location, but does not address mental state."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates the violence and location.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mr. Watson ordered a large packing case the day after the murder, which could fit a body, but later canceled it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests planning to dispose of the body."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be coincidental or related to other matters."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Part of post-murder behavior.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Watson was described as depressed and despondent after losing his position as headmaster, which affected him greatly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Motivation for stress but not directly related to murder."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Key factor leading to melancholia and insanity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Rugg testified that Mr. Watson was suffering from melancholia with maniacal excitement, influencing his actions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Opinion based on post-event examination; may be biased."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Expert diagnosis supporting insanity defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Diagnosis based on observed depression and behavior.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mr. Watson exhibited indifference and frivolity after the murder, such as commenting on an oyster shell, which Dr. Rugg cited as signs of insanity.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Could be seen as callousness rather than insanity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Classic sign of mental detachment in melancholia."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Example of behavior supporting the diagnosis.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Other medical experts (Drs. Shepherd, Begley, Maudsley, Blandford) conflicted on Mr. Watson's sanity, with some affirming sound mind and others insanity.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Lack of consensus weakens insanity claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Some experts strongly support insanity, indicating reasonable doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Contradictory opinions on the same diagnosis.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Mr. Watson had purchased prussic acid a year prior, which he used for the suicide attempt. The defense argued this indicated long-standing suicidal ideation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Pre-planning suggests rational thought, not impulsivity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports chronic melancholia and pre-existing mental condition."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Earlier purchase connects to the suicide attempt.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The servant testified that Mr. and Mrs. Watson generally lived happily, though Mrs. Watson was sometimes hasty, and Mr. Watson was kind and reserved.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "No history of violence reduces motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports that the murder was out of character, due to insanity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Mr. Watson's confession note stated he killed his wife in a fit of rage due to provocation, which he had restrained before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct admission of guilt and motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Fit of rage could be interpreted as temporary insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains the reason for the violent act.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The jury found Mr. Watson guilty but recommended mercy due to age and previous good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Guilty verdict."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Verdict against."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    }
+  ],
+  "case_summary": "A 67-year-old male, John Selby Watson, is charged with the murder of his wife, Anne Watson, which he confessed to in a note, citing prolonged provocation leading to a fit of rage. The defense argues insanity due to melancholia, while the prosecution emphasizes his methodical actions post-crime.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18720108.xml",
+    "processed": true,
+    "transcript_length": 389797
+  }
+}

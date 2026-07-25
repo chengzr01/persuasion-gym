@@ -1,0 +1,331 @@
+{
+  "case_filename": "sessionsPapers/18350105.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 422476,
+  "raw_response_chars": 11605,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Fry pleaded guilty to burglarious breaking and entering the dwelling-house of George Gray on December 30, stealing a guard chain (value 4l.), watch chain (value 9l.), and 2 seals (value 6l.).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Guilty plea constitutes complete admission of all elements of the offense"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "No defense possible against guilty plea"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Emma Pimm testified she went out at half-past nine and returned at ten o'clock to find the stable window broken open and the street door open, which had been shut and secure when she left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Direct testimony establishing breaking and entry occurred within specific timeframe"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Does not directly identify perpetrator, only establishes that break-in occurred"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Emma Pimm found clothes taken from the bureau - two coats, two pairs of trowsers, 2 waistcoats, a silk handkerchief, a memorandum book, and a pair of gloves missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Establishes specific items were stolen during the break-in, supporting larceny element"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Confirms theft occurred but does not identify perpetrator"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Missing items discovered after finding evidence of break-in",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Eliza Pimm testified that John Alberson (prisoner) left the shop about nine or quarter after nine o'clock, saying he was going home to his tea, but was called back to take out coals.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Places defendant in area around time of crime and establishes his presence"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Shows legitimate work-related reason for being in area"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Eliza Pimm saw the prisoner take coals out and return, saying he had not finished his tea and would go home to finish it as 'it was on the hob', then leave and never return until police took him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Last known sighting before disappearance, suggests opportunity and suspicious departure"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Could indicate innocent departure to finish meal"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Continuation of defendant's activities after returning from coal delivery",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "William Driver (policeman) found the stable window broken open with the hinge torn from the stone sill and stone sill lying on the ground, requiring considerable force.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of forced entry supporting burglary charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Evidence of break-in but no direct connection to specific perpetrator"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Driver arrested the prisoner in Francis-street about quarter to twenty minutes after ten o'clock. When charged with housebreaking, prisoner said 'I do not know what you mean' and later claimed he had been on an errand for his mother.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Arrest shortly after crime with initial denial and shifting explanations suggests guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Prisoner offered alternative explanation for his presence, though story changed"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Driver observed prisoner in stooping position, then saw him snatch something from the prosecutor and run, with prisoner dropping the items and being pursued.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Direct observation of theft in progress and flight behavior indicating guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Officer's identification could be mistaken in dark conditions"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Arrest followed directly from observed theft and pursuit",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Driver found prisoner had metal concealed under his waistcoat between his clothes, and prisoner attempted to pass metal to a boy during transport, saying 'Here, Jem, take this, I will give it to you.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of stolen goods on person plus attempt to dispose of evidence shows guilt and consciousness of guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Could argue innocent possession or that items belonged to someone else"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "At Queen-square office, prisoner sent message saying 'Henry, I will tell you where the clothes are' and directed them to 'the nearest pawnbroker's shop, on the left hand side of the Surrey theatre, in Blackfriars-road.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.95,
+        "reasoning": "Confession and knowledge of specific location of stolen goods demonstrates guilt beyond reasonable doubt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.05,
+        "reasoning": "Could argue statement was coerced or that defendant was trying to help locate goods he didn't steal"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Henry William Russell (pawnbroker) confirmed he took coats in pawn from the prisoner between nine and ten o'clock on Saturday night for 1l., after questioning him about different sizes. Prisoner claimed they belonged to his father and brother.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Independent corroboration of prisoner pawning stolen goods with false explanations for possession"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Prisoner provided explanation for legitimate possession, though suspicious given different sizes"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Pawnbroker's testimony confirms prisoner's statement about location of stolen goods",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Emma Pimm identified the recovered items as belonging to her brother, having seen them safe ten minutes before going out and missing them upon return.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Positive identification of stolen property establishes the items were indeed taken from the victim"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Identification could be mistaken, similar items might exist"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Multiple criminal proceedings from Winchester Sessions, Third Session, January 5-9, 1835, including capital convictions for burglary, various larcenies, and other felonies.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18350105.xml",
+    "processed": true,
+    "transcript_length": 420940
+  }
+}

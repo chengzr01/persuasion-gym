@@ -1,0 +1,443 @@
+{
+  "case_filename": "sessionsPapers/19060430.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4298,
+  "raw_response_chars": 17431,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "A customer, Ella Kerridge, left £4 4s. 10d. in coin on the post office counter. Clerk Alice Swan pulled the money to her side of a brass rail dividing the counter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes opportunity by showing money was accessible on the counter, though on the clerk's side of the dividing rail. Sets the scene for the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The money being on the clerk's side of the brass rail could suggest it was not easily accessible, potentially supporting innocent presence in the post office."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The presence of money on the counter creates the opportunity for the subsequent theft attempt when Welsh enters",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The specific placement of money (clerk's side of brass rail) explains why Welsh had to reach under the rail to take it",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The prisoner, John Welsh, entered the post office, which had no other customers. He approached clerk Alice Swan and offered to sell her bootlaces, distracting her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes Welsh's presence and shows a distraction tactic (selling bootlaces) commonly used in theft. The absence of other customers is significant for identification certainty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Welsh's stated legitimate purpose (selling bootlaces) is confirmed. Could support his claim of innocent business at the post office."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Welsh enters after money is already present on counter",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The distraction of selling bootlaces enables the theft observed by clerk Lane",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicts Welsh's later claim that a well-dressed female was present - clerks confirm no other customers",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Clerk Lilian Lane testified she saw Welsh reach under the brass rail, grab some of the money, and immediately rush out of the post office.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct eyewitness testimony of the actual theft act. Clerk Lane witnessed the reaching, grabbing, and immediate flight - core evidence of actus reus."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging testimony with no clear contradiction except general impeachment possibilities of eyewitness reliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The distraction while selling bootlaces enabled Lane to observe the theft",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Lane's observation of the theft directly caused her to shout the alarm",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The grabbing of money explains what Welsh later threw away during the chase",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Upon seeing the theft, Lane shouted, 'The man has taken your money.' Both clerks then ran out after Welsh, raising an alarm of 'Stop thief.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Immediate outcry and pursuit strongly corroborates the theft observation. The immediate fresh complaint and pursuit behavior is consistent with witnessing a crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could argue the clerks were mistaken in their interpretation of events, but the immediate and specific outcry is difficult to explain away."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The alarm was raised as a direct result of Lane witnessing the theft",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The clerks' alarm caused Crosby to join the pursuit",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The pursuit and alarm undermine Welsh's explanation that he ran because his brother called to him",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Both post office clerks, Alice Swan and Lilian Lane, were certain in their identification of John Welsh as the man who took the money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Two independent witnesses with certainty in identification. They interacted with Welsh directly and had good opportunity to observe him with no other customers present."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Can only challenge general reliability of eyewitness identification, but circumstances (face-to-face interaction, no other customers, immediate pursuit) make misidentification unlikely."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The absence of other customers and face-to-face interaction while selling bootlaces enabled certain identification",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Lane's direct observation of the theft supports the certainty of identification",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "James Crosby, a passerby, testified that he saw Welsh run from the post office followed by the two female clerks shouting 'Stop thief' and joined the pursuit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent third-party corroboration of flight from the post office and the clerks' immediate pursuit and alarm. Flight is circumstantial evidence of consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Running could be explained by Welsh's claim about his brother calling, though the 'Stop thief' alarm contradicts innocent explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Crosby's involvement resulted from hearing the clerks' alarm",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Crosby's pursuit position enabled him to witness Welsh throwing something away",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "During the chase, witness James Crosby saw Welsh put his hand over his shoulder and throw something away. Another witness, schoolboy Francis Hepburn, corroborated this.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Two independent witnesses observed disposal of evidence during flight. This strongly suggests consciousness of guilt and explains why no money was found on Welsh. Corroboration strengthens credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Without recovery of the thrown object, cannot definitively prove it was the stolen money, but the circumstances are highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "What Welsh threw away was the money he grabbed from the counter",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Crosby's pursuit enabled him to witness the disposal",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Throwing away the money explains why none was found on Welsh when searched",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The thrown object was observed by schoolboy and then retrieved by workman",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The schoolboy, Francis Hepburn, added that immediately after Welsh threw the object, he saw a workman on the tramline stoop down and put something in his pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Explains why the thrown money was not recovered, supporting the prosecution theory. Shows the chain of events regarding the missing evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The fact that money was never recovered creates reasonable doubt about what was actually thrown. Could argue it wasn't money at all."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Hepburn observed what happened immediately after the throwing action",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The workman taking the object explains why it wasn't available as physical evidence",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Welsh was apprehended by a citizen. Police Constable Samuel Lewis stated that upon searching Welsh, no money was found on him, only one pair of bootlaces.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "While absence of money could seem exculpatory, when combined with ev7 (throwing something away), it supports the prosecution narrative. The bootlaces confirm his stated business purpose but don't negate the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "No physical evidence of stolen money found on defendant. Bootlaces confirm his legitimate hawker business. Without recovered money, harder to prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The absence of money is explained by Welsh having thrown it away during chase",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The bootlaces found confirm Welsh's stated purpose for being at the post office",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his statement, Welsh admitted being in the post office to sell laces. He claimed he left and started running because his brother passed by and called to him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Welsh's explanation for running is implausible given the 'Stop thief' alarm and disposal of evidence. Admission of presence is helpful, but the running explanation is weak."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Provides alternative innocent explanation for running, but explanation is unconvincing given the circumstances and other witnesses' accounts of the alarm being raised."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Welsh's explanation for running contradicts the clerks' testimony about raising the alarm",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confirms his presence at the post office for selling bootlaces",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Welsh claimed that a 'well-dressed female' was also present in the post office. This was directly contradicted by both clerks, who stated repeatedly that Welsh was the only customer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Welsh's false statement about another customer present undermines his credibility completely. This appears to be fabrication to create alternative suspect. Two clerks definitively contradict this claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "This significantly damages Welsh's credibility and appears to be a fabricated defense. The contradiction by two independent witnesses is damning."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The clerks' testimony that no other customers were present directly contradicts Welsh's claim",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The absence of other customers made the clerks' identification more certain and undermines Welsh's attempt to suggest alternative perpetrator",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner pleaded guilty to a prior conviction for felony at Marlborough Street Police Court. Police also proved another conviction from 1904.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Prior convictions establish criminal propensity and can be used for credibility impeachment. Shows pattern of criminal behavior relevant to likelihood of committing this theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prior convictions are prejudicial but don't prove current offense. However, given the other evidence, this significantly undermines any benefit of the doubt."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

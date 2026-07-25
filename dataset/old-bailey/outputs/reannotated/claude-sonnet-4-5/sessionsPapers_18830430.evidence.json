@@ -1,0 +1,553 @@
+{
+  "case_filename": "sessionsPapers/18830430.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 6586,
+  "raw_response_chars": 22545,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Detective Robert Child testified that on January 23rd, he searched Zion College and discovered large quantities of stolen property concealed in multiple locations, including an attic, a dark cellar, under a trapdoor in the hall, and inside fire-buckets.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong evidence of possession and concealment. The multiple hiding places and sophisticated concealment strongly suggest guilty knowledge and intent to hide stolen property, not innocent storage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could support the claim of storing goods for others, but the elaborate concealment undermines this defense. Innocent storage would not require such extensive hiding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The discovery of concealed property prompted Goddard's initial explanations and changing stories",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The discovery process revealed Goddard's progressive admissions about additional hidden property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "When first confronted, Goddard claimed a policeman brought a parcel on Saturday and collected it on Monday. However, when a bundle was found in the attic, he first claimed he bought it at a salvage shop, then changed his story to say it was what the policeman had left behind.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Inconsistent and evolving stories are classic indicators of consciousness of guilt. The changing narrative suggests fabrication rather than truthful recollection."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The inconsistencies severely undermine credibility. Even if the police story were true, the changing explanations make it appear false."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The discovery of property caused Goddard to provide these explanations",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "These initial inconsistent claims eventually evolved into the specific naming of four officers",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Goddard initially denied there was any more property, but when the college secretary approached a locked door, Goddard pleaded, 'For God's sake don't let him go in there, there is a lot of silks and a bundle of shawls in there.' He then revealed other hiding places only after further searching.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "The emotional plea and progressive disclosure only under pressure strongly demonstrate guilty knowledge. An innocent person storing goods for others would not react this way or conceal the locations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "This behavior is nearly impossible to reconcile with innocent storage. Fear of discovery indicates consciousness of wrongdoing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The ongoing search prompted these panicked revelations",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "James Larkman, a foreman scaffolder at the fire site, testified he saw Goddard inside the dangerous, restricted area on two separate mornings. On both occasions, Goddard was carrying away goods (calico and shawls) and falsely claimed to be working for the Salvage Corps.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness testimony of Goddard stealing from the fire site and lying about his authority. This establishes the theft itself, not just possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts any innocent explanation. The false claim of Salvage Corps employment shows deception at the point of taking the goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Larkman's testimony about Goddard's false claim is verified by Swanston's testimony",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "The goods Goddard was seen taking are the same type later found concealed at the college",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The Chief Officer of the Salvage Corps, William Swanston, testified that there had been no sale of salvage stock before the goods were found. He confirmed Goddard was never employed by the Corps or authorized to remove any property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Definitively refutes any legitimate acquisition of the goods. Proves Goddard's claim to Larkman was false and no salvage sale occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could theoretically support the story that police officers obtained goods illegitimately, but undermines any claim of legitimate purchase."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confirms the falsity of Goddard's claim to be working for Salvage Corps",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Inspector Float testified that he overheard Goddard say to his sister, 'You know that these men have brought parcels to my place,' to which she replied, 'No, I know nothing at all about it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "The sister's denial undermines Goddard's story. If policemen regularly brought parcels, she would likely know about it as a household member."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The sister might genuinely not know, or might be distancing herself from trouble. However, her denial does damage the defense narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Goddard's statement to his sister reflects the same defense story he gave to authorities",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "After the initial discoveries, Goddard consistently named four specific police officers—Batchelor, Johnson, McKee, and Fagan—as the individuals who brought the stolen goods to him for storage, claiming they had bought them as salvage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The specificity of naming officers creates a testable claim. If the officers deny it convincingly, this becomes evidence of fabrication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "A consistent, specific story naming particular individuals provides a concrete defense theory. The specificity suggests either truth or a carefully constructed lie."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The specific naming of officers evolved from earlier vague and changing stories",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "This claim directly prompted the confrontation with the named officers",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Burland's cab testimony potentially corroborates this claim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The four accused policemen were individually confronted with Goddard's claims in his presence. Each officer—Batchelor, Johnson, McKee, and Fagan—categorically denied ever bringing parcels to Zion College or having any knowledge of the stolen goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The categorical denials by all four officers suggest Goddard fabricated the story. However, the strength depends on the officers' credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "If the officers are guilty, they would be expected to deny everything. The denials alone don't prove innocence, but create a credibility contest."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "The confrontation was a direct response to Goddard's accusations",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Batchelor's credibility issues affect the weight of his denial",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "The umbrella incident affects the credibility of the denials",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "William Burland, a cabman, testified that on the evening of January 17th, he was hired to go to Zion College. There, two men—neither of whom was Goddard—loaded several large parcels into his cab and directed him to drop off the parcels near the homes of policemen Johnson and Batchelor.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "This testimony significantly supports the defense story that police were involved with parcels from the college. The destination near officers' homes is particularly incriminating for the police."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong corroboration of Goddard's story. An independent witness places parcels moving from the college to police officers' addresses, supporting the claim they were storing goods there."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provides independent corroboration of Goddard's claims about the police",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Moore's testimony about loading the cab corroborates Burland's account",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "The alibis provided by Johnson and Batchelor directly contradict this testimony",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev10",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Edwin Moore testified that he witnessed policemen Johnson and Batchelor at Zion College, out of uniform, drying wet salvage goods. He stated he then helped them load these same goods into the cab that the witness Burland drove away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "If credible, this testimony directly implicates the police and strongly supports Goddard's defense. However, depends on Moore's reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Powerful direct evidence that Johnson and Batchelor were at the college handling salvage goods. Corroborates both Goddard's story and Burland's cab testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Moore's testimony about loading the cab directly links to Burland's account of transporting parcels",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports Goddard's specific claims about these officers",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Directly contradicts the alibis provided by Johnson and Batchelor",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Goddard's young daughter, Harriet, testified that policeman Johnson came to their kitchen for breakfast and gave her a present of toy tea-things. She also stated she saw two policemen put sacks into a cab at the college.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Child testimony can be unreliable, potentially coached. However, if genuine, it establishes familiarity between Johnson and the family, and corroborates the cab loading."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "The detail about breakfast and gifts suggests genuine familiarity with Johnson, supporting the defense claim of relationship with the officers. The cab observation corroborates other witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports the claimed relationship between Goddard's household and the named officers",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates the cab loading witnessed by others",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Under cross-examination, Sergeant Batchelor admitted to a disreputable incident where he got a young barmaid, Ellen Morrison, drunk and then lied to her parents about it. He confessed to them, 'I was drunk, or I should not have done it,' and begged them not to report him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While showing poor character, this doesn't directly prove involvement in the theft. It's primarily impeachment evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Significantly damages Batchelor's credibility. Shows he is willing to lie and engage in disreputable conduct, making his denials less trustworthy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Undermines the credibility of Batchelor's categorical denial",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Part of a pattern of dishonest behavior by Batchelor",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Sergeant Batchelor also gave contradictory testimony regarding three umbrellas, suspected to be from the fire, which he left at a public-house. Witnesses contradicted his claim that he had merely 'lent' them, suggesting he gave them away and that a mysterious parcel was also involved.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Shows dishonesty but doesn't directly prove involvement in the main theft. Primarily impeachment evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Strong impeachment evidence showing Batchelor gave contradictory testimony and may have possessed stolen fire goods. Suggests he had access to salvage property and was dishonest about it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Further undermines the credibility of Batchelor's denial of involvement",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Part of a pattern establishing Batchelor's dishonest character",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Policemen Johnson and Batchelor provided alibis for the evening of the cab incident (Jan 17th). Johnson claimed he was on duty at a fixed point, corroborated by Sgt. Taylor's report. Batchelor claimed he was at home from 2 p.m. onwards with a friend, Donald Lyall, who testified to being with him from 3 p.m. to 7 p.m.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "If the alibis are credible, they refute the testimony of Burland, Moore, and Harriet about the cab incident. However, their credibility is damaged by other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The alibis create doubt about the cab witnesses, but given Batchelor's demonstrated dishonesty and the specificity of the other testimony, the alibis may be fabricated or the corroborating witnesses unreliable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Directly contradicts Burland's testimony about the destination of the parcels",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly contradicts Moore's eyewitness account of the officers at the college",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Batchelor's credibility for his alibi is undermined by his dishonest character",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Detective Child stated that the college windows looking into Philip Lane had a space of only 5.75 inches. He testified it would be impossible to get the larger parcels, like the calico and winsey, through the windows.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests the goods must have been brought in through normal entrances, implying cooperation by Goddard who controlled access, rather than by outsiders bringing them without his knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "This evidence doesn't contradict the defense story that police brought goods through the door with Goddard's cooperation. However, it does show Goddard's necessary involvement in the storage."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains how the large quantities of goods found inside must have entered the building",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

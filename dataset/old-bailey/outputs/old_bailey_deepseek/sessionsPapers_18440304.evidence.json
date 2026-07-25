@@ -1,0 +1,255 @@
+{
+  "case_filename": "sessionsPapers/18440304.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 462386,
+  "raw_response_chars": 6857,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Cope, clerk in the Long-room of the Custom-house, took a declaration on the 'sight entry' signed by James Christey (brother of William Christey), which initiated the process for examining the goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes the initial documentation handled by Christey's brother, suggesting family involvement in the process."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly implicate William Christey in fraud, only shows procedural step."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Henry Peel, clerk in the Registrar's office, confirmed James Christey's handwriting on the declaration and noted that William Christey, as a Custom-house agent, acted in conjunction with his brother. The blue book was prepared for goods examination.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Links William Christey to the documentation and process, indicating collaboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence of fraudulent intent at this stage."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the procedural chain after the sight entry.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "George Mitchell, clerk in the Registrar's office, wrote the copy of the sight entry in the blue book, which is used for goods examination by the landing-waiter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows the blue book was properly prepared, but does not implicate Christey directly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Routine administrative action without evidence of fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Part of the documentation process leading to examination.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Thomas Noble, clerk in the office of the Receiver of Customs, received the duty payment of £31 8s 2d from William Christey for the goods, recorded under his name.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly shows Christey made the payment, indicating his role in clearing the goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Payment itself is not evidence of fraud; it is part of normal duties."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Payment follows after goods examination and valuation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "John Trichler, watch and clock dealer, employed Christey as a Custom-house agent. He paid Christey for clearing three cases of clocks, which were undervalued in the entry.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Trichler paid Christey based on undervalued bills, indicating Christey knowingly committed fraud by presenting false values."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Directly implicates Christey in receiving payment for fraudulently cleared goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Christey received payment from Trichler after paying the duty to Customs.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The goods (clocks) were examined by landing-waiter Henry Jones and landing-surveyor Neil McVicar, who approved the undervalued entry without proper inspection.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows collusion between Christey and Jones to evade higher duties by falsifying values."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "McVicar admitted it was not practice to thoroughly examine all goods, but approval suggests negligence or complicity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Examination and approval allowed Christey to clear the goods at undervalued rates.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Thomas Howe, inspector-general of Customs, explained the standard procedure for goods examination and valuation, highlighting that clocks typically had a compact value of 4s 6d each, but the value was fraudulently lowered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that the value declared was below the standard, indicating intentional undervaluation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Procedure description does not directly prove fraud by Christey."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Context for how the fraud was perpetrated within the system.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Both defendants pleaded guilty to the charges of fraud and conspiracy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Direct admission of guilt by both Christey and Jones."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Guilty plea ends the case against them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Plea follows the evidence presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "The trial involves William Christey, a Custom-house agent, and Henry Jones, a landing-waiter, charged with fraudulently undervaluing imported goods (clocks) to evade customs duties, and conspiracy. They pleaded guilty to the charges.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18440304.xml",
+    "processed": true,
+    "transcript_length": 460850
+  }
+}

@@ -1,0 +1,379 @@
+{
+  "case_filename": "sessionsPapers/18730303.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5316,
+  "raw_response_chars": 13496,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Sidney Smith was employed by the Park Lane Company as a clerk, accountant, and cashier from August 1868 until July 1872. His duties included receiving money from customers, providing receipts, and entering all transactions into the company's voucher-book, sales-book, ledger, and cash-books.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes Smith's role and responsibilities, making him accountable for financial transactions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Demonstrates Smith had legitimate access to company funds, which could support claims of proper handling."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contextualizes the customers' testimonies about payments to Smith.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Foundation for understanding subsequent allegations of misrecorded transactions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Multiple customers, including John Masters, Dr. James Moulin, George Williams, and Burton Hillier, testified that they paid specific sums of money directly to the prisoner, Sidney Smith, for services related to their horses. They each received a receipt written and initialed by Smith.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence that Smith received money and issued receipts, linking him to the transactions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "While Smith issued receipts, it doesn't prove embezzlement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Builds upon Smith's role as cashier.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Sets the stage for allegations of misrecorded transactions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Joseph London Busch, the company secretary, testified that the sums received by Smith (as established in ev2) were not properly recorded. He detailed how Smith failed to make the required entries in the sales-book, ledger, and cash-books, and that the money was never paid into the company's bank account.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of financial discrepancies and failure to record transactions, strongly suggesting embezzlement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Relies solely on Busch's testimony, which may be challenged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly references the sums received by Smith.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicted by Holloway's testimony about unrecorded petty cash.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "An official company minute from March 1868 was produced, stating: 'Ordered that the secretary exercise his discretion as regards the petty allowances usual in the trade on the sale and purchase of horses by private contract'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "May suggest possible misuse of petty cash but is ambiguous."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports the defense's claim about unrecorded petty cash transactions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Holloway's testimony references this policy.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Holloway's testimony references this policy.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When questioned about the 1868 minute regarding 'petty allowances', Secretary Busch stated, 'I don't quite understand that... I can only say that I never did exercise my discretion about it... I don't know what it alludes to in the slightest degree.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens the defense's claim about petty allowances, as Busch denies understanding or implementing the policy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Suggests possible confusion or inconsistency in company policy, which could support the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly references the 1868 minute.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts Holloway's claims about petty cash practices.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Holloway, a fellow employee, testified for the defense that he was instructed by a director to give fees or bribes to grooms who brought horses for sale. He stated that Smith, as cashier, would provide this money from petty cash, and that 'it was never intended to be entered' in the books, suggesting it was the wish of the directors.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Challenges the prosecution's claim of deliberate embezzlement by suggesting unrecorded transactions were authorized."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides direct testimony that some unrecorded transactions were sanctioned by directors."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Refers to the 'petty allowances' policy mentioned in ev4.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contradicted by Busch's testimony about petty allowances.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly contradicted by Busch's denial of such practices.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Secretary Busch explicitly denied Holloway's claims, stating, 'payments were not made to Holloway or to the prisoner to meet expenses they had been put to in payments for grooms which have been suppressed from the accounts, not in any one instance.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Directly counters Holloway's testimony, supporting the prosecution's case that unrecorded transactions were unauthorized."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Creates a credibility conflict between Busch and Holloway, but doesn't disprove Holloway's claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Directly contradicts Holloway's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "During cross-examination, Busch admitted that on one occasion he himself was deficient in cash by '10s., or 1l., or something like that'. He described it as an 'accident, in the hurry of business' and claimed he discovered the error himself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens Busch's credibility but is minor compared to the main allegations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests possible errors in financial handling were common and could explain discrepancies."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Undermines Busch's credibility regarding financial accuracy.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Company books showed that on several occasions, Smith was owed significant sums of money by the company (e.g., £8, £14, £24). Busch characterized this as Smith being 'culpable' for neglecting to claim money due to him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suggests Smith had financial mismanagement issues."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Plausibly explains why Smith might not have been diligent in recording transactions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides context for alleged misrecorded transactions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Busch testified that an estimated £15,000 to £25,000 passed through the prisoner's hands annually. He asserted that the amount was not as high as £40,000 or £80,000.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Demonstrates the scale of Smith's financial responsibilities but doesn't directly prove guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Shows large sums were handled, making minor discrepancies plausible without malice."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "After Smith left the company, he started a rival establishment. At the police court, Busch denied saying that he never would have prosecuted Smith but for that fact.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests possible motive for prosecution but is countered by Busch's denial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Raises suspicions about potential ulterior motives for prosecution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Could undermine the credibility of Busch's earlier testimony if ulterior motives are inferred.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

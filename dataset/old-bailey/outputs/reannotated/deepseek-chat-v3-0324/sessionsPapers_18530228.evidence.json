@@ -1,0 +1,410 @@
+{
+  "case_filename": "sessionsPapers/18530228.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5356,
+  "raw_response_chars": 14480,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "An affidavit, signed by John Steadman and his attorney Thomas Cox, was submitted for the taxation of costs following the civil action 'Steadman V. Knight'. The affidavit claimed that five named witnesses from Emscote, Warwickshire, had attended the trial for two days and had been paid specific sums for their expenses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The affidavit is central to the prosecution's case, as it directly alleges perjury by Steadman."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The affidavit is damaging to the defense, but they may argue it was signed in good faith."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The affidavit lists witnesses whose testimony contradicts its claims.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The affidavit lists witnesses whose testimony contradicts its claims.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The affidavit lists witnesses whose testimony contradicts its claims.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Benjamin Dickenson, a licensed victualler from Emscote and one of the individuals named in the affidavit, testified that he was in Warwickshire on the days of the trial (9th and 10th June), was never subpoenaed, and received no payment from Steadman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Dickenson's testimony directly contradicts the affidavit, supporting the prosecution's claim of perjury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense may argue Dickenson's testimony is unreliable or mistaken."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Dickenson's testimony contradicts the affidavit.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Sparks, a working smith also named in the affidavit, testified he was in Emscote during the trial, was not subpoenaed, and was not paid. He stated that the other named workers, Miller and Williams, were also in Emscote.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Sparks' testimony further contradicts the affidavit, strengthening the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense may argue Sparks' testimony is unreliable or influenced by his employment with Knight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Sparks' testimony contradicts the affidavit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sparks provides further details about Steadman's actions.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sparks mentions Miller and Williams, who corroborate his account.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Sparks further testified that a month after the trial, Steadman told him he had charged for his attendance and instructed him to say 'yes' if asked if he was at the trial. Steadman then had his man, Yorston, take Sparks, Miller, and Williams to Westminster to see the court, so they could truthfully say they had been 'at the Court.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Sparks' testimony suggests deliberate deception by Steadman, strongly supporting the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The defense may argue Sparks misinterpreted Steadman's intentions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Sparks provides additional details about Steadman's actions.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sparks mentions Miller and Williams, who corroborate his account.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Robert Miller and John Williams, two other witnesses named in the affidavit, corroborated Sparks' account that they were in Emscote during the trial and were later taken to Westminster by Steadman's employee, Yorston.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Miller and Williams corroborate Sparks' testimony, further undermining the affidavit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The defense may argue Miller and Williams are unreliable or influenced by Sparks."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Miller and Williams corroborate Sparks' account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Miller and Williams corroborate Sparks' account about being taken to Westminster.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Under cross-examination, William Sparks admitted that he is now employed by Mr. Knight, the prosecutor in this case and the defendant in the original civil suit, and is earning a higher wage (33s. per week, up from 24s.).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Sparks' employment by Knight may slightly undermine his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Sparks' employment by Knight suggests potential bias, weakening his testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Sparks' credibility is questioned due to his employment by Knight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sparks' credibility is questioned due to his employment by Knight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "William Shadrake, Steadman's foreman, testified that Steadman was too ill to manage his business affairs due to an accident. Shadrake was tasked with subpoenaing the witnesses but failed to travel to Emscote as he missed the train.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shadrake's testimony suggests negligence but does not directly support perjury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Shadrake's testimony supports the defense's claim that Steadman was unaware of the witnesses' absence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Shadrake provides context for his failure to subpoena witnesses.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Shadrake's testimony aligns with Dr. Digby's account of Steadman's illness.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Shadrake admitted that when Steadman asked if the witnesses were all present on the morning of the trial, he lied and said 'yes'. Shadrake stated he did not tell Steadman the truth until about three weeks after the trial, because Steadman was so unwell.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shadrake's lie may suggest a cover-up, but it does not directly implicate Steadman."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Shadrake's testimony supports the defense's claim that Steadman was misled about the witnesses' presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Shadrake's lie follows his failure to subpoena witnesses.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Shadrake's lie aligns with Cox's testimony about Steadman's assurance.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Edward Digby, a surgeon, testified that he attended Steadman for serious injuries to his head and shoulders sustained in an accident. He stated that at the time of the trial, Steadman was in a 'very unfit state to attend to business.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Dr. Digby's testimony does not directly support perjury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Dr. Digby's testimony supports the defense's claim that Steadman was too ill to manage his affairs."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Dr. Digby's testimony corroborates Shadrake's account of Steadman's illness.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Thomas Cox, Steadman's solicitor, testified that before the trial, he asked Steadman if his witnesses were all present. Steadman left the court for a moment, returned, and confirmed that they were. Cox proceeded with the trial on that assurance.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Cox's testimony suggests Steadman may have knowingly lied about the witnesses' presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Cox's testimony supports the defense's claim that Steadman relied on Shadrake's assurance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Cox's testimony aligns with Shadrake's account of misleading Steadman.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Cox's testimony provides context for Steadman's later refusal to swear the witnesses were present.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mr. Cox also testified that months later, after the falsity was discovered, he read affidavits from the absent witnesses to Steadman. When asked if he would now swear they were there, Steadman refused, but maintained, 'at the time I made my affidavit, I believed they were in attendance.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Steadman's refusal to swear the witnesses were present may suggest guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Steadman's statement supports his claim of acting in good faith."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Cox's testimony provides context for Steadman's later refusal.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

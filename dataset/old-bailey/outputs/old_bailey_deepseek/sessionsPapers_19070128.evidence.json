@@ -1,0 +1,260 @@
+{
+  "case_filename": "sessionsPapers/19070128.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 335698,
+  "raw_response_chars": 7182,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Gribble, a watchman, was accused of wounding William Southall, his foreman, on October 27, 1906, at the Lynn Ice Works, Shadwell. Southall testified that after a quarrel over Gribble's absence from his post, he was struck from behind and rendered unconscious.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Southall's testimony, supported by medical evidence of head wounds, indicates a deliberate assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Evidence of provocation (bad language from Southall) and Gribble's deafness and claimed memory loss suggest possible mitigating circumstances."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Dr. Tidy, house-surgeon at London Hospital, confirmed Southall had two wounds on the back of his head consistent with blows from the iron bar or wooden stick found at the scene.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical evidence directly corroborates the assault and the means used."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The wounds are consistent with the alleged weapons but do not definitively prove Gribble wielded them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Medical evidence provides physical proof of the assault described by Southall.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Prisoner Gribble's statement claimed he never touched Southall, suggested Southall fell and cut his head, and that he suffered a two-hour memory loss.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicted by multiple witnesses who place him as the only person present and by his own alleged admission to Dawson ('I have knocked a man out')."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Offers an alternative explanation for the injury, though uncorroborated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the prosecution's main testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Witness Henry Salter heard a quarrel between Gribble and Southall outside the ice works, with Gribble using angry language.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes a motive (anger) and the context of a prior altercation immediately before the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "While indicating a quarrel, it does not directly prove the subsequent assault."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context and establishes motive for the assault described in ev1.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Witness Frederick Dawson testified that Gribble said 'I have knocked a man out' and was later violent and riotous when arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "A direct admission of guilt and behavior consistent with someone who has just committed a violent act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The statement could be misreported or taken out of context; the violence could be due to drunkenness rather than guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports the occurrence of the assault and identifies Gribble as the perpetrator.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Police Constable Burridge found Gribble standing over the unconscious Southall, holding a police whistle. Gribble was drunk and made a statement implying self-defense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Places Gribble at the scene with the victim immediately after the attack. The self-defense claim is an implicit admission of involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "His drunken state could impair his memory and actions. The self-defense claim supports his version of events."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the finding of the victim and the presence of the accused.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The self-defense claim is a version of his 'memory loss' story.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "A witness to character described Gribble as a steady, sober, peaceful, hardworking man known for four or five years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Contradicted by PC Burridge's observation that he was drunk and violent on the night."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests the alleged assault was out of character, potentially supporting claims of provocation or accident."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Verdict: Guilty of unlawful wounding under great provocation; recommended to mercy. Sentence: Four months' hard labour.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "The court found the assault proven."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The finding of 'great provocation' and recommendation to mercy acknowledges the defense's mitigating arguments."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The verdict is the legal outcome based on all evidence, including the assault.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The finding of provocation relates directly to the established quarrel.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Various criminal cases heard at the Central Criminal Court in January 1907, including theft, fraud, bigamy, counterfeiting, wounding, and other offenses.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19070128.xml",
+    "processed": true,
+    "transcript_length": 334162
+  }
+}

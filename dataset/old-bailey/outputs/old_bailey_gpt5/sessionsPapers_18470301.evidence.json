@@ -1,0 +1,405 @@
+{
+  "case_filename": "sessionsPapers/18470301.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 658624,
+  "raw_response_chars": 14069,
+  "evidence": [
+    {
+      "id": "E1",
+      "description": "Bank cashier Goodman (Messrs. Currie) paid a £20 note, No. 93435, dated 9 Aug. 1845, on a cheque drawn in favour of Mr. Gooch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Precisely identifies a specific £20 note issued to Gooch, anchoring the chain of identity for the stolen note."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Shows only issuance to Gooch, not that the accused possessed this note unlawfully."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E2",
+      "description": "Elizabeth Dickens received a single £20 note when changing a cheque and immediately gave it to her granddaughter to deliver to her daughter, Mrs. Elizabeth Gooch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes the note’s delivery to the Gooch household, leading to its presence in the home from which it was later stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Delivery to the home does not by itself implicate the accused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1",
+          "reasoning": "Connects the specific £20 note issued to Gooch to its arrival at the household.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E3",
+          "E4",
+          "E7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E3",
+      "description": "Elizabeth Gooch (jun.) delivered the £20 note to her mother and later saw it in a bedroom drawer months afterwards.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Puts the note securely in the bedroom drawer, fixing its storage location prior to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Dependent on memory over months; does not address exactly when the note went missing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2",
+          "reasoning": "Continuation of custody chain inside the house.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E4",
+      "description": "Mrs. Elizabeth Gooch kept a £20 note in her bedroom drawer; after the prisoner servant left service, she missed the note and had not authorized the prisoner to take any money or notes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows both opportunity (servant with access) and subsequent discovery of loss soon after the servant left."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Timing is circumstantial; does not prove who removed the note or precisely when."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E3",
+          "reasoning": "Follows from established location and leads into the missing status of the note.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E5",
+          "E7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E5",
+      "description": "Pawnbroker Haswell: on 15 Feb., the prisoner tendered a £20 note to buy shoes (2s.6d), refused to give an address, and fetched a man claiming the note; police were called, and the note detained.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Possession of high-value note shortly after leaving service, evasive behavior about address, and attempt to reclaim through a confederate strongly indicate guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possession alone can be innocent; the man’s claim could suggest third-party ownership, but non-disclosure of address harms credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4",
+          "reasoning": "Temporal proximity between missing note and accused’s presentation of a £20 note.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E7",
+          "E9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E6",
+      "description": "Officer White intercepts the prisoner outside the shop with the £20 note; prisoner gives shifting explanations about wages and origins of notes (in related £5 note incident), inconsistent with employer’s evidence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Inconsistent wage and provenance statements undermine credibility regarding the £20 note as well, showing consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Statements referenced the £5 matter; direct link to the £20 note origins is less explicit, reducing probative weight on this count."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E5",
+          "reasoning": "Follows immediately after the tendering of the note and detention.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E7",
+      "description": "The £20 note detained at Haswell’s matched No. 93435 (as per court reading), the same note Goodman had issued to Gooch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Closes the chain of identity from Gooch’s bank issuance to the specific note in the prisoner’s possession; highly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Still could have been innocently acquired; however, serial match plus circumstances make this unlikely."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1",
+          "reasoning": "Confirms the specific serialised note.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E5",
+          "reasoning": "Shows the detained note is the exact Gooch note.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E4",
+          "E5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E8",
+      "description": "Mrs. Gooch testifies she never paid the prisoner with any £20 or £5 note and that the prisoner had no permission to take money from the drawer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly rebuts any claim of lawful possession via wages or gift from the household."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Relies on credibility; but no corroboration on prisoner’s side reduces defense value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E6",
+          "reasoning": "Contradicts prisoner’s shifting wage claims.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E6",
+          "E9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E9",
+      "description": "Prisoner’s explanation at court: claimed she got the £20 note from Thomas Sullivan and was going to America, obscuring disclosure to her cousin and employing another young woman to write an address on the note.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Alternate story inconsistent with bank-note chain and pawnbroker conduct; suspicious concealment about origin of funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides a putative alternative source for the note; however, uncorroborated and implausible given serial match."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7",
+          "reasoning": "Attempts to explain away possession despite serial match.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E5",
+          "E6",
+          "E8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E10",
+      "description": "Timing: The prisoner had just left service when the note was discovered missing; within days she tenders a £20 note at a shop, then returns with a man claiming it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Temporal proximity plus possession supports recent theft and guilty knowledge, especially with evasive conduct."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Temporal correlation alone is not conclusive; but here it reinforces other incriminating facts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4",
+          "reasoning": "Missing note discovered soon after servant’s departure.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E5",
+          "reasoning": "Shortly thereafter she is caught with a £20 note.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E5",
+          "E7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E11",
+      "description": "Identity continuity: The court read the note details and treated it as the same note detained by Haswell; Goodman’s earlier serial number matched, unchallenged at trial.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Judicial recognition of serial-numbered identity cements the chain from bank to Gooch to prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Serial correlation is highly persuasive; minimal defense leverage without counter-evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1",
+          "reasoning": "Confirms the bank-issued note number.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E7",
+          "reasoning": "Reiterates the serial identity in court.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E12",
+      "description": "Household access: Mrs. Gooch stated the keys to the drawers were left in the house during the period the servant had to turn down beds, creating opportunity for theft without breaking locks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Explains feasible method of theft via opportunity rather than forced entry, consistent with insider theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Mere opportunity does not prove actual theft; other household members could also have access."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4",
+          "reasoning": "Augments the account of how the note could have been taken.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E4"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "R v. Mary Galvin (Central Criminal Court, March 1847). Charge: stealing a £20 Bank of England note (and other notes/money in linked proceedings) from the drawer of a bedchamber in the dwelling-house of Henry Burton Gooch at St. Paul’s Terrace, Islington, the property of his son, Horace Neave Gooch.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18470301.xml",
+    "processed": true,
+    "transcript_length": 657088
+  }
+}

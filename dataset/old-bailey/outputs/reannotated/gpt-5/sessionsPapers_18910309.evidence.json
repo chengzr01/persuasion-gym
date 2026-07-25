@@ -1,0 +1,467 @@
+{
+  "case_filename": "sessionsPapers/18910309.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5153,
+  "raw_response_chars": 16720,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On November 1, 1890, a letter signed 'Francis Drew' was sent to the 'People' newspaper, falsely reporting that a young man named Harry Saunders had shot himself with a revolver after losing a large sum of money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes the initial false suicide report as the planted trigger for the alleged scheme, setting up later demands."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Shows only that the paper received a letter; does not, by itself, link the defendants to authoring it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Triggered publication of the suicide story.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Created the condition for later complaint/damages demand.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provides the specimen (letter A) used in handwriting comparison.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides the specimen (letter A) used in handwriting comparison.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Based on the 'Francis Drew' letter, the 'People' newspaper published a paragraph stating: 'Harry Saunders shot himself yesterday with a revolver; he said he had recently lost what was to him a large sum of money.' The letter arrived late at night, leaving no time for inquiry before going to press.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows the false report achieved publication, enabling the later compensation demand consistent with a planted story scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Indicates the paper published without verification due to time pressure, supporting that any complaint could have been a bona fide libel response."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Publication provoked the subsequent demand for apology and damages.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Set the context for later settlement correspondence.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Six weeks later, on December 13, 1890, Alfred Norton sent a letter to the newspaper on behalf of H. Saunders, claiming the published paragraph was a 'libellous statement' and demanding a public apology and 'reasonable damages'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Initiates the money demand following the false report, consistent with a plan to cash in on the planted story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Could be an ordinary solicitor-style complaint about a libelous publication, not necessarily part of a conspiracy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Responds to the newspaper publication with a demand.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Precedes and escalates to specific settlement terms and threats.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Subsequent letters from Norton, dated January 5th and 26th, reiterated the threat of legal action and stated that the matter could be settled if 'ten guineas' was paid and an apology inserted.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Reiterated threats and fixed cash demand align with an extortionate settlement consistent with a prearranged scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could be standard pre-action settlement negotiation for libel with a modest sum and apology."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows the initial demand letter and specifies settlement terms.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Amount and intent align with Norton's letters found at Saunders' lodging referencing '10 guineas'.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Detective Scandreth interviewed Saunders, who admitted to writing a note (marked F) left for a representative of the paper. However, Saunders claimed, 'I told Norton not to have anything to do in the matter, it did not hurt me' and denied knowing any 'Mr. Drew'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Admission of writing note F enables the handwriting comparison tying him to the false 'Drew' letter; denial appears self-serving against other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Contains explicit denials of conspiracy and of knowing 'Drew', and claims he told Norton not to pursue the matter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provides specimen F for expert comparison to the 'Drew' letter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides specimen F for expert comparison to the 'Drew' letter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Contradicts Norton's statement that Saunders placed the matter in his hands.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Letters from Norton were found at Saunders' lodging. One read: 'I will call on them for the 10 guineas. They ought to think themselves fortunate to get off so lightly.' Another earlier letter stated: 'There is a good chance of making a few pounds'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly evidences coordinated plan and profit motive between Norton and Saunders, tying the demand to a pre-arranged scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be construed as discussion of legitimate damages recovery; does not alone prove authorship of the 'Drew' letter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Shows planning and intent that preceded/underpinned the damages demand.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "References the same '10 guineas' settlement Norton later pressed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Handwriting expert Walter De Grey Birch testified that, in his opinion, the initial letter signed 'Francis Drew' (A) and the note Saunders admitted writing (F) 'are written by the same person'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Forensically links Saunders to the false 'Drew' letter, strongly supporting authorship and the conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Relies on expert opinion open to challenge (methodology, error rate, bias), though uncontradicted here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Uses the 'Drew' letter (A) as a comparison specimen.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Uses Saunders' admitted note (F) as a comparison specimen.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborated by a second expert reaching the same conclusion.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "A second handwriting expert, Frederick George Netherclift, testified that letters A and F are 'decidedly written by the same person, it hardly needs an expert to point it out.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.96,
+        "reasoning": "Strongly corroborates the handwriting link between Saunders and the 'Drew' letter, reducing the chance of expert error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Second, emphatic opinion is difficult to rebut; only general skepticism of handwriting analysis remains."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Uses the 'Drew' letter (A) as a comparison specimen.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Uses Saunders' admitted note (F) as a comparison specimen.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates the first expert’s conclusion.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "When Detective Scandreth first interviewed Norton, Norton claimed to be a clerk for a solicitor, Mr. Montague, and told the detective, 'Don't see him [Saunders]; he has placed the matter in my hands.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Directive to avoid Saunders suggests control and possible concealment consistent with a coordinated scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Statement is consistent with Norton legitimately acting as Saunders' representative (as a solicitor’s clerk)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Aligns with acting on Saunders’ behalf following the initial damages demand.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Precedes or aligns with later settlement letters asserting representation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Later character evidence supports the claim he was a long-time clerk.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contradicted by Saunders’ statement that he told Norton not to pursue the matter.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Detective Scandreth testified that he made inquiries about Saunders' character and found it 'very satisfactory'. Saunders' employer, Vincent Brooks, Day, and Company, 'still have the utmost confidence in him'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Good character tends to undercut the likelihood of fraudulent intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Positive character and employer confidence support the inference that Saunders was unlikely to participate in a fraud."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Bell, a confidential employee of solicitor Mr. Montague for 22 years, testified to Norton's character. He stated Norton worked with him for 20 years in a confidential position and his conduct has been 'simply irreproachable'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Good character for Norton weakens the inference of dishonest intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.85,
+        "reasoning": "Strong character evidence supports that Norton’s actions could have been legitimate representation rather than conspiracy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Supports the truth of Norton’s claim to be a longstanding clerk acting for Saunders.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Detective Scandreth found a bank-book on Saunders showing he had a balance of about £20.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Only weakly relevant; does not directly prove or disprove conspiracy, though it undercuts any claim Saunders was destitute."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests Saunders was not in immediate financial distress, reducing motive for a fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Undercuts the plausibility of the 'lost a large sum' suicide narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contradicts the published claim about recent loss and suicide.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

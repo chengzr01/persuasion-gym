@@ -1,0 +1,335 @@
+{
+  "case_filename": "sessionsPapers/18110109.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 327685,
+  "raw_response_chars": 11094,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Court record shows Ann Nesbitt was previously convicted in September 1809 for uttering a counterfeit sixpence to Mary Thomas.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Official court record establishes prior conviction for same type of offense"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Past conviction cannot be disputed but may not prove current guilt"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Nesbitt was imprisoned for one year and was required to find sureties for good behavior for two years following her previous conviction.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows she was aware of consequences and continued criminal behavior despite punishment"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Punishment served, but doesn't prove current offense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Direct consequence of prior conviction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "John Cobham testified that Nesbitt offered him a counterfeit shilling for potatoes on December 15th, which he immediately returned as bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness testimony of attempted uttering of counterfeit coin"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Witnesses can be mistaken about counterfeits"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Nesbitt then offered a battered sixpence to Cobham after the shilling was rejected, claiming she had no other silver except a dollar.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows continued attempt to pass suspicious money and false claim about having no other silver"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Offering different coin could show innocent mistake rather than deliberate counterfeiting"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Direct response to rejection of first coin",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Cobham followed Nesbitt and observed her attempt to use counterfeit money at John Clarke's butcher shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows pattern of attempting to pass counterfeit money at multiple establishments"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Cobham may have been motivated by suspicion rather than objective observation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Cobham followed her after the potato transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Clarke testified he gave Nesbitt change for meat costing eleven pence, but when he and his wife examined the shilling, they determined it was counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent witness confirms actual uttering of counterfeit coin in commercial transaction"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Clarke might have been mistaken about the coin's authenticity"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This is the transaction Cobham observed",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When the counterfeit shilling was identified, Nesbitt offered Clarke a 'crooked shilling' as replacement, which was also counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Demonstrates knowledge of counterfeits and possession of multiple false coins"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue she was unaware the replacement was also counterfeit"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Direct response to identification of first counterfeit",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Cobham seized Nesbitt and found four shillings in her clenched hand, three of which were wet, suggesting recent manufacture or concealment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of multiple counterfeit coins in possession, wet condition suggests active counterfeiting operation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Wet coins could have innocent explanation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Cobham acted after witnessing the second counterfeit coin transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Search of Nesbitt's pockets revealed additional counterfeit money including five shillings and ten pence three farthings in copper.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Further evidence of possession of large quantity of counterfeit currency"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possession alone might not prove intent to utter"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Additional search following initial seizure",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Expert Richard Franklin from the Mint examined all seized coins and confirmed they were counterfeit, including the crooked shilling uttered to Clarke.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Official expert testimony definitively establishes coins were counterfeit"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Cannot dispute expert testimony from Mint official"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Expert examination of all seized evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Nesbitt begged for mercy stating 'I did it to get a bit of bread for my three fatherless children' and promised never to do it again.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Admission of guilt and acknowledgment of criminal intent"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Shows desperation and need rather than criminal enterprise, may warrant mercy"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Statement made after overwhelming evidence presented",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "Ann Nesbitt is charged with being previously convicted of uttering counterfeit money and subsequently uttering another false shilling to Mary Clarke on December 15th, knowing it to be counterfeit.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18110109.xml",
+    "processed": true,
+    "transcript_length": 326149
+  }
+}

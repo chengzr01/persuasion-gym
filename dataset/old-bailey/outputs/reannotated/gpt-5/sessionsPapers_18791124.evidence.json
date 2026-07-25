@@ -1,0 +1,576 @@
+{
+  "case_filename": "sessionsPapers/18791124.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4493,
+  "raw_response_chars": 19118,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alexander King, a barman, testified that the prisoner, Daniel Donovan, ordered a pot of ale and paid with a florin, which King put in the till.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Direct testimony that Donovan uttered a florin at the time/place tied to bad coins. Credible foundation but relies on later discovery to prove the coin was bad and knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not show the coin was bad or that Donovan knew; could be mistaken identification or memory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Initial payment occurred before the observed handoff to the woman.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Payment precedes the later discovery of two bad florins in the till.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The barman then saw Donovan hand a florin to a female companion.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suggests Donovan controlled a second florin used moments later, supporting a scheme to pass multiple bad coins via a companion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Handoff could be innocuous; the woman may have used a different coin, and no proof that the handed coin was bad."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The handoff plausibly leads to the woman's payment.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sets up the context for the woman's remark during her transaction.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The coins they tendered precede the discovery of two bad florins in the till.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The female companion then ordered a pot of ale and paid with a florin, though the barman could not confirm it was the same coin Donovan had given her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Places a second florin into the till from Donovan's party, but uncertainty about whether it was the coin he handed weakens the link."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Barman's inability to confirm identity of the coin supports the alternative that the woman used her own legitimate money."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Her statement occurs during/after her payment.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Her payment precedes the discovery of two bad florins in the till.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The woman told the barman, 'Don't let him see you give me the change, because I don't want him to know I have got so much money.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Prosecution can argue the secrecy suggests consciousness of wrongdoing and coordination to distance Donovan from the second payment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Statement implies the woman had her own funds and wanted to conceal them from Donovan, undermining the claim he supplied the second coin."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Occurs after the handoff context.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Remark tied to the woman's payment/receiving change.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Precedes the discovery of bad florins that same evening.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The barman later checked the till and found two bad florins, which he gave to his master, the landlord.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strongly supports that two counterfeit florins entered the till proximate to Donovan's and the woman's payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Alternative sources (earlier customers, barman error) are possible but less likely, especially given the 10-minute control claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Discovery follows Donovan's payment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Discovery follows the woman's payment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Occurs after a period where the barman claims exclusive input to the till.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Forensic confirmation of counterfeit status follows seizure.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The barman stated he was the only person who had put money into the till for the preceding 10 minutes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Narrows alternative sources and temporally links the bad florins to the two transactions involving Donovan's party."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Relies on a single witness's memory/attention; short window but still subject to error."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sets the conditions immediately before the discovery of the bad florins.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The landlord, Henry Styles, testified that he recognized Donovan from a visit two or three days earlier, where he paid with a shilling.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Places Donovan at a prior visit and ties him to a shilling payment, setting up the later claim that the shilling was bad."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "By itself neutral; recognition and payment with a shilling are not incriminating without proof it was bad."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Prior visit/payment sets up the later discovery of a counterfeit shilling.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Shilling fragment later tested by Mint.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev13",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "After Donovan's previous visit, the landlord found that the only shilling in the till was counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests Donovan previously uttered a bad shilling, supporting knowledge/intent via prior similar act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Relies on memory and chain of custody; possibility that the shilling came from another source exists but seems limited if it was the only one."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Discovery related to Donovan's earlier visit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Mint later confirms the shilling fragment was bad.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Upon arrest by Policeman Robert Stannard, Donovan stated that he knew nothing about the florins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Self-serving denial; carries little weight against objective findings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Consistent immediate denial; slightly supports lack of guilty knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Denial made around the time of the search of his person.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "A search of Donovan's person revealed two good shillings and 13 pence in copper, but no counterfeit coins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Absence of counterfeit on his person does not negate prior uttering; coins could have been passed already or held by the companion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports that he was not carrying bad money and reduces likelihood of ongoing passing activity or knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Search occurred contemporaneously with or after the denial.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Jeremiah Page, a witness for the defense, stated that he was in the pub and saw the prisoner, but did not see him call for any drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Negative observation may be due to limited attention; does not directly refute the barman's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Offers an alternative account that undermines the claim Donovan ordered and paid, though subject to witness vantage and recall."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Presented to contradict the barman's account of Donovan ordering/paying.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "First of two similar defense observations.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "A second defense witness, Henry Nicholls, corroborated Page's testimony, stating he also saw the prisoner but did not see him call for anything to drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Another negative observation; may be explained by inattention or timing; limited probative value against a direct server's testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Corroborates Page, increasing weight that Donovan might not have ordered or paid."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Corroborative testimony follows the first witness.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Targets the barman's claim that Donovan ordered and paid.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Mint employee William Webster testified that the two florins were counterfeit and from the same mold, and that a fragment of a shilling was also bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Scientifically confirms the corpus delicti: two bad florins (same mold) and the shilling fragment were counterfeit, consistent with the till findings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Does not tie the coins to Donovan's knowledge; only weakly helpful to argue that counterfeit coins circulated generally."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Tests performed on the seized florins post-discovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Tests performed on the shilling fragment from the earlier incident.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In his defense, Donovan argued that it was unlikely he would return to a place with bad money if he had been there only a few days before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Self-serving plausibility argument; criminals sometimes do return or test locations; little evidential weight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Provides an alternative behavioral inference that he lacked guilty knowledge and thus would avoid returning."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Argument responds to the prior-visit identification.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Argument addresses the claim of a prior bad shilling at the same place.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Part of the same overall denial narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Donovan also stated in his defense that the landlord's claim about the florins was made on the 13th of the month, but the charge related to the shilling was not made until the 27th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Delay in charging may stem from investigation needs; does not significantly undercut the substance of the prior shilling incident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Highlights potential inconsistency or delayed accusation, modestly undermining the landlord's prior-incident narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Challenges the timing/credibility of the prior shilling accusation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Relates to the earlier-visit identification and associated allegations.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

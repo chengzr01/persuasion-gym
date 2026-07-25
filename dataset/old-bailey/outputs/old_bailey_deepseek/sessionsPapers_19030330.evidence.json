@@ -1,0 +1,247 @@
+{
+  "case_filename": "sessionsPapers/19030330.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 260319,
+  "raw_response_chars": 5962,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Paul Friend responded to an advertisement for a secretary position. Prisoner Rodgers claimed to be principal of Anglo-American Syndicate, requiring £250 cash security for the role.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct testimony of victim outlining false promises used to obtain money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner claimed agreement was for partnership, not employment, though contradicted by evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Rodgers stated the syndicate had £3,000 in bank and previous profit of £3,600. He claimed financial partner was Duke of Rovigo.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Proven false by bank records and testimony denying Duke's involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No evidence supported these claims of financial stability or noble partnership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provided false credentials to justify security demand",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Friend paid £150 on Dec 18, 1902, partly by cheque and partly cash, believing representations about syndicate's legitimacy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Financial transaction based on false pretenses directly caused loss."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Prisoner claimed money was investment in play, not security deposit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Payment made in reliance on false financial claims",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Agreement produced bearing signature 'Rovigo'. Friend believed it was genuine signature of Duke of Rovigo when signing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Forgery proven by handwriting expert and Duke's associate."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Prisoner denied forging signature but provided no evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Forged document used to secure payment",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Howard Crunden Cleaver testified signature was not Duke of Rovigo's, who was invalid and never partner in syndicate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Expert testimony disproving key element of prisoner's story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Prisoner claimed Duke was involved in music aspects, but not as financial partner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly disproves authenticity of signature",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Bank records showed prisoner's account had balance of 12s 7d before £135 deposit on Dec 18 (Friend's money), quickly withdrawn.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Financial evidence shows misappropriation of funds contrary to security purpose."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Prisoner claimed money was used for business purposes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Shows immediate misuse of deposited funds",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When confronted, Rodgers admitted Duke was not his partner and begged not to be prosecuted for sake of wife and mother.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Admission of key falsehood and appeal for mercy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Could be interpreted as panic rather than admission of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Admission corroborates evidence about Duke's non-involvement",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Prisoner had previous convictions for obtaining goods by false pretences, including at Lewes in 1900.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows pattern of similar fraudulent behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Previous offenses don't prove guilt in this specific case."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    }
+  ],
+  "case_summary": "Fraudulent obtaining of £150 from Paul Gustavus Friend by false pretences, involving a fabricated syndicate and a forged signature of the Duke of Rovigo.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19030330.xml",
+    "processed": true,
+    "transcript_length": 258783
+  }
+}

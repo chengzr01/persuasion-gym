@@ -1,0 +1,431 @@
+{
+  "case_filename": "sessionsPapers/18080217.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4612,
+  "raw_response_chars": 15611,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The victim, Thomas Oldfield, positively identified the prisoner in court, stating, 'That is the same man.' He explained that the struggle lasted nearly a quarter of an hour, giving him ample time to see the man's face.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct, confident in-court identification with long exposure during a quarter-hour struggle increases reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential for misidentification exists (stressful struggle, later challenged by alcohol and son’s inability to ID), but overall this item disfavors the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Moonlight improved visibility for the identification.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Victim’s prior drinking could impair perception and memory for the identification.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Son’s later limited view provided weak/non-corroboration of the identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Oldfield testified that during the struggle, he got the robber on the ground and 'struck him a very large blow on the nose.' This happened after the robber pulled out a bayonet.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Explains injuries later observed on the accused and coheres with a violent robbery narrative involving a weapon."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Self-reported by the victim and consistent with an alternative account of the accused being injured in a separate altercation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The bayonet was produced by the robber before/during the struggle, leading to the blow.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "A heavy blow to the nose could cause facial bruises observed the next morning.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Corporal Thomas Bell testified that the prisoner, William Walker, came to drill on the morning of January 13th, the day after the robbery, with bruises on his face.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Corroborates a recent violent struggle consistent with the victim’s account of striking the robber."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Also consistent with the defense claim of being pushed down by three men; injuries are non-specific."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Bruises are consistent with the victim’s claimed blow during the robbery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Alternative causal explanation: bruises could stem from an alleged drunken fall/assault by others.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "The victim testified that the robber produced a bayonet during their struggle, which the victim managed to seize and later turned over to an officer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Physical evidence (bayonet) allegedly taken from the robber during the event strengthens the robbery narrative with a weapon."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense posits an alternative chain (bayonet fell and was taken by someone else), but lacks corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Robber’s production of the bayonet precipitated the blow and struggle context.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Recovered bayonet was later examined and linked to the prisoner’s company.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Prior sightings of the same bayonet by Lane predate the recovery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Corporal Thomas Bell examined the recovered bayonet and stated it was marked with 'number 38, the same company the prisoner belonged to.' He added, 'I have the fire-lock to prove it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Specific marking links the bayonet to the prisoner’s company and likely to his issued weapon; strong physical linkage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could reflect unit-level, not individual, identification; defense’s alternative explanation claims bayonet was lost/stolen."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Examination occurred after the bayonet was recovered.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Lane’s prior observation of the same bayonet/firelock predates this examination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Lane, a private who knew the prisoner, testified that he had previously seen the specific bayonet used in the robbery, and the firearm that belonged to it, at his house in the prisoner's possession.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Directly ties the specific bayonet/firelock to the prisoner’s prior possession, reinforcing the link between the weapon used and the accused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Prior possession does not prove use in the robbery; consistent with claim that the bayonet was later lost/stolen."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Earlier possession of the same bayonet explains how the recovered item could belong to the prisoner.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corporal’s later examination aligns with Lane’s prior observation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Witness John Lane testified that when Corporal Bell and the victim were approaching his house to find Walker, the prisoner 'went towards my back door' before Lane told him to 'stand your ground.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Behavior consistent with consciousness of guilt or attempted evasion on approach of accusers."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Ambiguous conduct; could reflect surprise, confusion, or avoiding confrontation, not necessarily guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Search for Walker by the victim and officer occurred after the robbery and bayonet seizure.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In his defense, the prisoner claimed he was intoxicated when three men pushed him down, bruising his face. He stated his bayonet fell out of its sheath and one of the men picked it up and ran away with it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Self-serving alternative narrative with no corroboration; attempts to explain away bruises and bayonet recovery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides a coherent alternative cause for injuries and loss of the bayonet, directly addressing prosecution inferences."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Alternative cause for facial bruises observed the next morning.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alternative pathway for how the bayonet left the prisoner’s possession and was later recovered.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains why a bayonet marked to his company could be in someone else’s hands without implying his use in the robbery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The victim, Thomas Oldfield, admitted under questioning that he 'drank part of three pints of wine' before the incident but insisted, 'I was quite sober.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undercuts the reliability of the victim’s observations and identification, though he asserts sobriety."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Raises doubt about perception and memory under the circumstances, weakening the identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Potentially impairs the accuracy of the identification due to prior drinking.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Five witnesses were called for the defense and 'gave him a good character.' One witness, John Lane, also stated that during the nine or ten weeks he knew Walker, he 'worked hard' and 'behaved exceeding well.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence weakly relevant to the specific charged act and can be outweighed by direct evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Multiple character witnesses support a lower propensity for committing a violent highway robbery."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The victim testified that the robbery occurred on a 'Very moon light' night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Better lighting conditions support the reliability of visual identification and perception of events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Only modestly counters intoxication or stress-based misidentification concerns; limited direct exculpatory value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Improved lighting increases the reliability of the victim’s identification.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Lighting also pertains to the son’s opportunity to see the robber, despite his slight view.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Thomas Oldfield Jr., the victim's son who arrived during the incident and pursued the robber, testified that he only 'had a slight view of the man' and that he 'cannot say' if the prisoner is the same person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Fails to corroborate identification; slightly undermines the prosecution’s ID strength."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Non-identification by a second eyewitness supports reasonable doubt about the accused’s identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides a weaker, non-confirming observation following the victim’s identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

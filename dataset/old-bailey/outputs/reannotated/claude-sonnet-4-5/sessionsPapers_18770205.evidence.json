@@ -1,0 +1,373 @@
+{
+  "case_filename": "sessionsPapers/18770205.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4378,
+  "raw_response_chars": 15391,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Wynne, a contractor, testified that he noticed sacks and corn were being stolen from his yard. He identified the stolen goods as three sacks of corn, marked with the name of his supplier, T. and G. Wright. Belchambers and Carter were his employees.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that a theft occurred and provides means of identifying stolen property through supplier markings. Creates foundation for prosecution case by establishing victim, crime, and identification method."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly implicate either defendant. Only establishes that a crime occurred and that employees were involved, but does not connect Rayner or Gibson to the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Wynne's identification of marked sacks enables Barrell to recognize stolen goods in Rayner's van",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The marking system described here is later used to identify goods at Gibson's premises",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Detective Walter Barrell testified that at 6 a.m. on January 12th, he stopped George Rayner driving a van out of Mr. Wynne's yard. When questioned about the three sacks of corn found in the van, Rayner first said there was 'Nothing' in the van, then claimed he did not know what the sacks were, where he got them, or where he was taking them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong evidence against Rayner showing possession of stolen goods, contradictory statements (consciousness of guilt), and inability to explain legitimate possession. Catching him leaving the victim's yard strengthens inference of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Rayner's confused responses could suggest he was unaware of criminality, though this is weak. The early morning timing and location are highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The stolen goods Barrell found were identifiable because of the marking system Wynne described",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Rayner's contradictory statements to police lead to his later admission before the Magistrate",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "In his statement before the Magistrate, Rayner said: 'I have only to say I took the corn them they asked me to do so.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct admission of taking the corn, though claims to have been asked. Demonstrates knowledge and participation. Shifts from denial to admission strengthens prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The phrase 'they asked me to do so' suggests Rayner was acting under direction of others (likely Belchambers and Carter), potentially showing lesser culpability or duress, though still admits the act."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "After being caught with contradictory explanations, Rayner provides a partial confession",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Rayner's admission that he took the corn corroborates Gibson's statement that Rayner always brought the sacks",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "On cross-examination, Detective Barrell testified that he had known Rayner from a child, that Rayner bears a respectable character, and has worked for one man the whole time he has known him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence generally weakens prosecution case by suggesting defendant is not habitually criminal, though does not negate the specific evidence of this crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Strong character evidence from a detective who has known defendant long-term suggests this may be aberrant behavior or that defendant was manipulated. Supports mitigation argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Good character and history of honest work supports the defense theory that Rayner was asked/pressured by others to participate",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Both character testimonies suggest defendants were influenced by Wynne's dishonest employees",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Detective John Preston testified that he went to Joseph Gibson's yard and asked if he had any of Mr. Wynne's corn. Gibson replied, 'Unfortunately I have had some, you can look in the stable.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Immediate voluntary admission by Gibson that he possessed Wynne's corn. The word 'unfortunately' shows consciousness that the possession was wrongful. Direct evidence of receiving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Gibson's cooperation and immediate admission could suggest lack of criminal intent or belief goods were legitimately obtained, though this is weak given the acknowledgment of wrongdoing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Gibson's initial admission leads to more detailed confession about the scheme",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Gibson's invitation to search the stable leads to discovery of large quantity of corn and sacks",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Gibson confessed to Detective Preston that all the corn in his stable had come from Mr. Wynne's. He stated that Rayner always brought the sacks and that he had paid Belchambers and Carter £1 12s. 6d. for a previous delivery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Full confession by Gibson implicating himself and directly connecting Rayner to the scheme. Shows knowledge of theft, payment for stolen goods, and ongoing criminal arrangement. Establishes both defendants' guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Mention of payment to Wynne's employees could suggest Gibson believed he was purchasing legitimately from authorized sellers, though this is undercut by the confession that goods came from Wynne's."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Initial admission leads to fuller confession with details",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Gibson's statement that Rayner always brought the sacks corroborates Rayner's admission of taking corn",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Confession provides context for the physical evidence found in the stable",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Detective Preston found 9.5 sacks of corn and 21 empty sacks in Gibson's stable. Gibson only owned one horse and a pony.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence showing large excess quantity of corn beyond legitimate need. The disproportion between livestock owned and corn possessed strongly suggests receiving stolen goods for resale rather than personal use."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Could argue corn was for future use or resale in legitimate business, but quantity far exceeds reasonable explanation given small stable operation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Gibson's invitation to search leads to discovery of this physical evidence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Physical evidence found after confession provides corroboration",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Physical evidence is later identified by victim as his stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Gibson stated to the police that he should not have done it, but that Wynne's employees were 'always bothering him to have it,' and that he 'had been dragged into it by the others.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Admission of wrongdoing ('should not have done it') establishes guilty knowledge. Attempt to shift blame doesn't negate culpability under receiving stolen goods law."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Claims of being pressured and 'dragged into it' provide mitigation narrative suggesting lesser culpability and that Wynne's employees initiated the scheme. Could reduce sentence even if guilt established."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "After confessing details, Gibson attempts to explain his motivation and reduce culpability",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Both defendants present evidence they were influenced by Wynne's dishonest employees",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Wynne, re-examined, identified the 21 empty sacks and 9.5 sacks of corn found at Gibson's as being marked with his supplier's name and of the same type supplied to him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Conclusive identification of recovered property as stolen goods from Wynne. Links physical evidence to victim and completes the chain of proof for receiving stolen goods charge against Gibson."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Could argue that similar markings exist on legitimately purchased goods, but this is extremely weak given Gibson's confession and the specific supplier marking."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Wynne uses the marking system he previously described to identify the recovered goods",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Wynne identifies the physical evidence found at Gibson's stable",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The court transcript notes that 'GIBSON received a good character.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence weakens prosecution by suggesting defendant is not habitually criminal, though does not overcome strong direct evidence of this specific crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Good character evidence supports mitigation argument and narrative that Gibson was pressured by Wynne's employees. May influence sentencing even if guilt established."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Good character supports the defense claim that Gibson was manipulated into the scheme rather than being an habitual criminal",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Both defendants present positive character evidence suggesting they were out of character in this offense",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

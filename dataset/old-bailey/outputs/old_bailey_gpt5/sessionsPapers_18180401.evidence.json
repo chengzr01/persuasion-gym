@@ -1,0 +1,494 @@
+{
+  "case_filename": "sessionsPapers/18180401.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 295294,
+  "raw_response_chars": 17427,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Complainant Colledge testified he met Perkins, Singer, and Elmhurst in the Sampson and Lion, left with Perkins, and on Tower-hill Singer struck him down while the others were present; his hat and about 13s were taken.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.86,
+        "reasoning": "Direct, detailed victim account naming all three, describing sequence (pub—walk—assault—loss), with specific identification of Singer as the striker and Perkins holding his arm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Single-witness identification under stressful conditions at night can be fallible; no property recovered from the accused weakens the inference of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Alleged assault sets up the loss that follows.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Assault explains patrol hearing cries and subsequent identifications.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Colledge stated he had twelve shillings and two sixpences in his pocket upon leaving the public-house and missed the money and his hat immediately after the assault.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes property and immediate loss tied temporally to the assault, supporting robbery motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "No stolen items were recovered; possibility of misplacement or third-party theft remains."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Absence of recovered property undermines the inference of theft from this asserted loss.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Patrol Burt heard cries of 'murder,' saw three men pass saying it was a 'lark,' then moments later found Colledge muddy and hatless; within ~15 minutes he located Singer and Perkins in a nearby public-house where Colledge immediately identified them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent officer corroboration of disturbance, victim’s condition, and rapid post-event identification of two defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.28,
+        "reasoning": "The 'lark' remark could suggest horseplay; no property found in the pub lessens probative force regarding theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Officer response and identifications follow the assault described by the victim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Led to Singer’s apprehension and resistance noted by the watchman.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Watchman Clipton observed Colledge muddy with facial swelling near the eye and collared Singer, who resisted being detained.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.74,
+        "reasoning": "Physical injury corroborates assault; resistance can indicate consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Injuries prove assault occurred but not necessarily who committed theft; resistance could stem from unjust accusation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Apprehension followed the patrol’s locating of Singer and Perkins.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Constable Shaw testified that when arresting Elmhurst later, Elmhurst said 'the tallest man knocked him down, and he went away and left them,' asked if the others were in custody, and Perkins said he held Colledge’s arm and 'two men came and knocked him down.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.77,
+        "reasoning": "Admissions place Elmhurst with the group during the assault and place Perkins physically restraining the victim; suggests joint participation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.32,
+        "reasoning": "Statements are partially exculpatory (Elmhurst distancing himself), and may be self-serving or inaccurately recalled."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Aligns with Colledge’s account of multiple assailants and Perkins restraining his arm.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Colledge specifically identified Singer as the man who struck him and Perkins as holding his arm while Elmhurst was 'with the others.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Specific role attribution strengthens joint enterprise theory and ties Singer directly to the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Single-witness role assignment in a melee can be mistaken; Elmhurst’s role is less clearly described."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Further detail of the same event.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Consistent with Perkins holding the arm and multiple attackers.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "On cross-examination, Colledge admitted he had consumed multiple drinks (gin and beer) that night and only discovered his money was missing at the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undermines reliability of recollection and tight timing of the theft discovery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Intoxication and delayed realization of loss support alternative explanations and challenge identification certainty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Impacts credibility of the core narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Complicates inference from claimed loss to theft by these defendants.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Colledge said he told the men he had only threepence to avoid attention, despite actually carrying more money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Shows he discussed money with defendants, consistent with a robbery setup after leaving the pub."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Admission of deception combined with drinking may cast doubt on clarity of interactions and intent of others."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Precedes and potentially motivates the ensuing assault/robbery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Perkins’s defence: he says he met Colledge intoxicated, walked with him, and that two unknown men ran up and knocked Colledge down; Perkins claims he returned to the public-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.18,
+        "reasoning": "Self-serving narrative conflicts with multiple identifications and his admitted holding of Colledge’s arm (per Shaw) and presence post-incident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides an alternative explanation consistent with Perkins’s presence but not participation in the assault or theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Undercuts admitted role of restraining Colledge’s arm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempts to explain his presence in the pub when found.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Singer’s defence: he asserts Colledge asked him to go 'have a girl' and that he left, denying involvement in the assault or theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.12,
+        "reasoning": "Flat denial is uncorroborated and contradicted by contemporaneous identification and resistance at arrest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.42,
+        "reasoning": "Suggests an alternative non-criminal interaction; may create reasonable doubt if identifications are shaky."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Directly challenges Singer’s alleged role as the striker.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Attempts to neutralize negative inference from resisting apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev6",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Elmhurst’s defence offered no substantive alternative narrative, merely noting he was given beer by the officer; Shaw said Elmhurst was sober when taken.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Absence of exculpatory account and sobriety at arrest reduce plausible innocent explanation for his incriminating statements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Implied suggestion of officer impropriety is weak and unsupported; little probative value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Context for Elmhurst’s admissions; sobriety supports reliability of what he said.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Patrol Burt saw three men immediately after the cry of 'murder'; they said it was 'only a lark' and one was about 40 yards ahead of the other two.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.58,
+        "reasoning": "Temporal and spatial proximity to the assault and flippant dismissal support inference they were the culprits fleeing the scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.38,
+        "reasoning": "Statement could indicate horseplay rather than felony; separation distances add ambiguity about collective action."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Part of the same patrol observation sequence that led to identifications.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "No stolen property (hat or money) was found on Perkins or Singer when they were searched shortly after the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.22,
+        "reasoning": "Weakens the theft element but is consistent with quick hand-off to an accomplice or loss during flight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.68,
+        "reasoning": "Absence of proceeds on those identified argues against their participation in the robbery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly challenges that these defendants took the missing items.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Colledge’s physical condition—mud on one side, swollen cheek, and a blow to the left arm—was observed by both the watchman and the patrol shortly after the event.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.72,
+        "reasoning": "Objective injuries corroborate a forcible assault rather than a mere accident or stumble."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "While consistent with an assault, the injuries do not by themselves identify the assailants or prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Physical effects follow from the assault described by Colledge.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "Case 533: John Perkins, Henry Singer, and John Elmhurst were charged with feloniously assaulting Joshua Colledge on the King’s highway (near Tower-hill) and stealing his hat and about 13 shillings in monies, after luring him from a public-house late at night.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18180401.xml",
+    "processed": true,
+    "transcript_length": 293758
+  }
+}

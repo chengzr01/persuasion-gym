@@ -1,0 +1,463 @@
+{
+  "case_filename": "sessionsPapers/18240916.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4622,
+  "raw_response_chars": 13535,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Gent, shopman to Charles M'Phale, testified that the two prisoners, Morgan and Sessions, entered the watchmaker's shop together on the morning of June 26th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places defendants at the scene of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Merely establishes presence, not guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sequence of events in the shop.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Gent stated the prisoners were in the shop for nearly half an hour, looking at seals and other items. They ultimately chose a pair of earrings and paid a 2s. 6d. deposit, saying they would return later.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows prolonged presence and opportunity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Demonstrates legitimate business activity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows entry into the shop.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Leads to access to watches.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "According to Gent, the stolen watch had been hanging on a nail within the prisoners' reach. Other watches were also accessible.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows opportunity to steal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not prove theft occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows their activity in the shop.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Precedes watch being missed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Gent testified that he had been winding up all the watches just ten minutes before the prisoners entered and was positive the watch in question was present at that time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Confirms watch was present when defendants arrived."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly implicate defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows watch accessibility.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Precedes discovery of missing watch.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Gent discovered that the watch was missing about an hour after the prisoners had left the shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Timing suggests defendants took the watch."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence linking defendants to the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows confirmation of watch presence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Leads to investigation of shop activity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Gent stated that the shop was very small and that nobody else had been inside between the time the prisoners left and when he missed the watch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Narrows down suspects to the defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Circumstantial, no direct proof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows discovery of missing watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Gent positively identified Morgan and Sessions as the men who were in his shop, both at the time of their arrest and in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Strong identification of defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Identification does not prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Reinforces initial identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Gent testified that the prisoners had visited the shop three days prior and looked at 16 l. worth of goods, which caused him to notice them particularly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests premeditation or pattern."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could indicate legitimate interest in goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Prior interaction with defendants.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On cross-examination, Gent admitted that his employer, Mr. M'Phale, had previously cautioned him about the prisoners.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests suspicious behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could imply bias or prejudice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows prior notice of defendants.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Officer James Lee testified that when he went to arrest Sessions on July 20th, he found him concealing himself on the roof of a house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could have other explanations."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Lee stated that after being taken from the roof, Sessions rushed from him and attempted to run away, and was only stopped near Astley's Theatre.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong indication of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Flight does not necessarily mean guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Follows initial concealment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "On cross-examination, Officer Lee admitted that there were pigeons on the roof where he found Sessions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens flight as evidence of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides alternative explanation for being on roof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Context for arrest location.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Officer Foster testified that when he went to arrest Morgan, Morgan's wife denied that he was there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests attempt to evade arrest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be innocent misunderstanding."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Lee testified that Sessions asked if he was wanted for 'broad,' meaning cloth. Foster testified that Morgan also asked about 'the broad' when arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests knowledge of other crimes."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Unrelated to the current charge."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The verdict indicates the jury found the defendants guilty of stealing, but not in a dwelling-house, as the shop was a separate commercial space where no one slept.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Confirms guilt of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Defendants found guilty."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

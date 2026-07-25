@@ -1,0 +1,262 @@
+{
+  "case_filename": "sessionsPapers/19101206.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 178834,
+  "raw_response_chars": 7148,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "WILLIS GIBBINS, chief officer of s.s. Inanda, produced certificate of British registry. Prisoner signed articles in London on September 1, 1910, as A.B. for the voyage to Durban and back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes prisoner's presence and role on the ship, placing him at the scene of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Merely confirms employment, does not directly implicate in theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Rev. HENRY GRELLIER testified his gold watch, chain, and seal were in his cabin on the night of November 7. The next morning, they were gone. He reported the loss and later identified the watch shown by police.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of the theft from the victim, who identifies his property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense does not challenge the fact of the theft, only how prisoner came by the items."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Police-constable JOHN BREWER found the stolen watch on prisoner's person when searched after leaving the West India Docks on November 10.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct physical evidence linking prisoner to the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Prisoner's story offers an alternative explanation for possession, but it is uncorroborated."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Prisoner initially told PC Brewer he had nothing that did not belong to him. When the watch was found, he said he bought it from a passage worker who left at Durban.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Inconsistent statements suggest consciousness of guilt. The story of buying from a departed worker is difficult to verify."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Offers an explanation for possession, though one that was not previously mentioned to his solicitor."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The statement is a direct response to the discovery of the evidence (the watch).",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "DANIEL DALY (prisoner, on oath) testified he found a coat, from which the watch fell out, and was merely safeguarding it for the quartermaster.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Story is self-serving, uncorroborated, and differs from his initial statement to police. He admitted to lying previously."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides a narrative of innocent discovery and intention to return the property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This testimony replaces his previous explanation given to the police.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Prisoner stated he had never told his solicitor this 'found coat' story before, and that he told an untruth to the police officer initially.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Admission of prior lies severely undermines the credibility of his entire testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging admission that cripples the defense's alternative narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This testimony directly comments on the credibility of the story presented in ev5.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "It was stated prisoner had joined the Navy in 1901 and was transferred to the Naval Reserve in 1907 with a good character; he was an excellent seaman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While not directly relevant to the charge, a good character can slightly mitigate sentencing, not guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Evidence of good character can be used to suggest a lower propensity to commit theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Verdict: Guilty. Sentence: 12 months hard labour.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "The ultimate conclusion of the court, based on the evidence presented."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "The defense's case was rejected by the jury."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The verdict is the final outcome influenced by all previous evidence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The verdict is the final outcome influenced by all previous evidence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The verdict is the final outcome influenced by all previous evidence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The verdict is the final outcome influenced by all previous evidence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The verdict is the final outcome influenced by all previous evidence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The verdict is the final outcome influenced by all previous evidence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Daly, Daniel was charged with stealing a watch, chain, and seal from Henry Grellier on board the s.s. Inanda, and feloniously receiving the same. The prosecution presented evidence of the theft and possession of the stolen items, while the defense claimed the items were found in a coat. The verdict was Guilty.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19101206.xml",
+    "processed": true,
+    "transcript_length": 177298
+  }
+}

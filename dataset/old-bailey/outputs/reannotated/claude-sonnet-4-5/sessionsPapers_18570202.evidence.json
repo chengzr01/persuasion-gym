@@ -1,0 +1,446 @@
+{
+  "case_filename": "sessionsPapers/18570202.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5710,
+  "raw_response_chars": 18680,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Gibson, a farmer, testified that his red heifer went missing between November 9th and 11th. He later identified and recovered the animal from the field of a Mr. Vicars on December 21st.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes the foundational facts: the heifer was stolen from Gibson and was later found in Vicars's possession, creating a clear chain linking the defendants to the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Does not directly implicate either defendant in wrongdoing; merely establishes that the heifer was missing and later recovered. Could be consistent with innocent mistake."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The heifer that went missing from Gibson was later sold by Tomkins to Vicars, establishing the chain of custody",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Hickmott, an employee of Missenden, testified that on the morning of Sunday, November 9th, he counted 50 animals in a field under Tomkins's care, one more than the 49 he had put there the previous night. He identified the extra animal as a 'big red bull,' which was known to be missing along with the heifer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows that stolen animals appeared in Tomkins's custody within the timeframe of the theft, suggesting both defendants' involvement in acquiring stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could support defense that animals strayed into the field accidentally, though the timing is highly suspicious. Also shows Tomkins was acting in his capacity as employee."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The appearance of the extra animal coincides with the time Gibson's heifer went missing",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The animals found in Tomkins's care were subsequently delivered to Beauchamp",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mr. Beauchamp, a dairyman, stated that on November 11th, Tomkins delivered a large number of cattle, claiming they belonged to Missenden. On November 13th, Missenden decided to leave the specific heifer and bull in question at Beauchamp's field, stating the heifer was 'not fit to go' to the fair.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Shows both defendants had control over the stolen animals and Missenden made decisions about their disposition. Missenden's statement about the heifer being 'not fit to go' suggests he was trying to avoid public exposure at the fair."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Demonstrates normal business operations of a cattle dealer. Leaving animals behind at a field could be legitimate business practice. Supports Tomkins's claim he was following employer's orders."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The animals that appeared in Tomkins's care were delivered to Beauchamp",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The animals left at Beauchamp's were later the subject of Missenden's instructions to fetch and sell them",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "James Barton, a drover, testified that on December 8th, he heard Missenden instruct Tomkins to go to Kingston, fetch the bull and heifer that were left behind, pay for their keep, and sell them both if he could.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct evidence of Missenden ordering the sale of stolen property, demonstrating his knowledge and intent. This instruction led directly to Tomkins selling the heifer."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "For Tomkins, strongly supports his defense that he was merely following employer's orders. For Missenden, could argue he believed he legitimately owned the animals."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Missenden's instruction relates to the animals previously left at Beauchamp's",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Tomkins's collection of the animals was in direct response to this instruction",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The instruction to sell the animals led to Tomkins selling the heifer to Vicars",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "On December 9th, Tomkins collected the bull and heifer from Beauchamp's field, paying the bill for their keep. A receipt for this transaction was later found in his possession upon his arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows Tomkins took possession of stolen property and the receipt provides documentary evidence of his actions in the chain of custody."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Demonstrates Tomkins was acting openly and paying legitimate expenses, consistent with believing he was conducting lawful business for his employer. The receipt shows transparency."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Tomkins collected the animals following Missenden's explicit instructions",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Collection of the heifer enabled its subsequent sale to Vicars",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Farmer Richard Vicars testified that on December 16th, Tomkins sold him the heifer. The sale price was used to settle a pre-existing personal debt of 6-8 pounds that Tomkins owed to Vicars.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Highly damaging to Tomkins: he sold stolen property and kept the proceeds for personal benefit rather than remitting to Missenden, suggesting criminal intent beyond mere employment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Very weak for defense. Using proceeds for personal debt severely undermines Tomkins's claim he was innocently following orders. Shows he had personal financial motive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The heifer sold to Vicars was the same one stolen from Gibson",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sale occurred after Tomkins collected the heifer from Beauchamp",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The sale led to confrontation and Tomkins's confession",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Upon being confronted on Dec 21st, Tomkins confessed, stating, 'I had the heifer, and Missenden had the bull.' He claimed that Missenden had ordered him to fetch the animals from the paddock and sell them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Confession evidence is powerful. Tomkins admits to having the heifer and implicates Missenden directly. While he claims to be following orders, he admits the core facts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "For Tomkins, supports his defense of acting under employer's orders. For Missenden, directly implicates him. However, confession may be self-serving attempt to shift blame."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Confrontation occurred after Gibson discovered the heifer at Vicars's farm",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confession corroborates Barton's testimony about Missenden's instructions",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Gibson testified that when he first confronted Missenden about the missing heifer, Missenden was evasive, told him to 'say nothing more about it now,' and promised to ensure the bull and heifer would be sent to Harrow station for him on Tuesday.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Demonstrates consciousness of guilt. Missenden's evasiveness and attempt to delay discussion suggests he knew about the theft and was trying to manage the situation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could argue Missenden was trying to investigate internally before responding, or was simply caught off-guard. His promise to return the animals could show willingness to make things right."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Gibson's confrontation occurred after he discovered his heifer was missing and traced it",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Missenden's initial evasiveness preceded his later attempt to explain legitimate acquisition",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "When pressed further, Missenden suggested he might have acquired the heifer legitimately, stating that he thought he had bought some heifers from a man named Shadrach Tomkins, a cousin of the defendant Tomkins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Suggests fabrication or false exculpatory statement. The vague 'thought he had bought' and convenient family connection to co-defendant appears as an attempt to construct a false defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides potential innocent explanation for how Missenden came to possess the heifer. Large cattle dealers may not remember every transaction. However, vagueness undermines credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This explanation came after initial evasiveness when confronted by Gibson",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "James Barton testified that on December 24th, after Tomkins's arrest, Missenden commented to him, 'This is a pretty job, Jem, about this heifer, this will be a rum job,' and then warned him, 'The less you say about it the better.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong evidence of consciousness of guilt. Missenden's attempt to silence a witness shows he knew about wrongdoing and was trying to suppress evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Very damaging. Could weakly argue he was trying to avoid being dragged into Tomkins's problems, but the warning to stay quiet strongly suggests guilty knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Missenden's statement to Barton occurred after Tomkins's arrest and confession",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "This conversation with Barton is corroborated by Marsh who was present",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Marsh, a farmer, corroborated Barton's testimony. Marsh stated he was present on Dec 24th when Barton confronted Missenden, saying 'Why, you told me on Friday last, in Smithfield market, that the heifer belonged to you,' to which Missenden allegedly replied, 'I know I did, but you must not say nothing about that.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Devastating evidence. Missenden admits he previously claimed ownership of the heifer and then explicitly asks witness to conceal this fact. Shows both guilty knowledge and obstruction. Independent corroboration strengthens credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Nearly impossible to explain away. His admission that he claimed ownership followed by request for silence is highly incriminating and corroborated by independent witness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Marsh corroborates and expands upon Barton's testimony about the same conversation",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "A number of witnesses, including William Thomas Fairey, testified that William Missenden had dealt very largely in cattle for many years and had always borne the character of a highly honest and respectable man.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Character evidence provides minimal protection against strong direct evidence. Could argue that good reputation enabled him to operate without suspicion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Good character evidence can create reasonable doubt. Long history of honest dealing suggests theft is out of character. May convince jury that incident was mistake rather than crime."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Witnesses, including William Thomas Fairey and Richard Vicars, testified that Thomas Tomkins was known as a decent, respectable man who had worked as a drover for many years without any known wrongdoing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Character evidence has limited value against confession and direct evidence. Could argue that financial pressures (the debt to Vicars) led previously honest man to crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Good character supports defense that Tomkins believed he was acting lawfully under employer's instructions. Long service without wrongdoing suggests lack of criminal intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

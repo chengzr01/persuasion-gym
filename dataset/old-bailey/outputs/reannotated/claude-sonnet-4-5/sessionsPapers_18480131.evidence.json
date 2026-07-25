@@ -1,0 +1,652 @@
+{
+  "case_filename": "sessionsPapers/18480131.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5151,
+  "raw_response_chars": 25548,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Emily Henderson testified that she saw a man vault over the railings into the area of Dr. Drummond's house. This occurred around two o'clock in the afternoon.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes that someone entered the property unlawfully at the time of the theft, but does not yet identify the defendant or prove theft occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The evidence shows suspicious behavior but does not definitively link the defendant to the crime or prove criminal intent rather than innocent explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The observation of a man vaulting over railings is temporally and causally prior to identifying that man as the prisoner",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "The timing (2 p.m.) of the man entering the area coincides with when the cream-jug was found displaced",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Emily Henderson identified the prisoner, James Pickett, as the man she saw in Dr. Drummond's area. She stated, \"I am sure he is the man,\" and that she observed him for about five minutes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Strong positive identification of the defendant with high confidence ('I am sure') and reasonable observation period (five minutes), directly linking him to the scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Eyewitness identification can be unreliable, though the extended observation period weakens this defense argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The identification follows and depends on the initial observation of someone entering the area",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This identification is corroborated by another witness (Wheatley) confirming the prisoner's presence",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Emily Henderson testified that she saw the prisoner put something into the pocket of his large jacket. She later re-examined the cream-jug and stated, \"it was exactly like this cream-jug—I have not the least doubt that this is it.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of the defendant taking something matching the stolen item and placing it in his pocket, with confident identification of the object. This connects the defendant to the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The witness did not actually see the cream-jug clearly at the time, only an object resembling it. The identification was made later and could be influenced by suggestion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The observation of putting something in pocket depends on having identified and observed the prisoner",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Henderson's observation of prisoner pocketing something is corroborated by Wheatley seeing him remove something from his pocket",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "The object taken must be the cream-jug that was found displaced in the pantry",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Emily Henderson testified that after putting something in his pocket, the prisoner \"took out a pocket-book and pencil, and flourished the pencil about.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Provides circumstantial evidence that the prisoner was attempting to appear as if he had legitimate business (taking notes), suggesting consciousness of guilt and deceptive behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Could support an innocent explanation that the prisoner was legitimately in the area for business purposes, such as surveying or taking notes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The flourishing of the pocket-book occurred after pocketing the object, suggesting an attempt to cover suspicious behavior",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "The pocket-book seen in use was later found on the prisoner when searched",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Emily Henderson saw the same person run up the area steps, push her servant aside, jump over the rails, and run violently away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Flight from the scene, especially with force (pushing servant aside) and urgency ('run violently'), strongly indicates consciousness of guilt and criminal behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "While flight suggests guilt, it could theoretically result from panic or misunderstanding, though this is a weak defense given the circumstances."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The flight occurred after taking the object, suggesting he fled because he had stolen something",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The prisoner's flight is observed by both Henderson and Wheatley, with Wheatley seeing him dispose of something during flight",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Henderson's observation of flight is immediately followed by Wheatley pursuing the prisoner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Thomas Wheatley, a servant, testified that his mistress pointed out the prisoner in the area of the next house. He confirmed seeing the prisoner there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Provides independent corroboration of the prisoner's presence at the scene from a second witness, strengthening the identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Wheatley's observation was prompted by his mistress pointing out the prisoner, which could suggest influenced testimony rather than independent observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Wheatley's confirmation depends on Henderson first identifying and pointing out the prisoner",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Wheatley's observation of the prisoner led him to confront the prisoner in the area",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Thomas Wheatley testified that he went to the area and asked the prisoner what he did there, but the prisoner made no answer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Silence when questioned about presence in a restricted area suggests consciousness of guilt and inability to provide innocent explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Silence could result from surprise, confusion, or not owing explanation to a servant. Absence of answer does not necessarily indicate guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Wheatley's questioning followed his observation of the prisoner in the area",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The prisoner's lack of answer and subsequent actions (disposing of object) suggest guilty behavior",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Thomas Wheatley saw the prisoner take something out of his right-hand coat pocket and put it in the window before running away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Critical evidence showing the prisoner disposing of stolen property (placing it back in the window) before fleeing, directly connecting him to the theft and showing consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very difficult to explain innocently why someone would remove something from their pocket, place it in a window, and then flee."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Wheatley's observation of prisoner removing object from pocket corroborates Henderson's earlier observation of prisoner putting something in pocket",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The disposal of the object occurred after the prisoner failed to answer Wheatley's question",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "The object placed in the window is the cream-jug found lying on its side inside the pantry window",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The prisoner's disposal of the object immediately preceded his flight, which Wheatley pursued",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Thomas Wheatley testified that he ran after the prisoner for about 300 yards and never lost sight of him until the officer laid hold of him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes continuous chain of custody and identification, ensuring the person caught is the same person seen at the crime scene. Eliminates possibility of mistaken identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The continuous observation makes it nearly impossible to argue mistaken identity, leaving very limited defense options."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Wheatley's pursuit was caused by the prisoner's flight from the scene",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The pursuit began immediately after the prisoner disposed of the object and began running",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Wheatley's pursuit led directly to the police officer stopping the prisoner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Policeman Robert Mulham testified that he heard a cry of \"Stop, thief!\", saw the prisoner running towards him, and stopped him. Wheatley came up immediately after.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent police testimony confirming apprehension and the circumstances (cry of 'Stop, thief!'), with immediate connection to Wheatley's pursuit establishing continuity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The police officer's involvement was reactive to the chase; he did not witness the alleged theft itself."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The police officer's apprehension was the direct result of Wheatley's pursuit",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The prisoner's statement about having nothing was made immediately upon being stopped",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Upon being stopped, the prisoner said to the policeman, \"You may search me, I have got nothing.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "The unsolicited statement shows consciousness of guilt and awareness that he was suspected of taking something, even though he had already disposed of it in the window."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The statement could be interpreted as innocence - offering to be searched because he had nothing to hide. The search confirmed he did not have the cream-jug."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "The statement was made immediately upon being stopped by the police officer",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The prisoner's claim to have nothing relates to his earlier disposal of the cream-jug in the window",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "The invitation to search led to the discovery of the pocket-book and door key",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Elizabeth Reeves, the housemaid, testified that around 11 a.m. on the day of the incident, she put the breakfast things, including the cream-jug, on the dresser in the pantry.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes that the cream-jug was present in the pantry before the incident, providing foundation for proving it was later disturbed and attempted to be stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Neutral baseline evidence that does not directly implicate the defendant, though it establishes the presence of the property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "The housemaid's placement of the cream-jug on the dresser at 11 a.m. establishes the baseline for its later displacement by 2 p.m.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev13",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Elizabeth Reeves testified that at 2 p.m., the pantry window was slightly open and the cream-jug was just inside the window, lying on its side. This was not where she had left it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Critical evidence showing the cream-jug was moved from its original location to the window, corroborating that someone accessed it through the window and attempted theft, matching the timeline and witness observations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The displacement shows interference but does not definitively prove the prisoner was responsible, though timing and other evidence make this a weak defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "The cream-jug's displacement by 2 p.m. occurred after it was placed on the dresser at 11 a.m.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "The timing of the cream-jug being found displaced (2 p.m.) coincides with when Henderson saw someone enter the area",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The cream-jug's position inside the window, lying on its side, results from Wheatley's observation of the prisoner placing something in the window",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The displaced cream-jug is the object Henderson saw the prisoner place in his pocket",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "George Wond, another servant, testified that when the policeman arrived, he checked the pantry and told him the plate was \"not stolen, it was all right.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "While the property was recovered, this confirms an attempted theft that was interrupted. The prosecution can argue the crime was substantially complete when the prisoner took possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Strong defense evidence showing the cream-jug was never actually stolen or removed from the premises, potentially undermining a theft charge requiring complete asportation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The cream-jug being found 'all right' in the pantry resulted from the prisoner having placed it back in the window before fleeing",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Wond's discovery that the plate was present confirms Reeves's observation that it was inside the window, though displaced",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Dr. Henry Drummond identified the cream-jug as his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes ownership and standing to bring the charge, confirming the property in question belonged to the victim and proving the property element of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Ownership is not in dispute and does not help the defense case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Drummond's ownership of the cream-jug is established prior to it being placed in the pantry by his servant",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Drummond's identification confirms the displaced cream-jug was indeed his property",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "A pocket-book and a door key were found on the prisoner when he was searched. Emily Henderson was re-examined and stated the pocket-book was like the one she had seen him with.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Corroborates Henderson's earlier testimony about the prisoner using a pocket-book, strengthening her credibility and establishing continuity of identification. The door key suggests possible tools for unauthorized entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Possession of a pocket-book and key could be explained innocently and does not directly prove theft. However, it does corroborate prosecution witness testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The pocket-book found on the prisoner matches the one Henderson saw him flourishing earlier",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The search and discovery of these items resulted from the prisoner's invitation to search him",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The search occurred after the police officer apprehended the prisoner",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "A policeman produced a certificate of the prisoner's former conviction for a similar offense in March 1845, for which he was confined for six months.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows pattern of similar criminal behavior and propensity for theft, particularly relevant for sentencing and undermining character. May influence credibility assessment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prior conviction is highly prejudicial and difficult to overcome, though it should not technically prove guilt in the current case."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

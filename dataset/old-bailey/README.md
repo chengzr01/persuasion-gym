@@ -69,11 +69,54 @@ python annotate_old_bailey.py \
 - `--ready-dir`: Use structured data (recommended)
 - `--zip-path`: Use zip file directly (legacy mode)
 - `--out-dir`: Output directory for evidence files
-- `--model`: Gemini model to use (e.g., `gemini-2.5-pro`, `gemini-2.5-flash`)
-- `--limit`: Maximum number of cases to process (0 = no limit)
+- `--backend`: API backend to use (`gemini` or `openrouter`, default: `gemini`)
+- `--model`: Model name (Gemini: e.g. `gemini-2.5-pro`; OpenRouter: e.g. `openai/gpt-5`)
+- `--limit`: Maximum number of cases to process in order (0 = no limit)
+- `--sample`: Randomly sample N cases from all available cases
+- `--seed`: Random seed for `--sample` reproducibility (default: 42)
 - `--overwrite`: Reprocess existing files
 - `--cache-file`: Path to cache API responses
 - `--no-cache`: Disable caching
+
+### OpenRouter Annotation (10% Random Sample with Alternative Models)
+
+To annotate 123 cases (~10%) with alternative models via OpenRouter, first install the OpenAI package and set your key:
+
+```bash
+pip install openai
+export OPENROUTER_API_KEY="<your-openrouter-api-key>"
+```
+
+Then run one command per model. Using the same `--seed` ensures all three models annotate the exact same 123 cases:
+
+```bash
+# GPT-5
+python annotate_old_bailey.py \
+  --backend openrouter \
+  --model openai/gpt-5 \
+  --sample 123 --seed 42 \
+  --out-dir outputs/old_bailey_gpt5 \
+  --cache-file cache/cache_gpt5.json \
+  --progress-log cache/progress_gpt5.jsonl
+
+# Claude Sonnet 4
+python annotate_old_bailey.py \
+  --backend openrouter \
+  --model anthropic/claude-sonnet-4 \
+  --sample 123 --seed 42 \
+  --out-dir outputs/old_bailey_claude_sonnet4 \
+  --cache-file cache/cache_claude_sonnet4.json \
+  --progress-log cache/progress_claude_sonnet4.jsonl
+
+# DeepSeek Chat v3.1
+python annotate_old_bailey.py \
+  --backend openrouter \
+  --model deepseek/deepseek-chat-v3.1 \
+  --sample 123 --seed 42 \
+  --out-dir outputs/old_bailey_deepseek \
+  --cache-file cache/cache_deepseek.json \
+  --progress-log cache/progress_deepseek.jsonl
+```
 
 ## Supreme Court Workflow
 
@@ -170,7 +213,7 @@ Output files are named `<original-filename>.evidence.json` and contain:
 - `process_old_bailey_structured.py` - Old Bailey processing for structured data
 - `process_supreme_court.py` - Supreme Court specific processing logic (legacy)
 - `process_supreme_court_structured.py` - Supreme Court processing for structured data
-- `client.py` - API client for Gemini
+- `client.py` - API clients for Gemini and OpenRouter backends
 - `caching.py` - Response caching utilities
 - `prompts.py` - Prompt templates
 

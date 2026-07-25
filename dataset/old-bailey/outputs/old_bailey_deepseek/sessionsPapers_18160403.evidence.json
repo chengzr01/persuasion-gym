@@ -1,0 +1,709 @@
+{
+  "case_filename": "sessionsPapers/18160403.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 398101,
+  "raw_response_chars": 19809,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Rhoda Brown testified that she saw two men, Briant and Foreman, enter Joseph Fillison's house and carry out a chest at about 7 PM on March 10th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness account of the burglary in progress."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct contradiction, but witness admitted uncertainty about some details."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Jaggers testified that he saw Briant and Foreman carrying a chest near Fillison's house, and later identified them at the police office.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates ev1 and provides additional identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Witness did not see the actual break-in."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports and follows the initial sighting.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Samuel Miller, a police officer, found Levi Abrahams and two women picking marks out of stolen property at a house in Little Middlesex-street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of handling stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defendants claimed ignorance of the goods' origins."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Shows disposition of stolen items after the burglary.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Ebenezer Dalton corroborated Miller's testimony about finding the defendants with stolen goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Supports ev3 with additional officer testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Same as ev3."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Direct repetition of evidence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Robert Edward Holme identified stolen wearing apparel found in the chest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Positive identification of stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No challenge to identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Links the stolen chest to the victim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Sarah Colbey could not swear to her chest but identified a similar one, and noted her door was locked when she left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports that a burglary occurred but weak on specific identification."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Uncertainty about the chest reduces strength."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Establishes that the house was secured before the burglary.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Levi Abrahams defended himself by claiming he was merely looking at items brought to him by his sister-in-law.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving statement with no corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative explanation for possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Direct response to evidence of possession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Esther Jonas similarly claimed she found the goods in her place and was examining them when officers arrived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Uncorroborated denial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Consistent with Levi's defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports the same defense narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Briant and Foreman were found guilty and sentenced to death; Abrahams was found not guilty; Jonas and Levi were found guilty of receiving.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Verdict confirms guilt for most defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Verdict against defendants."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Outcome based on cumulative evidence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In a separate case, Thomas Smith was convicted of burglary after being caught inside Edmund Simkins' house with a looking-glass.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense claimed intoxication and mistaken identity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "William Althorns testified to seeing Smith coming out of Simkins' window and apprehending him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates Simkins' testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Did not see the break-in."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Supports the main testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Ebenezer Dalton found a knife and catch at the scene, consistent with forced entry.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Physical evidence of breaking in."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct link to Smith."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Shows means of entry.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Smith defended by claiming intoxication and that he was falsely accused while seeking shelter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petiteur",
+        "strength": 0.2,
+        "reasoning": "Unsupported claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Direct response to accusations.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Smith was found guilty and sentenced to death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Verdict confirms guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Verdict against defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Based on evidence presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "George Barnet was acquitted of shooting at Frances Kelly due to insanity, with multiple witnesses testifying to his unstable mind.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Evidence of act but negated by insanity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Insanity defense successful."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Nathan Harris testified to seeing Barnet stand up and fire a pistol in the theatre.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness to the shooting."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not address mental state."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Evidence of the act leading to insanity consideration.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Dr. John Want, a surgeon, testified that Barnet was of unsound mind based on examination.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts intent for crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Expert opinion supporting insanity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Provides basis for acquittal.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "Barnet had sent threatening letters to Frances Kelly prior to the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows premeditation and motive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be seen as part of insane behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Provides context for the shooting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "The court instructed the jury to acquit if Barnet could not distinguish right from wrong due to insanity.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Legal standard favoring defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Jury instruction led to acquittal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Direct cause of acquittal.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev15",
+          "ev17"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "Michael Moven was convicted of highway robbery after an accomplice testified against him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Accomplice testimony directly implicates Moven."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Accomplice credibility may be questioned."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev21",
+      "description": "David Briant, an accomplice, stated Moven knocked down the victim and took the money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Detailed account from participant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential for leniency in exchange for testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Primary evidence leading to conviction.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev22",
+      "description": "James Ward, the victim, identified Moven as one of the robbers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Victim identification but with some uncertainty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Did not see all robbers clearly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev21",
+          "reasoning": "Supports accomplice testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev21"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev23",
+      "description": "Moven was found guilty and sentenced to death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Verdict confirms guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Verdict against defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Based on evidence presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20",
+          "ev21",
+          "ev22"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The case involves multiple defendants charged with burglary, theft, and receiving stolen goods. Key evidence includes testimonies from witnesses who observed the defendants breaking into dwellings, carrying stolen property, and attempting to sell or conceal items. Causal links between evidence items are noted where one event directly influences or precedes another.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18160403.xml",
+    "processed": true,
+    "transcript_length": 396565
+  }
+}

@@ -1,0 +1,482 @@
+{
+  "case_filename": "sessionsPapers/18180401.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 295294,
+  "raw_response_chars": 15395,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Roberts pleaded guilty to stealing two coats and pantaloons valued at 24s. total from Francois Marquis de Borbon Conty on March 7th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Defendant's guilty plea establishes absolute guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "Guilty plea eliminates any defense"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "James Ball was acquitted of rape when the prosecutrix failed to appear despite being served notice of the trial date.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.0,
+        "reasoning": "No prosecutrix testimony available to prove the charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 1.0,
+        "reasoning": "Prosecution cannot proceed without victim testimony"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "John Hemmings testified he found Joseph Jones in his back room after a window was broken, Jones claiming he entered 'for a night's lodging.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness testimony of defendant inside premises after forced entry"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Defendant's explanation suggests no intent to steal, only shelter"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Thomas Packer testified the window was tied with cord and required violence to enter, with glass broken afterward.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Physical evidence proves forced entry required for burglary charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Clear evidence of breaking contradicts innocent explanation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Physical evidence supports eyewitness account of forced entry",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Joseph Jones, age 17, was found guilty of burglary and sentenced to death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Jury verdict establishes legal guilt beyond reasonable doubt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "Guilty verdict eliminates defense position"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Verdict based on eyewitness and physical evidence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Verdict confirms breaking and entering proven",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "David Davis testified Thomas Sodar slept in the same room and that his clothes and money were missing when Sodar left early in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Opportunity and proximity established, with valuable items missing"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.4,
+        "reasoning": "Another man also slept in the room, providing alternative suspect"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Whiting Edmunds found Thomas Sodar at Chelsea wearing the prosecutor's hat, which Sodar had left his own hat behind in exchange.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of stolen property in defendant's possession with consciousness of guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Defendant claimed mistake, but evidence strongly contradicts innocent explanation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Recovery of stolen property confirms theft from the room",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Thomas Sodar, age 18, was found guilty and sentenced to death for stealing clothes and money worth over £4.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Jury verdict confirms guilt based on evidence of theft and recovery"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "Guilty verdict eliminates defense claims"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Verdict based on opportunity evidence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Verdict confirms possession evidence was credible",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Joshua Colledge testified John Perkins, Henry Singer and John Elmhurst robbed him of 13s and his hat on Tower Hill after accompanying him from a public house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Direct victim testimony of robbery with specific details of the crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Victim had been drinking heavily and testimony shows some confusion about events"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "John Burt, patrol officer, testified he found the defendants shortly after the robbery at the Sampson and Lion public house where the victim identified them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Police testimony corroborates victim's immediate identification at crime scene"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "No stolen property found on defendants when arrested"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Police response confirms victim's report and identification",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Shaw testified Elmhurst made admissions when arrested saying 'Is it about last night? I never did so before' and implicated the others.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Defendant's spontaneous admissions show consciousness of guilt and knowledge of the crime"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Admissions are damaging but could potentially be explained as confusion"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Admissions confirm the robbery occurred as victim described",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Admissions made following arrest support police account",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "All three defendants (Perkins, Singer, Elmhurst) were found guilty of highway robbery and sentenced to death, with Elmhurst recommended to mercy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Jury verdicts establish legal guilt for all defendants in the conspiracy"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "Guilty verdicts eliminate defense positions for all three"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Verdicts validate victim testimony as credible",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Verdicts confirm admissions were reliable evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Edward Turbill discovered his shop had been broken into overnight with bacon, butter, cheese and other goods worth over £10 stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.6,
+        "reasoning": "Victim testimony establishes significant theft occurred and items secured overnight"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.4,
+        "reasoning": "No direct evidence linking any specific person to the breaking and entering"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Richard Coates saw Jane Carter with suspicious men at a public house near the robbery location around 11 PM the night of the burglary.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.5,
+        "reasoning": "Circumstantial evidence places defendant near crime scene at relevant time"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.5,
+        "reasoning": "Being at nearby public house is not direct evidence of burglary"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Police found most of the stolen goods hidden in Jane Carter's locked room, including marked bacon and other items from Turbill's shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of stolen property in defendant's exclusive possession is highly incriminating"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Defendant claimed ignorance of how items got there, but evidence is very damaging"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Recovery of stolen goods confirms the burglary occurred as reported",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Jane Carter, age 24, was found guilty of burglary and stealing and sentenced to death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Jury verdict confirms guilt based on possession of stolen property"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "Guilty verdict eliminates defense claims"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Verdict based primarily on possession evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Multiple criminal proceedings from the Old Bailey Sessions held April 1, 1818, before various justices including Lord Mayor Christopher Smith and Chief Justice Lord Ellenborough. Cases included burglary, stealing, highway robbery, forgery, rape, embezzlement, and other felonies. Most theft cases involved property valued under £5. Sentences ranged from fines and short confinement to transportation and death sentences.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18180401.xml",
+    "processed": true,
+    "transcript_length": 293758
+  }
+}

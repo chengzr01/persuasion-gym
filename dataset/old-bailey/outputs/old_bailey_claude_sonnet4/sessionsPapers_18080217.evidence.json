@@ -1,0 +1,242 @@
+{
+  "case_filename": "sessionsPapers/18080217.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 322387,
+  "raw_response_chars": 7196,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On January 28, prisoner obtained one dozen black silk stockings worth 7£ 10s by falsely claiming to act for Thomas Kiplan.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Clear evidence of obtaining goods by false pretenses with specific value and date"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.2,
+        "reasoning": "Prisoner denies knowledge of receiving these goods"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "On February 1, prisoner obtained black worsted stockings worth 1£ 16s by same false pretense of acting for Kiplan.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Second instance showing pattern of fraudulent behavior"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.2,
+        "reasoning": "Continues to deny involvement despite witness testimony"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Shows escalating pattern of fraud after first success",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "On February 5, prisoner obtained ribbed and plain worsted stockings worth 3£ 12s by same false pretense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Third fraudulent transaction establishing clear criminal pattern"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.2,
+        "reasoning": "Maintains denial but evidence is overwhelming"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Final escalation in series of fraudulent transactions",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "George White identified prisoner as the person who obtained goods on all three occasions, dressed in blue coat and pantaloons.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness identification by victim across multiple incidents"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.1,
+        "reasoning": "No evidence to contradict this identification"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Prisoner had worked for Thomas Kiplan for seven weeks as shopman, knew where Kiplan dealt, but left employment on January 27.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Establishes prisoner's knowledge and access to commit fraud using employer's name"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.1,
+        "reasoning": "Shows legitimate reason for knowing business relationships but undermines defense"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Thomas Kiplan testified he never sent prisoner for goods on any of the dates in question and goods never came to his hands.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Former employer's testimony definitively proves false pretense"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.0,
+        "reasoning": "No basis to challenge employer's testimony about his own business"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Prisoner was drawn for militia duty and expressed desire to avoid service by going to America as captain's clerk.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.6,
+        "reasoning": "Provides motive for obtaining goods to sell for money to flee"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.4,
+        "reasoning": "Shows legitimate reason for wanting to leave area quickly"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Militia duty created financial pressure leading to first fraud",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Richard Frazer became suspicious on prisoner's fourth visit and sent employee to verify with Kiplan, discovering no goods were ordered.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Shows investigation that uncovered the fraud scheme"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Accused",
+        "strength": 0.2,
+        "reasoning": "Demonstrates fraud was discovered before further damage"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Discovery of fraud pattern led to investigation",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "John Hynde was indicted for obtaining silk and worsted stockings by false pretenses between January 28 and February 5, claiming he was acting on behalf of his former employer Thomas Kiplan when he had no such authority.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18080217.xml",
+    "processed": true,
+    "transcript_length": 320851
+  }
+}

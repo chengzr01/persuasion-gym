@@ -1,0 +1,528 @@
+{
+  "case_filename": "sessionsPapers/19021117.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5190,
+  "raw_response_chars": 19163,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Richard James, the prosecutor, testified that on the early morning of October 25th, about six men assaulted him, forced him into a doorway, threatened to murder him, and stole his overcoat, boots, watch, chain, and a ring. He stated he was so frightened he ran straight home.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct victim testimony alleging assault and theft establishes the core story and predicts subsequent possession of stolen goods; some vulnerability due to defense claims of intoxication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "If the victim was drunk/unreliable, his account is less credible; however, absent strong impeachment, this remains primarily inculpatory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "If the robbery occurred, it explains later possession of the stolen overcoat by the accused.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "If the robbery occurred, it explains later sale/possession of the stolen watch by the accused.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "If boots were stolen during the robbery, they would be missing the next morning.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Re-examination clarifies and reinforces the original account regarding sobriety and conduct.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Detective Sergeant Alfred Long testified that he arrested the prisoner, Ernest Abrahams, on November 3rd. At the time of the arrest, the prisoner was wearing the overcoat that the prosecutor, Richard James, had reported stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Recent unexplained possession of a uniquely identified stolen item is strongly probative of theft/robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense can posit innocent acquisition, but the timing and identification make this explanation weak without corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Arrest and confrontation with the coat elicited the accused's explanatory statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sale of the watch preceded the later arrest with the coat.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Detective Long stated that upon arrest, the prisoner claimed he had bought the coat 'down Petticoat Lane a fortnight before for £1 1s.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The timeline is implausible (pre-dating the theft); later recanted, it functions as a false exculpatory statement indicating consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Offers an innocent-acquisition account, but it is weak given inconsistency and later admission of lying."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Statement was made in response to being found wearing the stolen coat.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Later defendant statement admits this claim was untrue, creating inconsistency.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Henry Hillman testified that he knew the prisoner by sight and bought the stolen watch from him for 4s. 6d. on October 27th in a coffee-shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Possession and sale of the stolen watch shortly after the crime strongly supports guilt and links the accused to multiple stolen items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense could attack credibility or suggest finder/purchase, but timing and identification are damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sale of the watch occurred before the later arrest with the stolen coat.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "In his statement, the prisoner, Abrahams, claimed the prosecutor was 'absolutely drunk,' took off his own coat, threw it on a coffee stall, and walked off. He admitted taking the coat and selling the watch, and also admitted that he lied to the police about buying the coat because he was 'in drink'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Contains admissions (taking the coat, selling the watch) and acknowledges a prior lie to police; these are consciousness-of-guilt indicators despite the alternative narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides an innocent explanation (gift/abandonment by a drunk owner), negating force or theft if believed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Defense witness testimony purports to corroborate this account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Another defense witness corroborates this same account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains away earlier false exculpatory statement as made while in drink.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "George Hillman, a defense witness, testified that he saw the prosecutor, who was 'helplessly drunk,' throw his overcoat onto a coffee stall and say to the prisoner, 'You can have that.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "If believed, this negates theft; standing alone it harms the prosecution, though later impeachment reduces its weight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Directly supports the defense theory of consent/abandonment and extreme intoxication of the prosecutor."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Provides a factual account that ev7 purports to corroborate.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "This account is later contradicted by the coffee-stall keeper’s testimony.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "His credibility is directly challenged on cross-examination.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Doubts about his testimony contribute to the Recorder’s perjury referral.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Samuel Whiting, a defense witness, testified that he was with George Hillman and also saw the drunk prosecutor place his coat on the stall, say 'you can have that,' and walk away, leaving the coat behind.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "If accepted, corroboration of consent/abandonment narrative undermines theft; subsequent contradictions (ev11) and credibility concerns limit impact."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Corroborates ev6 and the defendant’s account of consent/abandonment by the intoxicated owner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates the same event described by George Hillman.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Later contradicted by the coffee-stall keeper’s testimony.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Forms part of the basis for the Recorder’s perjury referral.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When re-examined, Richard James stated unequivocally, 'I was not drunk on this night—I did not take my coat off and leave it on the stall.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Directly rebuts the defense’s intoxication/consent story and restores coherence to the prosecution’s narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines defense theory; only helps if jury doubts the victim’s reliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Friend’s observation of sobriety earlier that night supports this denial.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Stall-keeper’s denial that a drunk man left a coat supports this denial.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Clarifies and reinforces the initial testimony against claims raised on cross.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "William Enwright, a friend of the prosecutor, testified that he was with James at 12:15 a.m., just ten to twelve minutes from the scene of the crime, and that James was 'perfectly sober' and 'talking rationally.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Independent observation close in time and place supports sobriety and contradicts defense’s intoxication narrative; slight discount for friendship bias."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be attacked for bias or limited observation window; otherwise primarily supports prosecution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides corroboration for the victim’s denial of intoxication.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Sober condition shortly before the incident supports reliability of the victim’s account.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mary Elizabeth James, the prosecutor's mother, testified that a pair of her son's boots were missing the next morning and that he is a 'good and sober son' whom she has never seen drunk.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Missing boots corroborate the theft narrative’s consequences; character/sobriety assertions add some support but are biased."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Limited impeachment value (maternal bias); does little to advance the consent/abandonment theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Boots missing the next morning are a natural consequence of the alleged robbery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Joseph Cross, the coffee stall keeper, testified that he was at his stall at the corner of Lambeth Road from 10 p.m. to 2 a.m. on the night in question. He stated that no coat was placed on his stall and no 'speechlessly drunk' man came to his stall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly contradicts the defense’s key claim that the coat was left on the stall by a drunk owner; neutral third-party observer with temporal coverage."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Undermines defense account; only helps if impeached for vantage or credibility, which is not shown."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Rebuts George Hillman’s account of a drunk man leaving a coat at the stall.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Rebuts Samuel Whiting’s corroborating account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contradictions like this contributed to the Recorder’s perjury referral.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "On cross-examination, George Hillman admitted he is the brother of Henry Hillman, the witness who bought the stolen watch from the prisoner. He also gave confusing testimony about whether the prosecutor took his boots off.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Impeaches a key defense witness by showing potential bias and inconsistency about material facts (boots), reducing credibility of the consent narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Harms defense credibility; offers no affirmative support to defense theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Targets George Hillman’s credibility, undermining his account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Contributes to judicial concern about possible perjury by defense witnesses.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The Recorder ordered the police to report the case to the Public Prosecutor, so that the facts could be brought to his notice in case he should think it proper to prosecute the witnesses for the defence, for perjury.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Judicial indication that defense witnesses may have committed perjury severely undercuts the defense narrative’s credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Strongly adverse to defense; offers no support unless framed as judicial overreach, which is speculative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Follows from doubts about defense witness testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Also follows from doubts about corroborating defense witness.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradictory stall-keeper testimony likely contributed to the referral.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Impeachment on cross supported the perjury concern.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

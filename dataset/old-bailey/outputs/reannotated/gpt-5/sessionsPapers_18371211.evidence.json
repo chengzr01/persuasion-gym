@@ -1,0 +1,632 @@
+{
+  "case_filename": "sessionsPapers/18371211.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5366,
+  "raw_response_chars": 22118,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On October 21st, Michael Harris, appearing respectable with a silver guard-chain, entered the pawnbroker's shop. He offered a watch, a ring, and a brooch, asking to borrow £10 on them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Initiates the attempt to obtain a relatively high loan on the items; sets the stage for a fraudulent scheme when combined with later revelations about the items and lies."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Entering a pawnshop and requesting a loan is benign on its face; does not by itself show fraudulent intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Offer leads to questions about ownership.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Questioning about ownership prompts story change.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Claim that items belong to Knowles prompts provision of an address.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Verification request during the same visit triggers departure.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Property left behind creates later occasion for Knowles to claim it.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Harris initially claimed ownership of the items, stating, 'I bought this ring of you about three years ago, and the brooch I bought in Paris.' The shopman determined the ring had not been sold from their shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Demonstrates a false statement about provenance, supporting deceitful intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could be confusion or poor memory, but the specific false claim about the shop undermines this."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from his attempt to pawn the items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Being challenged on ownership leads to a change in story.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "After the shopman questioned him ('Does the watch belong to you?'), Harris changed his story, stating, 'No; the watch belongs to Mr. Knowles, and in fact they all belong to Mr. Knowles.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Inconsistency under questioning suggests consciousness of deception and links Knowles to the transaction, supporting conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could reflect a correction to tell the truth that items were Knowles's, mitigating initial misstatement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Arises during the same pawn attempt.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the initial false claim and challenge.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Attributing ownership to Knowles prompts provision of Knowles's address.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Verification pressure after naming Knowles contributes to flight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Sets up Knowles's later appearance to claim the items.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Harris provided a false address for Knowles, stating he lived at 'No. 8, Paddington-street'. A witness later confirmed that Knowles was unknown at that address.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Providing a false address is strong evidence of deception and supports an intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be a mistaken recollection by Harris, but later testimony tends to rule out innocent mistake."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows from naming Knowles as owner.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Later testimony compares the addresses and undermines the possibility of mistake.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "When verification was proposed, Harris fled, indicating reaction to the false address being tested.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Sets up contrast with Knowles's later provision of his true address.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When the shopman proposed sending someone to verify Knowles's address, Harris said, 'Oh, I will go and fetch him,' then 'turned round quickly, and went out of the shop, leaving the property behind him.' He did not return.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Flight under verification pressure suggests consciousness of guilt and ongoing deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Leaving the property behind weakens an inference of theft; fear of questioning could explain departure."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Occurs after Harris named Knowles as owner.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Part of the same pawnshop interaction initiated by the offer.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Later statement provides an exculpatory explanation for the flight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The watch was identified as a metal 'duffin watch' made to deceive, with forged Goldsmith's Hall marks. Its value was estimated at 25s to 50s. The ring and brooch were also of low value, around 12s-15s each.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes that the central item was designed to deceive and that all items were of low value relative to the £10 sought, supporting intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The items' nature does not prove Knowles knew they were counterfeit; could be consistent with his ignorance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Webb's prior experience with the same watch corroborates its deceptive nature.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Two days later, Henry Knowles came to the shop to claim the items. He identified himself, confirmed he had sent Harris, and gave his correct address as 'No. 1, Woodstock-street'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Connects Knowles directly to the transaction and authorizes Harris's actions, consistent with coordination."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Voluntary appearance and truthful address suggest openness and weigh against guilty intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial pawn attempt where the items were left.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Consistent with Harris's later claim that the items belonged to Knowles.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Contrasts with the false address earlier given by Harris.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Sets up Knowles's explanation of the watch's source.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Aligned with Knowles's account of authorizing Harris to pawn.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Precedes Knowles's statement about his belief regarding the watch's composition.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev12",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Testimony established that No. 1 Woodstock-street, Knowles's real address, is not easily mistaken for No. 8 Paddington-street. Woodstock-street is an inferior street, and a dead wall separates the two locations.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Undermines any claim that Harris innocently erred about the address, reinforcing deliberate deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Leaves little room for an honest mistake about the address, weakening exculpatory explanations."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Evaluates and contradicts the plausibility of the earlier false address.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Knowles stated he had bought the watch from a Mr. Husted at Machin's sale-rooms.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Could be a self-serving account; on its face, provides an alternative source but does not negate deceptive intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Offers a legitimate source and sets up corroboration that he bought it openly at auction."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows Knowles's appearance and explanation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Husted's testimony corroborates this purchase.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Peter Husted testified that he bought the watch at auction for £2 9s. He stated Knowles was present and bought it from him immediately for a 6s 6d profit, making the total cost to Knowles £2 18s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows Knowles knew the watch was inexpensive relative to the £10 sought, which can suggest intent to overvalue it."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Independent corroboration of a legitimate purchase at auction; supports lack of guilty knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Direct corroboration of Knowles's account of purchase.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Webb's testimony about the auction price and prior pledge dovetails with this account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Pawnbroker George Webb testified that the same watch was a 'duffin watch' made for deception. He had previously been deceived by it himself, advancing £6 on it before it was sold unredeemed at auction for £2 9s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms the watch was designed to deceive, supporting the fraudulent nature of the scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Shows even an expert was deceived, making Knowles's alleged ignorance plausible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Aligns with the auction price and chain of custody described by Husted.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Provides specific history corroborating the watch's deceptive nature and price context.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Knowles claimed he owed Harris £8 and told Harris to pawn the items and pay himself from the proceeds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Could be a post hoc justification; does not negate intent to obtain an excessive loan using deceptive items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Provides an innocent explanation for sending Harris and for the amount sought, reducing inference of conspiracy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains why Harris attempted to raise £10 on the items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Consistent with Knowles later identifying himself and confirming he sent Harris.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "On the way to the pawnbroker's with a third party, Harris was asked why he had fled. He replied, 'They asked me so many questions that I was afraid.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "A self-serving explanation that does little to dispel the inference from flight under pressure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides a non-incriminating reason for leaving, modestly reducing the weight of flight as evidence of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Directly explains the earlier flight from the shop.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Upon his arrest, Knowles told the police officer that regarding the watch, he 'believed part of it was gold, and part was not.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Acknowledges awareness that the watch was not fully gold while it bore forged hallmarks, which can support inference of deceptive intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Indicates lack of belief that the watch was wholly gold, consistent with no intent to pass it off as such."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows his engagement with the pawnbroker over the items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "Brown's testimony about eyesight supports the plausibility of this belief.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Several witnesses testified to Knowles's good character, stating they had known him for years as an 'honest, respectable tradesman.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Character evidence generally carries limited weight against specific proof of deceit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the inference that Knowles would be unlikely to engage in a conspiracy to defraud."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev7",
+          "ev9",
+          "ev12",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "A defense witness, Roger Brown, testified that he did not think Knowles was a good judge of a watch because 'he is very short-sighted—he has had very bad eyes.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Does little to rebut the pattern of deceptive actions; at most suggests a reason for ignorance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Provides a concrete, credible reason why Knowles might not detect a deceptive watch or forged hallmarks."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Supports the plausibility of Knowles's stated belief about the watch's composition.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

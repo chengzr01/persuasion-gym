@@ -1,0 +1,252 @@
+{
+  "case_filename": "sessionsPapers/18010916.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 393557,
+  "raw_response_chars": 5863,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Judge's testimony: Sent boy Thomas Sansum for a box of clothes; boy met prisoner Foster who tricked him and stole the box.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness account of the theft by the victim's servant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Prisoner claimed goods were sent from Bristol, but no evidence supported this."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Sweet's testimony: Saw prisoner and boy enter with box; prisoner left without beer after boy went for biscuits.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Landlord witnessed prisoner's suspicious behavior and swift departure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct proof of theft, only circumstantial observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the boy's story of the theft sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Richard Jones's testimony: Saw prisoner and boy bring box in; prisoner gave boy money for cakes and then left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Another witness to the prisoner's actions reinforcing the theft narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Only confirms presence, not the theft itself."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports Sweet's account of events.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Robert Allen's testimony: Received stolen goods in pledge from Ann Huddy, who was acting for Foster.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Physical evidence of stolen goods traced back to prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Prisoner's defense was weak and unsupported."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Links the stolen goods to the prisoner through pawned items.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Ann Huddy's testimony: Pledged goods for Foster, believing they were his own.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows prisoner disposed of goods but may not have known they were stolen."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests prisoner might have innocently pawned goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Explains how goods ended up with Allen.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Clarke's testimony: Found duplicates on prisoner leading to stolen goods.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Evidence of prisoner's involvement with stolen items via pawn tickets."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Duplicates could have been for legitimate items."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly connects prisoner to the pawned stolen goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Prisoner's defense: Claimed goods were sent from Bristol by a debtor.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "No evidence provided to support this claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Plausible but unverified explanation."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Jury verdict: Guilty, sentenced to death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Jury found evidence compelling for conviction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Defense failed to convince jury of innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Verdict based on cumulative evidence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The document details several criminal cases tried at the Old Bailey in September 1801, involving thefts, burglaries, and other felonies. Defendants were charged with stealing items such as clothing, watches, money, livestock, and household goods. The cases include witness testimonies, cross-examinations, prisoner defenses, and jury verdicts, with outcomes ranging from acquittals to convictions with punishments including transportation, imprisonment, whipping, or fines.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18010916.xml",
+    "processed": true,
+    "transcript_length": 392021
+  }
+}

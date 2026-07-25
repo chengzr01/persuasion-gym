@@ -1,0 +1,394 @@
+{
+  "case_filename": "sessionsPapers/18370703.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4586,
+  "raw_response_chars": 13760,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Police Constable Charles Colyer testified that around 1:30 AM on June 20th, he saw the prisoner coming from the direction of Mrs. Sturgeon's house. The prisoner appeared to have something in his hand, and no one else was about.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The testimony places the prisoner near the crime scene at a time that matches the estimated time of the burglary, and the observation that he appeared to have something in his hand is suggestive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The testimony is circumstantial; it does not definitively prove the prisoner had stolen goods or committed the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The observation leads to further investigation where more evidence is found.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The sighting of the prisoner leads to the attempt to apprehend him.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Edward Sturdeon, the victim's son, testified that he had securely fastened the entire house between 11 PM and midnight. He stated the hen-house was part of the dwelling, under the same roof, and that its only external door had been nailed shut for months.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The testimony establishes that the hen-house was secured, making any entry suspicious and supporting the claim of a break-in."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The testimony does not directly implicate the prisoner and only sets up the condition of the house prior to the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The secured hen-house is later found to have been breached.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The morning after the incident, Edward Sturdeon discovered that the nailed-up hen-house door had been forced open, with the nail wrenched out. This was the only point of entry that had been breached.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The forced entry is direct evidence of a burglary, which supports the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The forced entry does not directly link the prisoner to the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The breach is discovered after the description of the secure hen-house.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "After seeing the prisoner at his father's door, PC Colyer returned with two other officers to find five live fowls and two dead ones lying on the ground where the prisoner had been standing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The discovery of the fowls near where the prisoner was seen is strong circumstantial evidence linking him to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "There is no direct proof that the prisoner took the fowls or was responsible for them being there."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The discovery follows the initial sighting of the prisoner.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The dead fowls are later identified by the victim.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The state of the dead fowls is noted to be still warm.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Martha Sturgeon positively identified one of the dead fowls. She testified that two months prior one had broken its leg, and she had tied matches to it with cotton; the recovered fowl's leg still had the cotton she had sewn on it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "The positive identification of the fowl as stolen property strongly ties the prisoner to the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The identification does not directly prove the prisoner took the fowl, only that it was stolen from the victim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The fowl identified is one of the dead fowls found where the prisoner was seen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "PC Colyer testified that when another policeman went to apprehend the prisoner, he ran away. The prisoner fled through Bow Church-yard and escaped.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The prisoner's flight can be interpreted as consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The defense provides an alternative explanation for the flight, which could mitigate its impact."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The flight follows the initial sighting and investigation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The pillow-case is found in the path of the prisoner's flight.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "After the prisoner escaped, PC Colyer found a white pillow-case containing blood and fowl feathers in the passage through which the prisoner had run.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "The pillow-case with fowl feathers suggests the prisoner was handling stolen or harmed fowls."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct link proves the prisoner was the one who left the pillow-case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The pillow-case is found in the path of the prisoner's flight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Policeman William Garde, who apprehended the prisoner, testified he found a skeleton-key on Ousden's person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The skeleton-key could be seen as a burglary tool, supporting the possibility of forced entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The defense provides an explanation for the key that is unrelated to the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "The prisoner provides an explanation for the skeleton-key.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "In his defense, the prisoner stated he ran away because he had argued with his father, who threatened to have him taken into custody. Seeing a policeman, he assumed his father had sent for him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The explanation is plausible but does not directly counter the other evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides a credible alternative explanation for the prisoner's flight that is unrelated to the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The explanation pertains to the prisoner's flight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner explained that the skeleton-key found on him belongs to a chest of drawers at his father's house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The explanation undermines the notion that the key was a burglary tool."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "The explanation provides a plausible, non-criminal reason for the prisoner having the key."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The explanation directly addresses the finding of the skeleton-key.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "PC Colyer testified that the two dead fowls were still warm when he found them shortly after 2:00 AM.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "The warmth of the fowls suggests they had been recently killed, supporting the timeline of the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly implicate the prisoner, only establishes the recency of the fowls' death."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The state of the fowls is noted after they are discovered.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The victim and her son both confirmed that the hen-house joins the kitchen and has a bedroom over it, establishing it as legally part of the dwelling-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes the hen-house as part of the dwelling, which is necessary for the burglary charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "The evidence is neutral regarding the prisoner's guilt or innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Further establishes the nature of the hen-house as part of the dwelling.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

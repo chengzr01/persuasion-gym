@@ -1,0 +1,162 @@
+{
+  "case_filename": "sessionsPapers/18380917.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 458885,
+  "raw_response_chars": 4940,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Henry Collins testified that he employed Hurren to collect debts, gave him money for summonses and orders, but never received the debts or the money back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony from the victim of the fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense provided beyond potential misunderstanding."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Perryman testified that he owed Collins money but paid it directly to Hurren in installments, with a receipt provided by Hurren, and never received any summons.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Hurren collected money directly without legal proceedings as claimed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could imply Hurren was acting as a collector informally."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates Collins' claim that Hurren was collecting money under false pretenses.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Robert Tweedale testified similarly to Perryman, paying Hurren directly without any summons or order.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Further evidence of Hurren collecting money without legal actions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Similar to ev2, no direct proof of intent to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports the pattern of behavior described by Collins.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Frederick Brown, clerk of the County Court, testified that no summonses were issued for Perryman or Tweedale in January, as Hurren claimed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Official records disprove Hurren's claim about summonses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No counter evidence provided."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts Hurren's pretenses.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Thomas Pocock, police constable, testified that Hurren admitted to keeping the money due to distress when arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Admission of keeping money but claims it was due to distress, not fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be seen as mitigating circumstances."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context for Hurren's actions but does not deny the false pretenses.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "John Hurren was indicted for misdemeanor for obtaining money under false pretenses from William Henry Collins by claiming to need money for summonses and orders to collect debts, which he did not actually procure. He was found guilty and confined for three months.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18380917.xml",
+    "processed": true,
+    "transcript_length": 457349
+  }
+}

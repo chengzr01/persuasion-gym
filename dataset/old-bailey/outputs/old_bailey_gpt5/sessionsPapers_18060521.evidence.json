@@ -1,0 +1,349 @@
+{
+  "case_filename": "sessionsPapers/18060521.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 186890,
+  "raw_response_chars": 11502,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Shop assistant Edward Phillips testified the prisoner entered with Mary Joyce, examined cottons, and when he turned to fetch more, a piece he had just shown was suddenly missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Establishes presence, handling of stock, and immediate disappearance of a specific piece creating strong suspicion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "Does not directly prove taking; alternative explanations (misplacement or third party) remain theoretically possible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Missing piece prompted search of the prisoner leading to discovery.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The timing and absence of others in the shop informs how the piece could go missing.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Phillips searched the prisoner and found the missing seven yards of printed cotton concealed in her apron.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct possession of recently missing goods from the counter strongly supports theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Possession could be argued as accidental or pending purchase, but concealment in apron undermines this."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Discovery precipitated the defendant’s plea for forgiveness.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Officer’s production of the same cotton corroborates the seizure.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Upon being found with the cotton, the prisoner stated it was the first time she had committed any offense and asked to be forgiven.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "A spontaneous plea for forgiveness is probative as an admission against interest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense may argue the remark is ambiguous or made under stress without intent to admit guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Admission followed discovery of the cotton on her person.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mary Joyce testified she escorted the prisoner to buy a gown on installments, briefly left the shop to follow her master, and 'forgot to go back,' leaving the prisoner there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Shows the prisoner had unsupervised opportunity coinciding with the item's disappearance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Suggests intent to purchase rather than steal; third party (Joyce) movement could muddy who had access."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains why Phillips turned away and the prisoner’s opportunity window.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Relates to who else was in the shop at the critical time.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Phillips stated no agreement was made to let the prisoner have a gown to pay by the week.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.72,
+        "reasoning": "Undercuts any claim-of-right or belief of lawful possession on credit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Absence of agreement does not prove intent to steal, but weakens a purchase explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Strengthens inference that possession in apron was not incidental to a sale.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Officer Thomas Sapwell produced the piece of cotton seized and noted a pocket was found underneath the prisoner’s apron.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Corroborates discovery and suggests deliberate concealment rather than accidental possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Chain-of-custody corroboration is strong; defense can only question intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confirms the same item found by Phillips and formalizes custody.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "No payment was tendered and no transaction concluded before the cotton was found concealed on the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Absence of payment or recorded sale increases likelihood of wrongful taking."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Customer could still be deciding; not decisive on intent alone."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Together, lack of credit agreement and no payment weaken purchase narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Phillips asserted that when he missed the piece, no other person was in the shop besides the prisoner (Joyce had already left).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Narrows alternative perpetrators; strengthens inference against the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.28,
+        "reasoning": "Relies on Phillips’s observation; defense can challenge certainty and momentary attention lapse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Complements the account of sudden loss by limiting suspects.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Joyce’s departure explains why the prisoner was then alone.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Phillips identified the seized cotton as the same pattern and piece he had just shown the prisoner immediately beforehand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Ties the recovered item specifically to the stock just handled by the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Identification by store staff without unique marks is credible but not infallible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports that the item found in the apron was the very piece missed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mary Joyce said she took the prisoner to Tray’s to obtain a gown 'to pay so much a week,' but Phillips denied any such agreement was made.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.58,
+        "reasoning": "Explains the defense narrative and then undercuts it when no credit was extended."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.42,
+        "reasoning": "Supports that the prisoner entered with a purchasing purpose, potentially mitigating intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Directly conflicts with the assertion of no credit arrangement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Elizabeth Pennington was charged with stealing seven yards of printed cotton (value 12s. 3d.) from the shop of linen draper William Tray in Sun-street. The indictment alleged shoplifting 'privately in the shop.'",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18060521.xml",
+    "processed": true,
+    "transcript_length": 185354
+  }
+}

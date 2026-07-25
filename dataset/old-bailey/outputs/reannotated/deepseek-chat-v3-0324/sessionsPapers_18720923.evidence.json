@@ -1,0 +1,449 @@
+{
+  "case_filename": "sessionsPapers/18720923.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 6035,
+  "raw_response_chars": 15211,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Wellington Morris, cashier for the firm Sentence & Co., testified that he paid two cheques, one for £200 on April 27th, 1871, and one for £140 on May 12th, 1871, to the prosecutors' firm. Both cheques were returned as paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of payment to the firm, supporting the prosecution's claim that money was received."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate the defendant; only confirms payment to the firm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports the prosecution's claim that money was received and later omitted.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Howgate, a grocer, testified that on May 13th, 1871, he paid a cheque for £205 2s. 6d. to the prosecutors' collector. The cheque was crossed and returned as paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of payment to the firm, supporting the prosecution's claim that money was received."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate the defendant; only confirms payment to the firm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports the prosecution's claim that money was received and later omitted.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Accountant James Baird testified that he found entries for the three specific sums (£200, £140, and £205 2s. 6d.) in the prisoner's handwriting in the rough cash-book. In each case, the entry was uniquely ruled out with two lines and omitted from the page's total, and was never carried forward into the fair cash-book or ledger.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong evidence of deliberate omission by the defendant, supporting the prosecution's claim of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Suggests deliberate action by the defendant, but does not rule out other explanations."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Entries correspond to payments testified by Wellington Morris.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Entries correspond to payments testified by John Howgate.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Supports the defense's claim of disorganized accounting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Accountant James Baird calculated a total deficiency of £1230 6s. 9d. by December 11th, 1871. He testified that the prisoner was asked to verify this balance and wrote it into the books himself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows a significant deficiency and the defendant's involvement in recording it."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly prove theft; could be due to accounting errors."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Defendant's remark about the deficiency.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Accountant James Baird testified that when the prisoner wrote the deficient balance of £1230 6s. 9d. into the book, he remarked, \"I suppose this is signing my death warrant.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests the defendant's awareness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be interpreted as a general remark about the situation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Remark made in response to recording the deficiency.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Accountant Charles Rutherford testified that in a meeting on March 18th, the prisoner strongly denied any wrongdoing, stating, \"I can't confess because to do so would be to confess to an untruth... I have not had one penny or one farthing of your money.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Defendant's denial, but lacks corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Direct statement by the defendant denying wrongdoing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Contrasts with later admission.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Mr. Rutherford testified that on April 8th, when confronted with two other specific missing sums, the prisoner, after fencing, said, \"I suppose I must have had the money.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests partial admission of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Ambiguous statement; could be coerced or unclear."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contrasts with earlier denial.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to later full confession.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Newsom, a partner in the firm, testified that on April 13th, at a meeting with the prisoner's father, the prisoner was interrogated by his father and \"confessed to having taken the moneys.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct confession by the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be coerced or under duress."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows partial admission.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Leads to surrender of assets.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Following his confession to his father, the prisoner surrendered his watch and chain and later provided a list of other assets including tea warrants and harmoniums, valued at £700-£800, which were credited against the general deficiency.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Actions consistent with guilt and attempt to repay."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be interpreted as pressure to comply."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows confession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Accountant James Baird testified that the company's books were \"very much in arrear.\" The fair cash-book had not been balanced for months, and the rough cash-book was never balanced in a way he could understand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Suggests general disorganization, but not directly implicating the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports claim of accounting disarray, potentially explaining discrepancies."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Supports defense's claim of disorganized accounting.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "It was established during cross-examination that Mr. Burke, one of the three partners, was not present to testify, despite taking an active part in the matter, being present at police court hearings, and making entries about the received property. His absence had been questioned at previous hearings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Absence raises questions but does not directly weaken the case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests potential bias or lack of transparency in prosecution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Related to Burke's determination to prosecute.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Mr. Newsom testified that he told the prisoner's father he could not promise to stop the prosecution because \"Mr. Burke is determined to prosecute.\" This was in response to the father asking if Newsom would \"get him off,\" suggesting a negotiation was taking place.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows internal determination to prosecute, but also suggests negotiation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Suggests potential pressure or bias in prosecution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Related to Burke's absence and determination.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Accountant Charles Rutherford testified that his previous audit of the accounts up to June 1871, which covered the period of the first two alleged thefts, was balanced. However, he admitted he relied on the fair cash-book and did not go through the rough cash-book where the discrepancies were found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows reliance on incomplete records, but does not directly support guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports claim of incomplete or unreliable accounting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Supports defense's claim of disorganized accounting.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Mr. Newsom testified that he found a large number of racing telegrams in the prisoner's desk.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests possible motive (gambling) for theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Circumstantial; does not directly prove theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

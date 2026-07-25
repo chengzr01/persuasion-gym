@@ -1,0 +1,603 @@
+{
+  "case_filename": "sessionsPapers/18881022.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5396,
+  "raw_response_chars": 21751,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Huntingdon was appointed as a receiver for the Fry v Fry estate, which required him to submit regular accounts and vouchers for all payments made on behalf of the estate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes duty, authority, and control over the accounts and vouchers—an element needed to show capacity to utter forged receipts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Largely neutral background; does not itself prove knowledge or participation in any forgery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "His receiver duties made timely accounting necessary, framing the delay issue.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "His role required submitting the account that included the disputed rent items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "As receiver, his account was subject to passing and certification.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "As receiver, he was responsible for verifying accounts by affidavit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "His management and control of estate funds situate later financial shortfalls within his receivership.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev6",
+          "ev7",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Huntingdon delayed submitting his accounts for several months. He claimed a fire at a neighboring office had drenched and spoiled his vouchers, forcing him to obtain duplicates.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Delay and convenient loss of vouchers can indicate pretext and opportunity to fabricate replacements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides an innocent explanation for delay and need for duplicates consistent with non-culpable conduct."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The delayed account submission set the stage for the inclusion of the disputed items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Claimed loss of vouchers explains why 'duplicate' receipts were later delivered.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The account eventually submitted by Huntingdon included two items for ground rent paid to the Licensed Victuallers' Asylum, one for £99 7s. 6d. and another for £99 5s. 6d.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly places the allegedly paid items into the official account, enabling the uttering of forged receipts to support them."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could be a clerical error or an entry made by subordinates without the defendant’s knowledge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Listed payments necessitated production of receipts (duplicates).",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The account’s contents were later verified by affidavit.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The account items were the subject of the passing and certification.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The Asylum’s accountant later contradicted the truth of these payment entries.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Charles Weston, the accountant for the Licensed Victuallers' Asylum, testified that no payments for these ground rents had been received from the estate since the previous receiver's last payment in 1886.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "If true, the receipts must be false; directly undermines the truth of the purported payments in the account."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Only helps if the testimony or records are unreliable; otherwise strongly adverse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts the payment entries in the account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Non-payment led the Asylum to approach the receiver, triggering the defendant’s impersonation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The pressure from unpaid rent and inquiries precipitated further deceptive acts.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The defendant's clerk, a man named Raven who was later identified as his brother, delivered two 'duplicate' receipts for the alleged payments to the solicitor, Mr. Underwood.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Delivery from the defendant’s office by his clerk (and brother) links the forged receipts to the defendant’s sphere of control."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests the defendant did not personally handle or present the receipts; raises possibility of independent action by the clerk."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "These receipts were used to secure passing of the account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Underwood later confirmed he never saw the receipts in the defendant’s hands.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Subsequent revelation that Raven was the defendant’s brother increases inference of coordinated action.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The duplicate vouchers appeared genuine, were properly stamped, and were accepted by the Chief Clerk's office, which resulted in the account being officially passed and certified.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows the forged documents were successfully used to obtain an official benefit, consistent with uttering and intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Official acceptance might suggest the documents were facially credible and that the defendant could have believed them genuine."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Passing was predicated on the submitted account with the disputed items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Acceptance relied on the delivered duplicate receipts.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The affidavit supported passing of the account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "An affidavit, purportedly signed by Huntingdon, was sworn to verify the accuracy of the submitted accounts, including the fraudulent payments. The affidavit was presented to the court by the solicitor.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "If authentic, it shows personal verification of false entries, evidencing knowledge and intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Signature authenticity is disputed; affidavit was presented by the solicitor, which may distance the defendant from direct uttering."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The affidavit facilitated the passing of the account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Defense witnesses later challenged the authenticity of the signature.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Bank clerk evidence further questioned the signature’s authenticity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Five defense witnesses, including a bank clerk, a chartered accountant, and a handwriting expert, testified that the signature 'T. S. Huntingdon' on the affidavit was not in the defendant's handwriting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "If credited, undercuts the inference that the defendant verified the false entries himself."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Multiple qualified witnesses support the claim that he did not sign the affidavit, weakening mens rea and direct involvement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly contests the claimed signature on the affidavit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Sets up corroborative testimony about signature incongruity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The defendant's bank clerk, Charles Walker, testified that a cheque bearing a signature like the one on the affidavit would not be cashed at their bank, as it did not resemble Huntingdon's known signature.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Only weakly adverse to the defense; suggests the affidavit signature differs from the defendant’s usual one, aligning with defense claims."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports that the affidavit was not signed by the defendant, undermining direct authorship/verification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Addresses the authenticity of the affidavit signature.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates the defense expert testimony about the signature.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mr. Underwood, the solicitor, testified under cross-examination that he never saw the two forged receipts in the prisoner's hands and never spoke to him about them directly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Absence of direct handling weakens the chain tying the defendant personally to the uttering of the receipts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports an alternative-perpetrator theory (e.g., the clerk) and distances the defendant from the forged receipts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Consistent with the clerk (Raven) being the one who delivered the receipts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "When approached by the Asylum's solicitor for the overdue rent, the defendant pretended to be the receiver's brother, falsely claiming the actual receiver (himself) was dying from an accident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong consciousness-of-guilt evidence: deliberate deception to avoid accountability for unpaid rent and inquiry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Difficult to reconcile innocently; at best suggests panic or misunderstanding, not lack of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The Asylum’s non-receipt of rent prompted the approach that elicited this deception.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Set up the subsequent death notice to continue the ruse.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Following the deception in person, the defendant's office sent out a formal, black-bordered circular announcing the death of 'Mr. Huntingdon,' the receiver, to further the lie.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Continued, elaborate deception supports intent to mislead about accountability and avoid detection of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Highly incriminating conduct; offers little support to the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Follows and amplifies the impersonation strategy.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The defendant had legally changed his name from Sydney Thomas Raven to Thomas Sydney Huntingdon. He failed to disclose that his clerk, Raven, and his surety, Joseph George Raven, were both his brothers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Pattern of concealment and use of family members in key roles raises inference of orchestrated control over the forged document chain."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Name change was legal; nondisclosure may be improper but not proof of forging or uttering the receipts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Preceded and contextualized his appointment as receiver under the new name.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains why the delivering clerk (Raven) being his brother matters for coordination.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The defendant was in financial difficulty. He owed the estate a balance of over £300, had received £189 for repairs of which he only spent about £20, and was subject to court orders to pay over £1,000.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Provides strong motive and pressure consistent with fabricating receipts and false accounting to cover deficits."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Financial distress alone does not prove commission of a specific forgery; risk of prejudice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Financial pressure plausibly contributed to delays and the duplicate-voucher narrative.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Motivated inclusion of false or unsupported payment items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Motivated deceptive responses when confronted about arrears.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Motivated escalation of deception (death circular) to avoid accountability.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Upon his arrest, the defendant immediately denied the charge, stating, 'It is absolutely false, I know nothing about it,' and later claimed, 'I was away at Eastbourne then.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Self-serving denial with vague alibi; limited probative value and potentially inconsistent with other behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Immediate denial and alibi assertion support lack of consciousness of guilt if credited."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Denial follows discovery that payments had not been received and ensuing investigation/arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

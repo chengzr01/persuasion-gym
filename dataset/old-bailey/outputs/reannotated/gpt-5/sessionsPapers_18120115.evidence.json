@@ -1,0 +1,559 @@
+{
+  "case_filename": "sessionsPapers/18120115.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5194,
+  "raw_response_chars": 20325,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Baldwin, the receiver for the police offices, testified about the standard procedure for settling accounts. He stated that the chief clerk (Skene) submits a quarterly statement of expenses, and after receiving funds from the treasury, Baldwin pays the clerk the balance upon presentation of corresponding vouchers or receipts.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes the mechanism by which uttering forged receipts would lead to payment; shows opportunity and relevance of receipts to obtaining funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Procedural background is neutral and does not directly implicate Skene; could support the notion that the process involves multiple actors."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Procedure sets context for the submission of the quarterly statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Procedure explains why Skene would present vouchers to receive the balance.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Baldwin confirmed receiving a statement of expenses for the quarter ending October 10th, which he had 'no doubt' was in Skene's handwriting. This statement included specific charges for coals (£36 8s.), a printer (£11 10s.), a stationer (£5 16s. 9d.), and rent (£20).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Links Skene personally to the authored statement and the specific charges later shown to be inflated or forged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Handwriting identification by a non-expert leaves room for error; authorship of a statement does not alone prove forgery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Statement submission precedes and prompts the settling of the account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Authorship context supports later testimony that the bodies of receipts were in Skene's hand.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The coal charge in the statement is the subject of the vendor's contradiction.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The printer's charge in the statement is the subject of the printer's contradiction.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The stationer's charge in the statement corresponds to the vendor's account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The rent charge in the statement connects to the disputed rent receipt signature.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev7",
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Baldwin testified that Skene personally came to his office to settle the account. During this meeting, Skene produced the four receipts in question as vouchers and was paid the balance of the account based on the belief that they were legitimate charges.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly supports the actus reus of uttering/publishing the receipts as genuine to obtain funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense can argue lack of knowledge or reliance on what he believed were genuine vouchers, but the personal presentation remains highly inculpatory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Presentation of receipts provides the objects later identified as in Skene's handwriting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Coal vendor testimony addresses one of the receipts presented.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Coal signature testimony addresses the same coal receipt presented.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Printer's amount testimony addresses one of the receipts presented.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Printer's signature testimony addresses the printer's receipt presented.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Stationer's amount testimony addresses one of the receipts presented.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Stationer's signature testimony addresses the same stationer's receipt presented.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Rent signature testimony addresses the rent receipt presented.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev8",
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Baldwin stated there was 'no doubt' that the bodies of all four receipts were in Mr. Skene's handwriting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Ties Skene directly to the creation of the receipt contents, supporting authorship and potential fabrication when signatures are shown false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Receipts can legitimately be drafted by the payer with the vendor to sign; handwriting of the body does not by itself prove forgery of signatures."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "If bodies are in Skene's hand and the 'Soulsby' signature is unauthorized, it suggests the entire coal receipt was fabricated by Skene.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Body in Skene's hand plus dubious printer signature supports inference of a forged printer's receipt.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Body in Skene's hand plus non-matching stationers' signature suggests forgery despite correct amount.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Body in Skene's hand plus non-matching rent signature supports inference of rent receipt forgery.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "William Holmes, a clerk for coal merchants Soulsby and Allison, testified that the actual amount of their bill for the quarter was £17 9s., not the £36 8s. claimed on the receipt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Shows material inflation of the coal charge compared with the vendor's books, indicating falsity of the submitted receipt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could suggest clerical error or misunderstanding (e.g., different periods or suppliers), but strongly points to overcharge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Addresses the authenticity of one of the receipts that Skene presented and got paid upon.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Together with the unauthorized signature, this corroborates that the coal receipt was forged.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "William Soulsby, a partner in the coal firm, and two of his clerks, William Holmes and John Allison, all testified that the signature 'Soulsby' on the receipt was not written by any of the partners or authorized personnel.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct evidence of an unauthorized signature on the coal receipt; strongly supports forgery of that voucher."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Very limited room to argue mistake in identification given multiple firm witnesses; could only suggest unknown authorized agent, which was denied."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates the coal receipt's falsity in conjunction with the inflated amount testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Targets one of the receipts presented by Skene as not genuine.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Joseph Downes, the printer, testified that the amount of his demand for printing for the quarter was £4 14s. The receipt submitted by Skene was for £11 10s.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Shows material overstatement of the printer's account, indicating the printer's receipt was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Possible accounting confusion could be suggested, but the discrepancy is large and specific."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Amount discrepancy pairs with signature doubt to support that the printer's receipt was forged.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Relates to one of the receipts Skene presented when settling the account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Philip Constitutius Downes, the printer's son, testified that he did not believe the signature 'J. Downes' on the receipt was his father's handwriting, stating, 'the J is so very different.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Supports that the printer's receipt bore a non-genuine signature, though based on a non-expert familial opinion."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Non-expert opinion and tentative phrasing ('did not believe') weakens conclusiveness; leaves room for doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Signature doubt complements the proven amount discrepancy for the printer's receipt.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Addresses the authenticity of one of the receipts Skene presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Michael Sandys, a partner at the stationery company, testified that his firm's demand for the quarter was £5 16s. 9d., which was the exact amount listed on the receipt Skene submitted.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows the stationer's amount was correct, which does not support inflation for that item and slightly weakens the pattern-of-inflation argument."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Corroborates that at least one item matched the vendor's account, supporting possible lack of intent to defraud across all items."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Although the amount matches, the subsequent signature testimony challenges authenticity of the receipt.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Pertains to one of the receipts Skene presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "John Thomas, an apprentice to the stationers Sandys and son, testified that he did not believe the signature on the receipt was that of either of his masters.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests the stationer's receipt bore an unauthorized signature, supporting forgery despite the correct amount."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "As an apprentice and non-expert, his assessment may be mistaken; testimony is cautious ('did not believe')."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Counters the defense-friendly point that the amount matched by raising signature authenticity concerns.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Addresses authenticity of one of the receipts Skene presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Lee, a law stationer acquainted with Thomas Rider for over thirty years, testified that he did not believe the signature on the £20 rent receipt belonged to Mr. Rider.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Long acquaintance with the purported signatory lends weight to the claim that the rent receipt signature was not genuine."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Still a non-expert opinion; possibility of signature variation or error remains."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Targets the authenticity of the rent receipt that Skene presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner did not provide a defense himself, instead leaving it to his counsel. The defense called eight witnesses who gave him a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Good character does not rebut the specific evidence of forgery; limited probative value against detailed vendor testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports a narrative of lack of criminal intent and may raise reasonable doubt or mitigate culpability in the jurors' eyes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Explains the jury's recommendation to mercy on account of former good character.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The jury found the prisoner guilty but recommended him to mercy 'on account of his former good character.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Outcome consistent with the prosecution's theory; reflects the cumulative weight of the evidence establishing guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Adverse verdict; only the mercy recommendation aligns with the defense's character evidence, not with innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Verdict follows from the proven act of uttering receipts.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Inflated coal amount contributed to the finding of guilt.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Unauthorized coal signature supported the guilty verdict.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Inflated printer amount supported the guilty verdict.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Non-genuine rent signature supported the guilty verdict.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Mercy recommendation was due to evidence of good character.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

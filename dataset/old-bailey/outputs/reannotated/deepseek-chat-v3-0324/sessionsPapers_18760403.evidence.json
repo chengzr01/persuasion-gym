@@ -1,0 +1,494 @@
+{
+  "case_filename": "sessionsPapers/18760403.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5148,
+  "raw_response_chars": 15631,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On July 26th, the prisoner, Albert Richardson, approached pawnbroker Robert Percy Attenborough to borrow money, offering forty-three sable skins, a gold watch, and a ring as collateral.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows Richardson's initial interaction with Attenborough, but does not directly indicate guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Neutral evidence; does not support innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets the context for the transaction involving the invoice.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "To establish the value of the furs, Richardson produced an invoice from a fur merchant, 'W. Davis Co.', indicating that forty of the skins had been purchased for 125l.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly supports the claim of false pretences with a forged invoice."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging evidence; hard to refute without further context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial transaction setup.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Leads to Attenborough's observation about the tails.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Leads to Attenborough's observation about the number of skins.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "When Mr. Attenborough noted that the invoice mentioned tails but the skins had none, Richardson claimed he had cut them off for use in his business for muffs.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests Richardson provided a dubious explanation for a discrepancy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Plausible explanation, but raises suspicion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Response to Attenborough's observation about the invoice.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mr. Attenborough also pointed out the invoice was for forty skins while forty-three were offered. Richardson explained that he had added three skins from his own stock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Another discrepancy in Richardson's story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Plausible explanation, but adds to the suspicion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Response to Attenborough's observation about the invoice.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mr. Attenborough lent Richardson 65l., stating he did so specifically because he believed, based on the invoice, that the forty skins had cost 125l.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly shows reliance on the forged invoice for the loan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging evidence; shows Attenborough was misled."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Result of the invoice presentation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Result of Richardson's explanation about the tails.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Result of Richardson's explanation about the extra skins.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mr. Attenborough admitted under cross-examination that he did not have the furs valued before lending the money, which was not his usual practice, because his manager was on holiday.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens Attenborough's credibility but does not directly implicate Richardson."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests Attenborough was negligent, reducing Richardson's culpability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains why Attenborough relied on the invoice.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The furs were later sent to a public sale where there was no bid for them, indicating they had little to no market value.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows the furs were worthless, supporting the claim of fraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Damaging evidence; hard to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows the loan transaction.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Corroborates Davis's valuation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Attenborough, a pawnbroker with many establishments, testified that he had little experience with furs, stating this transaction was the first of its kind he could remember.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Weakens Attenborough's credibility but does not directly implicate Richardson."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests Attenborough was inexperienced, reducing Richardson's culpability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Explains Attenborough's unusual practice.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On a re-examination, Mr. Attenborough stated, \"I implicitly believed in this document [the invoice], without such a document I would not have parted with the 65l.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly shows reliance on the forged invoice for the loan."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging evidence; shows Attenborough was misled."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Reiterates Attenborough's reliance on the invoice.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Edward Sanderson, Mr. Attenborough's assistant, testified that he saw the transaction occur and handled the pledged items, including wrapping up the invoice with the watch and ring.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates Attenborough's testimony about the transaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Neutral evidence; does not support innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the initial transaction.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Maurice Davis of 'W. Davis Co.' testified that the invoice was one of his firm's printed forms but that the transaction described was fabricated and the writing was not from anyone in his firm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Directly proves the invoice was forged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Conclusive evidence of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Disproves the authenticity of the invoice.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Mr. Davis, a fur skin merchant, examined the 43 sables and estimated their outside value to be between 20l. and 25l.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows the furs were grossly overvalued in the invoice."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Damaging evidence; hard to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates the lack of market value.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Richardson signed the agreement note as 'M. Bernard Co., 3, Princes Street, Finsbury.' Mr. Davis testified that he knew a Mr. Bernard of Finsbury Square personally but did not know him to be a dealer in skins.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests Richardson used a false identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Plausible explanation, but raises suspicion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Leads to the detective's testimony about Richardson's identity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Detective Philip Shrives testified that when he arrested Richardson, who was with another person, he asked if his name was Bernard. Richardson said 'No, it is not,' but claimed the other person was Bernard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests Richardson lied about his identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Damaging evidence; hard to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Follows the testimony about the false identity.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Richardson later returned and pledged another 120 skins for a loan of 120l., again producing an invoice. This second set of furs was also sent to auction and failed to receive a bid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows a pattern of fraudulent behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Damaging evidence; hard to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Repeats the same fraudulent scheme.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Repeats the outcome of no bids at auction.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

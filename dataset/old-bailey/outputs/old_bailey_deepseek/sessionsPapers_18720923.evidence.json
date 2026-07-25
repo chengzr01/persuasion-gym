@@ -1,0 +1,464 @@
+{
+  "case_filename": "sessionsPapers/18720923.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 323527,
+  "raw_response_chars": 11169,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Howgate testified paying a cheque of £205 2s 6d to the prosecutors' collector on 13th May 1871, which was crossed to the National Bank and returned as paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of payment made to the firm, which should have been recorded and accounted for by the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct link to the prisoner's actions; could be a record-keeping error."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "James Baird, accountant, found entries in the rough cash-book for sums of £200, £140, and £205 2s 6d ruled out and omitted in additions, not appearing in fair cash-book or ledger.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows deliberate alteration and omission by the prisoner, who was responsible for these books."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Possibility of unintentional errors in bookkeeping, though unlikely given the pattern."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The cheque paid by Howgate corresponds to one of the omitted entries.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Charles Rutherford testified about conversations where the prisoner initially denied taking money but later admitted to having taken it and offered to make restitution.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Admission of guilt and offer to repay suggests consciousness of wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Admissions might have been coerced or made under pressure."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The admissions relate to the deficiencies found in the books.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Edward Bowden Newsom confirmed the prisoner's duties and the failure to account for the sums, and recounted the prisoner's initial denials and subsequent admissions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates the accountant's findings and the prisoner's changing statements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential bias as the employer; might overstate the case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Newsom's testimony supports Rutherford's account of admissions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Wellington Morris confirmed payments made to the firm via cheques on 27th April and 12th May 1871, which were returned as paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports that funds were received by the firm but not accounted for by the prisoner."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not directly implicate the prisoner; could be issues with bank processing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "These payments correspond to the omitted entries.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The prisoner made an entry in the book acknowledging a deficiency of £1230 6s 9d, remarking 'I suppose this is signing my death warrant'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct acknowledgment of the deficit by the prisoner, indicating guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be interpreted as an expression of frustration rather than admission."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The entry was made after the discrepancies were found.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Racing telegrams were found in the prisoner's desk, suggesting possible misuse of funds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Implies a motive for embezzlement, though circumstantial."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "No direct link to the missing funds; could be personal interest."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Property valued at £700-£800 was handed over by the prisoner and credited against the deficiency.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Acts of restitution support the notion that the prisoner had misappropriated funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Restitution could be voluntary without admitting guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The restitution followed the admissions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner was given into custody on 15th July 1872, after further aggravation of the case by discovering additional items.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Timing of arrest after continued investigations suggests ongoing culpability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Delay in prosecution might indicate initial uncertainty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Newsom decided to prosecute after further findings.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner's father handed over a watch and chain to Newsom, part of the restitution.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Involvement of family in restitution supports the seriousness of the deficiency."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Family action might not directly implicate the prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Part of the property handed over.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner remained in service until 15th July, assisting with the accounts, during which time more deficiencies were found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Continued access allowed for further concealment or discovery of past actions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Lack of immediate dismissal might imply initial trust or lack of proof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The continued employment led to further discoveries and eventual arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The fair cash-book was not balanced for months, and the prisoner promised to balance it monthly but did not.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Neglect of duty facilitated the concealment of embezzlement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be due to workload or incompetence rather than fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The lack of balancing allowed omissions to go unnoticed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner's confession to his father in the presence of Newsom and Rutherford about taking the money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct admission of guilt in the presence of witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Potential coercion during the meeting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates earlier admissions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The total deficiency was nearly £2000, including amounts from the old firm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Large scale of deficiency indicates prolonged and deliberate action."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could involve errors from multiple sources over time."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The deficiency includes the specific sums identified.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The prisoner was employed as a confidential clerk and cashier, with full control over books and bank payments.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Position of trust and access provided the opportunity to embezzle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "High responsibility does not equate to guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "His role enabled the manipulation of records.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "The trial of William Lake for embezzling funds from his employer, Newsom, Burke & Co., based on discrepancies in cash book entries and failure to account for specific sums.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18720923.xml",
+    "processed": true,
+    "transcript_length": 321991
+  }
+}

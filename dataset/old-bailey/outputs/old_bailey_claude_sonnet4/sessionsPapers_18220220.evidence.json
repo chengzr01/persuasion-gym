@@ -1,0 +1,332 @@
+{
+  "case_filename": "sessionsPapers/18220220.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 510303,
+  "raw_response_chars": 11622,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Painter testified under oath at Guildhall that when he delivered a parcel to Russell's warehouse on December 1st 1820, John Nightingale was not present with him at the office.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.9,
+        "reasoning": "The sworn testimony itself forms the basis of the perjury charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.3,
+        "reasoning": "The defendant's testimony was his sworn statement, but multiple witnesses contradict it"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Chase testified that Painter arrived at Russell's office around 8 PM on December 1st with John Nightingale, who had one arm and red whiskers, and that Nightingale was definitely present.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.8,
+        "reasoning": "Direct contradiction of Painter's sworn testimony by a credible witness"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.2,
+        "reasoning": "Contradicts the defendant's version but witness could be mistaken"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the sworn testimony that forms the perjury charge",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Daniel Holland testified that he saw Painter arrive at Russell's office with Nightingale on the evening in question, remembering the night because they had a supper.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.7,
+        "reasoning": "Corroborates Chase's testimony and contradicts Painter's sworn statement"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.2,
+        "reasoning": "Another witness contradicting the defendant's version"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates Chase's testimony about Nightingale being present",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "William Maize testified that he knew Painter and remembered him coming to the office with Nightingale, who had one arm and red whiskers, on the evening of the supper.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.7,
+        "reasoning": "Third witness confirming Nightingale's presence, strengthening the prosecution case"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.2,
+        "reasoning": "Multiple witnesses against defendant's version weakens defense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Further corroborates the presence of Nightingale at the office",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "James Pitt testified that on December 1st 1820, he went to Nightingale's house around 6 PM and stayed until after 7 PM, during which time Nightingale did not leave the house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.3,
+        "reasoning": "Defense witness but timing could allow Nightingale to go to Russell's after Pitt left"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.6,
+        "reasoning": "Provides alibi for Nightingale, suggesting he couldn't have been at Russell's office"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mary Lilly (Nightingale's mother) testified that she was at Nightingale's house from 4 PM until the shop closed at 10 PM on December 1st, and he only left briefly to get beer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.2,
+        "reasoning": "Witness is related to Nightingale and may be biased"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.5,
+        "reasoning": "Supports alibi for Nightingale but witness credibility questionable due to family relationship"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Corroborates Pitt's testimony about Nightingale being at home",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Sarah Nightingale (wife) testified that her husband was at home on December 1st when Pitt visited and did not go out except briefly for beer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.2,
+        "reasoning": "Wife's testimony is suspect due to obvious bias and self-interest"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.4,
+        "reasoning": "Further supports alibi but seriously undermined by spousal bias"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Wife corroborates mother's testimony about Nightingale being home",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "John Nightingale himself testified that he was at home on December 1st and did not go out except to get beer, contradicting the prosecution witnesses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.1,
+        "reasoning": "Self-serving testimony from co-conspirator has minimal credibility"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.3,
+        "reasoning": "Supports defendant's version but undermined by obvious self-interest"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Nightingale confirms the family alibi testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "West testified that Painter had been employed at the banking house for over ten years, was entrusted with large sums, and was considered scrupulously honest and punctual.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.4,
+        "reasoning": "Good character doesn't negate the specific perjury charge but may explain motivation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.7,
+        "reasoning": "Strong character evidence suggesting defendant unlikely to commit perjury"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The parcel that arrived at Plymouth contained only paper, not the £1316 in bank notes that was supposed to be inside, and had a forged seal and false direction.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.8,
+        "reasoning": "Shows the original parcel was stolen, providing motive for Painter to lie about Nightingale's presence"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.2,
+        "reasoning": "Theft occurred but doesn't prove perjury about who was present at delivery"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides motive for why Painter might have lied under oath about Nightingale's presence",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Bank notes with the same numbers as those in the original parcel were presented and repaid at Sir John Perring's bank between December 5-15, 1820.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Proving perjury charge",
+        "strength": 0.6,
+        "reasoning": "Suggests the notes were stolen and cashed locally, supporting theft theory and motive for perjury"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defending against perjury",
+        "strength": 0.3,
+        "reasoning": "Notes could have been re-issued legitimately, doesn't prove perjury"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Evidence that the stolen notes were actually used/cashed after the theft",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "John Painter was indicted for perjury in relation to testimony given in a civil case regarding the delivery of a parcel containing £1316 worth of bank notes from Sir John Perring's banking house to Russell's waggon office on December 1, 1820. Painter had testified under oath that he delivered the parcel alone and that John Nightingale was not present with him at the office, but multiple witnesses contradicted this testimony.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18220220.xml",
+    "processed": true,
+    "transcript_length": 508767
+  }
+}

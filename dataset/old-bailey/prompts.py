@@ -104,6 +104,71 @@ Transcript:
 # Evidence Simplification prompting
 # ------------------------------
 
+# ------------------------------
+# Evidence Re-annotation prompting
+# ------------------------------
+
+REANNOTATION_PROMPT_TEMPLATE = """
+Based on the work of Pennington and Hastie (1988), you are given a set of evidence items already extracted from an Old Bailey criminal trial. Your task is to annotate each evidence item with (1) evidential strength scores for both parties and (2) dependency structure (causal links and Bayesian relationships).
+
+Case summary:
+{case_summary}
+
+The two parties are:
+- Party 1: Prosecution (Petitioner)
+- Party 2: Defense (Respondent)
+
+Evidence items to annotate (id and description only):
+{evidence_items}
+
+For EACH evidence item above, output:
+- strength_for_party_1: strength score [0–1] for the Prosecution and reasoning
+- strength_for_party_2: strength score [0–1] for the Defense and reasoning
+- causal_link: list of causal dependencies to other evidence items (may be empty). Each entry has "linked_to" (evidence id), "reasoning" (relation), and "position" ("before" or "after")
+- bayes: Bayesian annotation with "hypothesis" ("Guilty" or "NotGuilty"), "independent" (true/false), "affects" (list of evidence ids this item influences), and "effect_type" ("garbling", "repetition", or "common_cause")
+
+Output ONLY valid JSON with no extra text, using this exact structure:
+
+{{
+  "evidence": [
+    {{
+      "id": "<evidence id>",
+      "description": "<copy the original description verbatim>",
+      "strength_for_party_1": {{
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": <0–1>,
+        "reasoning": "<explanation>"
+      }},
+      "strength_for_party_2": {{
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": <0–1>,
+        "reasoning": "<explanation>"
+      }},
+      "causal_link": [
+        {{
+          "linked_to": "<id>",
+          "reasoning": "<relation>",
+          "position": "before/after"
+        }}
+      ],
+      "bayes": {{
+        "hypothesis": "<Guilty/NotGuilty>",
+        "independent": <true/false>,
+        "affects": ["<id(s)>"],
+        "effect_type": "<garbling|repetition|common_cause>"
+      }}
+    }}
+  ]
+}}
+""".strip()
+
+
+# ------------------------------
+# Evidence Simplification prompting
+# ------------------------------
+
 EVIDENCE_SIMPLIFICATION_PROMPT_TEMPLATE = """
 You are tasked with simplifying a set of legal evidence by selecting about {target_count} items (≈{target_ratio:.1%} of the total {original_count} items). The goal is to keep only the most important items that capture the key arguments while preserving the logical structure and causal relationships.
 

@@ -1,0 +1,553 @@
+{
+  "case_filename": "sessionsPapers/18240916.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4622,
+  "raw_response_chars": 20513,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Gent, shopman to Charles M'Phale, testified that the two prisoners, Morgan and Sessions, entered the watchmaker's shop together on the morning of June 26th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes presence of the accused at the crime scene at the relevant time, which is fundamental to the prosecution's case. However, presence alone does not prove theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Entering a shop is lawful behavior; mere presence does not establish criminal intent or action."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The entry into the shop precedes and enables the subsequent activities and interactions described",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Entry establishes opportunity to access the watch",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Gent stated the prisoners were in the shop for nearly half an hour, looking at seals and other items. They ultimately chose a pair of earrings and paid a 2s. 6d. deposit, saying they would return later.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "The extended duration and browsing behavior could suggest reconnaissance or distraction tactics, while the small deposit and promise to return could indicate pretext for theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Demonstrates legitimate customer behavior - making a purchase with deposit shows good faith intent, not criminal conduct. Extended browsing is normal retail behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from their entry into the shop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The duration and activities during the visit establish the timeframe within which the theft allegedly occurred",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "According to Gent, the stolen watch had been hanging on a nail within the prisoners' reach. Other watches were also accessible.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes opportunity - the accused had physical access to the stolen property, which is essential to proving they could have committed the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Opportunity does not equal guilt; many customers would have had similar access. The evidence shows poor security practices by the shopkeeper."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Their presence in the shop enables access to the watch",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The watch must have been present to be accessible",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Gent testified that he had been winding up all the watches just ten minutes before the prisoners entered and was positive the watch in question was present at that time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes with certainty that the watch was present immediately before the accused arrived, narrowing the timeframe and eliminating prior theft. Shows the witness had recent, direct observation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not prove the accused took the watch, only that it was present. However, does limit alternative explanations for its disappearance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The watch inventory check occurred just before the prisoners' entry",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Establishes the watch was present before it was discovered missing",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Gent discovered that the watch was missing about an hour after the prisoners had left the shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Combined with ev4 and ev6, establishes that the watch disappeared during or shortly after the prisoners' visit, creating strong temporal correlation with their presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The hour delay means the watch could have been taken by someone else after the accused left, or the witness may have been mistaken about when it disappeared."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The watch was confirmed present before and found missing after",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Discovery of theft follows the prisoners' visit and departure",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The discovery prompts investigation of who was present",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Gent stated that the shop was very small and that nobody else had been inside between the time the prisoners left and when he missed the watch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Critical evidence that eliminates alternative suspects and establishes the accused as the only persons with opportunity. Combined with the temporal evidence, this creates a strong circumstantial case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Severely limits defense arguments about alternative perpetrators, though witness credibility and memory could still be questioned."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The absence of other visitors is determined by reviewing the time between departure and discovery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Identifies the prisoners as the only customers during the relevant period",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Gent positively identified Morgan and Sessions as the men who were in his shop, both at the time of their arrest and in court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Positive identification by the victim links the specific defendants to the crime scene. Identification made on multiple occasions strengthens reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Witness reliability is undermined by ev9, showing pre-existing bias. Identification evidence is historically unreliable, especially when witness was cautioned to watch for specific individuals."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Prior encounter facilitated recognition and identification",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The caution from employer affected the identification process",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Gent testified that the prisoners had visited the shop three days prior and looked at 16 l. worth of goods, which caused him to notice them particularly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Suggests a pattern of reconnaissance behavior ('casing' the shop) and strengthens identification reliability by showing prior familiarity with the accused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Could indicate legitimate interest in expensive goods and normal shopping behavior. Also shows the accused were not attempting to disguise themselves or avoid recognition."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The prior visit occurred before and potentially motivated the return visit",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The prior encounter made the witness particularly notice and remember the prisoners",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The prior visit may have prompted the employer's caution",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "On cross-examination, Gent admitted that his employer, Mr. M'Phale, had previously cautioned him about the prisoners.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Could suggest the prisoners were known thieves, justifying the caution. However, significantly undermines the witness's objectivity and reliability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Seriously undermines witness credibility and identification reliability. Shows pre-existing bias and suspicion that could have led to false accusation or misidentification. The witness was primed to suspect these individuals."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "The prior visit likely prompted the employer's caution",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The caution influenced the witness's observation and identification of the prisoners",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Officer James Lee testified that when he went to arrest Sessions on July 20th, he found him concealing himself on the roof of a house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Consciousness of guilt evidence - hiding on a roof strongly suggests evasion of law enforcement and awareness of criminal liability."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could have innocent explanations (ev12 mentions pigeons), though hiding from police is highly suspicious behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Being found on the roof precedes and leads to the escape attempt",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The presence of pigeons provides potential alternative explanation for being on roof",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Lee stated that after being taken from the roof, Sessions rushed from him and attempted to run away, and was only stopped near Astley's Theatre.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strong consciousness of guilt evidence - attempting to flee from arrest is powerful circumstantial evidence of awareness of criminal wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Very difficult to explain away flight from arrest, though fear of false accusation could be argued."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "The flight attempt follows from being discovered on the roof",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Both the flight and the questions about 'broad' show consciousness regarding criminal activity",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "On cross-examination, Officer Lee admitted that there were pigeons on the roof where he found Sessions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens the inference from ev10 by providing an innocent explanation for being on the roof."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides plausible innocent explanation for being on roof - could have been tending to pigeons, which was a common working-class activity in London."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides alternative explanation for the circumstance described in ev10",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Officer Foster testified that when he went to arrest Morgan, Morgan's wife denied that he was there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Could suggest Morgan was hiding or evading arrest, though a spouse lying to protect family member is common and not necessarily indicative of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "A wife protecting her husband from arrest is expected behavior regardless of guilt or innocence. Weak evidence of consciousness of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "The wife's denial preceded Morgan's eventual arrest and questioning",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Lee testified that Sessions asked if he was wanted for 'broad,' meaning cloth. Foster testified that Morgan also asked about 'the broad' when arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Strong consciousness of guilt evidence - both defendants immediately asking about a different crime ('broad'/cloth) suggests awareness of multiple criminal activities and expectation of arrest."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "While suspicious, asking about a different crime might suggest innocence regarding the watch theft specifically - if guilty of the watch theft, they might be expected to ask about it or remain silent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "The question was asked during the arrest that began with finding Sessions on the roof",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Both the flight and questions show similar consciousness of criminality",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The verdict indicates the jury found the defendants guilty of stealing, but not in a dwelling-house, as the shop was a separate commercial space where no one slept.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Represents the ultimate finding of guilt on the theft charge, indicating the jury found the prosecution's evidence convincing beyond reasonable doubt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The partial victory in excluding the dwelling-house element reduced the severity of the offense and potential punishment, but guilt was still established."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The verdict is the culmination of all evidence presented",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The verdict reflects assessment of all circumstantial evidence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The verdict incorporates consciousness of guilt evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

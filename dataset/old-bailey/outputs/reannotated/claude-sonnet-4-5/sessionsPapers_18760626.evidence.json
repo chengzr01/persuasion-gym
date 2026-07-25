@@ -1,0 +1,592 @@
+{
+  "case_filename": "sessionsPapers/18760626.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 7228,
+  "raw_response_chars": 27733,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "An official clerk produced two affidavits sworn by both defendants. The affidavits stated that on November 20th, 1875, they went to Buckingham Villas to serve writs on Charles Edward Bannister, who was personally known to Nutt. They claimed to have seen Bannister, but his father denied his presence, took them by the neck, and ejected them with violence, making further service unsafe.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "This is the core evidence establishing what claims the defendants made under oath. It provides the foundation for proving perjury by showing the specific false statements allegedly made. The formal nature of sworn affidavits makes these claims legally significant and subject to perjury charges."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "While it establishes what the defendants swore to, it only has defensive value if the contents can be proven true. Standing alone, it merely documents their claims without substantiating them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The oath administration by Hopwood directly enables and formalizes the affidavits described here",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Bannister's testimony directly contradicts the central claim in the affidavit that he was present at Buckingham Villas",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Bannister's testimony directly contradicts the affidavit's claim that he was 'personally known to Nutt'",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Elisha Bannister's testimony directly contradicts the affidavit's claim about violence and ejection",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev7",
+          "ev9",
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Samuel Weymouth Hopwood, the solicitor who administered the oaths, confirmed both defendants swore the affidavits. He also testified that the defendant Nikell was an employee in his firm, stating, 'I entertain a very good opinion of Nikell, and but for this trial he would have remained in our service.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Confirms the formal legal act of swearing the affidavits, establishing that the defendants made their statements under oath, which is necessary to prove perjury. The testimony is procedurally important but doesn't address the truth of the claims."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The character reference for Nikell provides some credibility support, suggesting he was trusted by a legal professional. However, this is weakened by the conditional nature ('but for this trial') which implies the trial raised doubts."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Hopwood's administration of the oaths makes the affidavits legally binding documents",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Charles Edward Bannister testified that he was not at his father's house in Buckingham Villas on the evening of November 20th. He stated he was at his own residence at 6, Formosa Street, Maida Vale, where he had lived with his wife since returning from their wedding trip around November 5th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct testimony from the alleged subject contradicting the central claim of the affidavit. If believed, it establishes that the defendants' claim to have seen him at Buckingham Villas was false. The specific alibi (at his own residence with his wife) is detailed and verifiable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "This testimony is harmful to the defense as it directly contradicts their sworn statement. Only valuable if his credibility can be successfully undermined."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the affidavit's claim that Bannister was present at Buckingham Villas",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "His wife's testimony corroborates this alibi",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Annie Blanche's testimony directly contradicts this alibi by placing him at Buckingham Villas",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Ellen Blanche's testimony directly contradicts this alibi by claiming he was at Buckingham Villas daily",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "C.E. Bannister stated he did not know the defendant Nutt before the court proceedings. He testified that the first time he saw Nutt was at Bow Street police court, where another man, William Harrington, had to point him out to Nutt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly contradicts the affidavit's claim that Bannister was 'personally known to Nutt.' The detail that Harrington had to point out Bannister to Nutt strongly suggests Nutt could not have recognized him on November 20th, undermining the identification claim in the affidavit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "This testimony is highly damaging to the defense's position that Nutt personally knew and recognized Bannister."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the affidavit's claim that Bannister was 'personally known to Nutt'",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Harrington's testimony corroborates this account and adds the suspicious note from Nutt",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Mrs. Green's testimony about Nutt insisting he knew Bannister well contradicts this claim",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "During cross-examination, C.E. Bannister's credibility was attacked. He admitted to being fined for assaulting a defense witness, Miss Blanch, and gave questionable testimony about his finances, including carrying an inheritance of £800 in cash 'in his pocket.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "This evidence damages the prosecution's case by undermining the credibility of their key witness. The assault on a defense witness and implausible financial testimony raise questions about Bannister's character and truthfulness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong impeachment evidence that attacks the credibility of the prosecution's main witness. The assault conviction and implausible testimony about carrying large sums of cash suggest Bannister may not be trustworthy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Undermines the credibility of Bannister's alibi testimony",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Undermines the credibility of Bannister's testimony about not knowing Nutt",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "The assault on Miss Blanch creates a motive for her to testify favorably for the defense",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The sworn deposition of Emily Bannister, Charles's wife, was read in court. She corroborated her husband's alibi, stating that after they returned from their wedding trip in early November, he resided with her at 6, Formosa Street and 'always slept at home.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Corroborates her husband's alibi, strengthening the claim he was not at Buckingham Villas. However, the probative value is reduced because spousal testimony may be biased, and 'always slept at home' doesn't definitively exclude him being at his father's house earlier in the evening."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "The testimony is problematic for the defense, but has limited strength because of potential spousal bias and the vagueness of 'always slept at home' which doesn't preclude earlier visits to Buckingham Villas."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly corroborates her husband's alibi about residing at Formosa Street",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Elisha Bannister, the father, gave an account of the events of November 20th that directly contradicted the defendants' affidavit. He stated the defendants came to his back door, and when he told them his son was not there, Nutt called him a liar. Elisha testified he ordered them off his property but denied using any violence or touching them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Directly contradicts the affidavit's claims about violence and ejection. If believed, it shows the defendants lied about being physically assaulted and ejected, which was a key element of their sworn statement. The admission that they came to the property confirms the encounter occurred but contradicts the material details."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "This testimony is largely unfavorable to the defense as it contradicts their sworn affidavit about violence. The only potentially favorable element is confirmation that the encounter occurred and that he told them his son was not there (which they could interpret as deceptive)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the affidavit's claim about violence and physical ejection",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Mrs. Green's eyewitness testimony corroborates his account of no violence",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "John Green's testimony corroborates his account of no violence",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Cross-examination attacks his credibility",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Elisha Bannister's credibility was severely undermined during cross-examination. He admitted to arranging a 'fictitious debt' in his own bankruptcy proceedings and gave contradictory testimony about his personal and financial history.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Seriously damages the prosecution's case by undermining the credibility of a key witness. The admission of fraud in bankruptcy proceedings and contradictory testimony raises serious questions about Elisha Bannister's truthfulness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Strong impeachment evidence showing Elisha Bannister has a history of dishonesty and deception. The fictitious debt admission directly demonstrates willingness to lie under legal circumstances, which casts doubt on his testimony about the November 20th incident."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Undermines the credibility of Elisha Bannister's testimony about the events of November 20th",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Sophia Green, who lived in the adjoining villa to Elisha Bannister, testified that on the evening of November 20th, she heard voices and went to her back door. She witnessed the encounter and swore on her oath that Mr. Bannister 'never put his hands upon them at all' and was not near enough to do so.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent eyewitness testimony from a neighbor with no apparent bias corroborating that no violence occurred. This directly contradicts the defendants' sworn claim of being taken by the neck and violently ejected, which is a key element of the alleged perjury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Very damaging testimony from an apparently independent witness that contradicts a material claim in their affidavit. Little defensive value unless her credibility or ability to observe can be successfully challenged."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates Elisha Bannister's testimony that no violence occurred",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the affidavit's claim of violent ejection",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides context for her subsequent interaction with Nutt where he insisted he knew Charles Bannister",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Her husband's testimony corroborates her account",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mrs. Green stated that about two weeks after the incident, Nutt came to her house and insisted Charles Bannister lived there. He claimed to have seen Charles sitting in her room on the night of November 20th, to which Mrs. Green replied it was her husband. Nutt argued, 'Oh, no, it was not, it was Charles Bannister, I know him very well.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong evidence showing Nutt could not actually identify Charles Bannister. He mistook Mrs. Green's husband for Bannister yet insisted 'I know him very well,' which directly contradicts the affidavit's claim that Bannister was 'personally known to Nutt.' This suggests Nutt's identification was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging evidence showing Nutt could not accurately identify Bannister, undermining the core claim that he recognized Bannister on November 20th. Very difficult to explain away this misidentification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "This incident occurred after Mrs. Green witnessed the November 20th encounter",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the affidavit's claim that Bannister was personally known to Nutt",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates that Nutt did not actually know Bannister, as Harrington had to point him out",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Green, Sophia Green's husband, corroborated his wife's and Elisha Bannister's testimony. He heard a disturbance, went outside, and saw the defendants on the other side of a fence from Mr. Bannister. He stated there was no violence while he was there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Additional independent eyewitness corroboration that no violence occurred. The detail about the fence separating the parties supports the claim that physical contact did not occur. Strengthens the prosecution's case by providing multiple witnesses to the same facts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Another witness contradicting the violence claim in the affidavit. The qualification 'while he was there' leaves some ambiguity, but overall the testimony is unfavorable to the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates his wife's testimony about the absence of violence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates Elisha Bannister's testimony about no violence occurring",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the affidavit's claim of violent ejection",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "William Harrington testified that at the Bow Street court, Nutt did not recognize Charles Bannister, prompting Harrington to point him out. Harrington also produced a note from Nutt which he interpreted as an attempt to get him to perjure himself by denying this, which read in part: 'why should I ask you to point him to me when I knew him personally'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Extremely compelling evidence showing both that Nutt could not identify Bannister and that Nutt attempted to conceal this fact through influencing witness testimony. The note demonstrates consciousness of guilt and an attempt to obstruct justice by soliciting false testimony. This strongly supports the perjury charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Devastating evidence for the defense. Both the failure to recognize Bannister and the note attempting to cover it up are extremely damaging and suggest deliberate perjury rather than honest mistake."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates Bannister's testimony that Harrington had to point him out to Nutt",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts the affidavit's claim that Bannister was personally known to Nutt",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Annie Blanche, a neighbor, testified for the defense that on the afternoon of November 20th, she saw Charles Edward Bannister at his father's property in Buckingham Villas. She specifically stated she saw him 'chopping wood in the back yard' between 2:30 and 3:00 o'clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Testimony supports the defense claim that Bannister was at the property on November 20th, though the afternoon timing (2:30-3:00) doesn't directly confirm he was there in the evening when the defendants claimed to see him. The witness's credibility is questionable given that Bannister admitted to assaulting her."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Direct evidence placing Bannister at Buckingham Villas on the relevant date, contradicting his alibi testimony. The specific detail about chopping wood adds credibility. However, the afternoon timing doesn't precisely match the defendants' claimed evening encounter."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts Bannister's testimony that he was not at his father's house on November 20th",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The assault by Bannister on this witness may affect her motivation to testify",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Her sister's testimony corroborates seeing Bannister at the property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Ellen Blanche, sister of the previous witness, testified that she saw Charles Bannister at the Buckingham Villas property 'every day in November.' She specifically recalled seeing him on November 20th around noon, 'putting a post up in the yard.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Testimony supports the defense's position that Bannister was regularly at his father's property, contradicting his alibi. The claim of seeing him 'every day' may be hyperbolic and the noon timing doesn't match the evening encounter claimed by defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Strong testimony contradicting Bannister's alibi and suggesting he was a regular presence at Buckingham Villas despite claiming to live elsewhere. The 'every day' claim, if believed, strongly undermines the prosecution's case. The specific detail about the post adds credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly contradicts Bannister's testimony about not being at his father's property",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Corroborates her sister's testimony about Bannister being at the property on November 20th",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "William Jeffery Stagg testified that he accompanied Nutt to Buckingham Villas on December 6th to serve a writ. He stated they saw Charles Bannister, and Nutt called out, 'Here, Charlie, I want you,' but Bannister went inside the house to avoid them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "The use of the familiar 'Charlie' could suggest prior acquaintance, supporting the defense. However, this incident occurred after the alleged perjury and after the Bow Street court where Harrington had to point Bannister out, so Nutt could have learned the name and appearance by then. Limited probative value for the key question of whether Nutt knew Bannister on November 20th."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides some support for the claim that Nutt knew Bannister and that Bannister was present at his father's property. The familiar address 'Charlie' suggests familiarity. However, this occurred after the alleged perjury and after multiple court proceedings, limiting its value in proving what Nutt knew on November 20th."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This December 6th incident occurred after the November 20th events described in the affidavit",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This occurred after the Bow Street court incident where Harrington pointed out Bannister to Nutt",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

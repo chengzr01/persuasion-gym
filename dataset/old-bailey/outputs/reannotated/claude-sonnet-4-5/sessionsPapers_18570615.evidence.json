@@ -1,0 +1,539 @@
+{
+  "case_filename": "sessionsPapers/18570615.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 5449,
+  "raw_response_chars": 20776,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Detective officer Henry Webb testified that he was watching the premises of Messrs. Cooper on Saturday, May 23rd. Around 7 o'clock, he saw the prisoner, Joseph Smith, leaving the premises and followed him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Establishes surveillance and opportunity but does not directly prove theft. Webb's observation provides context for subsequent events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Merely shows Smith leaving work, which is normal behavior. Does not demonstrate innocence but also doesn't incriminate."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Webb's surveillance enabled him to observe Smith's subsequent actions with the bag",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Officer Webb testified that he saw Smith take a bag from his pocket, meet his wife, enter a public house, and then emerge with a different canvas bag which he took to Mr. Spicer's shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Suspicious behavior suggesting concealment - exchanging bags with wife could indicate attempt to hide stolen goods. The bag swap is particularly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could potentially be explained as legitimate personal business or purchasing goods for Spicer as authorized, though the bag exchange is difficult to explain innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This observation was possible because Webb was following Smith from the premises",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The bag Smith delivered to Spicer is later linked to Cooper's goods",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "The parcel given to wife is later revealed to contain sugar from the warehouse",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "When confronted by Webb in Spicer's shop, Smith denied bringing the goods from Mr. Cooper's, stating, 'Mr. Cooper will not sell us anything,' or 'let us have anything.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "A false denial that contradicts other evidence (ev4, ev9). Consciousness of guilt demonstrated by lying about the source of goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Smith's claim about not being able to purchase could explain why he felt compelled to obtain goods differently, but the direct denial undermines credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Smith's denial is immediately contradicted by Spicer's testimony about what Smith previously told him",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Smith's claim about not being able to buy is contradicted by Cooper's testimony about purchase privileges",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Mr. Spicer, the shopkeeper, stated in the prisoner's presence that Smith had told him the goods were from Mr. Cooper's. The prisoner heard this but made no comment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Directly contradicts Smith's denial in ev3. Smith's silence when confronted with this contradiction suggests consciousness of guilt. Establishes Smith claimed goods were from Cooper's."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Smith telling Spicer goods were from Cooper's could indicate they were legitimately obtained from his employer, though lack of response to accusation is damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly contradicts Smith's denial that goods came from Cooper's",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confirms the goods Smith delivered were claimed to be from Cooper's",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "After additional tea and sugar were found at his home, Smith claimed he had bought them 'at Rose's, in Bishopsgate Street, at different times in small quantities,' and accumulated them in a bag.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Another explanation from Smith that will be proven false by ev6 and ev7. Shows consciousness of guilt through fabrication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Provides alternative explanation for goods found at home, though subject to verification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "This statement was made after goods were discovered at his home during search",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Smith's claim about Rose's is directly refuted by witness from Rose's shop",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Smith's claim about location is investigated and disproven",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Pell Howell, an assistant at a grocer named Rose's in Shoreditch, testified that he had never seen the prisoner. He also stated their shop is not in Bishopsgate Street and that the bag found at Smith's home was not from their shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Completely refutes Smith's alibi from ev5. Demonstrates Smith lied about source of goods found at home, strong evidence of consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Devastating to defense as it proves Smith's explanation was fabricated. Offers no support for innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Directly contradicts and refutes Smith's claim about purchasing from Rose's",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Relates to the goods found at Smith's home and their actual origin",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Officer George Scott testified that he walked up and down Bishopsgate Street for the purpose of finding a grocer named Rose, and was unable to find one.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates ev6 and further proves Smith's fabrication about purchasing location. Independent verification strengthens case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Further undermines Smith's credibility. No grocer named Rose in claimed location proves deception."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Investigation prompted by Smith's claim about Bishopsgate Street location",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Corroborates Howell's testimony that Rose's is not in Bishopsgate Street",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When asked about a white paper bag found at his home, Smith admitted, 'No, this is Mr. Cooper's bag, I brought it from the warehouse.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct admission of taking Cooper's property to his home without authorization. Critical evidence of theft. Contradicts earlier denials."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Admission could be interpreted as honest acknowledgment, but fails to explain authorization. Very damaging overall."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Admission made after goods and bag discovered during home search",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Links to lack of authorized purchase record at Cooper's",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Thomas Cooper, the employer, testified that employees were permitted to purchase goods, but an entry was always made in a book. He found no entry for the goods in question for Smith, only one for 7lbs of treacle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes systematic record-keeping and proves Smith did not legitimately purchase the goods. Refutes any defense that goods were authorized purchases."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Shows employees could purchase goods (some legitimate basis), but absence of records for goods in question is highly damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Contradicts Smith's claim that Cooper wouldn't sell to employees",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Explains why Smith's admission of taking Cooper's bag is evidence of theft - no purchase record",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "John Cooper, a partner in the firm, testified that on the day before the arrest, he saw the prisoner take sugar candy out of a box on a floor where he was not supposed to be. No part of Smith's duty led him to that box.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of Smith taking goods from unauthorized area. Establishes pattern of theft and shows Smith accessing goods beyond his duties."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very difficult to explain innocently. Smith had no legitimate reason to be in that location or accessing that box."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "The sugar candy observed being taken is later found with Smith and admitted to by him",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Thomas Spicer testified that he had known the prisoner for nearly twenty years and had 'always considered him a highly respectable man.' He also confirmed he gave Smith the order for the goods a week before the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Character evidence and confirmation of order. The order confirmation could suggest Smith knew what to steal. Character evidence is somewhat mitigating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Strong character testimony from long-time acquaintance. Shows Smith had legitimate order to fill, though doesn't explain unauthorized taking or overweight packages."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "The order mentioned here is the basis for comparing actual weights delivered",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Officer Webb testified that upon weighing the goods Smith was delivering to Spicer, they were all found to be overweight compared to the order slip. For instance, the order was for 1lb of coffee and 2lbs of currants, but the packages contained 1lb 1 3/4oz and 2lbs 2 3/4oz respectively.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Strong evidence of theft - consistent overweight across all items suggests Smith was taking extra for himself or systematic theft. Difficult to explain as innocent error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue this was generous measure or standard business practice, but consistent overweight across all items is suspicious and suggests intentional excess."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The overweight packages compare to the order Spicer confirmed giving",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "These are the goods from the bag Smith delivered to Spicer",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Officer Webb searched the prisoner's home and found six and a half pounds of tea in a bag, along with nutmegs, ginger, cocoa, and other articles in a drawer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Substantial quantities of goods similar to those sold by employer found at home. Provides physical evidence of accumulated theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Presence of goods at home doesn't prove theft - could have been purchased elsewhere, though this explanation is undermined by ev5, ev6, and ev7."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Discovery of these goods prompted Smith's explanation about purchasing from Rose's",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Search that found goods also found Cooper's bag, leading to admission",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "At the station, when asked about the parcel he gave his wife, Smith admitted, 'Yes, it is a little sugar candy that I brought from the warehouse.' The parcel was found to contain nearly 2lbs of sugar.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Another direct admission of taking goods from warehouse without authorization. Links to ev2 (bag exchange) and ev10 (sugar candy theft observed). Contradicts his earlier claim and shows pattern."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Admission is damaging. Could argue small amount suggests personal use not systematic theft, but admission of unauthorized taking is clear."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This parcel is what Smith gave to his wife during the bag exchange",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Confirms the sugar candy John Cooper saw Smith take the day before",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "When confronted with the bag from Mr. Cooper's warehouse found at his home, the prisoner said, 'It is all right, Thomas'. Thomas Spicer was present at the time, and Officer Webb was certain this was said.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Ambiguous statement that could suggest Smith was trying to reassure Spicer, possibly indicating Spicer's complicity or Smith's consciousness of wrongdoing. Shows concern about discovery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could be interpreted as Smith trying to calm situation or reassure friend. Ambiguous enough that it doesn't clearly demonstrate guilt, though context is suspicious."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This statement was made in context of confronting Smith about Cooper's bag at his home",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Statement directed at Spicer, with whom Smith had long relationship",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

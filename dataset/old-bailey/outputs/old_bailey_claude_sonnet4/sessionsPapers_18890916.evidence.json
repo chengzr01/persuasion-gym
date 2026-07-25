@@ -1,0 +1,270 @@
+{
+  "case_filename": "sessionsPapers/18890916.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 455685,
+  "raw_response_chars": 9083,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alice Crawley testified that on July 8th, after drinking with Mrs. Marlow and the prisoner at the Red Lion, she accused him of taking her ring, but it was actually Mrs. Marlow's son who took it and pawned it for a shilling.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows context for quarrel but also shows false accusation by victim"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Demonstrates victim falsely accused defendant and was drunk"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mrs. Marlow testified that she saw the prisoner standing against the door with scissors in his hand after Alice Crawley screamed, and Crawley was on the floor bleeding.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness testimony placing weapon in defendant's hand immediately after wounding"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not contradict defense theory of accident during struggle"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The quarrel about the ring preceded the wounding incident",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Police Sergeant McDowll arrested the prisoner and recovered scissors that were handed to him by Mrs. Marlow.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Physical evidence linking defendant to weapon used in attack"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not prove intent, consistent with accident during struggle"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Scissors were recovered immediately after Marlow saw them in prisoner's hand",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Constable Oliver testified that when arrested, the prisoner said 'it was a great pity he had not finished her' or 'it was a pity she was not dead.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Admission showing intent to kill and lack of remorse"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be interpreted as statement of frustration rather than admission of intent"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Statement made during arrest process",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "House surgeon Hubert Higgins testified that Alice Crawley suffered punctured wounds, including one on the left side of neck about 2 inches deep impinging on a large artery, and another penetrating the vertebral column 2.5 inches deep.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Medical evidence of severe, life-threatening wounds requiring great force"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Severity could support accident theory if struggle was intense"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Medical examination of wounds inflicted during incident witnessed by Marlow",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Dr. Higgins testified the wounds were dangerous and victim's life was in danger for 3-4 days, and that it would require great force to inflict such wounds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows severity of attack and force required, suggesting deliberate violence"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Force could result from struggle without intent to kill"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Expert medical opinion on the wounds described",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Alice Crawley testified she was drunk and did not remember the prisoner coming to her bedroom or who was with her, and only remembered being taken to hospital after finding she was stabbed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Victim's testimony limited due to intoxication"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Victim's intoxication and memory loss undermines reliability of her account"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Continued intoxication from earlier drinking at Red Lion",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mrs. Marlow admitted under cross-examination that her current house was a brothel, as were her two previous houses in the same avenue and George Street Chelsea.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Establishes context but may undermine witness credibility"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Impeaches key witness credibility and establishes disreputable environment"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner's defense statement that in the quarrel Alice Crawley threw scissors at him, and in impulse he picked them up and struck her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Admission of striking victim, though claims provocation"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Explains incident as defensive reaction to being attacked first"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Defense explanation of how quarrel escalated to violence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": ""
+      }
+    }
+  ],
+  "case_summary": "John Mann (21) was charged with feloniously wounding Alice Crawley (known as Isherwood, went by name Crawley) with intent to murder, and alternatively with intent to do grievous bodily harm. The incident occurred at Glanville House, a house of ill-fame, on July 8th after a quarrel at the Red Lion public house regarding a stolen ring.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18890916.xml",
+    "processed": true,
+    "transcript_length": 454149
+  }
+}

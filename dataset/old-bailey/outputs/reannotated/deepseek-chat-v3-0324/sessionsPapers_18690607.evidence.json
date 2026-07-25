@@ -1,0 +1,543 @@
+{
+  "case_filename": "sessionsPapers/18690607.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4632,
+  "raw_response_chars": 16180,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Clark, the manager of the Duke of Newcastle pub, testified that the prisoner, George Andrews, came in for a pot of stout and gave him a bad shilling. Clark broke a piece out of it, told Andrews it was bad, and kept it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony of Andrews knowingly passing counterfeit coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No immediate defense provided; relies on Andrews' later claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sequence of events in the pub",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "After the first bad shilling was rejected, Andrews gave Clark a good half-crown. Clark gave him two good shillings in change.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows Andrews had good money but chose to pass bad shillings first."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could imply Andrews was unaware of the bad shillings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows initial bad shilling event",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Sequence of events in the pub",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Andrews then had another pot of stout and gave Clark another bad shilling. Clark told him it was bad and kept it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Repeated passing of bad shillings suggests intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense provided; relies on Andrews' later claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows second transaction",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sequence of events in the pub",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Andrews, who had friends with him, had a third pot of stout. Clark saw him put down a third shilling, which another witness, King, took up and handed to Clark. It was also bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Third instance of passing bad shillings, corroborated by another witness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Friends' presence could imply shared responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows third transaction",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborated by King",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "After these events, Clark looked into his till and found a fourth bad shilling.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests Andrews may have passed more bad shillings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "No direct link to Andrews; could be from another source."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Found after third bad shilling",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Clark testified that Andrews was 'the worse for liquor'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Could imply diminished responsibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests Andrews may not have been in full control of his actions."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Clark asserted that he 'particularly noticed that the two shillings that I gave you in change for the half-crown were good.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows Andrews had good money but chose to pass bad shillings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "No direct impact on guilt or innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Refers to earlier transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "George King, another server, testified that he received a shilling from the prisoner, bent it, saw it was bad, and passed it to Mr. Clark.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates Clark's testimony about bad shillings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No defense provided; relies on Andrews' later claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates third bad shilling",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Policeman Thomas Ardell testified that he received four shillings from Clark. He searched the prisoner and found a quantity of good money in his left pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows Andrews had good money but passed bad shillings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could imply Andrews was unaware of bad shillings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Received bad shillings from Clark",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Found bad shilling in Andrews' pocket",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Policeman Ardell found a bad shilling in the prisoner's right trousers pocket, separate from the good money in his left pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests Andrews knowingly separated bad shillings from good money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No defense provided; relies on Andrews' later claims."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows search of Andrews",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "While the policeman was examining the money, the prisoner ran out of the door.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Andrews provided an explanation for running."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Follows discovery of bad shilling",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Andrews' explanation for running",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "When caught, Andrews claimed he had run out 'for a natural purpose'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Unlikely explanation given the circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides a plausible reason for running."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Andrews' explanation for running",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The policeman testified that Andrews gave a false address, claiming to be a servant at Lord Dufferin's, 26, Grosvenor Place, a place which had not existed for three years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Suggests Andrews was attempting to deceive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense provided; damaging to Andrews' credibility."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "William Webster, an Inspector of Coin to the Mint, testified that all the shillings were bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Expert confirmation that shillings were counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense provided; confirms bad shillings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms bad shillings found in till",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Further expert testimony",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The Mint Inspector, William Webster, also testified that two of the bad shillings were from the same mould.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Suggests Andrews had multiple counterfeit shillings from the same source."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense provided; damaging to Andrews' case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Follows initial expert testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "The prisoner stated that he had been at Epsom on the day in question and had received money, some of which he changed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Unverified claim; does not explain bad shillings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Provides an alternative explanation for possession of bad shillings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev17",
+          "reasoning": "Andrews' explanation for bad shillings",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev17"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "The prisoner suggested he might have become possessed of the bad money through changing money at Epsom, implying he did so without knowledge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Unverified claim; unlikely given repeated passing of bad shillings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.9,
+        "reasoning": "Provides a plausible explanation for possession of bad shillings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Follows Andrews' claim about Epsom",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

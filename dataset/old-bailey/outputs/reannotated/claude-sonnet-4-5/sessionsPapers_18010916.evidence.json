@@ -1,0 +1,559 @@
+{
+  "case_filename": "sessionsPapers/18010916.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4887,
+  "raw_response_chars": 19135,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Judge, the owner of the stolen property, testified that he sent the boy, Thomas Sansum, to retrieve a box of his clothes on Saturday, August 8th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes ownership of the property and that the box was legitimately in the boy's possession, providing foundation for theft claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly implicate the defendant or refute the defense claim; merely establishes context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The boy was on the errand established by Judge when he encountered the prisoner",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Judge's ownership claim is verified when he later identifies the pawned items",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Thomas Sansum, a boy of about twelve, stated that a man approached him in High-Holborn, asked for directions, and then offered to buy him a drink.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows the initial approach and deceptive luring tactic, establishing premeditation and the beginning of the criminal scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could suggest innocent social interaction, though the subsequent events undermine this interpretation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The boy was carrying the box on the errand when approached",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The approach led directly to entering the public house",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Sansum testified that the man, whom he identified as the prisoner John Foster, led him into the Six Cans and Punch-Bowl public-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct identification of the defendant by the victim, establishing Foster's presence at the crime scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Child witness identification may be questioned, but corroboration by other witnesses weakens this defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The luring led to entering the pub",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Entering the pub enabled the subsequent taking of the box",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The publican corroborates this entry",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Inside the pub, the prisoner took the box from the boy's head, ordered beer, and then gave the boy sixpence to go and buy some biscuits.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Demonstrates the key deceptive act - gaining control of the box and creating an opportunity to abscond by sending the boy away."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be interpreted as a helpful gesture, but the subsequent disappearance contradicts innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Entering the pub enabled the taking of the box",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sending the boy away created the opportunity for theft",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Customer Jones witnessed this exchange",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Sansum stated that when he returned from buying the biscuits, both the prisoner and the box were gone. Fearing punishment, he stayed in the street all night.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows the completion of the theft - the prisoner absconded with the box, and the boy's fear demonstrates genuine loss."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "The disappearance strongly suggests guilt; minimal exculpatory value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The prisoner's sending the boy away enabled his escape",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The publican witnessed the prisoner leaving just before this discovery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The disappearance with the box led to subsequent pawning",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "John Sweet, the publican, positively identified the prisoner, stating, 'I am positive it was the prisoner.' He confirmed seeing Foster and the boy enter with the box.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent adult witness provides positive identification and corroborates the boy's testimony, adding credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Strong positive identification by a neutral party is difficult to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates the boy's testimony about entering the pub",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Another witness also corroborates the same events",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Sweet also testified that he saw the prisoner go out, saying he would 'come in again immediately,' just before the boy returned to find his box gone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows deceptive intent - the false promise to return demonstrates consciousness of guilt and premeditated theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "The false statement of intent to return is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The prisoner's control of the box enabled his departure with it",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The departure directly caused the boy's discovery of the loss",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Richard Jones, a customer in the pub, corroborated the testimonies of both Sansum and Sweet, stating he saw the prisoner and the boy bring the box in, and saw the prisoner send the boy for cakes before leaving.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Third independent witness corroborates key elements of the prosecution's case, strengthening reliability of the account."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Multiple consistent testimonies from independent witnesses are difficult to challenge."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates the entry to the pub with the box",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Corroborates the sending of the boy away",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Multiple witnesses provide consistent accounts",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Ann Huddy testified that the prisoner, Mr. Foster, sent for her and asked her to pledge the stolen items for him, which she did, believing they were his own.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly links the defendant to possession and disposal of the stolen goods, showing guilty knowledge and attempt to profit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The defense claim that items were sent from Bristol is undermined by the immediate pawning after theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The stolen box was pawned after being taken",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Huddy's pawning led to the items being at the pawn shop",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "The pawning created the pawn tickets found on the prisoner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Robert Allen, a pawnbroker's servant, produced the stolen items (a coat, waistcoat, stockings, etc.) and testified that he received them in pledge from Ann Huddy.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes chain of custody from theft to pawn shop, confirming the items were disposed of through pawning."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Neutral testimony that confirms prosecution's narrative about disposal of stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Allen received the items that Huddy pawned",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The items produced were then identified by the owner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Thomas Judge positively identified the pawned items as his property, stating that most of them were marked with his name.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Conclusively proves the pawned items were the stolen property, with marks providing objective verification, completing the evidentiary chain."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Marked items with positive identification by owner are nearly impossible to refute."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms Judge's ownership claim established at the beginning",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Identifies the items produced by the pawnbroker",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Clarke, an officer, testified that upon searching the prisoner, he found 'an amazing quantity of duplicates' (pawn tickets).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Suggests a pattern of criminal behavior and habitual theft/pawning, supporting guilty disposition and consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could suggest legitimate pawning activity, though the quantity is suspicious and context undermines innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "The discovery of many tickets includes those linking to this specific theft",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Officer Clarke stated that the pawn tickets found on the prisoner led directly to the stolen items at Mr. Fleming's pawn shop.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Provides direct physical evidence linking the defendant to the stolen property through the pawn tickets, demonstrating possession and guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Physical evidence directly linking defendant to stolen goods is extremely difficult to explain away."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The pawning by Huddy on Foster's behalf created the tickets",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The tickets were among those found on the prisoner",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The tickets led to recovery of Judge's identified property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Officer Clarke took a shirt from the prisoner's person at the time of his arrest, which Mr. Judge later identified as his own stolen property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Finding stolen property on the defendant's person at arrest provides the most direct evidence of possession and guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Possession of identified stolen property on one's person is nearly incontrovertible evidence of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The shirt was from the box stolen when the prisoner absconded",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Judge identified this shirt as part of his stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "In his defense, the prisoner claimed, 'They were sent to me from Bristol by a man who owed me some money.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Defense claim is uncorroborated and contradicted by overwhelming evidence of direct theft and immediate pawning."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Provides alternative explanation for possession, but lacks any supporting evidence and is contradicted by witness testimony, timing, and marked items."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

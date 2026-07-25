@@ -1,0 +1,259 @@
+{
+  "case_filename": "sessionsPapers/18760626.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 304424,
+  "raw_response_chars": 8095,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Joint affidavit sworn by defendants stating they went to Buckingham Villas on November 20th to serve writs, saw Charles Edward Bannister, were denied access by his father, and were violently ejected.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The affidavit itself is admitted evidence but prosecution claims it contains false statements"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Shows defendants made formal legal sworn statement supporting their position"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Charles Edward Bannister testified he was not at Buckingham Villas on November 20th, was at 6 Formosa Street, and had never seen defendants before Bow Street court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct testimony contradicting the defendants' sworn affidavit about seeing and serving Bannister"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Contradicts their sworn statement about encountering Bannister"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contradicts the claims made in the affidavit",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Elisha Bannister (Charles' father) testified he encountered two men at back door on November 20th, told them his son didn't live there, and used no violence against them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Contradicts defendants' claims about violence and supports that Charles wasn't there"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Confirms defendants did visit the premises as they claimed"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates that Charles wasn't at the location",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Sophia Green testified she saw encounter on November 20th and that Elisha Bannister used no violence against the two men, who left peacefully.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Independent witness confirming no violence occurred, contradicting affidavit"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contradicts their sworn claims about violent ejection"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Independent corroboration of Elisha Bannister's account",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "William Harrington testified he pointed out Charles Bannister to Nutt at Bow Street, contradicting Nutt's implied prior knowledge.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Nutt didn't actually know Bannister before, undermining his credibility"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Seriously undermines Nutt's credibility about knowing Bannister"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Supports Bannister's claim he never saw defendants before Bow Street",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Annie Blanche testified she saw Charles Bannister chopping wood at Buckingham Villas on the afternoon of November 20th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Defense witness but credibility questionable given her relationship to defendants"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports defense claim that Charles was at the location"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly contradicts Bannister's testimony about his whereabouts",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Ellen Blanche testified she saw Charles Bannister putting up a post in the yard on November 20th and saw him every day in November.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Defense witness with credibility issues and potential bias"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Corroborates sister's testimony about Charles being at location"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sister providing corroborating testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Defendants were found guilty by the jury, with Nikell receiving a recommendation for mercy as he was believed to be the tool of Nutt.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Final legal determination of guilt by jury"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Conviction establishes legal guilt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Verdict determines that the affidavit was indeed false",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "James William Nutt and Carl Ferdinand Nikell are charged with conspiracy to obstruct justice by means of false affidavits relating to service of writs in an action between William Rawlins (plaintiff) and Charles Edward Bannister (defendant).",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18760626.xml",
+    "processed": true,
+    "transcript_length": 302888
+  }
+}

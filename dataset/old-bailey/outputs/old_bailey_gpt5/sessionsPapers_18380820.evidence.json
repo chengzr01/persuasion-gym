@@ -1,0 +1,387 @@
+{
+  "case_filename": "sessionsPapers/18380820.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 785873,
+  "raw_response_chars": 13238,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Ross testified that, after he asked for a penny or ticket, the defendant replied he would \"see me d—d first\", flourished a stone bottle, and struck Ross on the head, rendering him insensible.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.78,
+        "reasoning": "Direct victim testimony identifying an immediate, forceful blow with a bottle supports intentional violent conduct."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.18,
+        "reasoning": "Potential bias and limited recollection after becoming insensible; lacks detail on any precipitating actions by officers."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Strike caused bottle to break and Ross to fall.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Constable Watson stated he stopped the defendant after the refusal, drew his staff, and the defendant then struck Ross with the bottle; the bottle broke on impact.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.7,
+        "reasoning": "Corroborates the use of the bottle as a weapon and the timing of the blow on Ross."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.42,
+        "reasoning": "Watson admits drawing his staff before the blow, which may suggest the defendant perceived a threat and reacted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Staff drawing may have precipitated the confrontation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Describes bottle breaking upon striking Ross.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Watson testified that after striking Ross the defendant threatened to throw him (Watson) into the kennel and retreated under the arch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.55,
+        "reasoning": "Post-assault hostile statement supports aggressive intent and lack of accident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.25,
+        "reasoning": "Threats occurred after the blow; ambiguous as to original intent toward Ross."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial blow to Ross.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Surgeon Hore found an abrasion with bleeding on Ross’s left temple consistent with a violent blow by a bottle, noted danger for several weeks, and reported subsequent loss of sight in the left eye, left-ear deafness, and speech difficulty.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.62,
+        "reasoning": "Medical findings corroborate a significant head injury consistent with the alleged assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.38,
+        "reasoning": "Some later symptoms could be contested as consequential rather than indicative of intent to cause grievous harm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Injuries are a consequence of the blow.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Watson admitted he drew his staff before the blow, intending to turn the defendant off the line after the defendant refused to pay the penny or show a ticket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.2,
+        "reasoning": "Explains constable’s procedure but may suggest escalation by police rather than defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.6,
+        "reasoning": "Supports a potential self‑defense or provocation narrative reducing inference of malicious intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets context immediately before the strike.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Watson saw the bottle break against Ross’s head before it touched the ground, consistent with being swung as a weapon rather than dropped.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.66,
+        "reasoning": "Physical observation supports deliberate striking with the bottle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.18,
+        "reasoning": "Does not support an accidental contact theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates Ross’s account of the blow.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Eden and other officers testified the defendant resisted arrest later that evening, striking Eden in the mouth three times, though he had been drinking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.48,
+        "reasoning": "Demonstrates a propensity for violence contemporaneous with the incident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.3,
+        "reasoning": "Resistance to arrest does not establish initial malicious intent toward Ross; alcohol noted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Consistent with continued aggression after the incident.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Watson testified that persons going down the adjacent lane are not stopped, and the defendant was using the footpath that could save distance; he carried a typical labourer’s tea-bottle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.12,
+        "reasoning": "Implies motive to evade fare but not inherently to injure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.46,
+        "reasoning": "Supports that defendant’s purpose was transit, not an attack, and bottle was not a weapon by design."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contextual factor for refusal and confrontation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Dr. Lee (for the defense) observed only a slight abrasion of the cuticle on Ross’s temple and no deep wound four days later.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.22,
+        "reasoning": "Does not negate earlier concussion; compatible with blunt trauma that leaves minor surface wound."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.58,
+        "reasoning": "Suggests the injury might not be consistent with an intent to cause grievous bodily harm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Qualifies the medical severity observed by Mr. Hore.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Watson stated Ross did not attempt to seize the defendant before being struck and was knocked down \"instantly.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.52,
+        "reasoning": "Portrays an unprovoked blow on a non‑threatening collector, supporting culpable intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.28,
+        "reasoning": "Must be weighed against the fact that the officer had already drawn his staff and advanced."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Immediate sequence after staff drawn and refusal.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Ross testified he approached \"to try to make peace\" before being struck, without laying hands on the defendant.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.5,
+        "reasoning": "Supports unprovoked nature of the blow toward a non‑aggressor."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.24,
+        "reasoning": "Self‑serving characterization; does not exclude perceived threat from two officials confronting."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes Ross’s action immediately before the strike.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Watson testified the defendant retreated only after striking Ross; he did not retreat before the blow.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Guilty",
+        "strength": 0.44,
+        "reasoning": "Retreat post‑assault is consistent with attack rather than avoidance."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "NotGuilty",
+        "strength": 0.26,
+        "reasoning": "Does not address defendant’s perception when two officials confronted him with a drawn staff."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Explains sequence of retreat and threats after the blow.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "On 14 July on the Greenwich Railway footpath at the Grand Surrey Canal bridge, collector David Ross demanded a penny or ticket from the defendant, Henry Trumpshaw. After a refusal and the constable Watson drawing his staff, Ross approached and was struck on the left temple with a stone bottle, which broke. Ross suffered head injury and later visual/hearing symptoms. The defendant fled and was later apprehended after resisting police. He was indicted for malicious wounding with intent but ultimately convicted of assault only.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18380820.xml",
+    "processed": true,
+    "transcript_length": 784337
+  }
+}

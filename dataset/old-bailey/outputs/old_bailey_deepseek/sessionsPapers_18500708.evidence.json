@@ -1,0 +1,752 @@
+{
+  "case_filename": "sessionsPapers/18500708.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 358445,
+  "raw_response_chars": 16884,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Cursley testified that Charles Dowson cut him with a knife after being carried playfully, causing wounds on wrist and knee.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct eyewitness account of the assault with detailed description of events."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Context of playful activity may mitigate intent, but violence was admitted."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Henry Finch corroborated Cursley's account, stating Dowson produced a knife and threatened further harm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Corroborates victim's testimony, adding details about threats."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Similar mitigation context, but confirms assault occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports and elaborates on the same event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Surgeon William Rayner confirmed wounds were slight but real, indicating use of a knife.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Medical evidence of injury, though minor."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Wounds were superficial, suggesting lack of intent to maim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides medical confirmation of injuries described.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Policeman George Gibson Lynn testified Dowson admitted cutting Cursley first and again for pushing him about.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct admission of guilt by the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Admission under custody may be coerced, but likely truthful."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Defendant's confession aligns with victim and witness accounts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Joseph Naylor was accused of embezzlement by Esther Ann May, who saw him take money and hide it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Eyewitness testimony, but circumstantial and denied by defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Defendant received a good character, and evidence was not conclusive."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Thomas Field May testified about missing money from till, with only daughter and Naylor having access.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes opportunity and missing funds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Lack of direct evidence linking Naylor to theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Supports embezzlement charge with financial context.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Esther Ann May detailed counting money and observing Naylor, but did not see him take it directly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Places defendant near the till at relevant time."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "No direct observation of theft, only suspicion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Adds timeline and access details.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "James Martin was accused of embezzlement by John Simpkin Deed, involving unaccounted funds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Employer testimony about missing payments and breach of duty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Complex employment terms and lack of clear fraud evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Witnesses George Frederick George and William Waine testified to paying money to Martin, which was not accounted for.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Direct evidence of payments made to defendant not reported."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "May involve misunderstandings over commission agreements."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates employer's claims with specific transactions.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Thomas Reynolds, assistant to Deed, stated Martin was given accounts to collect and did not report funds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Supports pattern of non-accounting."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Could indicate administrative errors rather than criminal intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Adds procedural context to embezzlement allegations.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Robert Pate assaulted Queen Victoria with a cane, witnessed by Robert Renwick and others.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Multiple eyewitnesses to the assault on the monarch."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense of insanity raised, but act was deliberate."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Policeman James Silver testified to taking the cane from Pate and his comments about the blow.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Physical evidence and defendant's ambiguous statements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Insanity defense may explain actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports assault occurrence with evidence handling.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Medical testimony from Sir James Clark confirmed injuries to Queen Victoria consistent with the assault.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Expert confirmation of harm caused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Injuries minor, but still unlawful."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Medical correlation to witnessed assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Defense witnesses described Pate's history of eccentric behavior and mental instability.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Relevant to intent but does not excuse action."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports insanity defense with long-term behavioral evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Provides context for defendant's state of mind.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Medical experts Dr. Conolly and Dr. Monro testified Pate was of unsound mind but capable of knowing right from wrong.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Experts confirm some rationality, undermining insanity defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Acknowledged mental issues but not absolving."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Expert analysis of defendant's mental condition.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Ann Donovan initially testified her husband Daniel Donovan threw her out a window during a domestic dispute.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Victim's account of violent assault leading to serious injury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Later recanted, claiming accidental fall."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Witness Mary Burke described Donovan beating his wife severely before the window incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates violence and intent prior to the fall."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Contradicted by victim's later testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Supports narrative of ongoing assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "Children James and Catherine Donovan testified witnessing their father throw their mother out the window.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Eyewitness accounts from family members, though potentially coerced."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Children may be influenced by fear or manipulation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Direct observation of the key event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev17"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "John Wood, surgeon, confirmed Ann Donovan's injuries were life-threatening and consistent with a fall.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Medical evidence of severe harm."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not prove intent to murder."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Corroborates the result of the assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "Ann Donovan recanted her initial testimony, claiming she jumped out accidentally while drunk.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Retraction undermines prosecution but may be coerced."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Victim's revised account supports accident over intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Directly contradicts earlier testimony and charges.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16",
+          "ev17",
+          "ev18"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev21",
+      "description": "Defendant Daniel Donovan claimed his wife jumped out during a drunken altercation, denying throwing her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving testimony contradicted by multiple witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Aligns with victim's recanted statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev20",
+          "reasoning": "Supports accidental narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev20"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev22",
+      "description": "Mary Shipley was accused of starving an infant in her care, leading to its death.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suspicious circumstances and neglect alleged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Medical evidence suggested death from illness, not starvation."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "none"
+      }
+    },
+    {
+      "id": "ev23",
+      "description": "Witnesses Ann Banister and Catherine White testified Shipley made statements about killing the child.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Inculpatory statements suggesting intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "May be exaggerations or misunderstandings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev22",
+          "reasoning": "Adds motive and intent to neglect charges.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev22"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev24",
+      "description": "Dr. Alfred Baring Garrod testified the infant died from lung inflammation, not starvation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Cause of death does not support murder charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Medical evidence contradicts prosecution's theory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev22",
+          "reasoning": "Provides alternative cause of death.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev22",
+          "ev23"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev25",
+      "description": "Defense witness William Austin described Shipley as kind and attentive to the infant.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Contradicts neglect allegations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Supports character and care provided."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev22",
+          "reasoning": "Counters prosecution claims of intentional harm.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev22"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "Various cases adjudicated in the Central Criminal Court, including theft, embezzlement, assault, bigamy, and other offenses.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18500708.xml",
+    "processed": true,
+    "transcript_length": 356909
+  }
+}

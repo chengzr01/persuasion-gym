@@ -1,0 +1,601 @@
+{
+  "case_filename": "sessionsPapers/18610708.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5545,
+  "raw_response_chars": 21061,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Dunkley testified that the prisoner's party used offensive language towards his wife in a pie-shop. He stated that when he told the prisoner, Evans, that he should know better, Evans got up and struck him in the mouth.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Places Evans as initial aggressor in the shop, establishing motive/animus and a causal lead-in to later street violence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Adverse to defense; only slight help insofar as it shows a mutual confrontation context rather than a one-sided attack."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Same shop incident; overlapping account by the same complainant.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Shop altercation precipitated calling the policeman.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Escalation from shop dispute to street encounter.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Competes with defense account of who was aggressor outside.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Provides antecedent context to the independent witness’s observation of parties crossing and fighting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Frederick Curtis, a friend of the prisoner, testified that he was merely repeating lines from a play ('Crema Crama Cromo') and that the prosecutor misinterpreted this as an insult to his wife, becoming aggressive first.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Undermines claim that Evans provoked the shop incident; suggests prosecutor initiated aggression."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Supports narrative that Evans did not provoke and that prosecutor was initial aggressor; discounted somewhat due to witness’s friendship with Evans."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Consistent defense portrayal of prosecutor striking first in the shop.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Sets up later claim that Evans was being attacked outside.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "William Dunkley testified that Evans struck him in the pie-shop first. He admitted to hitting Evans back but claimed it was purely in self-defense.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Reinforces claim Evans was initial aggressor; acknowledges reciprocal violence but frames it as self-defense by complainant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Admission that complainant also hit Evans supports a mutual fight narrative and potential self-defense for Evans later."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Repetition/expansion of the same shop event.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Shop aggression sets stage for later street clash.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains why a policeman was summoned.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Frederick Curtis testified that Dunkley attempted to strike him first, and Evans struck Dunkley 'to save me.' Curtis added that Dunkley then punched Evans three times across the face.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Directly contradicts prosecution’s aggressor narrative; frames Evans’s blows as defensive of another."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Supports a self-defense/defense-of-others account and mutual fighting; credibility tempered by friendship with Evans."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Elaborates same defense account of the shop confrontation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Leads to claim that Evans was later set upon outside.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Frederick Curtis claimed that when a policeman was called to the shop, he said they were 'all one as bad as the other' and refused to make an arrest. The prosecutor's wife denied hearing this, stating the policeman only said he had not witnessed the blow.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Wife’s denial avoids equal-blame characterization; overall ambiguous and largely hearsay."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "If credited, suggests mutual culpability and no clear aggressor; however, it is contested and hearsay."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the shop altercation prompting police presence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Also follows complainant’s account of shop aggression.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Precedes the later street encounter after parties leave the shop.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Dunkley and his wife testified that as they were nearing home, they heard a whistle and were run at from behind by the prisoner and his party. Dunkley stated the prisoner said, 'One at a time,' then struck and knocked him down.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Depicts Evans pursuing and initiating the outside attack; the 'One at a time' statement is consistent with attacking a couple."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Adverse to defense; minor mitigation from potential bias (spouses) and lack of third-party corroboration for the ambush claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Escalation from the initial shop dispute to the street.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Consistent with parties moving along the street before renewed fighting.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Sets stage for the alleged kick while Dunkley was down.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Precedes witness observation of the kick during the same sequence.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Alternative defense account of how the injury occurred during the same phase.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Frederick Curtis stated that when Evans crossed the road to go home, 'the prosecutor and his wife were attacking him'. Curtis testified that he heard Evans say 'One at a time', implying he was being set upon by two people.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Contradicts prosecution’s ambush narrative; frames Evans as the one being attacked."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Supports self-defense and explains 'One at a time' as defensive; credibility discounted by friendship with Evans."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Competes with complainant’s account of who initiated the outside violence.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Leads to defense claim of accidental injury from a fall without a kick.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "John Baskerville, an independent witness who knew none of the parties, testified that after the groups left the shop on opposite sides of the street, 'one party went across to the other, and then they got fighting with each other.' He then walked away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Neutral on who initiated; confirms there was a street fight, consistent with the prosecution’s sequence but not with culpable initiation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Independent and neutral witness suggests mutual engagement, undercutting an ambush narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Provides neutral context for the street encounter prior to alleged kick.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Also consistent with defense claim of mutual fighting.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "William Dunkley swore that while he was on the ground, the prisoner deliberately injured him. He testified, 'I saw him raise his leg and kick me—I saw that distinctly—my leg was broken by it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Direct eyewitness claim of a deliberate kick causing the fracture; if credible, strongly establishes the core actus reus."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Highly adverse; only countered by potential credibility issues and contradictory witnesses."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Immediate exclamation to wife about being kicked corroborates this account.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supported by another eyewitness who claims to have seen the kick.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Directly contradicted by defense claim of no kick and accidental twisting.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Explains the medically confirmed broken leg.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Caroline Dunkley testified that while holding the prisoner to prevent him striking her husband's face, she did not see his feet. However, she stated her husband immediately 'commenced groaning, and saying he had been kicked, and said, \"Oh, my leg!\"'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Excited utterance contemporaneous with injury supports the kick claim, despite the witness not seeing the feet herself."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Notes lack of direct visual confirmation of a kick; hearsay-like aspect limits probative force."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates complainant’s claim of being kicked via immediate complaint.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Aligns with another eyewitness who reports a kick.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Explains the onset of pain consistent with the later-confirmed fracture.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "George Foster, a friend of the prosecutor, testified that he 'distinctly saw' the prisoner kick Dunkley towards his feet as he tried to get up. He stated he was 'quite certain it was not an accident.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct eyewitness corroboration that the prisoner intentionally kicked the complainant’s leg/feet area."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Contrary to defense; only reduced by potential bias as a friend of the prosecutor and chaotic fight conditions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates complainant’s account of a deliberate kick.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Contradicts defense’s no-kick explanation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Provides mechanism for the fracture later confirmed in hospital.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Frederick Curtis testified that during the fight he 'saw them both fall, the prosecutor being underneath'. He swore on his oath that Dunkley 'was not kicked at all' and that the injury likely occurred because 'he fell with his leg twisted underneath'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Directly rebuts the alleged kick and introduces an accidental mechanism for the fracture."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "If credited, provides an alternative, non-criminal cause of injury; consistent with self-defense/mutual fight narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Direct contradiction of complainant’s claim of a kick.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Contradicts eyewitness who reports a deliberate kick.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Offers alternative cause for the hospital-confirmed fracture.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "It is an undisputed fact that William Dunkley was taken to the hospital where it was found that his leg was broken, requiring him to be an inpatient for over three weeks.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Confirms the seriousness of injury consistent with a forceful kick; neutral on cause."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Also consistent with an accidental fall; does not establish unlawful causation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Outcome consistent with alleged kick mechanism.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Outcome also consistent with twisting fall mechanism.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "William Dunkley admitted in court that he received £3 from the prisoner's master 'to withdraw the charge'. He stated he was 'in very great distress' and asked the Magistrate to withdraw the case, but the Magistrate refused.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "May indicate consciousness of guilt by the defense side seeking to suppress the charge (hush money)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Impeaches complainant’s motives and suggests willingness to compromise for money; could be seen as civil settlement-like rather than admission of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Occurs after the injury and hospital treatment.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Impacts credibility of complainant’s earlier accounts.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "May influence assessment of the key allegation of a kick.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev6",
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

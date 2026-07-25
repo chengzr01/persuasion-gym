@@ -1,0 +1,572 @@
+{
+  "case_filename": "sessionsPapers/18490101.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4660,
+  "raw_response_chars": 19649,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Theophilus Norman, a porter, testified that the prisoner, John O'Brien, asked to borrow an empty chest to carry some books for a person. O'Brien offered to leave his coat as a deposit for the chest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Borrowing a chest under a pretext can be construed as planning or creating a cover story to remove goods from the warehouse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "He openly borrowed the chest and left his coat as a deposit, consistent with an innocent, legitimate purpose."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sets up O'Brien having the chest, enabling him to descend with something inside it.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The borrowed chest and its contents precipitated the pursuit and flight when challenged.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Provides factual basis for O'Brien’s later innocent explanation about carrying items for a gentleman.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Joseph Packburn, another porter, testified that he saw O'Brien coming down from the warehouse with something inside the chest. He alerted Theophilus Norman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Eyewitness observation of removal of concealed items from the warehouse supports unauthorized taking."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Consistent with O'Brien carrying goods for a third party; the chest could contain lawful items unknown to him."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Descended with the same chest he had borrowed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Alert and confrontation triggered O'Brien’s flight.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Observation led to pursuit culminating in discovery of hidden bags.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Upon being spotted by Packburn, both Norman and Packburn called out for O'Brien to stop. Instead of stopping, O'Brien fled the premises.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Flight upon challenge is evidence of consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Flight can stem from panic or fear (e.g., of being suspected due to prior record) rather than guilt for this offense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Flight occurred immediately after being seen and challenged with the chest.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Pursuit led to O'Brien being found and ordered away by a landlady.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confrontation after flight elicited a false exculpatory statement about Epps's Coffee-house.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Norman found O'Brien in a nearby passage where the landlady of a public-house was ordering him away, stating, 'she would not have his stolen things there.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Contextual support suggesting contemporaneous possession of stolen goods; moderately probative though partly hearsay-like."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The landlady’s remark is not direct proof; could reflect suspicion or misunderstanding rather than actual possession of stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "O'Brien was located during the immediate aftermath of his flight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confrontation at or near the public-house preceded O'Brien’s false statement about Epps's Coffee-house.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Botwell corroborates that O'Brien was ordered out of a public-house.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When confronted by Norman, O'Brien claimed he had left the items at Epps's Coffee-house. An inquiry proved he had not been there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "A false exculpatory statement strongly suggests consciousness of guilt and an attempt to mislead investigators."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could be a confused or panicked response under pressure, but this is weak compared to the clear falsity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The false statement followed the confrontation at or near the public-house.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Subsequent search with O'Brien led to the recovery of hidden bags.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Botwell corroborates that O'Brien made this false claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Norman, accompanied by O'Brien, found a bundle of the stolen canvas bags hidden in a corner under a pair of steps in a yard.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Discovery of the stolen property hidden nearby while escorted by O'Brien points to his recent possession and concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Conceivably another person hid the items; O'Brien’s presence during discovery does not prove he placed them there."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Occurred after the false claim about Epps's and subsequent search.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The recovered bundle enabled identification of the tying knot.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Upon discovery and arrival of the foreman, O'Brien begged forgiveness.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Both Norman and Botwell testified that the recovered bundle of bags was tied with a specific type of knot that the prisoner characteristically used.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Distinctive tying method linked to the defendant connects him to the concealed stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The identification of a 'characteristic knot' could be mistaken or not unique; defendant denies it was his knot."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The knot observation is contingent on the recovered bundle.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Defendant’s denial directly contests the knot attribution.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Upon the discovery of the bags and the arrival of the foreman, Mr. Machin, O'Brien cried and begged for forgiveness.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Begging forgiveness at the discovery scene functions as an implied admission of wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Emotional pleas can reflect fear of punishment or concern (e.g., for a sick wife) rather than acknowledgment of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Emotional reaction followed the discovery of the stolen bags.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "While begging, he made a statement about being 'put up to it.'",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "William Botwell corroborated Norman's account, stating he was present when O'Brien lied about Epps's Coffee-house and was ordered out of a public-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Independent corroboration strengthens the reliability of the false exculpatory statement and the public-house incident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Corroboration diminishes alternative explanations; limited room remains to argue misunderstanding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confirms the public-house ordering out episode.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms the false Epps's Coffee-house claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Botwell testified that when O'Brien went on his knees to beg for mercy, he claimed he was 'put up to it' and mentioned having a sick wife at home.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Statement 'put up to it' is an inculpatory admission implying involvement in the theft, even if influenced by another."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "May reflect coercion, desperation, or mitigation plea rather than a clear, voluntary confession to theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Content of the plea occurred during the same begging-for-mercy episode.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Undercuts the later innocent explanation by acknowledging complicity.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In his defense, O'Brien claimed a gentleman hired him to carry some things and that he borrowed the chest for that purpose, stating there was 'nothing in it that I knew of.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving statement conflicts with multiple incriminating facts (flight, false alibi, hidden goods, implied admission)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides a coherent innocent narrative consistent with openly borrowing the chest and lacking knowledge of contents."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains his request to borrow the chest as part of a legitimate job.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Conflicts with the proven-false claim about Epps's Coffee-house, damaging its credibility.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Contradicted by his earlier inculpatory 'put up to it' statement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner denied that the knot on the bundle was his, claiming he had lost his own knot the Friday before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "A denial is weak against two witnesses; explanation about losing his knot is uncorroborated and may be ad hoc."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Raises reasonable doubt about the uniqueness and attribution of the knot linking him to the bundle."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Directly rebuts the identification of the characteristic knot.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner claimed to Botwell that he had previously sold Mr. Hanson £8 10s. worth of bags.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "At most suggests familiarity/opportunity; primarily a self-serving claim not directly exculpatory of the charged theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Implies legitimate dealings with similar goods, offering an innocent context for possession or access."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Provokes rebuttal that prior sales were of a different sort.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In response to the prisoner's claim of prior sales, witness William Botwell stated that the bags previously sold were 'not of that sort.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Rebuttal narrows the innocent explanation by distinguishing the recovered bags from any prior legitimate sales."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Undermines the defense’s attempt to normalize possession; little residual exculpatory value remains."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Direct rebuttal of defendant’s claim about prior sales.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "A police officer, John Davis, produced a certificate of the prisoner's previous conviction in October 1847, for which he was confined for three months.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Impeaches character and may support propensity or reduce credibility, though of limited direct probative value for the charged act."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Marginally supports alternative explanation for flight (fear due to prior record), but overall prejudicial against the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Provides an alternative reason for flight, potentially weakening its probative value as consciousness of guilt for this offense.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

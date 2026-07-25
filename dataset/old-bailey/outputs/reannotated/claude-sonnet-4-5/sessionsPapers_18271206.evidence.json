@@ -1,0 +1,705 @@
+{
+  "case_filename": "sessionsPapers/18271206.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 6378,
+  "raw_response_chars": 27392,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Richard Luscomb testified that a man, whom he identified as the prisoner William Baker, approached him near the bason in Hyde Park, insisted he change his route, and when Luscomb refused, the man swore at him, forcibly wrenched his umbrella away, and ran off toward the Serpentine River.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct testimony from victim establishing initial confrontation and theft of umbrella. Shows force and intimidation. Victim positively identifies defendant as perpetrator."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Defense could challenge victim's identification reliability and suggest the confrontation arose from other circumstances (as later alleged). The umbrella taking could be characterized differently in context."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The initial confrontation and umbrella theft directly leads to Luscomb pursuing Baker, which results in the assault and robbery",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The umbrella taken in ev1 is the same umbrella held by prisoner during threats in ev3",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Luscomb testified that after pursuing the man, the man stopped suddenly, knocked him down with his fist, rendering him senseless. Upon regaining consciousness, Luscomb found his trousers pockets turned inside out and his purse, containing four sovereigns and four shillings, was gone.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Describes violent assault and clear evidence of robbery (pockets turned out, purse missing). Establishes all elements of robbery: force, fear, and taking of property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Luscomb admits he was unconscious and didn't directly witness the taking. Questions remain about who actually took the money since no stolen money was found on prisoner."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Luscomb's pursuit of the man who took his umbrella leads directly to this violent confrontation",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "After the assault and robbery, the prisoner threatens Luscomb to prevent further pursuit",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This evidence is the basis for the admission in ev12 that Luscomb didn't directly see the taking",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev12",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Luscomb stated that after the robbery, the prisoner stood a short distance away holding the umbrella and threatened him, saying if he attempted to come another step, he would 'beat my brains out' and murder him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows consciousness of guilt - prisoner still possessing stolen umbrella and making violent threats to prevent capture. Demonstrates continued intimidation and fear element of robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense could argue this shows emotional reaction consistent with their alternative narrative of being provoked, though holding the umbrella is problematic."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Threats occur immediately after the assault and robbery",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The threats caused Luscomb to fear for his life and take alternative route",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Prisoner still carrying the umbrella when confronted at Cumberland-gate",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Fearing for his life, Luscomb did not immediately follow the prisoner but took a different, faster route and managed to arrive at Cumberland-gate before him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Demonstrates genuine fear caused by threats, supporting robbery charge. Shows victim's reasonable response and determination to apprehend perpetrator despite fear."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Could suggest Luscomb had opportunity to plan confrontation and manufacture evidence. If truly robbed and threatened, why pursue at all?"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Luscomb's fear and route choice directly caused by prisoner's threats",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Taking alternative route enabled Luscomb to arrive first and confront prisoner at gate",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "At Cumberland-gate, Luscomb confronted the prisoner, who was still carrying the umbrella. Luscomb seized him, charged him with the theft, and in the ensuing struggle, the prisoner shoved Luscomb away and dropped the umbrella before running back into the park.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Prisoner still in possession of stolen umbrella, physically struggled to escape when confronted, and fled - all indicating consciousness of guilt. Immediate fresh pursuit established."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Flight and possession of umbrella are highly incriminating. Defense could only argue panic or alternative explanation for having umbrella, but this is weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Luscomb's alternative route enabled this confrontation at Cumberland-gate",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Luscomb's cries during this confrontation alerted the soldiers who then pursued prisoner",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Independent witness Abraham Brown observed this same confrontation and scuffle",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Two soldiers, Mark Welch and Charles Bristow, testified they were at Cumberland-gate, heard Luscomb's cries of 'Murder! Robbery! and Stop thief!', saw a man running among the trees, and pursued him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent corroboration from military witnesses of fresh pursuit immediately after crime. Establishes continuous chase and flight indicating guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Soldiers didn't witness the actual robbery, only heard accusations and saw someone running. Could argue they didn't independently verify who was guilty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Soldiers heard Luscomb's cries during the confrontation at Cumberland-gate",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Soldiers' pursuit directly led to catching the exhausted prisoner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev7",
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The soldiers testified that when they caught the prisoner, he was exhausted, 'quite out of breath', and had his waistcoat and trousers unbuttoned.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Prisoner's physical state consistent with fleeing scene of crime. Unbuttoned clothing suggests hurried flight and possible concealment or disposal of stolen items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Being out of breath only shows he ran, not why. Unbuttoned clothing could have innocent explanation or suggest he was searching for money to offer as mentioned in ev16."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Exhausted state resulted from soldiers pursuing and catching him",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Unbuttoned clothing suggests possible disposal of stolen items, explaining why none found during search",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Items found next day near where exhausted prisoner sat after capture",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Luscomb positively identified the prisoner in court as the man who robbed him, stating that it was a moon-lit evening and he had a clear view of his face during their encounters.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Positive identification with explanation of good viewing conditions (moonlight) and multiple encounters during incident. Critical for establishing defendant's identity as perpetrator."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Cross-racial or stress-induced identification errors possible. Victim had motive to identify someone if his own conduct was questionable (as defense suggests)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Identification links prisoner to initial confrontation and umbrella theft",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Identification links prisoner to assault and robbery",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Under cross-examination, Luscomb admitted that he was a servant who had been out of a situation for about three days at the time of the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Potentially weakens credibility by suggesting victim may have had financial motive to fabricate or exaggerate. However, doesn't directly contradict core facts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Unemployed servant carrying 4 sovereigns raises questions. Could suggest motive to rob someone else or fabricate claim. Undermines victim's credibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Unemployment context makes explanation for being in Hyde Park late at night more questionable",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Unemployment and being in park at night supports defense theory of improper behavior",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Luscomb's reason for being in Hyde Park was that he was going to Cadogan-place to pay a debt, but decided he was too tired and turned back. This was presented as a potentially weak or inconsistent explanation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Weak explanation for presence in park undermines credibility somewhat, but doesn't negate physical evidence or corroborating witnesses."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Implausible explanation (too tired to continue but carrying substantial money in park at night) supports defense theory of alternative, improper purpose for being there."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Unemployment makes his possession of 4 sovereigns and reason for being out questionable",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Weak explanation for presence supports defense allegation of improper conduct",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The defense counsel suggested, and the prisoner later alleged, that Luscomb had made improper 'proposals' to Baker, which angered him and led to the confrontation. Luscomb vehemently denied this.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Defense allegation is unsupported and Luscomb denied it. However, it introduces alternative explanation that could create reasonable doubt with jury."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides alternative motivation for confrontation. In 1827, such allegations could significantly damage victim's credibility and explain defendant's anger, though unsupported by evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Victim's unemployment and circumstances make defense allegation seem more plausible",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Victim's weak explanation for being in park supports defense theory",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev18",
+          "reasoning": "Prisoner's own statement repeats this defense theory",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev18"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Luscomb admitted that he was rendered insensible by the blow and therefore did not directly see the prisoner take the money from his pocket, but inferred it because the prisoner was the only person there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Honest admission that strengthens overall credibility, though it creates gap in direct observation. Inference is reasonable given circumstances."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "No direct evidence prisoner took the money. Creates reasonable doubt about who actually took it. Combined with no money found on prisoner, this is significant weakness."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This admission relates to the robbery described in ev2",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Lack of direct observation combined with no money found on prisoner creates doubt about taking",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev14"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The morning after the robbery, the soldiers returned to the park and found Luscomb's silk handkerchief at the spot where the prisoner sat down after being caught, and his glove nearby.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Physical evidence linking prisoner to stolen property. Finding items where prisoner rested after capture suggests he possessed and disposed of them during flight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Items found next day could have been planted or lost by victim elsewhere. No chain of custody. But location where prisoner sat is incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Items found at location where exhausted prisoner sat after being caught",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Handkerchief and glove were among items reported stolen in ev2",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "When the prisoner was apprehended and searched at the watch-house, none of the stolen items (purse, sovereigns, shillings) were found on his person.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Can be explained by disposal during flight (unbuttoned clothing suggests this). Handkerchief and glove found later support this theory. But it is a weakness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Strong evidence for defense. If prisoner committed robbery, where is the money? Combined with victim not directly seeing the taking, creates substantial doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Unbuttoned clothing when caught suggests possible disposal of items during flight",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "No money found supports defense argument that victim didn't see who took it",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Some items found later suggest disposal, but absence of money remains problematic",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Abraham Brown, a tailor and independent witness, testified that he was at Cumberland-gate and saw Luscomb raise the alarm. He then saw the prisoner arrive, scuffle with Luscomb, and saw an umbrella and hat fall to the ground before the prisoner ran off.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Independent witness corroboration of key events at Cumberland-gate. Confirms prisoner had umbrella, fled scene, and validates Luscomb's account of confrontation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Independent witness testimony is highly credible. Only defense argument is witness arrived after alleged robbery and didn't see it occur."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Independent corroboration of the same confrontation described by Luscomb",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev16",
+          "reasoning": "Same witness later heard prisoner's offer to pay money at watch-house",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5",
+          "ev16"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Abraham Brown testified that at the watch-house, the prisoner publicly offered Luscomb money to be let go, saying 'I will give you 10l. or 20l. or 30l. if you will let me go - I can easily raise it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Extremely strong evidence of consciousness of guilt. Offering large sums of money to avoid prosecution is classic admission of culpability. Testified by independent witness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Very difficult to explain away. Could argue panic or desire to avoid scandal rather than guilt, but this is weak. Significantly undermines defense case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Same independent witness testified to both events, lending credibility",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Offer of large sums suggests prisoner had access to money, possibly the stolen funds",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "The witness Abraham Brown noted that the prisoner appeared before the Magistrate the next morning wearing a different coat ('a blue straight coat') than the 'loose great coat' he had on during the night of the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Suggests consciousness of guilt - changing clothing to alter appearance or dispose of evidence. Shows deceptive behavior after crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could have innocent explanation - prisoner may have simply changed clothes overnight. Not necessarily indicative of guilt, though suspicious timing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Change of coat could relate to disposing of clothing that might contain evidence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Changing coat could explain why stolen items not found - disposed of with original coat",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "In his defense, the prisoner stated his innocence, claiming Luscomb had been 'using very bad expressions' towards him and accused him of robbery to 'save himself.' He also claimed Luscomb knocked him down at the gate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Self-serving statement contradicted by multiple witnesses. Claim that Luscomb knocked him down contradicts independent witness Brown. Unsupported allegations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Presents alternative narrative consistent with defense theory, but unsupported by evidence and contradicted by independent witnesses. Weak without corroboration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Prisoner's statement repeats the defense theory introduced by counsel",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Prisoner's claim that Luscomb knocked him down contradicts independent witness Brown's testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

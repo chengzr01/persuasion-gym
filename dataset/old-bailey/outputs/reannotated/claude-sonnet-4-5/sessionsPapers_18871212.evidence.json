@@ -1,0 +1,527 @@
+{
+  "case_filename": "sessionsPapers/18871212.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4943,
+  "raw_response_chars": 19059,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Charles Heintz, a coffee-house keeper, testified that on November 19th, the prisoner Mary Ann Iveson came into his shop, ordered a 1d cup of coffee, and paid with a shilling. Heintz gave her 11d change.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes the basic transaction and that Iveson tendered a coin, but does not independently prove the coin was counterfeit or that she knew it was counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The ordinary nature of the transaction could support innocent receipt of a bad coin, though this is weak without additional exculpatory evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The shilling mentioned in ev1 is the one Heintz placed in his pocket as described in ev2",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "This shilling is later given to the constable as described in ev5",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Heintz stated that when he received the shilling from Iveson, he put it into his pocket where there was only one other coin, a two-shilling piece.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Establishes chain of custody and eliminates the defense argument that Heintz confused Iveson's shilling with another coin, making it highly probable the counterfeit coin examined came from Iveson."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Weakens potential defense that there was confusion about which coin came from Iveson, though does not address whether she knew it was counterfeit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Describes what happened to the coin received in ev1",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "This isolated coin is later retrieved and given to the constable",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Heintz testified that two or three minutes after Iveson left, another woman, Ruskin, entered and also attempted to pay with a shilling, which Heintz immediately identified as counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes a pattern suggesting coordination between Iveson and Ruskin, particularly when combined with evidence they were from the same mould. The short time interval suggests a planned scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could suggest mere coincidence, but the temporal proximity and location make this explanation weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Occurs shortly after the transaction in ev1, establishing temporal sequence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Heintz's suspicion from this event leads him to follow Ruskin",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Heintz stated that after returning the bad shilling to Ruskin, he followed her out of the shop and found her talking with the prisoner, Iveson, at the corner of Haley Street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strong evidence of association and coordination between the two defendants immediately after both attempted to pass coins at the same location, suggesting a joint criminal enterprise."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue coincidental meeting or innocent acquaintance, but the timing and circumstances make this weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Heintz follows Ruskin after the incident in ev3",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "This observation leads Heintz to seek a constable",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Heintz testified that upon seeing a constable, he approached him, and then went with the officer to charge both women. He gave the constable the shilling that Iveson had given him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes proper chain of custody for the physical evidence and shows Heintz's immediate belief that a crime had occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Neutral procedural evidence, though prompt reporting could suggest legitimacy of complaint."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Heintz seeks constable after observing the women together",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "This interaction is the same event from Officer Moulton's perspective",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The coin given to the constable is later examined by the inspector",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Policeman James William Moulton testified that he was spoken to by Heintz and saw the prisoner Iveson and Ruskin talking at a street corner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Corroborates Heintz's testimony about the women being together, providing independent witness confirmation of their association."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Merely confirms they were talking, which could be innocent, but context makes this weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Describes the same interaction from Officer Moulton's perspective",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Observation precedes the pursuit described in ev7",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Moulton testified that as he moved towards them, the prisoner Iveson walked hurriedly away up the street, with Ruskin following her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Flight behavior is strong evidence of consciousness of guilt, particularly the hurried nature and coordinated movement of both defendants."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Could argue innocent fear of police or other reasons for leaving, but hurried departure when approached by officer is damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The approach described in ev6 causes the flight in ev7",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The pursuit leads to Ruskin's disposal action",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Officer Moulton stated that as he overtook Ruskin, she threw something down the grating of a house at 23, Mansell Street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Disposal of evidence during apprehension is very strong evidence of consciousness of guilt and knowledge of criminality. The item is later confirmed as counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very difficult to explain innocent reason for throwing something away while being pursued by police."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Occurs during the pursuit described in ev7",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "The disposal leads to the recovery described in ev9",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Emily Gunby, a resident at 23, Mansell Street, testified that after being prompted by Officer Moulton, she went into her area and found a shilling, which she gave to the policeman.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Establishes recovery of the disposed coin and chain of custody, corroborating Officer Moulton's testimony about the disposal."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Neutral witness testimony that establishes the coin's recovery, offering little for defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Recovery of the item disposed of in ev8",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "The recovered coin is later examined by the inspector",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "William John Webster, inspector of coin to Her Majesty's Mint, testified that the two shillings—the one passed by Iveson and the one found in the grating—were both counterfeit.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Expert testimony establishing that both coins were counterfeit is crucial evidence proving the actus reus of the offense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Confirms the coins were counterfeit but does not address whether Iveson knew they were bad, which is the key defense claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Examines the coin provided to police in ev5",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Examines the coin recovered in ev9",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The examination in ev10 leads to the discovery in ev11",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Inspector Webster further testified that the two counterfeit shillings were from the same mould.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Extremely strong evidence establishing coordination and shared source between Iveson and Ruskin, making innocent coincidence virtually impossible and proving knowledge of the conspiracy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Devastating to the defense claim of innocent receipt, as it proves coordinated possession of coins from the same criminal source."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Further analysis of the coins examined in ev10",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "When Officer Moulton told Iveson he was taking her to the police station for uttering a counterfeit shilling, she replied, 'I know nothing about it.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "A denial is expected whether guilty or innocent, though when combined with other evidence of guilt, it can be seen as a self-serving statement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Consistent with claimed innocence and lack of knowledge, though simple denial carries limited weight."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Statement made during or after the apprehension described in ev7",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "When asked for her address at the police station, Iveson stated, 'I have no home.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Suggests transient lifestyle possibly consistent with criminal activity, and inability to verify identity or background could indicate flight risk or deception."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could indicate poverty and desperation that might explain innocent involvement or vulnerability to being given bad coin by others."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "After being searched at the station, Iveson was asked what she had done with the change she received from Heintz. She said she had paid it to a young woman whom she owed for lodgings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Convenient explanation for missing evidence (the good change) that cannot be verified, particularly when combined with her claim of having no home. Suggests possible fabrication."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Provides an explanation for the missing change, though the story is difficult to verify and somewhat inconsistent with having 'no home'."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains the disposition of the change received in ev1",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev13",
+          "reasoning": "Creates tension with the 'no home' statement",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "In her defense, the prisoner stated that a man gave her the shilling, and that she did not know it was bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Uncorroborated defense that cannot be verified and is undermined by the evidence of coordination with Ruskin and coins from same mould."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides an innocent explanation for possession, though heavily undermined by the totality of evidence, particularly the same-mould connection and association with Ruskin."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains how she came to possess the coin used in ev1",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

@@ -1,0 +1,518 @@
+{
+  "case_filename": "sessionsPapers/18140420.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4488,
+  "raw_response_chars": 18331,
+  "evidence": [
+    {
+      "id": "ev_whb_01",
+      "description": "Charles James Ashley, the person on whose account the bill was drawn, testified that the signature on the bill was 'most assuredly not' his.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Primary victim unequivocally denies authorship of the signature, strongly establishing the bill was forged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only minimal room to argue error or bias in Ashley’s assessment of his own signature."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_02",
+          "reasoning": "Sets the core claim (signature not genuine) that Jenkins later corroborates.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev_whb_02"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_whb_02",
+      "description": "William Jenkins, who was acquainted with Mr. Ashley's handwriting, testified that he believed the signature on the bill was not Mr. Ashley's writing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Independent witness familiar with Ashley’s handwriting corroborates that the signature was not genuine, reinforcing the forgery claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "As an opinion on handwriting, defense could question reliability, but it still substantially supports forgery."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_01",
+          "reasoning": "Corroborates Ashley’s denial of the signature.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_01"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_whb_03",
+      "description": "Mr. Ashley testified that he had once left his check book on a table and left the prisoner, Botterill, alone in the room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Opportunity evidence linking Botterill to access to the check book from which checks could be taken or copied."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Mere opportunity does not prove action; others might also have had access or nothing improper occurred."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_04",
+          "reasoning": "Explains how Botterill could have taken checks as later confessed.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_12",
+          "reasoning": "Provides context for the later admission that he, not Sinclair, was to blame.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev_whb_04",
+          "ev_whb_12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_04",
+      "description": "Officer John Collingbourne testified that Botterill confessed to him, stating he 'had taken several checks from the book' when visiting Mr. Ashley.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct confession of taking checks strongly implicates Botterill in the forgery scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Limited avenues to counter except to challenge voluntariness or reliability of the confession, which is not indicated here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_03",
+          "reasoning": "Confession refers to the opportunity created when left alone with the check book.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_06",
+          "reasoning": "Confession to taking checks precedes solicitation to have others go to the banker.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_08",
+          "reasoning": "Confession is consistent with later act of furnishing the bill for cashing.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_12",
+          "reasoning": "Earlier confession aligns with later written admission of responsibility.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_13",
+          "reasoning": "Both are admissions by the accused; this confession predates the arrest statement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_12",
+          "ev_whb_13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_05",
+      "description": "William Ayre, the cashier, testified that Ann Sinclair presented the bill, and he paid her £47 because the imitation of the signature was so correct he initially believed it to be genuine.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Establishes the uttering and the success of the forgery; shows the crime yielded funds linked to the bill in question."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Indicates even an experienced cashier was deceived, which can be used to argue others (including intermediaries) lacked guilty knowledge, though it does not exculpate Botterill."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_06",
+          "reasoning": "Follows from Botterill’s request to have someone go to the banker.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_07",
+          "reasoning": "Also follows from Evans’s corroborated account of the request.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_08",
+          "reasoning": "Payment occurs after Evans passed the bill to Sinclair to present.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_09",
+          "reasoning": "Precedes the flow of cash back to Botterill.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_09"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_06",
+      "description": "Ann Sinclair testified that on the day of the crime, Botterill said 'he must get Phoebe or me to go to the banker's.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows planning and direction by Botterill to have the bill uttered by others, implying knowledge and intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense could argue ambiguity about what was to be done at the bank or challenge credibility, but it remains inculpatory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_07",
+          "reasoning": "Evans corroborates hearing the same instruction.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_08",
+          "reasoning": "Precedes handing over the bill for presentation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_05",
+          "reasoning": "Precedes the actual presentation and payment at the bank.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_09",
+          "reasoning": "Part of the chain leading to the funds returning to Botterill.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_07",
+          "ev_whb_08",
+          "ev_whb_05",
+          "ev_whb_09"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_07",
+      "description": "Phoebe Evans testified, corroborating Sinclair, stating she heard Botterill say that 'you or Mrs. Sinclair must go to the banker's.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Corroborates Sinclair’s account of Botterill directing others to go to the bank, reinforcing intent and orchestration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possible attack on consistency or credibility, but overall supports prosecution’s narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_06",
+          "reasoning": "Corroborates Sinclair’s testimony about the same statement.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_08",
+          "reasoning": "Precedes the act of handing the bill to Evans for cashing.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_05",
+          "reasoning": "Precedes the presentation and payment at the bank.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_09",
+          "reasoning": "Part of the sequence culminating in money being returned to Botterill.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_06"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev_whb_08",
+      "description": "Phoebe Evans testified that the prisoner gave her the bill of exchange. She then gave it to Ann Sinclair to be cashed at the bank.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly ties the bill to Botterill as the source and shows he set the uttering in motion via intermediaries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense could question credibility or suggest innocent delivery, but context and corroboration weaken that argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_06",
+          "reasoning": "Implements the earlier instruction to go to the banker.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_07",
+          "reasoning": "Follows the corroborated request and leads to presentation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_05",
+          "reasoning": "Precedes Sinclair’s cashing at the bank.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_09",
+          "reasoning": "Part of the sequence resulting in money being returned to Botterill.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_05",
+          "ev_whb_09"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_09",
+      "description": "Both Ann Sinclair and Phoebe Evans testified that after the bill was cashed, the money was given to Evans, who took it upstairs and gave it to Botterill.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows proceeds of the forged bill went directly to Botterill, strongly indicating he orchestrated and benefited from the uttering."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Limited scope to argue innocent receipt; sequence and context suggest knowledge and control by Botterill."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_05",
+          "reasoning": "Occurs after the cashier pays out on the forged bill.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_08",
+          "reasoning": "Follows Evans receiving the bill and initiating the cashing process.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_10",
+      "description": "Phoebe Evans testified that she delivered a letter from the prisoner to a Mr. Voss.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Establishes chain-of-custody for a letter later attributed to Botterill that contains incriminating admissions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "By itself, neutral; could raise doubts about authorship or handling without corroboration from Voss and the letter’s content."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_11",
+          "reasoning": "Precedes Voss’s identification of the letter as being in Botterill’s hand.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev_whb_12",
+          "reasoning": "Precedes the use of the letter’s contents as an admission.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_11",
+          "ev_whb_12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_11",
+      "description": "David William Voss testified that he received the letter from Phoebe Evans, has seen the prisoner write, and believes the letter to be in Botterill's handwriting.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Links the incriminating letter to Botterill via handwriting familiarity, authenticating the admission source."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense may challenge handwriting identification, but absent strong rebuttal it significantly supports authorship."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_10",
+          "reasoning": "Follows from Evans’s delivery of the letter.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_12",
+          "reasoning": "Authenticates the letter before its contents are used as admissions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev_whb_12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_12",
+      "description": "The letter, attributed to Botterill, contained the statements 'she is not to blame; it is me' and 'If you think it best I will throw myself upon the mercy of Mr. Ashley and the bankers.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct written admission of responsibility and acknowledgment of wrongdoing toward Ashley and the bankers; highly probative of guilt and intent to defraud."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Little exculpatory value; only potential challenges are authorship or context, both addressed by related evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_10",
+          "reasoning": "Letter content follows from its delivery by Evans.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev_whb_11",
+          "reasoning": "Relies on Voss’s identification to attribute the admission to Botterill.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev_whb_13",
+      "description": "Officer Collingbourne testified that when he apprehended the prisoner, Botterill put out his hand and said, 'Collingbourne, you have me; it is the happiest moment I have in my life.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Statement on arrest appears to acknowledge being caught, functioning as an incriminating admission though somewhat ambiguous."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Ambiguity allows argument that it reflects relief at arrest for unrelated reasons or does not admit guilt of forgery specifically."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev_whb_04",
+          "reasoning": "Later in time than the earlier confession; both are admissions by the accused.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,637 @@
+{
+  "case_filename": "sessionsPapers/18070916.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4312,
+  "raw_response_chars": 22594,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Mary Skegil testified that on the afternoon of July 8th, she saw the prisoner coming up the steps of her apartments.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Places the accused at the scene immediately before the theft opportunity, establishing presence and opportunity via direct eyewitness observation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Mere presence near the lodgings is consistent with innocence (e.g., visiting or passing by) and does not prove possession or taking."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Unlocked door sets the stage for seeing someone approach; context for opportunity.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Observation of approach precedes noticing something concealed under his coat.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confrontation and flight occur after she first sees him approaching.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Later identification at coach-office ties back to the person she saw at her steps.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mary Skegil stated she had left no one in her apartment and had not locked the door, but had only pulled it after her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Explains how a theft could occur without signs of forced entry and narrows timeframe to her absence, modestly supporting the occurrence of a theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Unlocked door increases the possibility that someone else entered, supporting alternative-perpetrator explanations and weakening exclusive inference toward the accused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Background condition (unlocked door) precedes seeing the accused approach the lodgings.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Unlocked door facilitates the theft and subsequent disposal of items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Background condition consistent with items later being missing and recovered.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mary Skegil testified that the prisoner had something concealed under his coat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Direct, incriminating observation of possible recent possession consistent with stolen items shortly after being at the lodgings."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Ambiguous; the concealed item could be unrelated personal property, not necessarily the stolen goods."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows the initial sighting at the steps, deepening suspicion.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confrontation and flight plausibly triggered by being seen with concealed items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains why he might later discard items while running.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports later identification as the same person connected to the concealment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When Mary Skegil confronted the prisoner, he allegedly gave her abusive language and ran away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Flight and hostile reaction are indicative of consciousness of guilt when paired with presence and concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "A frightened or offended innocent person might flee confrontation, especially amid confusion; behavior alone is not dispositive."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Occurs after the initial sighting at the steps.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Running plausibly triggered by being seen with concealed items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Officer’s observation of running corroborates the ensuing chase.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Public cry of 'stop thief' and pursuit follow the flight.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Alternative explanation (broken window) offered upon apprehension relates to his flight.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mary Skegil stated that as the prisoner ran, he threw the things against a Greenwich-coach.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "If true, strongly links the accused to the stolen items and explains their recovery near the coach; weight tempered by later admission of occlusion (ev6)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Claim is weakened by the witness’s own admission she could not actually see the throw due to the coach (ev6)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alleged discard occurs during the flight that followed confrontation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Witness later concedes she did not actually see the throw because the coach obstructed her view.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Explains why the items were later recovered at/near the coach office.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Provides causal link to the bundle given to the officer at the coach office.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Mary Skegil admitted she did not see him throw the items because the coach was in the way, stating, 'I only saw part of my things drop; he went of the other side of the coach. Then you could not see what dropt. - A. No.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Undercuts the directness of the alleged throw (ev5), reducing the strength of the linkage between the accused and the discarded items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Creates reasonable doubt about whether the accused discarded the items; acknowledges observational occlusion and lack of direct visual confirmation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explicitly undermines the claim that he threw the items by admitting the throw was not seen.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The stolen items were recovered from the coach-office and identified by Mary Skegil as her property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Confirms a theft occurred and is consistent with the alleged discard near a coach; supports the narrative of immediate recovery of the stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Recovery location does not, by itself, tie the items to the accused, especially if the throw was not witnessed (ev6)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Recovery at the coach office follows the alleged discard against a coach.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Officer’s receipt of the bundle from the coach office relates to (and corroborates) the recovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Identification of the prisoner at the coach office occurs around the time and place of recovery.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Officer Edward Treadway testified that he saw the prisoner running up Scotland-yard towards the Strand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Independent corroboration of flight immediately after the confrontation, consistent with consciousness of guilt and the ensuing pursuit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Running can be consistent with panic or confusion due to a general chase; not conclusive of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Officer’s observation follows the confrontation and flight.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborative account of the same chase and public pursuit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Apprehension and subsequent taking to the coach office follow the chase.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Officer Alexander Dallas testified that he heard a cry of 'stop thief' and saw a number of people following the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Public cry and pursuit focused on the accused strengthens the inference of immediate suspicion tied to the theft event."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Crowd error is possible; a 'stop thief' cry can misidentify an innocent bystander amid confusion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The cry and pursuit occur after the initial flight from confrontation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates the officer’s observation of the chase involving the same person.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Accused’s explanation (broken window) is given upon apprehension after the chase.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Apprehension and taking to coach office follow the pursuit.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Officer Dallas testified that when he apprehended the prisoner, the prisoner claimed he had 'only broke a window, and could not pay for it'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Alternative wrongdoing admission explains flight but not theft; could indicate general consciousness of guilt unrelated to the charged offense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides an innocent alternative explanation for flight unrelated to theft, directly countering the inference that flight implies guilt of larceny."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Statement made upon apprehension after the public pursuit.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows the officer’s observation of running; offered as explanation for that running.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Officer Treadway took the prisoner to the coach-office where Mary Skegil identified him as the man that had robbed her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Post-apprehension identification by the victim links the accused directly to the theft event, corroborated by officer presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Potential for suggestiveness (one-suspect show-up at coach office) may reduce reliability, but absent further details it still weighs against the defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Identification occurs after the officer’s pursuit and apprehension.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows the public chase and apprehension precipitated by the stop-thief cry.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Takes place at the location tied to the recovered goods, connecting the suspect to the recovery site.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Officer Treadway testified that a bundle containing the gown and cloak was given to him by a servant in the coach office, in the presence of the prosecutrix.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Supports chain of custody and corroborates recovery of the specific items at the coach office in the victim’s presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not directly link the accused to the items; the origin of the bundle remains unobserved (consistent with ev6)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Consistent with items having been discarded near a coach and later handled at the coach office.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates the fact of recovery and identification of the items as the victim’s property.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "In his defense, Thomas Rose stated he is a plasterer from Chiswick and had come to town to visit his cousin in Tothil-street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Background claim about occupation and purpose of travel does not rebut the theft evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Benign purpose for being in the area slightly supports innocence but offers no time-specific alibi."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Provides context for his presence before hearing the 'stop thief' cry.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "The prisoner claimed that while walking through Spring-gardens towards the Strand, he heard a cry of 'stop thief'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Admits proximity to the scene and time of the chase; however, framed as bystander context rather than participant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides an innocent narrative consistent with being inadvertently caught up in a chase initiated by others."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Relates to the same 'stop thief' event described by the officer; alternative perspective.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "Leads into his claim that he stopped and asked a question before being taken.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9",
+          "ev15"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The prisoner stated that he stopped and asked a publican a question, at which point he was taken into custody.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "Self-serving statement conflicts with officers’ account of flight; provides little credible support for guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "If believed, contradicts the inference of continuous flight and suggests non-evasive behavior consistent with innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Continues his alternative narrative after hearing 'stop thief'.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Challenges the inference drawn from the officer’s observation of running by asserting he then stopped.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Counters the significance of the public pursuit by claiming non-flight at apprehension.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

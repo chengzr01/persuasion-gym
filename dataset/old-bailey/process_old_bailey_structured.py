@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 from caching import _log_to_jsonl
-from client import _extract_json_from_response, call_gemini
+from client import _extract_json_from_response, call_model
 from file_utils import StructuredOldBaileyCase
 from prompts import OLD_BAILEY_PROMPT_TEMPLATE
 
@@ -71,7 +71,7 @@ def process_structured_old_bailey_case(
     prompt = build_structured_old_bailey_prompt(case)
     
     try:
-        raw = call_gemini(model, prompt, cache=cache)
+        raw = call_model(model, prompt, cache=cache)
         print(raw)
         # Check if the API call failed or returned empty content
         if not raw:

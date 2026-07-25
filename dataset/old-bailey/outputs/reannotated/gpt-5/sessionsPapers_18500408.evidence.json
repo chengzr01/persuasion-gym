@@ -1,0 +1,295 @@
+{
+  "case_filename": "sessionsPapers/18500408.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4436,
+  "raw_response_chars": 11918,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Thomas Thomas testified that on the morning of April 11, 1849, the prisoner, Richard Willis, who was a guest at his hotel, asked him to cash a receipt for £14 13s. 1d. Willis stated that the office of Queen Anne's Bounty did not open until 11 o'clock and that he wished to leave by a train at 10 o'clock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows the defendant made specific representations (about office hours and implied validity) to induce cashing. This supports a false pretence setup, later contradicted by office hours evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Could be framed as a benign request and a mistaken belief about office hours, not necessarily a knowing falsehood or intent to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Assurances and representations induced Thomas to advance money.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Arrangement to cash led Thomas to present the receipt later that morning.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Ev4 contradicts the 'opens at 11' claim made here.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Relying on Willis's assurances that the receipt would be paid without hesitation, Thomas Thomas gave Willis the difference between the receipt's value and his hotel bill (£3 8s. 6d.), amounting to over £11 in the current coin of the realm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly establishes that money was obtained and that Thomas relied on the assurances—key elements of obtaining by false pretences (reliance and obtaining)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Shows voluntary payment and could be argued as a good-faith loan based on mutual mistake rather than fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Payment was made in reliance on the assurances described in ev1.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Having advanced the cash, Thomas then presented the receipt for payment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Thomas Thomas presented the receipt at the office of Queen Anne's Bounty before twelve o'clock but was refused payment. He was informed that his was the seventh such application made that morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows the instrument was not payable and that multiple duplicate claims existed, consistent with a fraudulent scheme and undermining the receipt’s legitimacy."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Refusal might be attributed to administrative caution due to duplicates rather than demonstrable fraud or knowing falsity by the defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The presentment occurred after Thomas advanced the funds.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Thomas's refusal followed six earlier, identical refusals that morning.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The office had received a letter instructing that none of the receipts be attended to earlier that morning.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Underlying non-entitlement due to sequestration explains why a receipt in Willis's name would not be paid.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Christopher Hodgson, the treasurer of Queen Anne's Bounty, testified that the office opens at ten in the morning, not eleven, as the prisoner had claimed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Directly contradicts the defendant's representation about opening time, supporting falsity of a material assertion used to induce payment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "A mistaken statement about office hours may be immaterial or inadvertent and does not alone prove intent to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Rebuts the claim in ev1 that the office opened at 11 o'clock.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Mr. Hodgson testified that while Willis was indeed the incumbent of Minster, he was not entitled to the sum mentioned in the receipt on April 11th because the living was under sequestration. The money had subsequently been paid to the sequestrators.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes the core falsity: Willis was not entitled to the dividend on the date in question, so a receipt implying entitlement was misleading."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense may claim confusion over ecclesiastical sequestration and belief in continued entitlement, going to lack of mens rea rather than the fact of non-entitlement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The legal state of sequestration precluded payment to Willis, contributing to the office’s refusal.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "A letter written by the prisoner was received at the Bounty office on the morning of April 11th. The letter, dated the previous evening, stated that he was 'recovering from a state of mind almost bordering upon insanity' and had distributed more receipts than one, and therefore 'none will be attended to.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Highly incriminating admission of knowingly issuing multiple receipts and anticipating non-payment; timing (written the previous evening) supports knowledge before obtaining money from Thomas."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "References mental instability and an attempt to halt payment, which could negate intent or show steps to mitigate once aware."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Instruction that 'none will be attended to' likely contributed to the office’s refusal of Thomas’s presentment.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Helps explain the pattern of refusals of the multiple identical receipts that morning.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "George Aston, the cashier, testified that Thomas Thomas's receipt was not paid because six other identical receipts had already been presented and refused that morning, before Thomas arrived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates a scheme involving multiple identical receipts and provides the operational reason for refusal, reinforcing falsity and the foreseeability of non-payment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Duplicates and refusals can be portrayed as clerical confusion rather than fraud, and do not alone show the defendant's knowledge at the time of obtaining the money."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Earlier refusals set the condition for Thomas’s receipt also being refused.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Pattern of refusals is consistent with the letter’s instruction that none be attended to.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Testimony revealed that in April 1848, the prisoner had presented three separate receipts for a single half-year's dividend. When questioned by Mr. Hodgson, Willis wrote a letter blaming the incident on wrongly worded receipts and a misunderstanding.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Demonstrates a prior, similar episode suggesting knowledge of the implications of issuing multiple receipts and reduces plausibility of innocent mistake in the present case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Prior incident was explained as a misunderstanding; may support a pattern of clerical errors rather than intentional fraud, and could be argued as prejudicial propensity evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Provides background context for Willis’s admission of distributing multiple receipts in 1849.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,369 @@
+{
+  "case_filename": "sessionsPapers/18961019.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4508,
+  "raw_response_chars": 15098,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Treadwyn, a shipping clerk at De La Rue, testified that a stock-take in late August revealed that twenty-four and a half dozen packs of 'Retres' cards were missing from the export department warehouse.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that cards were missing from the company, creating the foundation for theft. The substantial quantity (24.5 dozen) supports a significant loss, though it doesn't directly connect to the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The missing quantity (24.5 dozen) exceeds what Sharpe allegedly sold (3 dozen), suggesting others may be involved or that Sharpe couldn't be solely responsible for all missing cards."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The missing cards provide the context for identifying the specific cards later found with the club",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Charles William Jackson, president of the North East Radical Club, stated that the club purchased three dozen packs of cards from the prisoner, Thomas Sharpe, on June 9th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Directly connects the defendant to possession and sale of the cards. The club president's testimony is credible and establishes Sharpe as the seller of company property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Establishes Sharpe sold cards but doesn't prove theft - he could have legitimately acquired them as perquisites or through other means."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The purchase establishes chain of custody leading to identification of the specific cards",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The sale transaction provides context for Sharpe's explanation about the cards being spoiled",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Both John Treadwyn and Charles William Jackson identified the cards produced in court as the 'Retres' cards from De La Rue's export department and the same ones sold by Sharpe to the club.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Critical evidence linking the stolen property directly to the defendant. Two independent witnesses identify the same cards, establishing both the source (company) and the recipient (via Sharpe)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The identification confirms Sharpe had the cards but doesn't establish how he obtained them. Multiple workers had access per ev11."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The missing cards from inventory are now identified as the same ones in Sharpe's possession",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The purchase transaction is confirmed by identifying the actual cards",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Treadwyn testified that the prisoner worked in the pasting department and had no official duties or access to the export department where the 'Retres' cards were stored.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Strongly suggests unauthorized taking. If Sharpe had no legitimate access or duties in the export department, his possession of cards from there implies theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "While damaging, 'no official duties' doesn't mean absolute impossibility of access. Workers might have informal access, and ev11 shows seven people worked there, suggesting opportunity for others to provide cards."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "The lack of official access is qualified by the revelation that multiple employees had access",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The cards sold by Sharpe were in paper wrappers printed with the words 'for exportation' and a warning of a £20 penalty if used in the country. The club president, Mr. Jackson, saw this warning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Demonstrates Sharpe knew or should have known the cards were not for domestic sale. The explicit warning suggests consciousness of wrongdoing in selling them domestically."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The warning was visible to buyers, suggesting Sharpe wasn't hiding the nature of the cards. This could support a claim of good faith if he believed they were legitimately available."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The visible warning prompted the club's inquiry about liability, which Sharpe addressed",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When a club committee member asked about potential liability from using the cards, the prisoner reassured them that they would not get into trouble.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Shows consciousness of the problematic nature of the cards and suggests deception. Sharpe's reassurance could indicate he was trying to facilitate an illegal sale."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Could suggest innocent belief that as 'spoiled cards' they were exempt from export restrictions, or that he genuinely believed the cards were legitimately available for domestic use."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The reassurance was in response to concerns raised by the export warning",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The reassurance relates to his explanation that they were spoiled cards",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The prisoner told the club committee that the cards were 'all spoiled cards'. The committee members thought they were given to him by his employers as perquisites.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "The committee's belief they were perquisites suggests Sharpe implied or allowed this understanding. If untrue, this shows deceptive conduct. However, the cards were actually 'Retres' (defective), partially supporting his claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides a plausible explanation for possession. The cards were indeed defective ('Retres'), supporting his claim they were spoiled. The perquisite system was common in Victorian employment, making this believable."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This explanation was given during or after the sale transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Jackson testified that the prisoner initially said 'he knew a young fellow who could supply them cheaper' rather than admitting he was the seller himself.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Demonstrates deceptive behavior and consciousness of guilt. Sharpe's attempt to conceal his role as the direct source suggests he knew the transaction was improper."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could indicate caution or embarrassment about selling goods from his employer, even if legitimately obtained. Doesn't necessarily prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This deceptive statement preceded the actual sale transaction",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Jackson revealed that before the charge about the cards, the club had charged the prisoner with 'forging and uttering a ticket', indicating a prior dispute.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Shows pattern of dishonest behavior and provides context for the relationship. However, this is prejudicial character evidence that may not be directly relevant to the theft charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Strongly suggests bias and motive for the club to make false accusations. The prior dispute could indicate the card theft charge is retaliatory rather than genuine."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The prior dispute provides context for the relationship between Sharpe and the club",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "John Treadwyn testified that the prisoner had been in the service of De La Rue and Co. for about ten years.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Long employment suggests familiarity with company premises and potential opportunity to access restricted areas. However, this is relatively weak evidence of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Ten years of service suggests trustworthiness and good character. A long-term employee with no apparent prior issues is less likely to suddenly commit theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Under cross-examination, John Treadwyn admitted that about seven men are employed in the department where the 'Retres' cards are kept.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weakens the prosecution case by showing multiple people had access. Makes it harder to prove Sharpe specifically took the cards."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Significantly undermines the claim that Sharpe had no access. Seven potential suspects creates reasonable doubt. Any of these men could have provided cards to Sharpe or committed the theft themselves."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Qualifies and weakens the testimony about Sharpe's lack of access",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Police Sergeant Edwin Mott testified that when he charged the prisoner with stealing the cards, the prisoner replied, 'I am innocent.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "A simple denial is what most accused persons would say regardless of guilt. Provides minimal probative value and is expected behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Consistent denial from the outset shows Sharpe maintained innocence and didn't make damaging admissions. However, mere denial is weak exculpatory evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

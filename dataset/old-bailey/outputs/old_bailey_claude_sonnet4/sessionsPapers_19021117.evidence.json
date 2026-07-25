@@ -1,0 +1,406 @@
+{
+  "case_filename": "sessionsPapers/19021117.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 476695,
+  "raw_response_chars": 14067,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "On November 1, 1902, evening, William Cox (7 years old) heard two screams of 'murder' in a woman's voice he knew was Mrs. Brown's, coming from the kitchen at approximately 9:50 PM.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Direct evidence of cries of murder from the victim at the time of the alleged assault"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Child witness's testimony may be questioned for reliability, and screams alone don't prove defendant's guilt"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "William Cox saw through the kitchen window the prisoner kicking Mrs. Brown, who was lying on the floor against the table, kicking her on her forehead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness testimony of the defendant physically assaulting the victim"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Child witness, poor lighting conditions, viewing through window may affect reliability"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The kicking followed immediately after the screams of murder",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Walter Horsman (10 years old) heard cries of 'Murder' in a woman's voice and saw Mr. Brown come out of his front door after Mrs. Young knocked.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Corroborates the timing and presence of defendant at the scene during the incident"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.4,
+        "reasoning": "Another child witness, and defendant being at home is not inherently suspicious"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Medical evidence showed Elizabeth Brown died from shock due to extensive injuries including nine broken ribs on the right side, five on the left, broken breast bone in two places, and severe head injuries.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Extensive injuries consistent with severe physical assault, inconsistent with accidental death"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Injuries could theoretically result from fall or other accident, though highly unlikely"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Physical injuries would result from the observed kicking and beating",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Dr. Bell testified that the injuries were too severe to have been caused by falling down stairs and were most likely caused by kicking or blows with a hard instrument.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Expert medical opinion directly supports prosecution theory of violent assault"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Expert opinion but doesn't specifically identify defendant as perpetrator"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Medical explanation for the cause of the extensive injuries",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "At the Jolly Maltman pub on November 1st, Walter King witnessed the prisoner say three offensive words ('bloody,' 'bleeding,' and 'fucking') to his wife angrily after she asked if he was coming home.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.6,
+        "reasoning": "Shows hostile relationship and angry demeanor toward victim on day of murder"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.5,
+        "reasoning": "Marital argument is not uncommon and doesn't prove murder intent"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When arrested, the prisoner said to Inspector Scott 'No one saw it done' before being cautioned, then after caution maintained his innocence.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Spontaneous statement suggests guilty knowledge and consciousness of guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Could be interpreted as general statement about lack of witnesses rather than admission"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Elizabeth O'Connell testified that on November 4th, the prisoner confessed to her saying 'Yes, I done it' and 'I murdered her' and described watching her crawl to where she was found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Direct confession with specific details about the crime from defendant to victim's sister"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Witness had motive to fabricate and had been accusing defendant daily since the murder"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Patrick O'Connell corroborated his wife's testimony about the defendant's confession, hearing him say 'I murdered her' and describe watching the victim crawl to where she was found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Independent corroboration of the confession from second witness"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Husband and wife witnesses may have colluded or influenced each other's testimony"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Both witnesses heard the same confession at the same time",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The defendant's clothing and possessions were found wet, and there was evidence of water being thrown about the house, suggesting attempts to revive the victim or clean up.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.6,
+        "reasoning": "Physical evidence consistent with defendant's presence at scene and possible cover-up attempts"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.4,
+        "reasoning": "Could be explained by defendant's claim that he tried to revive his wife when he found her"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Water evidence suggests actions taken after the injuries were inflicted",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The defendant gave inconsistent statements about when he last saw his wife alive and what time he came home, and about how much money he gave her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Inconsistent statements suggest consciousness of guilt and attempts to create false alibi"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.4,
+        "reasoning": "Minor inconsistencies could result from stress and confusion rather than guilt"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Witnesses testified that the Browns had a history of quarreling and that the defendant had been suspicious of his wife's fidelity, particularly regarding John Daly.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.5,
+        "reasoning": "Establishes motive for the killing based on jealousy and marital discord"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.5,
+        "reasoning": "Marital problems are common and don't necessarily lead to murder; suspicions may have been unfounded"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The defendant's behavior after the murder was described as seemingly surprised and claiming ignorance, but he also made statements about nobody knowing what happened.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.6,
+        "reasoning": "Attempts to appear innocent while making statements suggesting guilty knowledge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.6,
+        "reasoning": "Genuine surprise and confusion would be natural response of innocent husband finding dead wife"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Multiple neighbors testified they heard no screams or disturbances from their houses next door during the night, despite the close proximity.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.3,
+        "reasoning": "Could suggest the attack was brief or that victim was quickly incapacitated"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.7,
+        "reasoning": "Lack of disturbance heard by close neighbors undermines prosecution theory of violent assault"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The defendant provided a detailed alibi claiming he left his wife at the pub, went home alone, then went to another pub until closing time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.3,
+        "reasoning": "Alibi contains inconsistencies and is not fully corroborated by independent witnesses"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.6,
+        "reasoning": "Defendant provided specific timeline that could be verified, suggesting innocence"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "William Brown charged with the willful murder of his wife Elizabeth Brown on November 1, 1902, at their home in Mortlake.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19021117.xml",
+    "processed": true,
+    "transcript_length": 475159
+  }
+}

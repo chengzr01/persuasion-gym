@@ -1,0 +1,663 @@
+{
+  "case_filename": "sessionsPapers/18560707.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 369856,
+  "raw_response_chars": 24943,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Bank clerk Wright testified he paid Mr. Staniland’s clerk three £100 Bank of England notes (Nos. 04258, 06403, 50429) on 19 March; manager Barney corroborated seeing the name 'Moore' on at least one of those notes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.92,
+        "reasoning": "Establishes specific serial numbers for the stolen £100 notes—critical provenance for later tracing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Wright could not swear he paid no other £100 notes that day; record-keeping did not log serials on outgoing payments."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5",
+          "ev6",
+          "ev9",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Staniland testified he locked his hotel room (No. 46, Great Northern Hotel) on 19 March and discovered the next morning that £565, including three £100 notes, was missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Confirms the theft at the relevant time and place and that three £100 notes were among the stolen monies."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "He could not positively speak to serial numbers; no direct ID of the burglar."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Connects the stolen corpus (incl. specific £100 notes) to the loss event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Great Northern Hotel waiter Lissaman saw Kingston breakfasting in the coffee room with one 'Branch' between 8–9 a.m. on 20 March, shortly after the theft; Branch had a small black leather bag.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.62,
+        "reasoning": "Places Kingston at the hotel immediately after the theft, associating with another man and a bag that could carry proceeds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.46,
+        "reasoning": "Witness did not see Kingston the night before or in the room area; identification was recalled weeks later and he could not confirm lodging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Presence at scene close in time to discovered loss supports opportunity.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Morley’s Hotel porter Althon recorded Kingston arriving 19 Feb. and Howard arriving 25 Feb.; they dined and lodged adjacent rooms, discussed going to Paris, and later left together.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.74,
+        "reasoning": "Establishes association between Kingston (suspected burglar) and Howard (subsequent receiver), consistent with joint plan/knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.33,
+        "reasoning": "Americans often lodge and dine together; no direct reference to the theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev6",
+          "ev7",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Tailor Emery testified Kingston asked him on 20 March to change a £100 note; Emery endorsed and sent it to the Union Bank, which confirmed it was No. 04258 (one of the stolen notes).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Directly ties Kingston to stolen note 04258 on the morning after the theft via bank records and endorsement date."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Kingston could claim he innocently received it; but proximity in time to theft undermines that."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Serial-number match to bank-issued stolen note.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Proceeds appear immediately after hotel theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev9",
+          "ev10",
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Union Bank cashier Carstairs confirmed cashing Emery’s £100 note No. 04258 on 20 March, issuing five £10 notes Nos. 00183–00187 (consecutive) and ten £5 notes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Corroborates Emery and creates a traceable chain (consecutive £10s) used later to link purchases to Kingston/Howard network."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Neutral bank procedure; does not by itself prove Kingston stole the note."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Shows how stolen £100’s value was converted to identifiable £10 notes.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Money changer Spielman (Lombard St.) testified on 11 April a man signed 'A. Howard, Morley’s Hotel' when exchanging two £100 notes (Nos. 50429 and 06403) and a £10 note No. 00187 for $1,000 in American gold.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly ties Howard to two of the stolen £100 notes and one of the consecutive £10s from Kingston’s cash-out; signature ties to Morley’s Hotel."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.28,
+        "reasoning": "Spielman equivocated slightly about witnessing the actual signature; common practice to take notes from unknowns."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Numbers 50429 and 06403 match two stolen £100 notes.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "£10 note 00187 came from the set issued for Kingston’s 04258 cashing.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Signature references Morley’s Hotel where Howard and Kingston associated.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Money changer Aybud (Cheapside) received a £10 note (endorsed 'A. Hall') and £120 in Boston notes on 27 March for dollars; he believed the man looked like an American and wrote 'J. Hall, Morley’s Hotel' on a Boston note.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Supports alias usage ('Hall') and Morley’s link consistent with Howard's pattern, adding to identity/association evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.48,
+        "reasoning": "Witness uncertain, admitted clerical confusion (A vs. J Hall) and could not firmly identify the man."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "References Morley’s Hotel where Howard stayed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Jeweller Hoskins sold Howard a diamond ring on 12 April for four £10 notes (fresh, consecutive) and 2 sovereigns; he later paid out £10 notes that matched the Union Bank consecutive batch (e.g., 00183–00186 found with third parties).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Shows Howard spending the distinctive consecutive £10 notes that originated when Kingston cashed stolen £100 note 04258."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Hoskins did not record the exact numbers at sale; relies on memory of consecutiveness and subsequent bank tracings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Consecutive tens plausibly trace back to Kingston’s conversion of 04258.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Consistent with Howard’s use of related notes days earlier/later.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Carrier Soudamore and Mr. Conseil traced £10 note No. 00183 paid by Lovinger to Conseil and into the Bank of London; Ryder received £10 notes 00184 and 00185; the bank received 00186 from Woods (Hoskins’s principal).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.78,
+        "reasoning": "Objective banking and merchant trail confirms the presence and circulation of the specific consecutive £10 notes around Howard’s purchases."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.42,
+        "reasoning": "Establishes circulation but not who originally tendered the £10s to Hoskins."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Corroborates Hoskins’s account of receiving/spending consecutive £10s.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Matches the exact batch issued for the stolen 04258 exchange.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Queen’s Hotel (Liverpool) waiter Woolf posted a letter for 'Allen Howard' and saw him write and leave another note referencing 'the 300l. will be good when you arrive.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.63,
+        "reasoning": "Supports Howard’s use of the 'Allen Howard' name and possession of large sums aligning with cashed stolen notes and subsequent gold found."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Document chain-of-custody challenged; witness conceded uncertainty about who placed a letter on the mantelpiece."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Alias and funds consistent with earlier money changing under 'A. Howard'.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "American Legation official Moran verified that consecutive passports (visaed 21 Feb) existed for 'Oscar Kingston' and 'Allen Howard', showing coordinated travel identity management.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Further ties Kingston and Howard as associates planning foreign travel soon after the theft, supporting a common scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.38,
+        "reasoning": "Americans may travel together; does not alone prove handling of stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confirms their association at Morley’s and shared travel plans.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Alias and hotel tie consistent with Howard’s signing as 'A. Howard, Morley’s'.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev14",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Tailor’s clerk Lissaman (Great Northern, King’s Cross) produced the lock and key of room No. 46 and described Howard staying at the hotel 10–12 April under the name 'West,' leaving very early and in haste after a guest complained of a robbery in the coffee room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.58,
+        "reasoning": "Suggests Howard’s later presence at the same hotel chain, using an alias and departing hastily when thefts were discovered."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.49,
+        "reasoning": "Temporal separation from Staniland’s theft; objections limited the robbery statement; alias use alone is equivocal."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Howard was intercepted aboard the Persia on 19 April with about £535 in English and American gold concealed in a belt, two diamond rings, and a specialized tool capable of operating keys from the outside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.86,
+        "reasoning": "Possession of large proceeds shortly after negotiating stolen notes and possession of a burglary-related tool support knowing receipt/flight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Tool could have multiple purposes; wealth can be independently sourced; not direct proof of receiving the specific notes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Temporal proximity to exchanging the stolen notes for gold.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Consistent with '300l' references and preparations to depart the country.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Use of passport and planned travel align with flight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "House of Detention warder McLoughlin saw Howard write and opined that 'A. Hall, Morley's Hotel' on a £10 note and letters signed 'Old Man' were in Howard’s hand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.67,
+        "reasoning": "Handwriting comparison links Howard to aliases used when negotiating notes tied to the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.44,
+        "reasoning": "Non-expert handwriting opinion; saw defendant write only several times in custody."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Corroborates the 'A. Howard' endorsement at the money changer.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports 'A/J Hall' alias use tied to Morley’s.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports authorship of letters referencing funds/aliases.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "Howard lodged at Morley’s (room next to Kingston) from 25 Feb.; Kingston had earlier arrived on 19 Feb.; hall porter saw them leave together 'evidently going to Paris' with passports visaed for France the same day at the American Legation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.69,
+        "reasoning": "Demonstrates sustained association and coordinated travel capability—consistent with joint handling/spending of stolen notes under aliases abroad."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Association does not equal conspiracy; Americans commonly travelled together."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Aligns with consecutive visas confirmed by Moran.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Reinforces Morley’s Hotel link.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Kingston denied changing notes 'lately' when confronted in his shop, but a box of Petersham ribbons and lutestrings was found; he said he had them 'some months' without invoices or book entries (relates to other counts).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.32,
+        "reasoning": "Shows evasiveness and irregular trading; weakly relevant to the bank-note theft but supports credibility concerns."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.58,
+        "reasoning": "Different case segment (ribbons) with limited probative value on the bank-note burglary; risk of prejudicial character evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "At the Great Northern (King’s Cross) in April, hall porter Bransome saw Howard take rooms as 'West' and leave very early, barefoot, in a hurried manner, hiring a cab from Waterloo station and paying fare via porter.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.51,
+        "reasoning": "Alias plus furtive, early departure suggests consciousness of guilt while moving stolen funds; proximity to money-changing dates."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Behavior is ambiguous; unrelated to the 19–20 March burglary and may reflect ordinary travel haste."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Both address Howard’s use of the 'West' alias and hotel behavior.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "Staniland meticulously described custody of funds (canvas bag, trouser pocket), minimal public exposure en route, and immediate steps to stop notes—reducing alternative-exposure hypotheses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.66,
+        "reasoning": "Limits opportunities for loss/accident and supports theft scenario within the hotel timeframe linked to Kingston’s presence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "He cannot exclude every possibility; did not record serials himself and left clothes on chair in room."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Clarifies the theft context and reduces competing explanations.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "Howard’s alibi/identity weaknesses: use of multiple aliases ('A. Howard', 'A. Hall', 'West', 'D. Allen'), hurried foreign departure plan, and denial of identity to officer Scott before admitting it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.64,
+        "reasoning": "Pattern of deception and flight behavior consistent with guilty knowledge of receiving and intending to abscond with proceeds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.43,
+        "reasoning": "Aliases and travel are not crimes per se; denial explained as fear of debt officers; requires linkage to stolen funds."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev14",
+          "reasoning": "Explains why he was armed with funds and tools on a departing transatlantic liner.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Old Bailey, July 1856: Oscar Kingston was indicted for burglariously breaking and entering a bedroom at the Great Northern Hotel, King’s Cross, on the night of 19–20 March 1856, and stealing Bank of England notes and other monies totaling £565 belonging to solicitor Meaburn Staniland. Benjamin Allan Howard was indicted (second count) for feloniously receiving part of the stolen money. The Crown’s theory: Kingston participated in or facilitated the hotel theft and quickly passed a stolen £100 note (No. 04258) into circulation; Howard, associated with Kingston and traveling under aliases, later negotiated two other stolen £100 notes (Nos. 06403 and 50429) and possessed substantial proceeds and burglary tools while attempting to sail for New York.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18560707.xml",
+    "processed": true,
+    "transcript_length": 368320
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "case_filename": "sessionsPapers/18960622.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 280371,
+  "raw_response_chars": 7822,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Robert James Buckle testified that after drinking together, a scuffle occurred about a woman, and he found himself stabbed in the arm.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct testimony from victim about being stabbed during altercation with defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Admits drinking and scuffle, but no direct observation of stabbing."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Lewis Johnson testified he heard Buckle cry out 'I am knifed!' and saw blood pouring from his arm, with no one else nearby.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates Buckle's account of stabbing and immediate aftermath."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Did not see the actual stabbing occur."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports Buckle's claim of being wounded",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Surgeon Robert Curzon Colvin testified Buckle had four distinct wounds, including an incised wound on the upper arm and punctured wounds on the torso.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Medical evidence confirms violent stabbing consistent with knife attack."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not directly link wounds to defendant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides medical corroboration of injuries reported",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Rose Hollingsworth testified she saw no quarrel and attempted to part the fighters, finding blood on her clothes afterwards.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Physical evidence of bloodshed during altercation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Claims no quarrel witnessed and suggests chaotic situation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Contradicts Buckle's account of quarrel about woman",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Police Sergeant Henry Playle received a bloody knife from Constable Potter who found it in a garden near where Meadows was apprehended.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Physical evidence linking weapon to crime scene near defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct proof defendant possessed or used the knife."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Weapon consistent with wounds described",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Police Sergeant William Lapworth arrested Meadows who said 'I have no knife' and showed marks of blows on his face.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Statement about knife could imply consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Shows defendant was also injured in fight, supporting self-defense claim."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Denies possession of knife found by police",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Constable Edwin Potter found the bloody knife in a garden about 200 yards from where Meadows was arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places weapon near defendant's location shortly after crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not prove defendant discarded the weapon."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Original source of knife evidence",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The defense presented evidence that Meadows was a respectable young man and had been suffering from a fit earlier that evening.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Character evidence does not directly relate to the assault."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Suggests defendant may not have been in full control of his actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context for defendant's behavior that evening",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Johnson testified that Meadows had a fit earlier and 'was wild and queer in his ways' afterward.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Shows defendant was behaving unusually but doesn't excuse violence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports claim defendant may not have been mentally responsible for actions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Corroborates defense claim about defendant's condition",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The jury found Meadows NOT GUILTY despite the evidence presented.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.0,
+        "reasoning": "Final verdict against prosecution case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 1.0,
+        "reasoning": "Acquittal supports defense position."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Verdict consistent with Hollingsworth's testimony",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Verdict consistent with evidence of defendant's injuries",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Verdict consistent with character evidence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The transcript details multiple legal cases tried at the Central Criminal Court in June 1896. The focus for evidence extraction is on the case of Arthur Meadows (Case 492), charged with maliciously wounding Robert James Buckle with intent to do grievous bodily harm. The prosecution alleges Meadows stabbed Buckle during a fight, while the defense suggests confusion and lack of clear evidence.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18960622.xml",
+    "processed": true,
+    "transcript_length": 278835
+  }
+}

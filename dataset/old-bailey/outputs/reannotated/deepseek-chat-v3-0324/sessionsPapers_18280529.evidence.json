@@ -1,0 +1,380 @@
+{
+  "case_filename": "sessionsPapers/18280529.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4721,
+  "raw_response_chars": 12222,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Mr. Thomas Field Savory testified that the prisoner, Adam Wright, had been in his service for eleven months. He stated that his plate was entrusted to Wright, and to him only.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows Wright had exclusive access to the stolen items, increasing likelihood of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence of theft; merely establishes access."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Savory stated that on April 30th, the prisoner was drunk and excessively abusive. When Mr. Savory mentioned sending for an officer, Wright left the house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Suggests suspicious behavior but does not directly implicate theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Behavior could be unrelated to theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Wright's departure precedes the discovery of missing items.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The day after Wright left, Mr. Savory searched his plate chest and pantry. He testified that he searched minutely and missed a pair of silver candlesticks and several spoons, stating it was impossible for them to have been there without his seeing them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly supports the claim that items were stolen by Wright."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence linking Wright to the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Builds on Wright's exclusive access to the items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows Wright's departure.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Joseph Kirby, Mr. Savory's groom, corroborated his master's account. He stated that he and Mr. Savory searched the pantry and plate-room minutely and was certain the missing candlesticks could not have been there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Corroborates the theft claim, strengthening the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Still no direct evidence linking Wright to the theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Corroborates Savory's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Kirby testified that on Saturday morning, the prisoner returned with a bundle. After claiming the items were in the pantry, Wright entered the plate-room and produced the missing candlesticks and other silverware.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly implicates Wright in the theft by showing he had the missing items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Wright's possession of the items is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows the discovery of missing items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Builds on Kirby's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "When Kirby first asked Wright about the candlesticks, Wright claimed they were wrapped in paper in the pantry. Kirby testified that he immediately replied this was impossible because he and his master had searched every place.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Wright's false claim, suggesting guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Wright's false claim is damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Refutes Wright's claim based on prior search.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows Wright's production of the items.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "After most of the plate was returned, another servant noted a table-spoon was still missing. Wright left the house, stating he would go and find the spoon, and returned that afternoon with it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests Wright had hidden the spoon and knew its location."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could argue Wright was helping to locate the spoon."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows Wright's return of other items.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Continues the pattern of Wright's behavior.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "John Kerry, a pawnbroker's assistant, testified that on April 18th, twelve days before the alleged theft, the prisoner pawned a pair of silver candlesticks and some spoons.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows Wright had pawned similar items before the alleged theft, suggesting a pattern."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly incriminating; difficult to explain innocently."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Kerry, the pawnbroker, stated that Wright claimed the goods were his own property. Kerry also testified that he noticed the initials on the spoons, T.F.S. (Thomas Field Savory), did not match the prisoner's name, A. Wright.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows Wright lied about ownership, directly implicating him in theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging; no plausible innocent explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Builds on the pawnbroker's testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The pawnbroker testified that the prisoner redeemed the candlesticks on May 3rd.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Suggests Wright was trying to cover up the theft by redeeming the items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue Wright was reclaiming his own property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Follows the pawnbroker's initial testimony.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Builds on the evidence of Wright's false claim.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Officer Benjamin Schofield testified that he apprehended the prisoner on Sunday, May 4th, after watching his residence for two days. The prisoner denied the charge upon arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows Wright was apprehended but does not directly prove guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Wright's denial is noted, but not strong evidence."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner submitted a written defense. It stated that his character was unexceptionable and that at the time of his apprehension, the prosecutor was in possession of all his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Weak evidence; does not address the theft directly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Claims innocence and good character, though circumstantial."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

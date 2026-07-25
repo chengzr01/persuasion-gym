@@ -1,0 +1,453 @@
+{
+  "case_filename": "sessionsPapers/19130107.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4351,
+  "raw_response_chars": 16605,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Testimony from Michael Burns, a carman. On the afternoon of November 22, he saw the two prisoners hanging about outside the wharf around 3 PM and again at 5 PM. On the second occasion, Cornish had a barrow with some sacks on it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Places both accused at the scene twice and links Cornish to a barrow and sacks consistent with preparation to carry away lead; supports opportunity and planning but is not a direct observation of the break or theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Presence near the wharf and possession of a work barrow can have innocent explanations; does not by itself prove entry or theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Earlier loitering and presence with a barrow set up the later observed entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Cornish’s later statement about being outside with a barrow matches this prior observation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sacks seen earlier correspond to sacks later found on the roof.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Explains why the detective later watched and tied the barrow to Cornish.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev5",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Testimony from Charles Living, a van guard. He saw the two prisoners loitering in the yard, with Cornish carrying a sack under his arm. He then witnessed both men enter an unoccupied warehouse and informed the police.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Direct observation of both men entering the warehouse shortly before the theft evidence was found; strong on actus reus of unlawful entry, though later identification issues slightly reduce weight for Hall."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Defense can argue misidentification of Hall (per cross-exam) and that entry could have been through an already open door without intent to steal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows earlier loitering and possession of sack.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Living’s later admission undermines his earlier identification of Hall.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Entry leads to Hall later being found on the roof near ripped lead.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The entry presupposes that the padlock had been broken.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Admissions by Cornish follow from police intervention initiated by this report.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev6",
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Charles Living's admission under cross-examination by Hall. When asked to identify Hall at the station, Living stated, 'I failed to pick you out.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Undercuts the reliability of Living’s identification of Hall entering the warehouse; weakens but does not eliminate the overall case given other corroborating evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Significant impeaching evidence on identification of Hall, supporting reasonable doubt as to Hall’s participation based on Living’s testimony."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Directly challenges the prior identification component of Living’s testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Testimony from Police-constable Arthur Hunt. After gaining access to the roof, he saw Hall standing by a quantity of lead that had been ripped off. When addressed, Hall said, 'All right, governor; my mate is along there on the right.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct physical proximity to ripped lead and an incriminating statement implying a confederate; very strong evidence of participation in the theft and joint venture."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Defense can only offer alternative explanations (panic, hiding) and challenge the inference from presence; little direct support for innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows the entry into the warehouse observed by Living.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Occurs after the padlock was broken and lead was being removed, evidenced by tools and ripped lead.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Hall’s reference to a ‘mate’ is consistent with Cornish’s later admissions.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Prompts Hall’s later attempt to explain his presence on the roof.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Testimony from Police-constable Alfred Rawlings. He stated that while waiting to be charged, Cornish said, 'It is hard luck; I was outside with a barrow.' After being identified, Cornish allegedly said, 'My luck is right out; he did not see me go in.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Contains admissions placing Cornish at the scene with the barrow and acknowledging entry; strong consciousness-of-guilt evidence implicating Cornish and corroborating joint participation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense can contest voluntariness/interpretation or argue ambiguity, but statements substantially undermine a denial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates earlier observation of Cornish outside with a barrow.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "The remark about not being seen going in implicitly acknowledges the entry that Living reported.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Aligns with Cornish’s acceptance that the watched barrow was his.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Precedes Cornish’s later blanket denial at trial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Testimony from Police-sergeant William Herring. He confirmed that entry was forced by breaking a padlock. On the roof, he found a jemmy and sacks that corresponded to those found in the barrow outside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Shows forced entry, tools consistent with burglary, and physical linkage between roof sacks and those in the barrow outside; strongly corroborates theft and ties to Cornish’s equipment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Defense may argue someone else forced entry earlier or that sacks are generic; does not directly prove either defendant handled tools."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The sacks found on the roof correspond to those earlier seen on Cornish’s barrow.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Breaking the padlock precedes and enables entry into the warehouse.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Precedes Hall being found by the ripped lead on the roof.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Discovery of matching sacks makes the later barrow identification probative.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev7",
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Testimony from Detective John Philby. He was watching the unattended barrow outside when Cornish approached. When asked if it was his barrow, Cornish confirmed that it was.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Connects Cornish to the barrow outside at the relevant time, which aligns with sacks on the roof and Cornish’s own statements; supports participation as the transporter/accomplice."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Ownership of a barrow near the scene can be innocent; does not directly show breaking or handling of stolen lead."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms earlier observations of Cornish with a barrow.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows police being alerted after the entry, during monitoring of the scene.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Complements the finding that sacks on the roof corresponded to those with the barrow.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Sets up Cornish’s later admission that he was outside with a barrow.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Statement from prisoner Edward Hall (not on oath). He said he saw the warehouse door open and went in with no intention of stealing. He heard the police, panicked, and went onto the roof to hide.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Provides an innocent explanation that, if believed, would negate intent; as an unsworn statement, it carries limited probative value for the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Offers an alternative narrative consistent with presence without theft or intent; directly counters inferences from being found near ripped lead."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Attempts to explain the observed entry as non-criminal.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Attempts to explain being found on the roof as panic rather than participation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contests the implication of forced entry by asserting the door was open.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Statement from prisoner William Cornish (not on oath). He denied that he had anything to do with the robbery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.05,
+        "reasoning": "A bare unsworn denial carries minimal weight against multiple inculpatory statements and corroborating evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides a direct denial for the jury’s consideration; modest probative force due to being unsworn and contradicted by admissions and physical evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Attempts to negate or minimize prior admissions attributed to Cornish.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Denial comes after he acknowledged the barrow, aiming to decouple ownership from wrongdoing.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Testimony from Arthur Trenton, cashier for the Standard Life Assurance Company. He confirmed the company owned the warehouse and stated the value of the stolen lead was approximately £6.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes ownership and value elements of the offense, linking the removed lead to the victim company; foundational but uncontested."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not assist the defense; it neither implicates nor exculpates the accused regarding participation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides context that the ripped lead belonged to the company and had value before removal.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Grounds the significance of the tools and sacks by confirming there was valuable company property (lead) to be stolen.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

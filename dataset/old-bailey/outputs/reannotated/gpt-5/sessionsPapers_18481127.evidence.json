@@ -1,0 +1,327 @@
+{
+  "case_filename": "sessionsPapers/18481127.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4011,
+  "raw_response_chars": 12014,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Catherine Bissett testified that on November 3rd, she was walking in Kensington-gardens when she felt a 'tremendous blow on the right shoulder, which knocked me flat on the ground.' While on the ground, a man struggled with her and broke the string of her reticule, stealing it from her wrist.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Establishes corpus delicti (violent robbery) and details of the struggle, providing a foundation for later corroborating evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not identify the defendant; stressful conditions may impair perception, leaving room to contest accuracy and attribution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The identification flows from the encounter described.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The description of stolen contents derives from the reticule theft.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Claim that the attacker dropped a glove sets up later glove-matching evidence.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Broken reticule string is consistent with the struggle she describes.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Purse identification is consequential to the reticule being stolen.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev6",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The victim, Catherine Bissett, stated in court, 'I most solemnly declare before God, is the prisoner,' referring to Jonas Haynes as the man who robbed her. She identified him at the police-office the day after the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong, prompt eyewitness identification directly links the defendant to the robbery, made the next day which reduces memory decay concerns."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Eyewitness IDs can be mistaken or influenced by suggestive procedures at a police office; conditions of stress during the assault may undermine reliability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Identification pertains to the assailant from the described event.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Glove correspondence serves as physical corroboration of her identification.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The victim testified that her stolen reticule contained several items, including a 50-pound check and a 10-pound check.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Creates a specific linkable item (50-pound check) that later evidence can connect to the defendant's conduct."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "By itself does not tie the defendant to the property; multiple such checks could exist, inviting alternative source explanations."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Content description follows from the reticule theft event.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Presence of a 50-pound check makes the foreman’s testimony probative.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Provides context for the defendant’s varying explanations about the check/purse.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Supports the relevance of the purse identification to the stolen property.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Moses Benjamin, a foreman at a clothing shop, testified that on the afternoon of the robbery, the prisoner Jonas Haynes came to his shop and attempted to pay for a suit of clothes with a 50-pound check.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Places the defendant in possession of a 50-pound check within hours of the theft, strongly consistent with possession of recently stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue it was a different, legitimate check or obtained innocently; lacks serial/issuer confirmation tying it uniquely to the victim’s check."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Directly relates to the stolen item (the 50-pound check) described by the victim.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Questioning about the check elicited the defendant’s inconsistent explanations.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The purse was later found at the same shop, suggesting connection to this visit.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When questioned about the check, the prisoner first told the shop foreman that his mistress had given it to him for wages. He later told the police officer that he had picked up a purse on London-bridge containing the money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Inconsistent, shifting explanations support consciousness of guilt and undermine innocent possession explanations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Offers alternative innocent sources (gifted wages or found property); inconsistency may be attributed to panic or confusion rather than guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Statements arose in response to questions about the attempted payment with a check.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Claim about a found purse is tested by later discovery and identification of a purse at the shop.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The victim testified that her attacker dropped a black glove during the struggle. Park-keeper James Meek found a glove on the flower-walk, and Policeman James Handley testified that it corresponded with a single glove found in the prisoner's pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Physical linkage between scene and defendant (matching gloves) corroborates the victim’s account and connects defendant to the scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Gloves are common items; 'corresponded' may be non-unique; chain-of-custody and potential coincidence can be argued."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the claim that the assailant dropped a glove during the struggle.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Park-keeper James Meek also testified that he picked up the string of the reticule from the flower-walk where the robbery occurred.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Physical corroboration that a reticule was violently detached at the scene, supporting the occurrence and location of the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not implicate the defendant specifically; could be incidental without unique attribution."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports the victim’s description of the reticule string being broken during the assault.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The foreman of the clothing shop found a purse under a show-board the day after the prisoner's arrest. The victim identified this purse as hers, stating her sister had made it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Links the defendant’s shopping location to possession/disposal of the victim’s purse; identification by unique origin (made by sister) strengthens attribution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Temporal gap and public location allow alternative sources; chain-of-custody is weak, and no direct observation of defendant discarding the purse."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Purse discovery at the same shop connects to defendant’s visit to pay with the check.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Purse is part of the stolen contents context.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Challenges the defendant’s claim of finding a purse on London-bridge.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

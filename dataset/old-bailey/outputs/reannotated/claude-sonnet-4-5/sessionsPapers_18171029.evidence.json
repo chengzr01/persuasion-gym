@@ -1,0 +1,481 @@
+{
+  "case_filename": "sessionsPapers/18171029.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4640,
+  "raw_response_chars": 18630,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Proctor testified that on August 4th, he returned from work to discover that his silver watch and his brother's silver watch were missing. He had left them hanging over the mantlepiece that morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes that a theft occurred and identifies the stolen property. This is foundational evidence for the prosecution's case, confirming the actus reus of the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not identify the perpetrator or link Nash to the crime. The evidence only shows property went missing, not who took it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The house being left unoccupied created the opportunity for the theft to occur",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "The missing watches were later recovered and identified as the stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev9",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Proctor stated that he had known the prisoner, James Nash, for seven or eight years. Nash had worked with him, sometimes slept at his house, and was well acquainted with the layout.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Establishes Nash had intimate knowledge of the house layout, access patterns, and potentially the hiding place of the key. This demonstrates opportunity and means, crucial for proving Nash could have committed the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could suggest a prior relationship of trust, but this cuts both ways. The familiarity primarily works against the defense by showing opportunity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Nash's familiarity with the house and household habits would have allowed him to know about the key hiding practice",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Nash may have overheard or learned about the key hiding location through his frequent presence at the house",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Maria Proctor, John Proctor's wife, testified that she left the house unoccupied between twelve and one o'clock. She locked the front door before she left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Establishes the timeframe when the burglary could have occurred and confirms the house was secured but unoccupied, meeting the legal requirement of 'no person was inside' for the charge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "The fact that the door was locked could suggest forced entry was required, but this is undermined by the hidden key evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Locking the door necessitated hiding the key for later access",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The locked door was found still fastened upon return, suggesting entry was made using the hidden key",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Maria Proctor stated that upon leaving, she hid the front door key under a flower-pot in the front window. She noted that she was in the habit of putting it there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Critical evidence explaining how entry was gained without forced entry. Combined with Nash's familiarity with the house (ev2), this shows he would have known where to find the key. The habitual nature makes it likely Nash knew of this practice."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The habitual hiding of the key could suggest others might have known about it, potentially implicating someone else. However, this is weak given Nash's familiarity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The hidden key was used to enter the house, explaining why the door was still locked upon return and the flower-pot was displaced",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Nash's familiarity with the household would have made him aware of this hiding practice",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Maria Proctor testified that she had previously told Ann Wedgwood, a servant, that she would hide the key under the flower-pot for her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows that the key hiding practice was communicated to others, increasing the likelihood Nash could have learned about it through his frequent presence at the house."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Suggests that the servant or others who overheard could have known about the key location, providing alternative suspects. However, no evidence points to anyone else."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "This explains how knowledge of the key's location could have spread beyond the immediate family",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Nash's presence at the house would have given him opportunity to overhear such conversations",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon returning an hour later, Maria Proctor found the key where she had left it and the door fastened, but the window where the key was left was slightly open. She also noted the flower-pot was not in its exact original position.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Strong circumstantial evidence showing how entry was gained. The displaced flower-pot and open window suggest someone accessed the hidden key, used it to enter, and attempted to replace it. The door remaining locked rules out forced entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No exculpatory value. The evidence clearly indicates unauthorized entry using knowledge of the hidden key."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The displaced flower-pot resulted from someone accessing the hidden key",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The door remained locked because entry was made with the key, not by force",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "During this entry, the watches were stolen from the mantlepiece",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Constable John Snowsel testified that after the robbery, the prisoner moved away from the neighborhood where he had been living, about a hundred yards from the constable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Moving away after a crime can indicate consciousness of guilt, suggesting flight from the scene. This behavior is consistent with someone trying to avoid detection."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Moving a short distance could have innocent explanations. The proximity (only a hundred yards) is not significant flight, and no timing details are provided."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The robbery preceded and potentially motivated the move",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "After pawning the watches, Nash may have moved to avoid suspicion",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Constable Snowsel testified that after being taken into custody, Nash told his mother in the constable's presence that the duplicates for the two watches were under a tile in the garden.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Extremely strong evidence of guilty knowledge. Nash's statement revealing the location of pawn tickets for the stolen watches demonstrates he pawned them and knew their whereabouts. This is effectively a confession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Virtually no exculpatory value. This statement directly implicates Nash in possession and disposal of the stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The pawn tickets were receipts from pawning the first watch",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The pawn tickets were receipts from pawning the second watch",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Charles Johnson, shopman at Morritt's pawnbrokers, testified that on August 4th, the day of the robbery, the prisoner pledged a silver watch for 25s. The prisoner gave his real name, James Nash.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Very strong evidence linking Nash to possession of stolen property on the same day as the theft. Using his real name suggests confidence but also provides definitive identification. The timing is highly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Using his real name could suggest innocence (no attempt to hide identity), but this is overwhelmed by the possession of stolen property on the day of theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The watch pawned was one of the two stolen from the Proctor residence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This watch was later recovered and identified as the stolen property",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "During this same transaction, Nash made false claims about the watch",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "When questioned by the pawnbroker due to his youth, Nash falsely claimed the watch was his own and that his father was dead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "False statements about ownership demonstrate consciousness of guilt and deception. This shows Nash knew he had no legitimate right to the watch and was trying to conceal its true origin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Lying about ownership of the watch is highly incriminating and provides no exculpatory value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "These false statements were made during the same pawning transaction",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Purdie, shopman at Bartrum's pawnbrokers, testified that on August 5th, the morning after the robbery, the prisoner pledged another watch for 10s, again giving the name James Nash.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Very strong evidence showing Nash possessed and disposed of the second stolen watch the day after the theft. The pattern of pawning both watches shortly after the robbery is highly incriminating."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Again using his real name might suggest innocence, but possession of the second stolen watch overwhelms any such inference."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This was the second watch stolen from the Proctor residence",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "This follows the pattern of pawning the first watch the previous day",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "This watch was later recovered and identified as stolen property",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The property (the two watches) was produced in court and sworn to by the victims, confirming they were the ones stolen from the house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Definitive evidence linking the pawned watches to the stolen property. This closes the chain of evidence from theft to Nash's possession to recovery, proving Nash had the stolen items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "No exculpatory value. This confirms the watches Nash pawned were indeed the stolen property."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "These are the same watches reported stolen by John Proctor",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "One watch was recovered from the first pawnshop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The second watch was recovered from the second pawnshop",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner, James Nash, made no defense when given the opportunity to speak.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Silence when given opportunity to explain can be viewed as inability to provide exculpatory explanation, suggesting consciousness of guilt. However, this inference is weaker than affirmative evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Silence is a right and should not necessarily be interpreted against the accused, though in historical context this may have been viewed differently. Provides no affirmative defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

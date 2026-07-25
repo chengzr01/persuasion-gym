@@ -1,0 +1,580 @@
+{
+  "case_filename": "sessionsPapers/18730922.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 237556,
+  "raw_response_chars": 14321,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William Dean testified that the prisoner paid with a bad half-crown on 16th July, which was broken and given to Mr. Hadway.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct evidence of uttering counterfeit coin, but the prisoner's defense claims lack of knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Prisoner denies knowledge, suggesting inadvertent use."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Hadway confirmed receiving the bad half-crown from Dean, questioned the prisoner, who provided a name and address, but was let go and later followed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Corroborates Dean's testimony and shows suspicious behavior after the fact."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Prisoner gave identifying information, which might indicate no intent to flee initially."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows directly from the initial uttering event.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Eliza Greek testified the prisoner gave a bad florin at the White Swan on 18th July, which was broken and given to the landlord.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Second instance of uttering counterfeit coin, pattern of behavior."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner again claims no knowledge, consistent defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "James Davis confirmed receiving the broken florin from Greek, questioned the prisoner who claimed it came from a cherry seller in Walworth Road, and took him to the station.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Landlord's action supports the barmaid's account and shows prisoner's attempt to explain away the coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Prisoner provides a source for the coin, though unverified."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Direct continuation of the event described by Greek.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "William Webster, an officer of the Mint, declared both coins as bad.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Expert testimony confirming the coins are counterfeit."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No challenge to the expert's assessment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Relates to the half-crown from ev1.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Relates to the florin from ev3.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Prisoner's defense: claimed no knowledge the florin was bad and stated he received it in Walworth Road.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving statement without corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Consistent denial of intent, suggesting innocent possession."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Annie Lamb testified that on 20th August, the prisoner gave a bad florin for sandwiches, which she detected and he snatched back before running away.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of attempting to utter counterfeit coin and fleeing upon detection."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No defense provided for this specific incident in the transcript."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "William Rogers stated the prisoner passed two bad half-crowns at the Barley Mow on 22nd August, appearing ill but sober, and was apprehended after leaving.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Multiple instances of passing bad coin, with recovery of counterfeit money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner's ill appearance might suggest impairment, but sobriety noted."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Rosina Rye, barmaid at Barley Mow, confirmed one bad half-crown passed by the prisoner, who returned it when confronted, and noted his staggering demeanor.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Supports Rogers' testimony and shows prisoner's attempt to retrieve the coin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Staggering might indicate intoxication affecting judgment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Part of the same series of events at the Barley Mow.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Frederick Dickenson, policeman, searched the prisoner and found good money along with counterfeit half-crowns from Rogers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Possession of counterfeit coins supports guilt, but mixture with good money may complicate."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Presence of good money could indicate innocent mixing or lack of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Recovery of coins from the Barley Mow incident.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "William Webster again confirmed the half-crowns were bad and from the same mold.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Expert confirmation enhances reliability of evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Uncontested expert opinion."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Direct analysis of the coins from ev8.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Jane Giffard's testimony under prosecution for her role in distributing counterfeit coin, involving marked money and meetings with the prisoner.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Detailed account of conspiracy to distribute counterfeit coin, with police cooperation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Giffard's credibility may be questioned due to her own legal troubles."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Prisoner's statement claimed Giffard planted counterfeit coin on him and he was unaware, signed a confession at the station.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Confession obtained under custody, but retracted in defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Alleges setup by Giffard, consistent with his court defense."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "William Smith, detective, witnessed the prisoner hand a blue packet to Giffard, which contained counterfeit coins, and struggled during arrest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Direct observation of transfer, with physical evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prisoner claims coins were planted, but struggle suggests consciousness of guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Part of the same operative event involving Giffard.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "Jane Few, Giffard's mother, corroborated the timeline of events and visits to the police station.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Supports Giffard's account, but secondary evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Mother's testimony may be biased."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Provides background and continuity to Giffard's actions.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "William Webster's analysis confirmed all seized coins were counterfeit, some from the same molds.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Definitive expert evidence linking the coins to a common source."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No challenge to the findings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Relates to the coins involved in the Giffard case.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Analysis of the packets found during arrest.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev17",
+      "description": "Defense witnesses Mary Ann Wilson and Anne Smith testified Giffard showed them bad money and spoke of financial hardship, contradicting her testimony.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Challenges Giffard's credibility, but witnesses may be biased (Wilson is prisoner's cousin)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports prisoner's claim that Giffard was involved in counterfeit trade independently."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev18",
+      "description": "Giffard denied meeting Wilson or Smith, claiming she was at home, undermining defense witnesses.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Direct denial may restore credibility if believed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Contradiction between witnesses creates doubt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev17",
+          "reasoning": "Direct rebuttal to defense testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev17"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev19",
+      "description": "Prisoner's repeated defense statement maintaining innocence and accusing Giffard of framing him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving and inconsistent with physical evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Consistent throughout, alleging victimization by Giffard."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev20",
+      "description": "Verdict of guilty for the prisoner, with prior conviction leading to fifteen years' penal servitude.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Court's decision based on accumulated evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Unsuccessful defense."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Culmination of all evidence presented.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev3",
+          "ev7",
+          "ev8",
+          "ev12",
+          "ev14"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "The case involves multiple charges including unlawful use of counterfeit coin, perjury, assault, theft, burglary, and murder. The key focus is on extracting distinct testimonies, facts, and arguments that support or oppose the guilt of the accused, with attention to causal links and hypothesis alignment.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18730922.xml",
+    "processed": true,
+    "transcript_length": 236020
+  }
+}

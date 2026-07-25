@@ -1,0 +1,384 @@
+{
+  "case_filename": "sessionsPapers/18351026.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4371,
+  "raw_response_chars": 14218,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Robert Hum, the prosecutor, testified that he found the prisoner, James Carter, asleep in the cork shavings under a workbench in his workshop at approximately 5:45 AM on October 8th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Places the defendant unlawfully inside the premises shortly after a nighttime break-in, supporting participation in the burglary/theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Being asleep and apparently intoxicated is consistent with having been let in only to sleep, not with breaking and entering with felonious intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Presence inside is enabled by the discovered forced entry to window/door.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Discovery of a bag of stolen goods indicates an ongoing theft occurring prior to his being found.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Missing gin plausibly explains his intoxicated, sleeping state when found.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Search and recovery of stolen items from his person occurred after he was found and detained.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Multiple witnesses later described the same sleeping/intoxicated condition.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "His false statement to the watchman occurred after being found.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Upon being taken to the watch-house, Officer William Arthur searched the prisoner and found a silver snuff-box with the prosecutor's initials, two of the prosecutor's keys, and a pair of nut-crackers in his pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Recent, exclusive possession of clearly identified stolen property is strong evidence of theft and of participation in the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Only weakly supports the defense; would require an implausible alternative (planting or accidental possession while drunk)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The search was conducted after he was found and detained on the premises.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Items on his person are part of or consistent with the contemporaneous theft evidenced by the filled bag.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mary Lawrence, the housekeeper, testified that the house was securely fastened at 12:45 AM. In the morning, an entry point was discovered where squares of glass had been broken out of the counting-house window and door, allowing a hand to reach the fastenings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Demonstrates a forcible entry consistent with burglary occurring overnight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not by itself identify the defendant as the breaker; another person could have made the entry and later let him in."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Premeditative casing (frequent looking in) plausibly precedes and motivates the break-in.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Forced entry enabled the intruder to be inside when found.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Entry facilitated removal/collection of goods into a bag.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Entry allowed access to gin later found missing.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "A bag belonging to the prosecutor was found in the shop near the street door, filled with a large quantity of stolen property, including bed furniture, a silver cruet-stand, and four decanters, valued at over £14.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Shows active, organized removal of property, strongly indicating intent to steal and theft in progress."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Only supports defense if attributed to an unknown third party; does not exculpate defendant’s presence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The break-in enabled collection of goods.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "The collection likely occurred before the defendant was discovered asleep.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Some stolen items were also found on the defendant’s person after arrest.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Multiple witnesses, including the prosecutor and his workman John Bull, described the prisoner as appearing to be fast asleep from liquor or something similar when found. He appeared confused and barely awake on the way to the watch-house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Intoxication is consistent with having drunk stolen gin inside and passing out mid-burglary, but it can also reduce perceived intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Supports the claim of severe intoxication, consistent with being let in to sleep and potentially lacking intent to steal or break."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Missing gin explains the intoxicated condition observed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Corroborates the observation that he was asleep when found.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Lends some support to his later claim of intoxication.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The housekeeper testified that about half a pint of gin, which she knew was in a bottle in the parlour the night before, was gone in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Indicates property was consumed by the intruder inside the premises, consistent with unauthorized presence and supports the intoxication observed."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Explains intoxication without proving the defendant caused the break-in; another intruder could have drunk it and let him in."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Access to the parlour gin required entry through the broken window/door.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Loss of gin likely contributed to his drunken state.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Consumption likely occurred before he was found asleep.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When questioned by the watchman, the prisoner lied, stating he had only been there five minutes and was let in the front door by the workman, John Bull. This was proven false, as another officer saw Bull ringing the bell to be let in by the prosecutor at that very moment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "False exculpatory statement evidences consciousness of guilt and attempts to conceal unlawful entry."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could be attributed to confusion from intoxication rather than deliberate deception."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Statement occurred after he was found and detained inside.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Undermines the later formal account by contradicting it.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "In his formal defense, the prisoner claimed he became intoxicated while drinking, and that another man, whom he could not identify, offered to let him into the premises to sleep. He stated he was let in around 5 AM and was too intoxicated to have broken in.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving, uncorroborated, and partly inconsistent with his earlier false claim; does little to rebut possession of stolen goods."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides an alternative explanation consistent with intoxication and being found asleep, and denies the breaking element."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Comes after, and is inconsistent with, the earlier statement about being let in by John Bull.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Leverages the observed intoxication to support the narrative of being let in to sleep.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempts to explain the break-in evidence as caused by someone else.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The housekeeper, Mary Lawrence, testified that she recognized the prisoner by sight, as he had frequently looked into the shop window on previous occasions.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests prior surveillance or interest in the premises, consistent with preparation and intent to commit the burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Looking into a shop window can be innocent; recognition alone does not show criminal intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Prior interest (casing) plausibly precedes and motivates the break-in.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports a narrative that he targeted the premises prior to being found inside.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

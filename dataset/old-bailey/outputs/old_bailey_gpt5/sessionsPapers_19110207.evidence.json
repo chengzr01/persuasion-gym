@@ -1,0 +1,515 @@
+{
+  "case_filename": "sessionsPapers/19110207.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 239753,
+  "raw_response_chars": 17846,
+  "evidence": [
+    {
+      "id": "E1",
+      "description": "GPO clerk Stratford prepared a test packet addressed to 180 King’s Street, Hammersmith, containing a purse with marked coins (two half-crowns, one florin, two shillings, and bronze), and posted it for Corbett’s office.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Establishes a controlled test with identifiable marked contents, enabling reliable tracing of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "At most suggests a sting; does not directly prove Corbett’s handling without further links."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4",
+          "reasoning": "Marked contents later found on Corbett trace back to this setup.",
+          "position": "before"
+        },
+        {
+          "linked_to": "E5",
+          "reasoning": "Purse and wrappings recovered must match what was packed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E4",
+          "E5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E2",
+      "description": "Overseer Forrester placed the test packet among letters for Corbett’s delivery, saw Corbett treat it as a mis-sort, and then observed him place it in his own bag when leaving.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct observation linking Corbett to taking the packet into his possession improperly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense could argue intent to correct mis-sort, not to steal, but placing in bag undermines this."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E3",
+          "reasoning": "Defines what Corbett should have done with a mis-sorted item.",
+          "position": "before"
+        },
+        {
+          "linked_to": "E4",
+          "reasoning": "Explains how marked coins could end up on Corbett’s person.",
+          "position": "before"
+        },
+        {
+          "linked_to": "E5",
+          "reasoning": "Explains presence of packet remnants at his lodging.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E3",
+          "E4",
+          "E5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E3",
+      "description": "Procedure required a postman who finds a mis-sorted letter to repost it at a nearby box, the Hammersmith Broadway Post Office (open until 11 p.m.), or bring it back next morning; Corbett lived close to Broadway PO.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows a clear lawful alternative Corbett failed to use, raising inference of improper intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Leaves room for a claim of procedural mistake or misunderstanding, though proximity weakens that."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7",
+          "reasoning": "Contrasts with Corbett’s stated reason for not posting (thought PO was closed).",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E7",
+          "E8"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E4",
+      "description": "When confronted the next day, marked coins from the test packet were found in Corbett’s belt (two half-crowns, one florin, two shillings, and a penny).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.98,
+        "reasoning": "Possession of uniquely marked coins from the test is compelling physical evidence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defense’s claim of mixing with own money is speculative and does not explain marked status."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1",
+          "reasoning": "Coins match those specially marked by Stratford.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E6",
+          "reasoning": "Consistent with Corbett’s admission of opening the packet.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E7",
+          "E13"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E5",
+      "description": "Search of Corbett’s lodgings produced the purse, the packet covering, and portions of the cardboard box from the test packet.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.97,
+        "reasoning": "Strong link tying Corbett to opening and retaining the contents outside proper channels."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Could argue temporary custody intending return, but home storage undercuts benign intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1",
+          "reasoning": "Recovered items correspond to the planted contents.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E2",
+          "reasoning": "Explains how packet remnants traveled from office to lodging.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E7",
+          "E12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E6",
+      "description": "Upon being told the items were found at his room, Corbett stated, “I took the packet home and I was tempted to open it.”",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "A near-confession of improper handling and opening of the packet supports culpable intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense may argue momentary temptation without intent to permanently deprive, but admission is damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E5",
+          "reasoning": "Statement made after items from the test packet were shown to be at his lodging.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E7",
+      "description": "Corbett testified he found the letter in his bag after delivery, could not fit it into a pillar box, took it home, and intended to return it next morning but forgot; he suggested some coins in his belt were his own.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Explanations are inconsistent with procedures and proximity to an open post office; fails to explain marked coins convincingly."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "If believed, supports lack of dishonest intent and accidental retention mixed with own cash."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E3",
+          "reasoning": "Claims conflict with known availability of Broadway PO and procedure.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E4",
+          "reasoning": "Attempts to explain away possession of marked coins.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E3",
+          "E4",
+          "E5",
+          "E6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E8",
+      "description": "Forrester testified that Broadway Post Office (near Corbett’s lodging) had a large aperture and was open till 11 p.m.; the test letter address (No. 180 King’s Street) was outside Corbett’s delivery walk (which started at No. 232).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Undermines Corbett’s claim of inability to post and highlights that he knew it was out-of-walk."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Only weakly supports a confusion/mistake theory; timing and location reduce plausibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7",
+          "reasoning": "Directly contradicts perceived posting difficulty and closure claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E9",
+      "description": "Assistant superintendent Violet witnessed Stratford make up the test packet and arrange special handling to Hammersmith Sorting Office.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Corroborates chain-of-custody into Corbett’s office, increasing reliability of the test setup."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Adds little to show Corbett’s specific intent or acts; mainly process background."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2",
+          "reasoning": "Explains how the test packet reached Forrester for placement on Corbett’s walk.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E10",
+      "description": "Detective Edwin Clark (GPO) corroborated the sequence of events surrounding the test packet’s handling and recovery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "General corroboration supports credibility of the GPO witnesses and the test procedure."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Does not address Corbett’s intent directly; cumulative rather than independent proof."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1",
+          "reasoning": "Supports reliability of the planted test and subsequent recovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E2",
+          "reasoning": "Echoes placement and handling testimony.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E1",
+          "E2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E11",
+      "description": "Stratford testified that Corbett, when first confronted, did not claim he intended to return the money or that the packet was found too late to bring back.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Undercuts the later exculpatory narrative and suggests it was post hoc rationalization."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense may argue stress or confusion at confrontation; credibility contest."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E7",
+          "reasoning": "Contradicts Corbett’s testimony about intent to return.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E12",
+      "description": "Corbett’s background: eight years in the Army with an excellent character; recently employed by the Post Office since November 1910 and receiving a small pension due to deafness.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence is weak against physical proof; marginal mitigation at best."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Positive character can reduce likelihood of dishonest intent; supports accidental explanation."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E13",
+      "description": "Corbett stated some coins in his belt were his, suggesting mixture with the marked money; Stratford did not recall Corbett making such a claim at the time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Inconsistency with contemporaneous account reduces credibility of defense explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "If true, could partially explain denominations found, though not markings."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E4",
+          "reasoning": "Attempts to explain away possession of marked denominations.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E11",
+          "reasoning": "Conflicts with Stratford’s account of what was said at the time.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E4",
+          "E11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E14",
+      "description": "It was stated post-verdict that many packets had been missed and Corbett had previously taken mis-sorted letters and opened them twice.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests pattern, but appears to have been raised after the verdict and would be prejudicial if offered as trial proof."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Timing and admissibility issues reduce its weight; may be excluded from guilt determination."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E15",
+      "description": "Forrester testified that the test packet address (180 King’s Street) was out of Corbett’s walk (which covered from No. 232 upwards), requiring corrective handling rather than personal delivery.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Confirms Corbett knew it should not be personally carried, reinforcing impropriety in bagging it."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Can still argue temporary custody to repost; does not alone prove theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2",
+          "reasoning": "Provides context for why placing in personal bag was improper.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E2"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "John Corbett, an assistant postman at Hammersmith, was charged with stealing a test postal packet containing marked coins and with theft of postal contents while on duty. The prosecution used a prepared 'test packet' marked by GPO investigators to trace any interference. Verdict: Guilty.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19110207.xml",
+    "processed": true,
+    "transcript_length": 238217
+  }
+}

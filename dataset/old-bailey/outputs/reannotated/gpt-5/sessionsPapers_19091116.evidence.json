@@ -1,0 +1,431 @@
+{
+  "case_filename": "sessionsPapers/19091116.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5768,
+  "raw_response_chars": 16473,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Alfred Riley, an overseer, testified that on October 15, he saw the defendant Percy Weston leaving the post office at 2:15 p.m. This was more than an hour after Weston's duty had ended at 1:09 p.m., and he had no official reason to be on the premises.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Places Weston on premises without authorization shortly before the delayed letter was found, supporting opportunity and potential intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Presence alone is not illegal and could have benign explanations; does not directly prove manipulation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Presence after shift created opportunity minutes before the letter was discovered on the dispatching table.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Overseer Riley discovered a letter in Weston's handwriting, addressed to the bookmaker Arthur Peters, on the Wandsworth dispatching table around 2:20 p.m. The letter was postmarked 12:15 p.m. and should have been sent out for delivery by 1:09 p.m. at the latest.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.92,
+        "reasoning": "Core incriminating fact: delayed handling of a letter in Weston's handwriting, consistent with post-result insertion scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Could be attributed to innocent mis-sorting or process delay, but timing and authorship make this explanation weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This is the letter whose contents (winning bets) are described by Peters.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "The delay triggers Weston's mis-sorting explanation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "The defendant, Percy Weston, claimed that the delayed letter must have been mis-sorted. He stated that it is within experience that letters are sometimes misplaced onto the wrong counter, causing them to miss a dispatch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Provides an alternative explanation that, if accepted, weakens the incriminating delay; absent corroboration, it modestly undermines the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Offers a plausible innocent mechanism (postal error) that could account for the delay without fraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Proposes an alternative cause (mis-sorting) for the delayed letter observed in ev2.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Is challenged by the clear-dispatch testimony and absence of a second stamp.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev4"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Samuel Jones, a sorter, testified that he personally made up the 1:09 p.m. dispatch and made a 'clear dispatch,' meaning no letters were left behind. He also stated that if a letter had been mis-sorted, it would typically bear a second stamp indicating the time of its re-dispatch, which this letter did not have.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Directly rebuts the mis-sorting claim and indicates the delay was not a routine postal error."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.08,
+        "reasoning": "Leaves minimal room for an innocent mis-sorting explanation given the clear dispatch and lack of a second time-stamp."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Clear dispatch and absence of a second stamp imply the delayed letter was not left behind accidentally.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Undermines the mis-sorting narrative.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The bookmaker Arthur Peters testified that the delayed letter contained winning bets on the horses Briolet and Wiseacre. The races had started at 1:00 p.m. and 1:30 p.m., after the letter's postmark but before its discovery. The bet resulted in a payout of £3 2s. 6d. to Weston.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.87,
+        "reasoning": "Shows the delayed letter carried post-result winning bets, fitting the alleged scheme and providing motive (successful payout)."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Although consistent with guilt, winnings can occur by chance; does not itself prove the posting time was manipulated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Provides the incriminating contents of the delayed letter discovered in ev2.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Forms part of the broader suspicious betting pattern described by Peters.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon Weston's arrest on November 4, Investigator John Crompton found a letter in his pocket addressed to Peters. It was lightly sealed, bore a 12:30 p.m. postmark from that same day, and contained only a blank sheet of paper.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Possession of a pre-stamped, lightly sealed, blank-letter envelope to Peters suggests preparation to insert results after the fact, consistent with the scheme."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Could be an over-prepared betting envelope without illicit intent, especially if corroborated by a benign explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Discovery immediately followed Weston's denial of having any date-stamped letters.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Having a stamped letter on his person constitutes the rule violation testified to in ev11.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Prompted Weston's claim of an innocent reason for pre-stamping.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Investigator Crompton testified that before searching Weston, he asked him, 'Have you got any letters on you now date-stamped?' to which Weston replied 'No.' The incriminating letter was found immediately afterward.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "False denial indicates consciousness of guilt regarding possession of a pre-stamped letter."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Could be a misunderstanding or lapse rather than deception, but the immediacy of discovery makes this weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The denial immediately preceded the discovery of the stamped letter.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Weston explained possessing the blank, pre-stamped letter by claiming he prepared it hoping to meet a friend who gave him tips. He said he 'foolishly stamped it' in advance to save time for an early race, but never met his friend and intended to destroy it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.22,
+        "reasoning": "Admits pre-stamping for speed around race time, which aligns with the alleged method, though offered as innocent context."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Provides a facially innocent explanation for a suspicious envelope, reducing the inference of fraudulent intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Attempts to explain the incriminating blank, stamped letter found in ev6.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Investigator Crompton testified that after October 15, Weston was observed engaging in similar behavior. Specifically, on October 26, he was seen putting a letter down at 2:30 p.m., which was date-stamped 1:30 p.m., after two winners in early races were already known.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.86,
+        "reasoning": "Shows a similar later instance of the same modus operandi, strengthening the inference that the October 15 event was intentional, not accidental."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Alternative innocent explanations (e.g., coincidence or another process error) become less plausible in light of repetition."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Contributes a concrete example to the suspicious betting pattern noted by Peters.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Demonstrates similar conduct to the delayed-letter incident on October 15.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Arthur Peters stated that Weston had a suspicious betting pattern, frequently backing the first two winning horses of the day. He testified that Weston only backed losers twice, and those bets were posted early in the morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Pattern evidence consistent with post-result knowledge; infrequent losers timed early reduces chance explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Patterns can arise by chance and bookmaker recollections may be selective; does not directly prove timing manipulation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Includes the winners backed in the delayed letter as part of the pattern.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev9",
+          "reasoning": "Is supported by the specific later observation on October 26.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Post Office regulations prohibit an employee from taking a letter back into their possession after it has been stamped. Investigator Crompton testified that having the stamped letter in his pocket was a violation of Post Office rules.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.66,
+        "reasoning": "Demonstrates rule-breaking consistent with illicit handling of mail and supports an inference of wrongful intent when combined with other facts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.22,
+        "reasoning": "A technical regulatory breach does not itself establish a fraudulent scheme or timing manipulation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "The stamped letter on Weston's person (ev6) constitutes the rule violation described here.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Lord Robert Cecil gave a character reference for Weston, stating that when Weston was in his service for six to eight months around 1900, he 'gave complete satisfaction, and, as far as I know was perfectly honest, straightforward, and truthful.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence from years earlier provides little to counter the specific, recent suspicious actions."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.42,
+        "reasoning": "Supports general credibility and honesty, modestly reducing the prior probability of fraudulent intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev9",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

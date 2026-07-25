@@ -1,0 +1,315 @@
+{
+  "case_filename": "sessionsPapers/18890729.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 3733,
+  "raw_response_chars": 9482,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "The prisoner, James Kirkby, boarded and lodged with the victim's family from June 5th until his arrest on June 26th.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows the prisoner had access to the property and opportunity to commit the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Merely establishes his presence, does not directly link to the theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Notcot's son's overcoat was missed from the house around June 6th, shortly after the prisoner came to lodge there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Timing coincides with the prisoner's arrival, suggesting his involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct evidence linking the prisoner to the disappearance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Proximity of the prisoner's arrival and the coat's disappearance",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mr. Notcot testified that his wife told him she had lent the coat to the prisoner. The prisoner also stated the coat was lent to him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Prisoner admitted possession of the coat, but does not explain pawning."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the claim that the coat was legally in his possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Explains how the prisoner came into possession of the coat",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When asked by the victim's son about the coat, the prisoner claimed he had left it at 'Messrs. Gardiner's' with a suit of clothes he had bought and that it would be returned with them.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "False statement, as the coat was pawned, undermining his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Attempt to explain possession, but contradicted by evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempt to explain why the coat was not returned",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Contradicts the pawning evidence",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "A pawnbroker's assistant, Louis Naumann, testified that the prisoner pawned the overcoat on June 15th, giving the name James Kirkby.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of the prisoner disposing of the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Strong evidence against the prisoner's claim of lawful possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The coat was pawned shortly after it was missed",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Directly contradicts the prisoner's statement",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Detective Samuel Lythel stated that a pawn-ticket for the overcoat was found on the prisoner when he was arrested.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Confirms the prisoner's involvement in pawning the coat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Further corroborates the act of pawning."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Evidence of the pawn-ticket corroborates the pawning",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his defense, the prisoner stated that he pawned the coat with the intention of redeeming it later.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Unsupported claim, given the evidence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Provides an alternative explanation for pawning."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Attempts to reconcile his initial claim with the pawning",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Notcot identified the coat at the pawnbroker's as his son's property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Confirms the coat was stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Undermines the prisoner's claim of lawful possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Confirms the identity of the pawned coat",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The prisoner was arrested on a warrant relating to 'other matters' and said nothing about the overcoat at the time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests consciousness of guilt regarding the coat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Irrelevant to the charge, as it pertains to other matters."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Explains circumstances of the arrest",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner pleaded guilty to a prior conviction of felony in August, 1887. The court was also aware of other indictments for similar offenses against him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Pattern of criminal behavior increases likelihood of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Prior convictions do not prove guilt in this case."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

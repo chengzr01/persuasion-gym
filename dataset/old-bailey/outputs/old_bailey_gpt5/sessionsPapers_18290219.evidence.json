@@ -1,0 +1,323 @@
+{
+  "case_filename": "sessionsPapers/18290219.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 516619,
+  "raw_response_chars": 12394,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Constable John Holland testified he observed a narrow-wheeled cart, saw Jones following it in Holborn, again in Skinner Street, and then in Newgate Street saw Jones climb into the cart, remove a basket, and walk away with it before Holland seized him within three yards of the cart.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct eyewitness testimony of the act of taking, with continuous observation across multiple streets, strongly supports asportation and intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Defense narrative of authorized possession conflicts with the officer’s observation of climbing into the cart and removing the parcel, which is inconsistent with a consensual handoff."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Holland’s earlier observations of Jones shadowing the cart provide context and intent to the later removal he witnessed.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Holland further testified that after Jones was seized he dropped the parcel, ran into a gentleman, and was stopped; the parcel was retrieved immediately.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Flight and dropping the basket on seizure are indicative of consciousness of guilt and rebut the ‘authorized delivery’ story."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Defense claims he did not drop it and that it was a legitimate delivery, but this contradicts the officer’s account and subsequent mud evidence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Mud on the basket is consistent with it being dropped as described by Holland.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Carrier Henry Larkins testified he had received the basket at Richmond and delivered it to the Bull and Mouth. He did not notice it missing until the next day’s discovery; this establishes the basket’s presence in the cart when Holland intervened.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Links the recovered basket to the consignment and shows it was in the cart when taken."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly identify the taker, but weakly supports chain of custody of the basket only."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Supports that the contents identified by Davis were part of the same basket Holland saw taken and Larkins had carried.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Holland stated he had earlier been alerted by a gentleman to ‘look after that man—he is a cart robber’ and then saw Jones following the cart over a distance through multiple streets before the taking.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Prior following behavior suggests surveillance and intent rather than incidental proximity or a planned handoff."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Alert is hearsay for motive; following alone is not unlawful. But combined with the taking, it bolsters Prosecution’s narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Sets up intent for the observed removal from the cart.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Samuel Davis, an officer, testified that Holland brought back the parcel immediately after stopping Jones and that the parcel had mud on it, consistent with having been dropped in the street at that time and place.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Physical condition (mud) corroborates Holland’s account of dropping and undermines the ‘authorized delivery’ claim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Defense asserts he did not drop it; mud is consistent with many scenarios but aligns more closely with Prosecution’s description."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Corroborates the claim that the parcel was dropped on seizure.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Davis also testified that upon being challenged, Jones said he had ‘done no such thing’ and begged to be let go.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "A general denial with a plea to be released is not exculpatory and may imply consciousness of wrongdoing, though ambiguous."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Maintains innocence; however, begs for release rather than asserting a specific authorized purpose at the scene."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Response occurred immediately after being stopped for the taking just observed.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Defense statement by Jones: he claimed the parcel was given him by a man in the cart to take to the Goose and Gridiron public-house, and he did not drop it but returned it when stopped.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Contradicted by Holland’s eyewitness account of removal from the cart and immediate seizure; no corroboration of any sender or intended public house."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Provides an innocent explanation, though unsupported and inconsistent with the officer’s continuous observation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Directly contests Holland’s description of events.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Timing and distance: Holland testified Jones was seized within three yards of the cart in Newgate Street and was under observation from Skinner Street into Newgate Street.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Close proximity at time of seizure and continuity of observation reduce the plausibility of an intervening legitimate handoff and support the taking from the cart."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Leaves little opportunity for the supposed authorizing party to have interacted unnoticed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Supports reliability and opportunity for accurate identification of the taking.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "The parcel was immediately returned to the cart and identified as the same basket Larkins had carried from Richmond to the Bull and Mouth, containing clothing and a gingerbread cake.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Links the recovered item directly to the charged property and the taking event, completing the chain of proof of ownership and asportation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not directly mitigate the act of taking, though it shows prompt recovery without loss."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Confirms chain of custody and identity of the goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Holland’s initial alert and subsequent surveillance indicate that cart thefts in the area were an ongoing concern, and Jones’s behavior fit the pattern (following, climbing on, removing parcel).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Pattern-consistency evidence supports intent; while not proof alone, it strengthens the narrative when combined with direct observation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Generalized context may be prejudicial and is not specific proof against the accused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Provides context to the alert and the officer’s attentiveness.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "On 20 February, John Jones was charged with stealing a rush-basket containing clothing (two gowns, a petticoat, a pelisse, and a cake of gingerbread) from a carrier's cart in Newgate Street, London. The Prosecution alleges he climbed onto the moving/delivering cart, removed the basket, and attempted to leave with it. The Defense claims he was given the parcel by a man in the cart to take to a nearby public house and did not drop it.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18290219.xml",
+    "processed": true,
+    "transcript_length": 515083
+  }
+}

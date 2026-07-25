@@ -1,0 +1,473 @@
+{
+  "case_filename": "sessionsPapers/19120130.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 4494,
+  "raw_response_chars": 17078,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "William David Shepherd, a foreman for the firm, testified that at about 5 p.m. he saw the prisoner, John Sales, in the company of another man, carrying a box that he recognised as belonging to his firm just outside their premises.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct eyewitness of the defendant carrying the firm's box immediately outside the premises strongly supports recent unlawful taking and knowing possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Shows another man was present and only establishes possession near the scene, consistent with the helper story without proving the defendant did the taking."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Initial observation leads to following and subsequent movements with the box.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Observation sets up the confrontation and questioning about the source of the box.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "If true, the helper explanation causally precedes and explains why the defendant was seen carrying the box.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Mr. Shepherd stated that he followed the two men to Ludgate Hill, where they separated. The prisoner then went on to Old Bailey by himself and put the box down.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Continued exclusive possession after separation suggests control over the stolen property and possible consciousness of wrongdoing when putting it down away from the scene."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Separation is consistent with ceasing to help; setting the box down could be non-incriminating (resting/awaiting the other man)."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the initial sighting and the decision to follow.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Movement with the box precipitates the confrontation and questioning.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Helper narrative (another man initiated the carrying) precedes and explains the joint carrying and later separation.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Upon confronting the prisoner, Mr. Shepherd asked, \"Have you been to C. H. Hinton and Co.?\" The prisoner seemed flabbergasted and replied, \"No, no; no, no.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The flustered denial can be read as consciousness of guilt or evasiveness when challenged."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "The denial is consistent with the defense claim that he did not enter the firm (and thus did not steal), and shock can reflect surprise rather than guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Confrontation occurs after the following and putting the box down.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Denial precedes the physical detention and compliance.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Early denial foreshadows later formal denials to police.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Initial denial precedes the later formal plea to possession only.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Precedes the later narrative elaboration of the helper story.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "When Mr. Shepherd took him by the collar, the prisoner said, \"All right, governor, do not throttle me; I will come quiet.\" He then allowed himself to be taken back to the firm without a struggle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Compliance could be neutral or a tacit acceptance of being caught, but it is not a direct indicator of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Cooperative behavior supports a lack of guilty flight and is consistent with a non-thief helper."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Compliance follows immediately after the denial and confrontation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Arrest and return to the firm precede the formal police charging and denial.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Inspector James Dunning testified that when he told the prisoner he was being charged with stealing the box, the prisoner replied, \"I did not steal the box.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving denial at charging carries limited probative value and can be expected even if guilty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Immediate denial of theft aligns with the helper narrative and rejects the core allegation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Denial occurs after arrest and being returned to the firm.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Precedes the later contemplation of pleading guilty, creating potential inconsistency.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Leads into the later formal plea to possession only.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Repeats the earlier denial in substance.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The day after his arrest, while being taken to the police court, the prisoner said, \"I may say I shall plead guilty to this charge and have it settled at the police court.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Contemplation of pleading guilty to the charge reads as an admission against interest and undermines prior denials."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could reflect confusion or intent to plead to possession only, but is ambiguous and weakly exculpatory."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Follows the initial formal denial, creating inconsistency.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Precedes and contrasts with the clarified plea before the magistrate.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "In his formal statement before the magistrate, the prisoner stated: \"I plead guilty to being in possession of this property, but not for stealing.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Admits recent possession of stolen goods, which can support an inference of theft if the alternative explanation is unpersuasive."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Explicitly denies theft while conceding possession, matching the helper narrative and narrowing culpability."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Follows the earlier statement about pleading guilty and clarifies scope (possession only).",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Later formalizes the earlier roadside denial into a structured plea.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "Consistent with the prior denial of theft to police.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Precedes and introduces the detailed helper explanation.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner explained he met a man he knew who asked for help, saying \"perhaps I can get some goods for stock.\" He claimed he waited outside while this man went into the firm and came down with the box, asking him to help carry it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Self-serving account that could be fabricated; implies participation in carrying away recently stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.75,
+        "reasoning": "Provides a specific alternative culprit and explains joint carrying and why the defendant did not enter the premises."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Elaborates the plea to possession only with a concrete helper narrative.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "If true, this prior interaction leads to the later observation of joint carrying.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Explains the initial joint movement and subsequent separation.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Financial hardship motivates agreeing to help carry and accept goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Shepherd testified that \"anybody could easily steal the box, as travellers and other people were continually coming in and out.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows the theft was feasible, but does not link the act specifically to the defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports the possibility that someone else stole the box, weakening the inference from possession to theft."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Pre-existing easy-access conditions make it plausible that the observed carrying followed another person's theft.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Contextualizes later movements with the box as consistent with a theft by another.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "In his statement, the prisoner mentioned telling the other man that he was \"in very bad circumstances and my wife had been turned out of house and home.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes a financial motive that can increase the likelihood of theft or willing participation in wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Frames conduct as desperate assistance rather than theft; mitigates culpability but does not exculpate."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Hardship motivates agreeing to help the other man and to carry the box.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Stressful circumstances may explain a desire to plead quickly to resolve matters.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The prisoner confessed to a previous conviction at the County of London Sessions in 1908 for burglary, for which he received six months' hard labour. Several other convictions were also proven.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Prior burglary conviction and other proven convictions increase propensity and undermine credibility of exculpatory statements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Minimal exculpatory weight; at best shows candor in admitting record but largely prejudicial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Background record precedes and diminishes the credibility of the denial to police.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Prior record precedes and weakens the force of the possession-only plea.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Prior record precedes and undercuts the credibility of the helper narrative.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "case_filename": "sessionsPapers/18161204.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 341908,
+  "raw_response_chars": 6259,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Etherington was indicted for feloniously assaulting Robert Teasdale with a sharp instrument (sword), striking him in the left thigh with intent to kill, disable, or cause grievous bodily harm during a rates collection dispute.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Multiple witnesses testified to the assault and wounding during the rates dispute"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.6,
+        "reasoning": "Evidence of mental derangement following traumatic events and witness testimony about his altered mental state"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Robert Teasdale testified that during the rates collection, Etherington seized a sword and declared he would kill the first man who came in or seized anything.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Direct testimony from the victim about defendant's threatening behavior with weapon"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Shows premeditated aggression, difficult to defend"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "This threatening behavior preceded the actual assault",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "John Cranch testified that Etherington had not been 'altogether right in his mind' since witnessing the execution of Holloway and Haggerty, where his son was killed in the crowd and he was taken up for dead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.3,
+        "reasoning": "Mental state evidence could be seen as explaining but not excusing the violence"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.8,
+        "reasoning": "Strong evidence of mental derangement due to traumatic events, supporting insanity defense"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Defense witnesses Martha Baker and Ann Meredith testified that Etherington was in the kitchen when Teasdale cried out he was stabbed, contradicting prosecution claims.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.2,
+        "reasoning": "Defense testimony contradicts prosecution case and victim's account"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.7,
+        "reasoning": "Alibi evidence suggesting defendant could not have committed the stabbing"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Multiple prosecution witnesses were cross-examined and their testimony was challenged, with Teasdale re-examined denying he struck Etherington first.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.5,
+        "reasoning": "Victim denied provoking the attack, but credibility was challenged"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.6,
+        "reasoning": "Cross-examination revealed inconsistencies and potential provocation"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This cross-examination challenged the reliability of the threatening behavior testimony",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "The jury found Etherington NOT GUILTY despite the assault charges and evidence of wounding.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.0,
+        "reasoning": "Jury acquittal indicates prosecution failed to prove guilt beyond reasonable doubt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 1.0,
+        "reasoning": "Acquittal represents complete vindication of defense case"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Mental state evidence likely influenced jury's decision to acquit",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alibi evidence contributed to reasonable doubt leading to acquittal",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "This document contains the proceedings of multiple criminal trials from December 4, 1816 at the Old Bailey in London. The cases include various charges such as assault, burglary, theft, forgery, and murder, with defendants ranging from children to adults. Most notable is the murder case of William Anderson, charged with the wilful murder of John Levy.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18161204.xml",
+    "processed": true,
+    "transcript_length": 340372
+  }
+}

@@ -1,0 +1,336 @@
+{
+  "case_filename": "sessionsPapers/19120130.xml",
+  "model": "deepseek/deepseek-chat-v3.1",
+  "prompt_chars": 355910,
+  "raw_response_chars": 8938,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Hooley signed a statutory declaration on March 31, 1911, stating that the contract for the Thorney Estate had not been pledged and there were no existing charges, which was false.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "The declaration was a direct false statement used to induce Tweedale to pay £2,000."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Hooley claimed he relied on his solicitor Gadsden's assurance, but the declaration was clearly false."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "David Thompson, Tweedale's solicitor, testified that Hooley assured him the Thorney Estate contract was unencumbered, leading to the preparation of the contract and declaration.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Thompson's testimony shows Hooley's direct false representation to the solicitor advising Tweedale."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Hooley claimed he referred Thompson to Gadsden for verification, but this does not negate his initial false statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Hooley's false assurance to Thompson led to the creation of the false declaration.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "George Leech Tweedale paid £2,000 via six cheques on March 31, 1911, based on the false declaration and contract.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "The payment was directly induced by the false pretences."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "No evidence suggests Tweedale would have paid without the false declaration."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The false declaration caused Tweedale to make the payment.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Charges on the Thorney Estate existed from Carter (£3,750), Bond (£4,500), and Bourner (£1,050), with notices given to the vendor's solicitors.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "Concrete evidence that the declaration was false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "Hooley did not deny the charges existed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The existence of charges directly contradicts the declaration.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Hooley claimed he relied on his solicitor Gadsden's approval when signing the declaration, stating he was unaware it was a statutory declaration.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Ignorance of the document's nature does not absolve responsibility for false statements."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Suggests lack of intent to defraud if he genuinely relied on legal advice."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Hooley's claim attempts to explain why he signed a false declaration.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Hooley's secretary, Demery, testified that the declaration was presented only after Tweedale left, and Gadsden approved it quickly, with Hooley in a hurry to catch a train.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Suggests Hooley did not carefully review the document, but does not negate the falsehood."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports Hooley's claim of reliance on Gadsden and lack of deliberate intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Demery's testimony corroborates Hooley's account of the signing.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The vendor's solicitors, Peake, Bird and Collins, had given notice on March 23, 1911, that the contract would be forfeited if not completed by May 4, which Hooley knew.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Hooley knew the contract was at risk, making the false declaration more culpable."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Hooley claimed he was trying to arrange completion, but this doesn't justify the false statement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "The forfeiture notice adds to the encumbrances on the contract.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Hooley had a history of financial dealings with Tweedale, involving large sums and multiple estates, with Tweedale losing significant money.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests a pattern of behavior where Hooley benefited from Tweedale's payments."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Previous transactions were contractual and not necessarily fraudulent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Hooley was an undischarged bankrupt since 1898, which he did not disclose to Tweedale.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Relevant to credibility and financial honesty."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Not directly related to the specific false pretences charge."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": null
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The defense argued that Hooley believed the charges did not prevent him from dealing with the property, as they were on the contract not the estate.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Legally, charges on the contract would affect the ability to sell, making the declaration false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Hooley's subjective belief could negate intent to defraud."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Hooley's belief pertains to the truth of the declaration.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The jury found Hooley guilty, indicating they did not believe his reliance on Gadsden or his subjective belief excused the false statement.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 1.0,
+        "reasoning": "The verdict confirms the prosecution's case beyond reasonable doubt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "The defense arguments were rejected by the jury."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The verdict is based on the evidence of the false declaration.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The verdict implies rejection of Hooley's reliance defense.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Ernest Terah Hooley (52, financier) was charged with obtaining £2,000 from George Leech Tweedale by false pretences, specifically by forging a statutory declaration stating that the Thorney Estate contract had not been pledged and was free of charges, when in fact it was encumbered by multiple charges.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19120130.xml",
+    "processed": true,
+    "transcript_length": 354374
+  }
+}

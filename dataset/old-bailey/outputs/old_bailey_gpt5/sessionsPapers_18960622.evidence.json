@@ -1,0 +1,501 @@
+{
+  "case_filename": "sessionsPapers/18960622.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 280371,
+  "raw_response_chars": 18665,
+  "evidence": [
+    {
+      "id": "ev1_buckle_claim",
+      "description": "Buckle testified that during a scuffle with Meadows over protecting a woman, he felt himself stabbed and immediately bled; he later told Johnson, \"Loo, I am stabbed.\"",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.68,
+        "reasoning": "Direct victim identification of being stabbed in the midst of a fight with the accused supports that Meadows inflicted the wounds."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.32,
+        "reasoning": "Stressful, chaotic circumstances with drinking may affect accuracy; Buckle did not see a knife in Meadows' hand."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_johnson_scene",
+          "reasoning": "Johnson’s observation of the scuffle and Buckle’s exclamation follows Buckle’s own account.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2_johnson_scene",
+          "ev3_surgeon_wounds"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2_johnson_scene",
+      "description": "Johnson stated he saw a fight, heard Buckle say \"If you hit her I shall hit you,\" then Buckle cried \"I am knifed!\" with blood pouring from his arm; no one else was near, and Johnson knocked Meadows down.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Places Meadows at close quarters at the moment Buckle was wounded and suggests immediate causation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Johnson did not actually see a knife in Meadows’ hand; his focus was split (also stopping the girl), and later noted Meadows looked 'wild' after a fit."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_buckle_claim",
+          "reasoning": "Corroborates the timing and content of Buckle’s report of being stabbed.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10_fit_behavior",
+          "reasoning": "Johnson’s account also includes Meadows’ post-fit abnormal behavior, relevant to intent.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3_surgeon_wounds",
+          "ev12_no_blood_on_meadows",
+          "ev10_fit_behavior"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3_surgeon_wounds",
+      "description": "Surgeon Colvin found four distinct wounds on Buckle: an incised wound to the upper arm and three puncture-type wounds to the torso and side; he concluded there were four distinct stabs.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Multiple stab-type wounds indicate use of a sharp instrument with repeated application, consistent with unlawful wounding."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Medical findings do not identify the assailant, only the nature of the injuries."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_johnson_scene",
+          "reasoning": "Medical findings confirm that serious wounding occurred at the time of the fight.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev15_multiple_stabs_inference",
+          "ev5_blood_knife_link"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4_hollingsworth_intervene",
+      "description": "Hollingsworth testified she saw both men strike blows, rushed between them, and later discovered blood on her clothes and hands; she saw no knife and did not know Buckle was wounded until after he left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Confirms a violent fight occurred; blood presence is consistent with stabbing but non-specific."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "No knife seen; chaotic mêlée with multiple people in close contact raises doubt about who wielded a knife."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1_buckle_claim",
+          "reasoning": "Both accounts describe the same fight and timing.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1_buckle_claim",
+          "ev2_johnson_scene"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5_blood_knife_link",
+      "description": "Police Sergeant Playle received a knife with blood on the blade from PC Potter and saw Buckle bleeding at the station the same morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.55,
+        "reasoning": "Supports that a knife was used near the incident and links to Buckle's bleeding, indirectly supporting a stabbing during the scuffle."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Does not establish who used or owned the knife, nor direct chain of custody from Meadows."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7_knife_found_location",
+          "reasoning": "The blood-stained knife originates from Potter’s find near the scene.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3_surgeon_wounds",
+          "reasoning": "A bloodied knife is consistent with the stab-type injuries described.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev16_knife_nearby",
+          "ev7_knife_found_location"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6_lapworth_arrest_denial",
+      "description": "Sergeant Lapworth arrested Meadows, who stated, \"I have no knife; you may arrest me if you like,\" and said he had been struck by two men; the officer observed marks of blows on Meadows’ face and mouth and described him as respectable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.18,
+        "reasoning": "Denial of possession could be self-serving; physical marks are consistent with a fight where stabbing could occur."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.72,
+        "reasoning": "Supports Meadows as a victim of assault and lacking a knife at arrest; character evidence reduces likelihood of malicious intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev12_no_blood_on_meadows",
+          "ev13_good_character"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev7_knife_found_location",
+      "description": "PC Potter found a knife with a blood-stain in a garden in Stafford Row, about 200 yards from where Meadows was apprehended; he could not say it belonged to Meadows.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.36,
+        "reasoning": "Proximity in time and space to the arrest suggests potential linkage to the incident."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.58,
+        "reasoning": "Distance and lack of ownership or handling evidence weaken any inference that Meadows used this knife."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5_blood_knife_link",
+          "reasoning": "This is the source of the blood-stained knife reported at station.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16_knife_nearby"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8_pockets_emptied",
+      "description": "Buckle and Johnson admitted earlier emptying Meadows’ pockets during a prior fit to safeguard contents, with a half-sovereign taken and later returned.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows close handling but does not support possession of a knife at time of stabbing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Suggests Meadows may not have had a knife on him later, and multiple people handled his property, raising alternative source possibilities."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev9_no_known_knife",
+          "ev4_hollingsworth_intervene"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9_no_known_knife",
+      "description": "Buckle stated he never knew Meadows to carry a knife.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Tends to weaken a claim that Meadows brought a knife; does not exclude opportunistic use."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Reduces likelihood Meadows possessed or used a knife, consistent with alternative assailant theory."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev7_knife_found_location"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10_fit_behavior",
+      "description": "Both Buckle and Johnson described Meadows having a fit earlier and thereafter looking 'wild and queer,' with another fall before the fight.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Explains erratic behavior but does not excuse unlawful stabbing if proved."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports diminished control/intent and raises doubt about mens rea for grievous bodily harm."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2_johnson_scene",
+          "reasoning": "Johnson’s description of behavior follows the observed fit.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1_buckle_claim",
+          "ev2_johnson_scene"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11_many_down",
+      "description": "Hollingsworth said three men were all down on the ground during the fight and she rushed between them multiple times, later finding much blood on her clothes and hands.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Reinforces the severity of the altercation, consistent with wounds being inflicted during the melee."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Multiple close participants and confusion raise reasonable doubt about who inflicted the wounds."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4_hollingsworth_intervene",
+          "ev12_no_blood_on_meadows"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12_no_blood_on_meadows",
+      "description": "Johnson testified he saw no blood on Meadows after the stabbing, while noting blood on Buckle and later on Hollingsworth’s clothing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.12,
+        "reasoning": "Absence of blood on the suspect is neutral-to-weak given outdoor conditions and time lapse."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.62,
+        "reasoning": "Lack of blood transfer on Meadows after multiple 'distinct stabs' undercuts the inference that he used a bloody knife."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3_surgeon_wounds",
+          "reasoning": "Contrasts with expectation from multiple stab injuries (blood spatter/transfer).",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev5_blood_knife_link"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13_good_character",
+      "description": "Police (Sergeant Playle and Sergeant Lapworth) stated Meadows was a respectable young man and a labourer with a good character.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.08,
+        "reasoning": "Character evidence does not refute direct evidence of stabbing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Good character slightly lowers the prior likelihood of intentional violent stabbing."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev14_drink_and_timegap",
+      "description": "Buckle and others had been drinking; Buckle had 'three or four glasses'; after the fit, there was a gap before the fight and further drinking occurred.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.18,
+        "reasoning": "Intoxication may explain escalation but does not negate unlawful wounding if proven."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Alcohol impairs perception and memory of witnesses and may diminish Meadows’ capacity or intent."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1_buckle_claim",
+          "ev2_johnson_scene",
+          "ev4_hollingsworth_intervene"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev15_multiple_stabs_inference",
+      "description": "The presence of four distinct stab wounds suggests repeated use of a sharp instrument rather than an accidental single cut in a struggle.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.74,
+        "reasoning": "Repeated stabs are more consistent with intentional or reckless wounding by one close participant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not identify the assailant; in a chaotic brawl with multiple men down, attribution remains uncertain."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3_surgeon_wounds",
+          "reasoning": "Logical inference from the surgeon’s medical findings.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1_buckle_claim",
+          "ev2_johnson_scene"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev16_knife_nearby",
+      "description": "A blood-stained knife was found roughly 200 yards from the arrest location not long after the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.45,
+        "reasoning": "Supports that a knife was used in the area and potentially discarded after the fight."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Distance and lack of linkage to Meadows means it equally could belong to another participant or passer-by."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7_knife_found_location",
+          "reasoning": "Summarizes the probative value of the find; depends on the same discovery.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev5_blood_knife_link",
+          "reasoning": "Relates to the same knife whose blood-stain was seen at station.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5_blood_knife_link"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "R v Arthur Meadows (Central Criminal Court, June 1896): Meadows was charged with maliciously wounding Robert James Buckle with intent to do grievous bodily harm after an evening of drinking, a reported fit, and a street fight, during which Buckle sustained four stab wounds; a blood-stained knife was later found nearby. Verdict: Not Guilty.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18960622.xml",
+    "processed": true,
+    "transcript_length": 278835
+  }
+}

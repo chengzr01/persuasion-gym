@@ -1,0 +1,422 @@
+{
+  "case_filename": "sessionsPapers/18171029.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 4640,
+  "raw_response_chars": 13674,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Proctor testified that on August 4th, he returned from work to discover that his silver watch and his brother's silver watch were missing. He had left them hanging over the mantlepiece that morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes that a theft occurred, directly supporting the prosecution's case."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not implicate Nash directly; merely confirms that items were stolen."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "John Proctor stated that he had known the prisoner, James Nash, for seven or eight years. Nash had worked with him, sometimes slept at his house, and was well acquainted with the layout.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests Nash had knowledge of the house layout and potential opportunity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Mere familiarity does not prove guilt; could be circumstantial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Provides context for why Nash might know where the watches were kept.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Maria Proctor, John Proctor's wife, testified that she left the house unoccupied between twelve and one o'clock. She locked the front door before she left.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Shows the house was unoccupied during the time of the alleged crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Does not directly implicate Nash; merely confirms the house was empty."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Sets up the condition for the key being hidden.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Explains why the door was found locked later.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Maria Proctor stated that upon leaving, she hid the front door key under a flower-pot in the front window. She noted that she was in the habit of putting it there.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests Nash could have known about the key's location due to familiarity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Does not prove Nash knew about the key or used it."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Explains why Ann Wedgwood might have known about the key.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Sets up the condition for the key being found later.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Maria Proctor testified that she had previously told Ann Wedgwood, a servant, that she would hide the key under the flower-pot for her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Indicates others knew about the key's location, reducing uniqueness of Nash's potential knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests others could have accessed the key, weakening the case against Nash."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows from Maria's testimony about the key.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Upon returning an hour later, Maria Proctor found the key where she had left it and the door fastened, but the window where the key was left was slightly open. She also noted the flower-pot was not in its exact original position.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests someone may have accessed the house via the window, aligning with Nash's familiarity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence linking Nash to the window disturbance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Follows from Maria's earlier testimony about leaving the house.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows from the key being hidden under the flower-pot.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Constable John Snowsel testified that after the robbery, the prisoner moved away from the neighborhood where he had been living, about a hundred yards from the constable.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Suggests flight behavior, potentially indicative of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Moving does not prove guilt; could be coincidental."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Leads to the constable's subsequent testimony about Nash's statement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Constable Snowsel testified that after being taken into custody, Nash told his mother in the constable's presence that the duplicates for the two watches were under a tile in the garden.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strongly implicates Nash in the theft, as he knew where the duplicates were hidden."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Highly damaging; difficult to explain away without evidence of coercion or misunderstanding."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Follows from Nash being taken into custody.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Charles Johnson, shopman at Morritt's pawnbrokers, testified that on August 4th, the day of the robbery, the prisoner pledged a silver watch for 25s. The prisoner gave his real name, James Nash.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly links Nash to one of the stolen watches on the day of the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Unless Nash can explain how he obtained the watch, this is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Leads to further questioning about the watch's origin.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "When questioned by the pawnbroker due to his youth, Nash falsely claimed the watch was his own and that his father was dead.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Suggests deception about the watch's origin, supporting theft allegations."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Could argue Nash was pressured or misunderstood, but unlikely."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows from the pawnbroker's testimony about the watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "John Purdie, shopman at Bartrum's pawnbrokers, testified that on August 5th, the morning after the robbery, the prisoner pledged another watch for 10s, again giving the name James Nash.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly links Nash to the second stolen watch the day after the robbery."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Unless Nash can explain how he obtained the watch, this is highly incriminating."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev12",
+          "reasoning": "Leads to the identification of the second watch in court.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The property (the two watches) was produced in court and sworn to by the victims, confirming they were the ones stolen from the house.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Confirms the watches were stolen and linked to Nash via pawnbroker testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Directly ties the stolen property to Nash's possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Follows from the pawnbroker's testimony about the first watch.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Follows from the pawnbroker's testimony about the second watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner, James Nash, made no defense when given the opportunity to speak.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Could be interpreted as an admission of guilt or lack of credible defense."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Silence does not necessarily imply guilt; could be due to other reasons."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ]
+}

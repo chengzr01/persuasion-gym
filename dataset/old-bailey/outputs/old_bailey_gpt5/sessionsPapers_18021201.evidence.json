@@ -1,0 +1,379 @@
+{
+  "case_filename": "sessionsPapers/18021201.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 357300,
+  "raw_response_chars": 12453,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Croft (shopman) testified that Perkins examined shawls, haggled over price, and as he went to leave Croft missed a shawl; a colleague then detained Perkins and two shawls were found concealed in the crown of Perkins’s hat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct eyewitness account of contemporaneous loss and recovery of the stolen goods from the accused’s hat."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Offers no exculpatory explanation; places Perkins with the goods concealed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Croft’s immediate realization of loss prompted the stop that produced the shawls.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Seizure of goods from hat led to constable’s possession and production.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Francis Cole (shop assistant) saw Perkins remove a shawl, pretend to search by shaking it, slip his hat from his head, noticed a shawl’s corner inside, and snatched the hat revealing two shawls stuffed tightly within.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.93,
+        "reasoning": "Independent corroboration of concealment in the hat and furtive behavior indicating intent."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.12,
+        "reasoning": "Undermines innocent or mistaken possession narratives; details deliberate concealment."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Confirms Croft’s account of missing item and concealment mechanism.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Constable John Lee produced the two shawls in court that had been taken from Perkins’s hat during the incident.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Establishes chain of custody and physical evidence corroborating eyewitness testimony."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not explain away possession; only supports a claim that goods existed and were seized."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows recovery of shawls from the hat and supports Croft’s narrative.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Thomas Roberts and shop staff identified the two shawls as the shop’s property, priced at 19s 6d and 18s 6d.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Links seized items to the complainant and establishes value well above trivial amounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Identification uncontested; only peripheral to intent but crucial to ownership."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Identification performed on the shawls produced by the constable.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "afects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Perkins’s written defense claimed he was a sailor who had drunk with shipmates to intoxication and had no intention to commit felony.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving statement without evidentiary support; does not negate deliberate concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "If believed, could diminish mens rea by suggesting lack of intent due to intoxication."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Attempts to reinterpret furtive actions as non-deliberate due to intoxication.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev9"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Three defense witnesses gave Perkins a good character over time.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Character evidence is weak against direct eyewitness and physical evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "May create reasonable doubt about criminal propensity or intentional theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Croft noted the two shawls in Perkins’s hat were not the shawls for which Perkins had asked the price.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.82,
+        "reasoning": "Suggests surreptitious selection and concealment distinct from the legitimate sales interaction."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Undercuts a claim of mere confusion during bargaining."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Further detail from Croft’s observation of the theft sequence.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "An assistant immediately announced the missing shawl, prompting the stop of Perkins at the shop door.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Temporal immediacy supports reliability and reduces fabrication risk."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Does not address intent; only timing."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Triggered the detention and discovery of the shawls in the hat.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Cole testified the shawls were 'crammed in very tight' inside the crown of the hat.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.88,
+        "reasoning": "Concealment consistent with deliberate theft rather than accidental possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.18,
+        "reasoning": "Difficult to reconcile with innocent or intoxicated mishandling."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Detail within Cole’s observation that emphasizes intent.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "After being caught, Perkins asked Cole if he thought Perkins intended to steal the shawls; Cole answered that from Perkins’s manner he did not doubt it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Post-apprehension inquiry suggests consciousness of wrongdoing; Cole’s impression supports mens rea."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Opinion evidence; could be argued as ambiguous inquiry rather than admission."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows Cole’s seizure of the hat and reflects on observed behavior.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "The shawls’ combined value (approx. 38s) was stated by staff, supporting the felony-level significance of the theft.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes seriousness and motive; value evidence is uncontested."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not negate or support intent; neutral except for threshold."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Value arises from the identification of goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "There were other customers in the shop during the incident, which the defense implied could cause confusion or misinterpretation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Crowded environment may explain delay in noticing loss but not deliberate concealment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Offers slight alternative of confusion, though weakened by direct observations of concealment."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "R v. Thomas Perkins (Old Bailey, 29 Oct 1802): Perkins was charged with feloniously stealing two Norwich shawls, alleged to be taken privately in the shop of linen-draper Thomas Roberts in Holborn.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18021201.xml",
+    "processed": true,
+    "transcript_length": 355764
+  }
+}

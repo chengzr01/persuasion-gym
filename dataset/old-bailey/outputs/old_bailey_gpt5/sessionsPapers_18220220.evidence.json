@@ -1,0 +1,499 @@
+{
+  "case_filename": "sessionsPapers/18220220.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 510303,
+  "raw_response_chars": 20204,
+  "evidence": [
+    {
+      "id": "E1_breakin_scene",
+      "description": "Gardener Duckett and servant Elizabeth Bowen found the front gate open, scullery window glass broken wide enough for entry, scullery door and shop doors unfastened, drawers forced, and candle grease and spent matches throughout after a late-night intrusion.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows an actual burglary by external intruders with force and tools, supporting the corpus delicti and planning by multiple offenders."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not identify any defendant; neutral as to identity."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E2_hidden_closet_forced",
+      "description": "Mrs. Kelly testified a concealed plate-closet (disguised as a door) was locked when she left and was found forced; extensive silver, a watch with her seal and key, and distinctive ribbons were missing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Confirms high-value targeted theft and suggests insider knowledge of the disguised closet and where plate was stored."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly tie the accused; possible outsiders could learn or discover the closet during a search."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E8_skeleton_key",
+          "E4_cochran_prior_service"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E3_candles_matches_used",
+      "description": "Servant E. Bowen found a large candle box forced, candles missing, and matches used throughout the lower house; candle grease was on the carpet near the best bedroom.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Corroborates methodical nighttime burglary by multiple persons moving about inside with light."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "General modus evidence; no defendant-specific identification."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E4_cochran_prior_service",
+      "description": "Cochran had lived seven months in Mrs. Kelly’s service; he knew, inter alia, the disguised candle door and that money was kept in a dining-room chest while she was at home.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Insider knowledge makes him more likely to know the disguised closet and interior layout, raising probability of involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Prior employment alone does not prove participation; many ex-servants have such knowledge without offending."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2_hidden_closet_forced",
+          "reasoning": "Insider knowledge explains targeted forcing of concealed plate-closet.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E7_cochran_escape",
+          "E12_group_association"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E5_osborne_watch_possession",
+      "description": "On 21 January patrol Scott stopped Osborne (with Cochran nearby); Osborne concealed a watch down his trousers, tried to stamp and later to smash it, before being secured; a black ribbon, seal, and key were also found on him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Recent unexplained possession of property combined with furtive destruction attempts strongly implicates Osborne in the theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Defendant’s later claim of purchase is weakened by concealment and attempted destruction in presence of police."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E6_watch_identified",
+          "reasoning": "Watch recovered on Osborne was later identified by Mrs. Kelly and servant.",
+          "position": "before"
+        },
+        {
+          "linked_to": "E12_group_association",
+          "reasoning": "Occurred while Osborne was in company with Cochran; association supports joint enterprise.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E11_osborne_purchase_claim"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E6_watch_identified",
+      "description": "Mrs. Kelly and her servant Mary Bowen identified the watch, her mottoed seal, key, and curb chain as hers; the original black ribbon had been replaced but the ensemble matched what was stolen.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Direct identification of stolen property ties Osborne’s possession to the charged burglary."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Specificity (seal, chain, key) leaves little room for mistaken identity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E5_osborne_watch_possession",
+          "reasoning": "Strengthens inference that the watch Osborne had was stolen from Mrs. Kelly.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E11_osborne_purchase_claim"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E7_cochran_escape",
+      "description": "When Cochran was detained at Mrs. Mountain’s, he violently resisted, jumped fifteen feet out of a window into the yard, attempted escape, and gave a false name (“Morrison”).",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Consciousness of guilt inferred from violent escape and alias use shortly after the burglary and while in company with Osborne."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Cochran claimed he feared being held for a small debt; could explain flight without implying involvement in burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E8_skeleton_key",
+          "reasoning": "Search following his detention revealed a skeleton key; flight coupled with possession suggests felonious intent.",
+          "position": "before"
+        },
+        {
+          "linked_to": "E12_group_association",
+          "reasoning": "Occurred during the same detention episode following observation of him with Osborne.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E4_cochran_prior_service"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E8_skeleton_key",
+      "description": "A skeleton/pick-lock key was found on Cochran when searched; officers with long experience identified it as a “complete skeleton key.”",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Possession of burglary tool links Cochran to forced entry and lock tampering at Mrs. Kelly’s house."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct proof he used the key at this burglary; tool possession alone is circumstantial."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E2_hidden_closet_forced",
+          "reasoning": "Pick-lock capability is consistent with forced closet/door entry described by Mrs. Kelly and staff.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E1_breakin_scene",
+          "E2_hidden_closet_forced"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E9_ribbon_found_clare",
+      "description": "Officers Chapman and Lee found pieces of black ribbon in a box at John Clare’s lodging; Mrs. Kelly identified them as hers based on a distinctive pattern and sea-water stains from a past shipwreck.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Possession (at Clare’s address) of a uniquely identified stolen ribbon tends to link Clare or his lodging to the stolen property."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Clare claimed a young woman gave them to him three years earlier; ribbon found in a shared or accessible chest; provenance disputed."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "E10_clare_explanation",
+          "E14_clare_character"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E10_clare_explanation",
+      "description": "At Bow Street, Mr. Harmer heard Clare state the ribbons were given to him three years before by a young woman (who had gone to America) and that he had used one when bled.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Explanation is self-serving and unverifiable; does little to rebut recent-possessions inference if the jury doubts him."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides an innocent account of possession not temporally linked to the burglary; undermines a necessary element against Clare."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E9_ribbon_found_clare",
+          "reasoning": "Directly addresses the incriminating ribbon possession by offering alternate source.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E9_ribbon_found_clare"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E11_osborne_purchase_claim",
+      "description": "Osborne’s defense stated he bought the watch cheaply in a public-house from three young men that morning, claiming the chain was metal not gold and that he protested being deceived.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Purchase story is inconsistent with the attempted concealment and destruction when stopped; no corroboration of sellers."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "If believed, explains possession without participation in the burglary itself."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E5_osborne_watch_possession",
+          "reasoning": "Alternative explanation for Osborne’s recent possession of the watch.",
+          "position": "after"
+        },
+        {
+          "linked_to": "E6_watch_identified",
+          "reasoning": "Concedes identity of the watch but contests culpable source.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E5_osborne_watch_possession",
+          "E6_watch_identified"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E12_group_association",
+      "description": "Patrol Scott and Sayer observed Osborne, Cochran, and Brown together multiple times that day before stopping Osborne and Cochran near the Golden Cross gateway.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Association immediately before recovery of stolen property suggests joint enterprise or acting in concert."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Mere association is not illegal; Brown was later discharged; proximity alone does not prove agreement."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E5_osborne_watch_possession",
+          "reasoning": "Provides context for why officers approached; supports inference of a group acting together.",
+          "position": "before"
+        },
+        {
+          "linked_to": "E7_cochran_escape",
+          "reasoning": "Frames Cochran’s escape as part of a coordinated response when Osborne was searched.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E5_osborne_watch_possession",
+          "E7_cochran_escape"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "E13_multiple_intruders",
+      "description": "Duckett reported hearing at least three voices inside, with one voice calling “Riches,” and an Irish-accented voice; bundles were made up and a best-bedroom dressing items gathered, indicating multiple actors inside the home.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Supports the inference of a small gang burglary consistent with two defendants later found together with the stolen watch and a pick-lock key."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Voice description is vague and does not match any defendant; cannot identify any participant."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E1_breakin_scene",
+          "reasoning": "Contextual detail reinforcing a planned, multi-person burglary.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E14_clare_character",
+      "description": "Employer Crockford (Birch’s coachmaker) testified Clare had worked there two and a half years, attending business as usual during the investigation; the pistol found at his lodging had been given to him to stain its handle and showed no recent use.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character and innocent explanation of the pistol reduce the weight of possession-type inferences against Clare."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports non-involvement and explains suspicious items, consistent with Clare’s acquittal."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E9_ribbon_found_clare",
+          "reasoning": "Undercuts inference drawn from finding ribbon at Clare’s lodging by suggesting routine, innocent habits and trustworthiness.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "E9_ribbon_found_clare"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "E15_others_discharged",
+      "description": "Police arrested several others (e.g., Brown, Woodley) who were later discharged; initially, Clare was also let at large before the ribbon was found.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Demonstrates breadth of inquiry rather than strength; adds little to proving guilt of any one defendant."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Suggests uncertainty and weak identification, supporting reasonable doubt—particularly for Clare."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "E16_osborne_inconsistent_accounts",
+      "description": "Constable Shuter testified Osborne gave varying accounts of his employment and residence and declined to accompany to verify them; addresses he named could not be confirmed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Inconsistent stories post-stop are indicative of consciousness of guilt, aligning with suspicious conduct over the watch."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Post-arrest confusion could arise from panic; does not directly prove participation in the burglary."
+      },
+      "causal_link": [
+        {
+          "linked_to": "E5_osborne_watch_possession",
+          "reasoning": "Inconsistency compounds the inference from his concealment and attempted destruction of the watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "E11_osborne_purchase_claim"
+        ],
+        "effect_type": "garbling"
+      }
+    }
+  ],
+  "case_summary": "326. Edwin Cochran (alias James Morrison), William Osborne (alias Henry Clare), and John Clare were tried for a nighttime burglary of Maria Kelly’s dwelling at Harrow-on-the-Hill on 15 January 1822, in which silver, plate, a watch with seal and key, ribbons, and other items were stolen. Forced entry to a scullery/kitchen was found; candles and matches were used inside; a concealed closet of plate was forced. Cochran had formerly been Mrs. Kelly’s servant. On 21 January Bow Street officers stopped Osborne while in company with Cochran; Osborne tried to conceal and destroy a watch, later identified as Mrs. Kelly’s. Cochran attempted escape and had a skeleton key. A ribbon identified by Mrs. Kelly as uniquely hers was found at John Clare’s lodging, where he and his employer offered explanations. Verdicts: Cochran—Guilty; Osborne—Guilty; Clare—Not Guilty.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18220220.xml",
+    "processed": true,
+    "transcript_length": 508767
+  }
+}

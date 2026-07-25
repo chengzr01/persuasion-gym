@@ -1,0 +1,602 @@
+{
+  "case_filename": "sessionsPapers/18821211.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "openai/gpt-5",
+  "prompt_chars": 5417,
+  "raw_response_chars": 21270,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Detective William Osborne testified that when he confronted the prisoner with statements from other workers, she turned to her employer and said, 'Oh, forgive me, Mr. Burrell, I will be a good woman to you.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "Apology-and-promise statement at the moment of accusation suggests consciousness of guilt rather than an innocent explanation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Ambiguous phrasing could be a plea for leniency or a claim of prior good conduct; later uncertainty about the exact words undercuts its probative value."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Same confrontation; employer’s testimony purports to corroborate this statement.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Later qualification by the same employer undermines certainty about the wording.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The employer, Thomas John Burrell, corroborated the detective's account, testifying that the prisoner said, 'Pray forgive me, Mr. Burrell, and I will be a good woman to you.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Second witness corroboration increases credibility of an inculpatory statement during confrontation."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Witness later concedes uncertainty about the exact wording, leaving open a non-incriminating interpretation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Same event; corroborates the detective’s account.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev14",
+          "reasoning": "Same witness later qualifies his certainty about the wording.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev14"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Mr. Burrell testified that after Detective Osborne read out the amounts she allegedly received from co-workers, the prisoner stated, 'I own to two amounts; the others I don't know.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "A partial admission to receiving two sums aligns with embezzlement of coworker payments and supports consciousness of wrongdoing."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Ambiguity remains as the two amounts could be legitimate transactions or reflect confusion under pressure."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Part of the same accusatory exchange; complements the apology/promise by specifying admitted receipts.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "One admitted amount could correspond to Emma Reed’s purchase described later.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Detective Osborne searched the prisoner's room and found a mantle, silk dresses, a polonaise, a cloth dress, and a satin mantle, which were later identified as having been stolen from the warehouse.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Possession of multiple items traceable to the employer strongly supports theft and embezzlement narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could argue lawful purchase or receipt, but the quantity and variety of items make innocent possession less plausible."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Items found were subsequently identified as company property by the employer.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev5",
+          "reasoning": "The defendant’s response was elicited after being shown these items.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Triggered record checks for any lawful purchase entries.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "When Detective Osborne showed the items found in her room to Mrs. Arkless, she responded, 'Yes, but I can't recollect how I got them.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Non-recollection about possessing multiple work items suggests evasiveness consistent with guilty knowledge."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Stress or confusion can plausibly impair recollection; not an explicit admission."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Statement was made in reaction to being confronted with the seized goods.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Emma Reed, a cook at the company, testified that she bought a piece of cloth from the prisoner for 5 shillings several weeks prior.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows the accused took payment directly from a coworker for company goods, consistent with embezzlement if not recorded/paid in."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Employees could purchase goods; the transaction could be legitimate if money was remitted to the cashier."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Prompts the check showing no corresponding book entry for this sale.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Underlying transaction relevant to her claim that she paid the money to the cashier.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The cashier, Edwin Kentish, testified that he kept the ready-money book and found no entry of a 5 shilling payment from Emma Reed for cloth during the relevant months.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Absence of a recorded payment for the Reed sale supports the inference that the accused retained the money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Record-keeping may be fallible; a missing entry does not prove non-payment, especially if the cashier erred elsewhere."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Refers to the specific sale testified to by Reed; tests whether it was properly remitted.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Later admission of a recording error by the same cashier weakens the inference drawn from a missing entry.",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "If it was not her duty to take money to the cashier, a missing entry is less probative of embezzlement.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev12",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "Mr. Kentish also testified that he found no entry in his books showing that the prisoner had purchased the silk and satin mantle found in her room.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "No record of a purchase for the mantle in her possession supports that it was stolen rather than lawfully obtained."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Given proven bookkeeping errors, the absence of an entry is not conclusive; item might have been paid for without proper recording."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Record check follows discovery of the mantle in her room.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Same cashier’s later-admitted omission undermines the strength of relying on book completeness.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Mr. Burrell identified the mantle found at the prisoner's home as his company's property, valuing it at about £2. He also identified 4.5 yards of Ulster cloth as his property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Confirms the seized items are company property, tying possession directly to the alleged thefts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Ownership identification does not exclude lawful acquisition; challenge could be made to uniqueness or tracking, but none is indicated."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Identifies the provenance of items found in her possession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "When accused, Mrs. Arkless claimed, 'I paid the money to Mr. Kentish.' This was her immediate explanation for the unrecorded sales.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Self-serving assertion without corroboration; does not negate contrary book evidence absent support."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Immediate, consistent explanation aligns with later proof of cashier errors and with her limited duty to remit funds."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Relates directly to Emma Reed’s purchase and where the money went.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Offered in response to the missing-entry allegation.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Her later formal defense reiterated this same claim.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11",
+          "ev12",
+          "ev15"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "During cross-examination, Detective Osborne acknowledged that Mrs. Arkless's 'whole defence at the police-court' was that Mr. Kentish had been careless in his accounts and had failed to enter amounts that had been paid to him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Acknowledges the defense narrative but does not itself prove errors occurred; could be viewed as self-serving by the accused."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Consistency of the defense story from the outset increases its credibility, setting up corroboration by later proof of cashier omissions."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Confirms that her immediate explanation was maintained as her formal defense.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Precedes and is supported by proof that the cashier did omit at least one payment.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev12"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "On cross-examination, Mr. Kentish admitted to making a mistake. He confirmed that a payment of 11s 10d from Mrs. Lawrence on February 2nd was not entered in his book, despite his having issued a receipt for it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Shows the cashier’s records are fallible, undermining prosecution reliance on missing entries to infer embezzlement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.8,
+        "reasoning": "Directly corroborates the defense theory of cashier omission, weakening the probative force of no-entry evidence against the accused."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Demonstrates that a missing entry can occur even when payment was made, undermining inference from ev7.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Similarly weakens reliance on lack of a purchase entry for the mantle.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "Confirms the factual possibility underlying her stated defense of cashier carelessness.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8",
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Her employer, Mr. Burrell, stated before the Magistrate, 'Mrs. Arkless has always looked after my interests.' He also testified that up until the accusation, 'as far as I know, she had been a good woman to me.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.15,
+        "reasoning": "Good character does not negate specific evidence of theft; limited probative value for guilt determination."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Positive character and trustworthiness from the employer supports non-criminal propensity and credibility of her explanations."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev16",
+          "reasoning": "Forms part of the overall good character evidence presented about the accused.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev16"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Mr. Burrell admitted he was 'very excited at the time' of the confrontation and could not be 'quite so positive' that the prisoner said 'I will be a good woman to you' instead of 'I have been a good woman to you.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Undercuts the certainty of an incriminating statement; reduces weight of purported admission."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Supports a non-incriminating interpretation of the defendant’s words by highlighting witness uncertainty under stress."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Qualifies and weakens the employer’s earlier corroboration of the incriminating wording.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "By extension, reduces confidence in the detective’s account of the wording.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "It was established that while employees could purchase goods, it was not Mrs. Arkless's duty to take money to the cashier, although she 'did once or twice'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Even if not her duty, she sometimes handled payments, so opportunity and motive to misappropriate remain."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Weakens the inference that a missing entry implies her wrongdoing; remittance was not her formal responsibility."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Reduces probative force of the missing-entry evidence against her.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev10",
+          "reasoning": "Provides context for her claim about payment handling and responsibility.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev16",
+      "description": "The final line of the transcript before the verdict states, 'The prisoner received a good character.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence has limited bearing on whether the charged acts occurred."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "General good character supports the plausibility of non-criminal explanations and mitigates inferences of intent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev13",
+          "reasoning": "Aggregates prior positive character testimony from the employer.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

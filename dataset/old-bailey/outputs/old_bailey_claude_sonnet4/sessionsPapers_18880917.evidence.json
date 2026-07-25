@@ -1,0 +1,199 @@
+{
+  "case_filename": "sessionsPapers/18880917.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 502296,
+  "raw_response_chars": 6888,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "George Frederick Rosevalt testified that Deacon took offices at 107 Fenchurch Street and carried on business under 'Deacon and Company', with Harris frequently seen there with Deacon from November to April. Brokers were put in when they could not pay rent.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Establishes Deacon and Harris working together in business premises, supporting conspiracy charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Shows legitimate business activity and premises rental"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": ""
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "George Leman testified that Harris took offices at 11 Cullum Street, trading as 'Harris and Company', giving references including C. Deacon at 107 Fenchurch Street. Deacon vouched for Harris saying he had done business with him and 'he has always paid me'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows coordinated false references between co-conspirators to establish fraudulent businesses"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Could represent legitimate business reference"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Harris's business setup depends on Deacon's established business presence",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Sidney Sellinger testified that Deacon and Harris called on him saying they were recommended to buy German bronzes. Deacon presented Harris as his partner. They received goods worth between £800-900 but never paid.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Direct evidence of fraudulent conspiracy - false partnership claim and failure to pay for substantial goods received"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Shows business transaction attempt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Partnership fraud builds on established false business credentials",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Sellinger testified receiving ivory goods worth £108 13s 11d on approbation with agreement goods would be returned Friday or cash paid. Goods were never returned or paid for.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Clear breach of specific agreement terms showing intent to defraud"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.15,
+        "reasoning": "Goods were provided on approbation terms"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Additional fraudulent transaction following same pattern",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Samuel Bonnard testified visiting 107 Fenchurch Street where Harris admitted liability and Deacon said 'Through the two of you kicking up a bother about these goods you have lost us a very good agency in cigarettes'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Admission of liability and indication of joint operation ('us') supports conspiracy charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Shows willingness to acknowledge debt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Response to non-payment of goods",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Henny was tried with Deacon and Harris but found NOT GUILTY. Deacon and Harris were found GUILTY and sentenced to Eighteen Months' Hard Labour each.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Jury verdict of guilty confirms conspiracy between Deacon and Harris"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Henny's acquittal shows evidence was not conclusive for all defendants"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "Final verdict based on all evidence presented",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev2",
+          "ev3",
+          "ev4",
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Charges of conspiracy to cheat and defraud William Fitzmaurice Ellis and others through fraudulent business transactions involving false representations and non-payment for goods received.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18880917.xml",
+    "processed": true,
+    "transcript_length": 500760
+  }
+}

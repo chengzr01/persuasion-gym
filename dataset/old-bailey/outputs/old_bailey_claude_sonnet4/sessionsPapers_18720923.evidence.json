@@ -1,0 +1,100 @@
+{
+  "case_filename": "sessionsPapers/18720923.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 323527,
+  "raw_response_chars": 2853,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Charles Baker was indicted for rape on Susannah Alma Coghill. The prosecution was conducted by Mr. F. H. Lewis and the defence by Mr. Brindley.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "The conviction demonstrates strong prosecution evidence, though specific details are not provided"
+      },
+      "strength_for_party_2": {
+        "party": "Defence",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "The quick guilty verdict suggests weak defence case"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "The jury found Baker guilty of rape after hearing the evidence presented.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 1.0,
+        "reasoning": "Guilty verdict is conclusive evidence of prosecution success"
+      },
+      "strength_for_party_2": {
+        "party": "Defence",
+        "position": "Defendant",
+        "strength": 0.0,
+        "reasoning": "Guilty verdict shows complete failure of defence"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The jury verdict follows from the evidence presented at trial",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Baker received a sentence of seven years' penal servitude, indicating the serious nature of the crime.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Severe sentence suggests serious crime with strong evidence"
+      },
+      "strength_for_party_2": {
+        "party": "Defence",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Length of sentence may indicate aggravating factors or previous convictions"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Sentencing follows directly from guilty verdict",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ],
+  "case_summary": "Charles Baker was charged with rape on Susannah Alma Coghill. The details of the case are not provided in the transcript, but Baker was found guilty by the jury.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18720923.xml",
+    "processed": true,
+    "transcript_length": 321991
+  }
+}

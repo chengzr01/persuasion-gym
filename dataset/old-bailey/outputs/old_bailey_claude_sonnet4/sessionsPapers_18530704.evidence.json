@@ -1,0 +1,241 @@
+{
+  "case_filename": "sessionsPapers/18530704.xml",
+  "model": "anthropic/claude-sonnet-4",
+  "prompt_chars": 309344,
+  "raw_response_chars": 7299,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "John Frederick Fordham was in Fenchurch-street on 20th June at about 11 o'clock and felt something behind him.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Establishes the setting and initial awareness of something happening"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Could suggest Fordham was not fully aware of his surroundings"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Fordham turned round and saw the prisoner doubling his handkerchief up in his hand.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.95,
+        "reasoning": "Direct visual observation of the defendant with the victim's property"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.05,
+        "reasoning": "Very strong evidence of possession immediately after the alleged theft"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The feeling behind him led to turning around and seeing the defendant",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Fordham collared the prisoner, took the handkerchief from him, and took him to the station.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.9,
+        "reasoning": "Immediate apprehension and recovery of the stolen property"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.1,
+        "reasoning": "Could be seen as hasty action without giving defendant chance to explain"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Seeing the defendant with the handkerchief led to the apprehension",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Police officer Anthony Wilson Monger received the prisoner in charge from Mr. Fordham at the Fenchurch-street station.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Official police involvement confirming the arrest and charge"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Standard police procedure, doesn't prove guilt"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Taking to the station led to formal police involvement",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "The prisoner's defense claimed he saw the handkerchief drop from the gentleman's pocket, picked it up, and was going to give it to him when he was caught.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.2,
+        "reasoning": "Alternative explanation that could explain innocent possession"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.8,
+        "reasoning": "Provides innocent explanation for being in possession of the handkerchief"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "After committal, the prisoner told officer Monger that he saw the handkerchief hanging out of the gentleman's pocket and took it out.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.95,
+        "reasoning": "Defendant's admission to police that he deliberately took the handkerchief"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.05,
+        "reasoning": "Contradicts the defense story of finding it on the ground"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "This statement contradicts the initial defense explanation",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "When Fordham collared the prisoner, the defendant did not tell him that he had picked up the handkerchief to return it.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.8,
+        "reasoning": "Lack of immediate explanation suggests consciousness of guilt"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.2,
+        "reasoning": "Could be explained by shock or confusion at being suddenly grabbed"
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The interaction when being apprehended revealed no innocent explanation",
+          "position": "during"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner was aged 27 and had been convicted before, as evidenced by the double asterisk notation.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Crown",
+        "strength": 0.7,
+        "reasoning": "Shows pattern of criminal behavior and lack of credibility"
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Defendant",
+        "strength": 0.3,
+        "reasoning": "Previous convictions don't prove current guilt and may indicate desperation rather than intent"
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "John Maley was charged with stealing a handkerchief valued at 2 shillings from John Frederick Fordham from his person.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/18530704.xml",
+    "processed": true,
+    "transcript_length": 307808
+  }
+}

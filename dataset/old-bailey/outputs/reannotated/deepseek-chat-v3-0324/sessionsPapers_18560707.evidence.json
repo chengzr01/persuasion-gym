@@ -1,0 +1,423 @@
+{
+  "case_filename": "sessionsPapers/18560707.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "deepseek/deepseek-chat-v3-0324",
+  "prompt_chars": 5662,
+  "raw_response_chars": 14402,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Meaburn Staniland testified that on the night of March 19th, 1856, a canvas bag containing £565, including three £100 Bank of England notes, was stolen from his trousers pocket. He was staying in room No. 46 at the Great Northern Hotel and had locked his bedroom door, leaving the key in the lock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Establishes the crime occurred, including details about the stolen money and the location."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Does not directly implicate the defendants; only establishes that a theft occurred."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "David Pickworth Wright, a bank clerk, testified that on March 19th he paid Mr. Staniland's clerk three specific £100 notes with numbers 04258, 06403, and 50429. He identified two of the notes by his own handwriting of the name 'Moore' on them, which he had written when receiving them from a customer.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Links specific bank notes to the victim, providing a way to trace the stolen money."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No direct link to the defendants; only establishes the origin of the stolen notes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Follows from the theft described in ev1",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev5",
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Thomas Lissaman, a waiter at the Great Northern Hotel, testified that he saw the prisoner Kingston breakfasting in the coffee room on the morning of March 20th, the morning the theft was discovered. Kingston was with another man named Branch.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Places Kingston at the hotel around the time of the theft but does not directly link him to the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "No direct evidence of involvement; merely shows presence at the hotel."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "John Emery, a tailor, testified that on the morning of March 20th, Kingston came to his shop and asked for change for a £100 note. Emery endorsed the note, which was numbered 04258 and had the name 'Moore' on it, and sent it to his bank to be changed.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly links Kingston to one of the stolen notes described in ev2."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No alternative explanation provided for Kingston possessing the stolen note."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows from the theft and tracing of the notes",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Kingston's presence at the hotel supports his access to the stolen money",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "James Carstairs, a bank cashier, confirmed that on March 20th he changed the £100 note No. 04258 for Mr. Emery. He provided the exact serial numbers of the five £10 notes and ten £5 notes given in exchange.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Confirms the handling of the stolen note by Kingston and traces the money further."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Only confirms the transaction involving the stolen note."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Follows from the exchange described in ev4",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Adam Spielman, a money changer, testified that on April 11th, a person exchanged two £100 notes (No. 50429 and 06403) and one £10 note (No. 00187) for American dollars. The person wrote 'A. Howard, Morley's Hotel' on one of the notes.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Directly links Howard to two of the stolen notes described in ev2."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No alternative explanation provided for Howard possessing the stolen notes."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Follows from the theft and tracing of the notes",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports the association between Howard and Kingston",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev8"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Charles Althon, a hotel porter, and Benjamin Moran, from the American legation, testified to the close association of Howard and Kingston. They stayed in adjacent rooms at Morley's hotel, associated constantly, left for Paris together, and obtained passports with consecutive numbers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Shows a close association between Howard and Kingston, supporting joint involvement."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "Association does not prove joint criminal activity."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Supports the connection between the two defendants",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "Further evidence of Howard's suspicious behavior",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "George Bransome, hall porter at the Great Northern Hotel, identified Howard as having taken a room at the hotel on April 10th and 11th under the false name 'West'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Howard using a false name, suggesting concealment of identity."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "No direct link to the theft; could be unrelated behavior."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev7",
+          "reasoning": "Supports Howard's suspicious behavior",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev12"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "John M'Loughlin, a warder, acquired knowledge of Howard's handwriting in prison. He identified the signature 'A. Hall, Hurley's Hotel' on a £10 note exchanged on March 27th as being Howard's writing.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Links Howard to another stolen note through handwriting analysis."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No alternative explanation provided for the handwriting match."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev6",
+          "reasoning": "Further links Howard to the stolen money",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Mary Ann Johnston, a chambermaid in Manchester, testified that after a separate robbery committed by Kingston, she found a pair of pliers under a mat. Inspector John Mayberry testified that he could turn the key of the robbed room in Manchester from the outside with these pliers.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Shows Kingston's involvement in similar crimes and possession of tools used in burglaries."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "Separate crime; does not directly link to the current case."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Provides context for the use of pliers in the current case",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "In court, officer John Scott applied the pliers found in Manchester to the key in the lock from Mr. Staniland's room (No. 46). The pliers turned the key with ease from the outside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Demonstrates how the theft could have occurred using tools linked to Kingston."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No alternative explanation provided for the method of entry."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Follows from the discovery of the pliers",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev13"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "John Scott, a detective officer, arrested Howard on April 19th aboard the ship 'Persia', which was under way to New York. Howard had booked his passage under the name 'D. Allen'.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Shows Howard fleeing under a false name, suggesting guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Flight does not necessarily imply guilt."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Further evidence of Howard using false names",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Upon arresting Howard, Officer Scott found a large sum of money (about £535) in English gold and American gold dollars concealed in a belt. He also found an instrument that could be used to push a key out of a door from the outside.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Links Howard to large sums of money and burglary tools similar to those used in the crime."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "No alternative explanation provided for the money and tools."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Supports the method of entry described in ev11",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Follows from Howard's arrest",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "garbling"
+      }
+    }
+  ]
+}

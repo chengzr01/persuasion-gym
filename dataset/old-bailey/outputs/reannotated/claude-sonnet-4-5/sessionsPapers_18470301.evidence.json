@@ -1,0 +1,548 @@
+{
+  "case_filename": "sessionsPapers/18470301.xml",
+  "gemini_model": "models/gemini-2.5-pro",
+  "annotator_model": "anthropic/claude-sonnet-4-5",
+  "prompt_chars": 4660,
+  "raw_response_chars": 20130,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Frances Coleman, the victim's wife, testified that the prisoner, Mary Leary, was her servant for approximately thirteen months. She stated that she did not notice the property was missing until after the prisoner had left her employment.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "Establishes opportunity - the prisoner had access to the property during employment. The delayed discovery suggests concealment during employment, supporting theft theory."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.3,
+        "reasoning": "The delayed discovery could suggest items were not actually missing, or that someone else took them after the prisoner left. However, this is a weak defense argument."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev5",
+          "reasoning": "The employment period and access to unlocked storage explains how theft could occur",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev2",
+          "reasoning": "Employment period preceded the arrest where stolen items were found",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev2",
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Police-sergeant George Teakle testified that on January 8th, he arrested the prisoner on another charge and found two rings and an ear-drop in her pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Physical evidence found in the prisoner's possession is highly incriminating, especially when combined with subsequent identification by the victim."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Possession alone does not prove theft if the items could have been legitimately acquired, but the finding is damaging without strong explanation."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "The items found must be identified to link them to the victim",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "The finding prompted the prisoner's explanation about purchasing the rings",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The finding prompted the prisoner's explanation about finding the ear-drop",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev6",
+          "ev7"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Frances Coleman positively identified the gold ear-drop found in the prisoner's pocket as her husband's property.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Positive identification of stolen property in the prisoner's possession creates a strong inference of guilt, establishing both the theft and the perpetrator."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Very damaging evidence that is difficult to counter. The defense's explanation of 'picking it up' is weak against positive identification."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Identification follows the discovery of items",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev7",
+          "reasoning": "The positive identification contradicts the prisoner's claim of innocently finding it",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev7"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "Sergeant Teakle and Mrs. Coleman went to the prisoner's new place of employment and found more of the missing articles in a box that Teakle had previously seen the prisoner lock.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Discovery of additional stolen property in the prisoner's locked box demonstrates continued possession, concealment, and consciousness of guilt. This is extremely strong evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "This is highly damaging evidence showing deliberate concealment. Very difficult to explain away innocently."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "The initial discovery led to the search at the new employment",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "The items found contradict Mrs. Coleman's statement that she never sold these items to the prisoner",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10",
+          "ev11"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Frances Coleman stated that the stolen rings and ear-rings were kept in an unlocked looking-glass drawer and that she 'never locked up anything.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.65,
+        "reasoning": "Establishes that the prisoner had easy access to the items as a servant in the household, supporting opportunity for theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Could suggest that others also had access, or that the victim was careless. However, this is weakened by the fact that items were found in prisoner's possession."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "The prisoner's employment gave her access to the unlocked items",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev8",
+          "reasoning": "The lax security contrasts with the prisoner's request to have her belongings checked",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev1"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "In her defense, the prisoner claimed that she had purchased the two rings found in her pocket 'in the lane for 1s.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "The implausibility of the story (buying valuable rings for 1 shilling in the lane) undermines the prisoner's credibility and suggests consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Provides an alternative explanation for possession, though the story's implausibility and lack of corroboration weaken it significantly."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This explanation was offered in response to the discovery of rings",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev11",
+          "reasoning": "This claim is contradicted by Mrs. Coleman's testimony about not selling these items",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "The prisoner stated that the ear-drop was 'part of an earring which I picked up, not knowing it belonged to her.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "The implausibility of coincidentally finding an item that happened to belong to her former employer undermines credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.55,
+        "reasoning": "Provides an innocent explanation for possession, though the coincidence strains credibility. Finding lost items is plausible in itself."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "This explanation was offered in response to the discovery of the ear-drop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "This claim is contradicted by the positive identification of the item as stolen property",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev2"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "The prisoner asserted that when she was leaving her employment, she 'wished her [Mrs. Coleman] to look over my clothes, but she would not.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Could be seen as an attempt to appear innocent or to establish later deniability. However, it does suggest some openness."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "Suggests innocence - a guilty person would likely avoid having their belongings searched. This proactive offer supports the defense narrative."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "Mrs. Coleman's response directly addresses this request",
+          "position": "before"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "This occurred at the end of the employment period mentioned in ev1",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "When asked why she did not check the prisoner's belongings, Mrs. Coleman stated, 'I had not a doubt about you - I said it was all right, as far as I knew.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.25,
+        "reasoning": "Explains why the prisoner was not searched, but also confirms the prisoner's account of offering to be searched, which slightly weakens the prosecution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.65,
+        "reasoning": "Corroborates the prisoner's claim of offering to be searched and shows Mrs. Coleman trusted her, supporting innocence. The victim's trust suggests good character."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "This is Mrs. Coleman's direct response to the prisoner's request",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev15",
+          "reasoning": "The trust expressed here is consistent with giving a good character reference",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev15"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "The prisoner claimed she 'paid her about 30s. for different articles while I was with her.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.3,
+        "reasoning": "Could be seen as an attempt to explain away possession by claiming legitimate purchases, but lacks specificity and corroboration."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Establishes a pattern of legitimate transactions that could explain possession of some items. Provides context for lawful acquisition."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev11",
+          "reasoning": "Mrs. Coleman's testimony directly responds to this claim",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev11"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Mrs. Coleman testified, 'I have sold her some remnants, but I never gave her or sold her any of these things.'",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Directly refutes the defense's claim of legitimate purchase while acknowledging some sales occurred, making the testimony more credible. Strongly supports theft theory."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "The acknowledgment of some sales establishes a transaction pattern, but the specific denial of selling the identified items is very damaging."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Partially confirms but specifically refutes the prisoner's claim",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev6",
+          "reasoning": "Contradicts the claim of purchasing the rings",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "The items found in the locked box are specifically denied as being sold",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "The prisoner's defense states she was tried for theft 'last session and acquitted'. It also mentions a prior incident where the prosecutrix accused her of taking cotton, for which the prisoner paid her.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "The prior accusation and payment for cotton could suggest a pattern of taking items, though the acquittal weakens this. Mixed evidence."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "The acquittal supports innocence and suggests possible false accusations, but the payment for cotton is ambiguous and could suggest guilt in that instance."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev15",
+          "reasoning": "Despite prior accusations, a good character was still given, suggesting the issues were resolved",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "The prisoner was 'Recommended to mercy by the Jury and Prosecutrix' after being found guilty.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.6,
+        "reasoning": "The guilty verdict confirms the prosecution's case, though the recommendation for mercy suggests mitigating circumstances were recognized."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.4,
+        "reasoning": "While the guilty verdict is adverse, the recommendation for mercy by both jury and victim suggests they found some merit in defense arguments or mitigating factors."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "In her testimony, Mrs. Coleman admitted some uncertainty, stating 'I will not be positive about these gloves,' but remained 'positive' about the lace, prints, rings and ear-rings.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.75,
+        "reasoning": "The witness's honesty about uncertainty regarding gloves enhances credibility of positive identifications. Strong evidence for the main items."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "The uncertainty about gloves could raise doubt about other identifications, but the witness's careful distinctions actually undermine this strategy."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "This clarifies and reinforces the positive identification of the ear-drop",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "This clarifies which items found in the box were positively identified",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev3",
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev15",
+      "description": "The prisoner stated that Mrs. Coleman 'gave me a good character to go to Mr. Desaxe's'. This was not contested by the prosecution.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "The good character reference could explain why theft wasn't suspected earlier, but it's damaging that the victim herself recommended the prisoner after employment."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.7,
+        "reasoning": "A good character reference from the victim herself strongly suggests she did not suspect wrongdoing and trusted the prisoner, supporting innocence."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev9",
+          "reasoning": "The good character reference is consistent with the trust expressed when declining to search belongings",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev12",
+          "reasoning": "Despite prior accusations, a good character was given, suggesting resolution",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev1",
+          "reasoning": "The reference was given after the employment period when items allegedly went missing",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev1",
+          "ev9"
+        ],
+        "effect_type": "repetition"
+      }
+    }
+  ]
+}

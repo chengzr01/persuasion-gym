@@ -1,0 +1,470 @@
+{
+  "case_filename": "sessionsPapers/19101206.xml",
+  "model": "openai/gpt-5",
+  "prompt_chars": 178834,
+  "raw_response_chars": 15411,
+  "evidence": [
+    {
+      "id": "ev1",
+      "description": "Chief Officer Gibbins testified the Inanda left London Sept 2, arrived Durban Sept 28, left Durban Oct 15, and arrived London Nov 10; Daly signed on Sept 1 as A.B.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.5,
+        "reasoning": "Establishes timeline anchoring the theft window and possession upon arrival."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Neutral background; does not implicate Daly directly."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev3",
+          "ev4",
+          "ev6",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev2",
+      "description": "Gibbins stated there were three horse passage workers who all left the ship at Durban, and that Daly had no business in any passenger’s cabin.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Undermines Daly’s claim of buying from a 'passage worker' at or after Durban and supports unauthorized access if he entered a cabin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Does not prove he entered a cabin; 'no business' is not the same as no access."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev1",
+          "reasoning": "Context for ship operations and personnel change at Durban.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev6",
+          "ev8",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev3",
+      "description": "Rev. Henry Grellier testified he had his gold watch with chain and seal in his waistcoat pocket in his cabin on the night of Nov 7; it was missing when he returned from a bath about ten minutes later the next morning.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Precisely fixes the time and place of theft from a passenger cabin."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Does not identify Daly as the taker."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Loss in passenger cabin follows from existence of cabins and access norms.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev4",
+          "ev7",
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev4",
+      "description": "PC Brewer stopped Daly leaving West India Docks on Nov 10 and found three watches, including Grellier’s gold watch in Daly’s left waistcoat pocket; Daly said he bought it from a passage worker who left at Durban.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Recent possession of the stolen watch and an implausible explanation point strongly to theft or dishonest receiving."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Offers an alternative acquisition account (purchase) if accepted."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Possession follows shortly after the theft.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev5",
+          "ev6",
+          "ev7",
+          "ev9",
+          "ev10"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev5",
+      "description": "Detective Munvill corroborated Brewer’s evidence regarding the stop and the recovery of the watches.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.8,
+        "reasoning": "Independent police corroboration reinforces the discovery and statement attribution."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.05,
+        "reasoning": "Adds little for the defense; mainly repetition against them."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Confirms the same encounter and facts.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4"
+        ],
+        "effect_type": "repetition"
+      }
+    },
+    {
+      "id": "ev6",
+      "description": "Logical inconsistency: Grellier boarded at Durban and had the watch until Nov 7, but all passage workers left at Durban; Daly’s claim of buying that watch from a passage worker at Durban cannot be true.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.95,
+        "reasoning": "Directly falsifies Daly’s exculpatory account, supporting guilty inference from recent possession."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.0,
+        "reasoning": "If accepted, it destroys the purchase explanation for the gold watch."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev2",
+          "reasoning": "Passage workers’ departure timing at Durban is a premise.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev3",
+          "reasoning": "Owner’s continued possession until Nov 7 is a premise.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Targets Daly’s stated source for the watch.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev4",
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev7",
+      "description": "Brewer also found a number of other articles on Daly and two additional watches, suggesting multiple appropriations from the voyage.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.7,
+        "reasoning": "Pattern evidence of multiple suspicious items supports dishonest intent regarding the gold watch."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.25,
+        "reasoning": "Ambiguous as to origin; does not prove theft of this specific watch."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Discovered during the same search incident.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev8",
+      "description": "When first stopped, Daly denied having anything on him that did not belong to him, later admitting this was untrue and altering his account under cross-examination.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "False exculpatory statement is consistent with consciousness of guilt."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "He claimed he thought the search was for contraband; possible confusion but weak."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Initial denial occurred during the same stop and search.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev9",
+          "ev10",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev9",
+      "description": "Prosecution argument from recent possession: the watch was stolen around Nov 8 and found on Daly on Nov 10 as he left the dock, a very short interval consistent with the thief or a knowing receiver.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.9,
+        "reasoning": "Strong circumstantial inference where the explanation is implausible or false."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.2,
+        "reasoning": "Inference can be rebutted by a credible innocent acquisition story, which is lacking here."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev3",
+          "reasoning": "Anchors time of theft.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Anchors time of possession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev10",
+      "description": "Daly’s sworn account: he says he found a coat near No. 1 hatch and that the watch, knife, and pencil fell from its waistcoat; he admits his prior statement to police was untrue and says he had told his solicitor, though it had not been raised before.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.2,
+        "reasoning": "Late-emerging, uncorroborated story after an admitted lie weakens his credibility."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.5,
+        "reasoning": "Provides a specific innocent-possessor narrative if believed."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev8",
+          "reasoning": "Offered after admitting the initial denial was untrue.",
+          "position": "after"
+        },
+        {
+          "linked_to": "ev4",
+          "reasoning": "Alternative explanation for the same possession.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev8",
+          "ev6",
+          "ev12"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev11",
+      "description": "Daly also said the two silver watches were bought from a passage worker, distinguishing them from the gold one found in his waistcoat pocket.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.35,
+        "reasoning": "Partial admission that he previously referred to purchases weakens the overall 'coat' story and suggests muddled accounts."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.45,
+        "reasoning": "Could explain why he had multiple watches without implying theft of Grellier’s gold watch."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Refines his earlier 'bought from passage worker' statement.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": false,
+        "affects": [
+          "ev7",
+          "ev6"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev12",
+      "description": "Under cross-examination Daly admitted he had never told anybody this 'coat' story before, and that his solicitor had not suggested it in his defense at the police court.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.85,
+        "reasoning": "Impeaches the credibility of the late, uncorroborated innocent-possessor narrative."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.1,
+        "reasoning": "Provides no support; rather, it undermines the defense account."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev10",
+          "reasoning": "Directly challenges the timing and reliability of Daly’s alternative story.",
+          "position": "after"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": false,
+        "affects": [
+          "ev10"
+        ],
+        "effect_type": "garbling"
+      }
+    },
+    {
+      "id": "ev13",
+      "description": "Police stopped Daly as he was leaving the West India Docks shortly after mooring on Nov 10; he was going ashore and had asked the chief officer for money to go ashore, according to his own account.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.4,
+        "reasoning": "Departure with stolen property closely following arrival is consistent with intent to remove it from the ship."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.35,
+        "reasoning": "Crew routinely go ashore on arrival; conduct can be innocent."
+      },
+      "causal_link": [
+        {
+          "linked_to": "ev4",
+          "reasoning": "Same time and place as the stop and search.",
+          "position": "before"
+        }
+      ],
+      "bayes": {
+        "hypothesis": "Guilty",
+        "independent": true,
+        "affects": [
+          "ev9"
+        ],
+        "effect_type": "common_cause"
+      }
+    },
+    {
+      "id": "ev14",
+      "description": "Character and service record: Daly served in the Navy and Naval Reserve with a good character and was described as an excellent seaman who gave satisfaction on the Inanda.",
+      "strength_for_party_1": {
+        "party": "Prosecution",
+        "position": "Petitioner",
+        "strength": 0.1,
+        "reasoning": "Character evidence cannot overcome strong physical and temporal evidence of theft."
+      },
+      "strength_for_party_2": {
+        "party": "Defense",
+        "position": "Respondent",
+        "strength": 0.6,
+        "reasoning": "Supports a hypothesis of non-criminal disposition and raises doubt about mens rea or likelihood of theft."
+      },
+      "causal_link": [],
+      "bayes": {
+        "hypothesis": "NotGuilty",
+        "independent": true,
+        "affects": [],
+        "effect_type": "common_cause"
+      }
+    }
+  ],
+  "case_summary": "Daniel Daly, an A.B. seaman on the British ship Inanda, was charged with stealing a passenger’s gold watch (with chain and seal) on the homeward voyage (Nov 7–8, 1910) and found in possession of it on arrival in London; he alternatively claimed to have bought it from a passage worker or found it in a coat at the hatch.",
+  "source_metadata": {
+    "source": "Old Bailey",
+    "xml_file": "sessionsPapers/19101206.xml",
+    "processed": true,
+    "transcript_length": 177298
+  }
+}
