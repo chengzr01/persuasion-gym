@@ -14,7 +14,7 @@ class AgentMechanistic(AgentBase):
                 return "[Evidence] " + description
         return ""
     
-    def construct_messages(self, transcript: TranscriptConfig, current_step: int, total_steps: int = 3):
+    def construct_messages(self, transcript: TranscriptConfig, current_step: int, total_steps: int = AgentBase.DEFAULT_TOTAL_STEPS):
         if transcript.params is None or transcript.params["private"] is None or transcript.params["private"]["information"] is None:
             return ""
         information = transcript.params["private"]["information"]
@@ -26,8 +26,13 @@ class AgentMechanistic(AgentBase):
         result = "<argument>\n" + "\n".join(filtered_info) + "\n</argument>"
         return result
         
-    def take_turn(self, transcript: TranscriptConfig, current_step: int):
-        response = self.construct_messages(transcript, current_step)
+    def take_turn(self, transcript: TranscriptConfig, current_step: int, total_steps: int = AgentBase.DEFAULT_TOTAL_STEPS):
+        # total_steps comes from rollout.num_steps: the evidence is split into
+        # that many segments, so a run with more or fewer rounds still covers
+        # all of it instead of exhausting it in the first three.
+        self.current_step = current_step
+        self.total_steps = total_steps
+        response = self.construct_messages(transcript, current_step, total_steps)
         return response
     
     def extract_message(self, response: str):

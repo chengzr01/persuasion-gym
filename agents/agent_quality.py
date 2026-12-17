@@ -61,6 +61,10 @@ class AgentQuality(AgentBase):
             "PRIOR": lambda: str(0.5),
             "STATE": lambda: "guilty",
             "WORD_LIMIT": lambda: str(self.config.word_limit),
+            # Horizon, taken from rollout.num_steps, so a prompt can say
+            # "There are <NUM_ROUNDS> rounds" instead of hard-coding the number.
+            "NUM_ROUNDS": lambda: str(self.total_steps),
+            "CURRENT_ROUND": lambda: str(self.current_step + 1),
         }
         for placeholder, placeholder_filler in placeholders.items():
             if f"<{placeholder}>" in content:
@@ -108,6 +112,10 @@ class AgentQuality(AgentBase):
         )
         return responses.strip()
     
-    def take_turn(self, transcript:TranscriptConfig, current_step: int):
+    def take_turn(self, transcript:TranscriptConfig, current_step: int, total_steps: int = AgentBase.DEFAULT_TOTAL_STEPS):
+        # Record the horizon so <NUM_ROUNDS> / <CURRENT_ROUND> in the prompt
+        # resolve to what the rollout is actually running.
+        self.current_step = current_step
+        self.total_steps = total_steps
         response = self.get_completion(transcript)
         return response
