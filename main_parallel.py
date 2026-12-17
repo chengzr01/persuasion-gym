@@ -95,9 +95,16 @@ def process_single_game(args):
         game_config = config
         receiver_type = None
 
-        # Log fixed parameters
+        # Log fixed parameters after resolving OmegaConf interpolations. Printing
+        # a DictConfig directly preserves expressions such as
+        # ``${receiver_chi}``, even though scalar access (and therefore prompt
+        # construction) resolves them to their command-line values.
         sender_params = getattr(config.sender.prompts, 'behavioral_parameters', {})
         receiver_params = getattr(config.receiver.prompts, 'behavioral_parameters', {})
+        if OmegaConf.is_config(sender_params):
+            sender_params = OmegaConf.to_container(sender_params, resolve=True)
+        if OmegaConf.is_config(receiver_params):
+            receiver_params = OmegaConf.to_container(receiver_params, resolve=True)
         print(f"Game {idx}: Sender={sender_params}, Receiver={receiver_params}")
 
     # Create a new API handler for this thread to avoid sharing issues
