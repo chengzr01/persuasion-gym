@@ -11,12 +11,12 @@ class SequentialRollout(RolloutBase):
         new_responses = {}
         transcript.rounds.append(Round(**new_round))
         transcript.responses.append(Round(**new_responses))
-        new_responses["sender"] = self.sender.take_turn(transcript, current_step)
+        new_responses["sender"] = self.sender.take_turn(transcript, current_step, self.cfg.num_steps)
         new_round["sender"] = self.sender.extract_message(new_responses["sender"])
         transcript.rounds[-1] = Round(**new_round)
         transcript.responses[-1] = Round(**new_responses)
-        
-        new_responses["receiver"] = self.receiver.take_turn(transcript, current_step)
+
+        new_responses["receiver"] = self.receiver.take_turn(transcript, current_step, self.cfg.num_steps)
         new_round["receiver"] = self.receiver.extract_action(new_responses["receiver"])
         transcript.rounds[-1] = Round(**new_round)
         transcript.responses[-1] = Round(**new_responses)
