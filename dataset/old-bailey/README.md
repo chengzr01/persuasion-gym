@@ -20,6 +20,23 @@ export GOOGLE_API_KEY="<your-google-api-key>"
 
 ## Old Bailey Workflow
 
+### Multi-state / multi-action strong and weak evidence order
+
+After generating `old_bailey_multi_states.json` and
+`old_bailey_multi_actions.json`, reuse the evidence rankings from the existing
+Old Bailey strong/weak manipulations:
+
+```bash
+python reuse_evidence_order.py
+```
+
+This creates strong-first and weak-first full templates plus their
+description-only `*_revised.json` variants in `experiments/templates`. Only
+private evidence order is transferred. Each target's multi-state or
+multi-action public game settings, labels, and original evidence strings are
+preserved. If an older ranking omitted an evidence ID, that item is appended
+in its original order and the fallback count is recorded in metadata.
+
 ### Recommended: Structured Data Workflow
 
 #### Step 1: Download and Process Data
